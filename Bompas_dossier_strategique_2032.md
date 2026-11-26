@@ -292,6 +292,17 @@ Le principe : **trois grands projets « marqueurs »** qui font parler toute la 
 4. **Une femme du monde associatif ou de l'école**
 5. **Un chef d'entreprise ou artisan** connu à Bompas
 
+### 7.6 L'équipe déjà identifiée (mise à jour du 26/11/2026)
+
+| Personne | Atout | Rôle conseillé | Points d'attention |
+|---|---|---|---|
+| **1re adjointe pressentie** | (profil à préciser) | N°2 de la liste | Doit compenser ce qui te manque : expérience, finances, administration |
+| **Jean Sol**, sénateur LR des P-O | Conseiller municipal de Bompas de 1989 à 2020, **adjoint de Batlle de 1995 à 2004**, conseiller départemental depuis 2004, ancien directeur des soins à l'hôpital de Perpignan. Il **n'était pas sur la liste Ausina en 2020**. | **Dernière place (n°29), en position de soutien** : la place symbolique du « parrain », qui ne sera normalement pas élu. Ou bien président du comité de soutien. | **Le non-cumul des mandats** : un parlementaire ne peut détenir qu'**un seul** autre mandat local (conseiller départemental *ou* municipal). S'il est encore conseiller départemental en 2032 (élections de 2028), il ne peut pas siéger en plus au conseil municipal. **Le passif de 2021** : il avait évoqué une alliance avec le RN pour la présidence du Département, ce qui a été très critiqué. L'adversaire s'en servira. **La position de LR** : le parti pourrait soutenir la maire sortante (DVD). |
+| **Fabienne** (la fruitière de Bompas) | Connaît tout le monde, relais d'opinion naturel, incarne le commerce du centre | Sur la liste, dans le top 15 (profil commerçante) | Lui demander si elle accepte d'être visible : un commerçant engagé peut perdre des clients de l'autre camp |
+| **L'ancienne DGS de Jean-Paul Batlle** | Connaît la mécanique de la mairie : budget, marchés publics, personnel, Agglo | Conseillère technique (budget, faisabilité du programme, chiffrage) | Si elle est **encore en poste** dans une collectivité, elle a une obligation de réserve et de neutralité. Si elle est **agente de la commune de Bompas**, elle est inéligible à Bompas. Si elle est retraitée, aucun problème. |
+
+**Règle d'or :** un « oui » donné cinq ans à l'avance n'est pas un engagement. Il faut sécuriser chaque soutien **progressivement et discrètement**. Annoncer trop tôt un sénateur ou des soutiens alerte la majorité en place, qui peut les récupérer ou te neutraliser.
+
 ---
 
 ## 8. Feuille de route 2026-2032
