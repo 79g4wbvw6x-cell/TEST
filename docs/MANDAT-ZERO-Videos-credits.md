@@ -1,6 +1,9 @@
-# Crédits du teaser Mandat Zéro
+# Crédits des vidéos Mandat Zéro
 
-Musique : composition originale, synthétisée pour la vidéo (my-video/scripts/teaser_music.py). Libre d'utilisation.
+Musiques (licence CC BY 4.0, mention obligatoire) :
+
+- Teaser vertical : « Take a Chance », Kevin MacLeod (incompetech.com), CC BY 4.0. Tempo ralenti de 2,5 %, fondu de fin.
+- Présentation partenaires : « Inspired », Kevin MacLeod (incompetech.com), CC BY 4.0. Tempo accéléré de 2 %, fondus.
 
 Photos (Wikimedia Commons), retouchées en bichromie :
 
@@ -14,4 +17,4 @@ Photos (Wikimedia Commons), retouchées en bichromie :
 - Sénat de France - Palais du Luxembourg DSC06011 (51491313915).jpg — TimeTravelRome — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:S%C3%A9nat_de_France_-_Palais_du_Luxembourg_DSC06011_(51491313915).jpg
 - Sénat, hémicycle.jpg — Soleil1409 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:S%C3%A9nat,_h%C3%A9micycle.jpg
 
-À coller dans la description des publications : « Photos : Ungry Young Man (CC BY 2.0) · Tony Nungaray (CC BY-SA 2.0) · MARCHESAN PASCALE - MAIRIE DE PERPIGNAN (CC BY-SA 4.0) · MARCHESAN PASCALE - MAIRIE DE PERPIGNAN (CC BY-SA 4.0) · Ymblanter (CC BY-SA 4.0) · Chabe01 (CC0) · Moonik (CC BY-SA 3.0) · TimeTravelRome (CC BY 2.0) · Soleil1409 (CC BY-SA 4.0), via Wikimedia Commons. »
+À coller dans la description des publications : « Musique : “Take a Chance”, Kevin MacLeod (incompetech.com), CC BY 4.0. Photos : Ungry Young Man (CC BY 2.0) · Tony Nungaray (CC BY-SA 2.0) · MARCHESAN PASCALE - MAIRIE DE PERPIGNAN (CC BY-SA 4.0) · MARCHESAN PASCALE - MAIRIE DE PERPIGNAN (CC BY-SA 4.0) · Ymblanter (CC BY-SA 4.0) · Chabe01 (CC0) · Moonik (CC BY-SA 3.0) · TimeTravelRome (CC BY 2.0) · Soleil1409 (CC BY-SA 4.0), via Wikimedia Commons. »

@@ -333,7 +333,7 @@ const YourSeat: React.FC = () => {
 };
 
 /* 12 · FIN (36–41 s) */
-const Outro: React.FC = () => {
+const Outro: React.FC<{ music?: boolean }> = ({ music = true }) => {
   const f = useCurrentFrame();
   const lit = f < 6 ? [23, 2, 12] : LIT_SEQ[Math.floor((f - 6) / 12) % LIT_SEQ.length];
   return (
@@ -349,7 +349,7 @@ const Outro: React.FC = () => {
         <Rise at={40} style={{ marginTop: 70 }}><div style={{ background: C.goldL, color: C.ink, borderRadius: 70, padding: "26px 56px", fontFamily: SANS, fontWeight: 700, fontSize: 52, letterSpacing: "-0.02em" }}>Bientôt sur ton téléphone</div></Rise>
       </Center>
       <div style={{ position: "absolute", bottom: 70, left: 70, right: 70, textAlign: "center", fontFamily: SANS, fontSize: 19, lineHeight: 1.45, color: "#8D92A3", opacity: ramp(f, 40, 12) }}>
-        Photos : {(credits as { auteur: string; licence: string }[]).map((c) => `${c.auteur} (${c.licence})`).join(" · ")} · via Wikimedia Commons
+        {music ? "Musique : « Take a Chance », Kevin MacLeod (incompetech.com), CC BY 4.0 · " : ""}Photos : {(credits as { auteur: string; licence: string }[]).map((c) => `${c.auteur} (${c.licence})`).join(" · ")} · via Wikimedia Commons
       </div>
     </AbsoluteFill>
   );
@@ -363,7 +363,7 @@ const SCENES: [React.FC, number, number][] = [
 export const Teaser: React.FC<{ music?: boolean }> = ({ music = true }) => (
   <AbsoluteFill style={{ background: C.ink }}>
     {SCENES.map(([S, from, d], i) => (
-      <Sequence key={i} from={from} durationInFrames={d}><S /></Sequence>
+      <Sequence key={i} from={from} durationInFrames={d}>{S === Outro ? <Outro music={music} /> : <S />}</Sequence>
     ))}
     <Grain />
     {music && <Audio src={staticFile("teaser/musique.wav")} />}

@@ -4,6 +4,7 @@ import { DynamicComp } from "./DynamicComp";
 import { MandatZero } from "./MandatZero";
 import { Explainer, EXPLAINER_DURATION } from "./Explainer";
 import { Teaser, TEASER_DURATION } from "./Teaser";
+import { Presentation, PRESENTATION_DURATION } from "./Presentation";
 
 const defaultCode = `import { AbsoluteFill } from "remotion";
 export const MyAnimation = () => <AbsoluteFill style={{ backgroundColor: "#000" }} />;`;
@@ -27,6 +28,7 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+      <Composition id="Presentation" component={Presentation} durationInFrames={PRESENTATION_DURATION} fps={30} width={1920} height={1080} />
       <Composition id="Teaser" component={Teaser} durationInFrames={TEASER_DURATION} fps={30} width={1080} height={1920} defaultProps={{ music: true }} />
       <Composition
         id="DynamicComp"

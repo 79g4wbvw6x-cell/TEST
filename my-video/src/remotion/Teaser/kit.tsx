@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
 
-export const C = { ink: "#141B2D", ink2: "#1E2740", paper: "#F7F3EA", gold: "#B08A3E", goldD: "#86661F", goldL: "#D8BC7A", stone: "#6F6A5C", mist: "#B9BCC7", line: "#D9D0BC", white: "#FFFDF8" };
+export const C = { ink: "#141B2D", ink2: "#1E2740", paper: "#F7F3EA", paper2: "#EEE7D6", gold: "#B08A3E", goldD: "#86661F", goldL: "#D8BC7A", stone: "#6F6A5C", mist: "#B9BCC7", line: "#D9D0BC", white: "#FFFDF8" };
 export const SANS = "'TG', Arial, sans-serif";
 export const SERIF = "'TS', Georgia, serif";
 export const BEAT = 15; // 120 BPM à 30 images/s
