@@ -16,6 +16,7 @@ export const C = {
 
 export const SERIF = "'IS', Georgia, serif";
 export const SANS = "'DM', Arial, sans-serif";
+export const GEIST = "'GE', Arial, sans-serif"; // logotype « Mandat »
 export const FPS = 30;
 
 let loaded = false;
@@ -31,6 +32,7 @@ export const loadFonts = () => {
     f("DM", "dm-sans-latin-400-normal.woff2", { weight: "400" }),
     f("DM", "dm-sans-latin-500-normal.woff2", { weight: "500" }),
     f("DM", "dm-sans-latin-700-normal.woff2", { weight: "700" }),
+    f("GE", "geist-sans-latin-600-normal.woff2", { weight: "600" }),
   ];
   Promise.all(faces.map((x) => x.load())).then((all) => {
     all.forEach((x) => document.fonts.add(x));

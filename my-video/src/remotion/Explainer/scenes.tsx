@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { C, SANS, SERIF, pop, ramp, rise, slide } from "./theme";
+import { C, GEIST, SANS, SERIF, pop, ramp, rise, slide } from "./theme";
 import { Card, Check, Hemicycle, Kicker, Lock, Logo, Phone, Tag, Title } from "./parts";
 
 export const LEAD = 10; // la voix démarre 10 images après le début de la scène
@@ -92,7 +92,7 @@ export const S03: React.FC<P> = ({ v }) => {
     <Full dark>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
         <div style={pop(f, at(0))}><Logo size={300} dark={false} visible={interpolate(f, [at(0), at(0.3)], [0, 24], CL)} /></div>
-        <Title color={C.paper} size={150} style={{ marginTop: 40, ...rise(f, at(0.05)) }}>Mandat <span style={{ fontStyle: "italic", color: C.goldL }}>Zéro</span></Title>
+        <Title color={C.paper} size={150} style={{ marginTop: 40, ...rise(f, at(0.05)) }}><span style={{ fontFamily: GEIST, fontWeight: 600, fontSize: 132, letterSpacing: "-0.045em" }}>Mandat</span> <span style={{ fontStyle: "italic", color: C.goldL }}>Zéro</span></Title>
         <div style={{ marginTop: 34, fontSize: 40, color: C.mist, ...rise(f, at(0.45)) }}>L'application qui donne ce réseau <span style={{ color: C.paper }}>à tout le monde.</span></div>
       </div>
     </Full>
@@ -364,7 +364,7 @@ export const S09: React.FC<P> = ({ v }) => {
     <Full dark pad="0 120px">
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
         <div style={rise(f, at(0))}>
-          <Hemicycle counts={counts} rin={110} rout={330} dot={9} width={1080} color={C.paper} opacity={0.85} visible={n} hi={[[4, 20]]} hiColor={C.goldL} />
+          <Hemicycle counts={counts} rin={110} rout={330} dot={9} width={1080} color={C.paper} opacity={0.85} visible={n} hi={[[1, 4], [4, 21], [7, 38], [2, 26], [6, 12], [0, 18], [8, 46]]} hiColor={C.goldL} />
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 40, marginTop: 34 }}>
           <div style={{ fontFamily: SERIF, fontSize: 180, lineHeight: 1, color: C.goldL, width: 340, textAlign: "right" }}>{Math.round(n)}</div>
@@ -422,7 +422,7 @@ export const S11: React.FC<P> = ({ v }) => {
     <Full dark>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
         <div style={pop(f, at(0))}><Logo size={210} dark={false} /></div>
-        <Title color={C.paper} size={120} style={{ marginTop: 30, ...rise(f, at(0.02)) }}>Mandat <span style={{ fontStyle: "italic", color: C.goldL }}>Zéro</span></Title>
+        <Title color={C.paper} size={120} style={{ marginTop: 30, ...rise(f, at(0.02)) }}><span style={{ fontFamily: GEIST, fontWeight: 600, fontSize: 106, letterSpacing: "-0.045em" }}>Mandat</span> <span style={{ fontStyle: "italic", color: C.goldL }}>Zéro</span></Title>
         <div style={{ display: "flex", gap: 36, marginTop: 34 }}>
           {words.map((w, i) => (
             <div key={i} style={{ fontFamily: SERIF, fontSize: 64, color: i === 2 ? C.goldL : C.paper, ...rise(f, at(w.p)) }}>{w.w}</div>

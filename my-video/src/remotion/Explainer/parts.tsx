@@ -4,8 +4,8 @@ import { C, SANS, SERIF } from "./theme";
 /** Hémicycle de points ; `hi` met des sièges en or. */
 export const Hemicycle: React.FC<{
   counts: number[]; rin: number; rout: number; dot: number; color: string;
-  hi?: [number, number][]; hiColor?: string; visible?: number; opacity?: number; width: number;
-}> = ({ counts, rin, rout, dot, color, hi = [], hiColor = C.gold, visible, opacity = 1, width }) => {
+  hi?: [number, number][]; hiColor?: string; visible?: number; opacity?: number; width: number; inclusive?: boolean;
+}> = ({ counts, rin, rout, dot, color, hi = [], hiColor = C.gold, visible, opacity = 1, width, inclusive = false }) => {
   const rows = counts.length;
   const pad = dot + 1;
   const W = 2 * (rout + pad), H = rout + 2 * pad;
@@ -14,7 +14,7 @@ export const Hemicycle: React.FC<{
   counts.forEach((n, ri) => {
     const r = rows === 1 ? rin : rin + ((rout - rin) * ri) / (rows - 1);
     for (let k = 0; k < n; k++) {
-      const a = Math.PI - (Math.PI * (k + 0.5)) / n;
+      const a = inclusive ? Math.PI - (Math.PI * k) / (n - 1) : Math.PI - (Math.PI * (k + 0.5)) / n;
       seats.push({ x: rout + pad + r * Math.cos(a), y: rout + pad - r * Math.sin(a), a, hi: hi.some(([hr, hk]) => hr === ri && hk === k) });
     }
   });
@@ -31,8 +31,9 @@ export const Hemicycle: React.FC<{
 };
 
 export const Logo: React.FC<{ size: number; dark?: boolean; visible?: number }> = ({ size, dark = true, visible }) => (
-  <Hemicycle counts={[5, 8, 11]} rin={9} rout={23} dot={2.5} width={size} visible={visible}
-    color={dark ? C.ink : C.paper} hi={[[0, 2]]} hiColor={dark ? C.gold : C.goldL} />
+  // Même dessin que le logo officiel (docs/identite) : trois sièges dorés, à gauche, au centre et à droite.
+  <Hemicycle counts={[5, 9, 13]} rin={9.5} rout={23.5} dot={2.45} width={size} visible={visible} inclusive
+    color={dark ? C.ink : C.paper} hi={[[2, 3], [0, 2], [1, 6]]} hiColor={dark ? C.gold : C.goldL} />
 );
 
 export const Kicker: React.FC<{ children: React.ReactNode; color?: string; style?: React.CSSProperties }> = ({ children, color = C.goldD, style }) => (

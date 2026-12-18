@@ -1,0 +1,13 @@
+{
+  "name": "mandat-zero-identite",
+  "private": true,
+  "description": "Génère les logos, le favicon, l'animation, le flyer et la charte graphique de Mandat Zéro.",
+  "scripts": {
+    "logos": "node build-logos.js && python3 -c \"from PIL import Image; d='../favicon/'; Image.open(d+'favicon-48.png').save(d+'favicon.ico', sizes=[(16,16),(32,32),(48,48)])\"",
+    "animation": "node build-anim.js",
+    "flyer": "node build-flyer.js && gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress -sColorConversionStrategy=CMYK -dProcessColorModel=/DeviceCMYK -sOutputFile=../flyer/Mandat-Zero-flyer-A5-impression-CMJN.pdf ../flyer/Mandat-Zero-flyer-A5-impression-RVB.pdf",
+    "charte": "node build-charte.js",
+    "tout": "npm run logos && npm run animation && npm run flyer && npm run charte"
+  },
+  "dependencies": { "opentype.js": "1.3.4" }
+}
