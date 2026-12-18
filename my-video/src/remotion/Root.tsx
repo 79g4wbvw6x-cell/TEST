@@ -3,8 +3,8 @@ import { Composition } from "remotion";
 import { DynamicComp } from "./DynamicComp";
 import { MandatZero } from "./MandatZero";
 import { Explainer, EXPLAINER_DURATION } from "./Explainer";
-import { Teaser, TEASER_DURATION } from "./Teaser";
-import { Presentation, PRESENTATION_DURATION } from "./Presentation";
+import { Teaser, TEASER_DURATION } from "./Motion/Teaser";
+import { Presentation, PRESENTATION_DURATION } from "./Motion/Presentation";
 
 const defaultCode = `import { AbsoluteFill } from "remotion";
 export const MyAnimation = () => <AbsoluteFill style={{ backgroundColor: "#000" }} />;`;

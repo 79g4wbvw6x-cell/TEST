@@ -1,0 +1,86 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+@page{size:154mm 216mm;margin:0}
+.page{width:154mm;height:216mm;position:relative;overflow:hidden;page-break-after:always}
+.safe{position:absolute;left:11mm;right:11mm;top:11mm;bottom:11mm}
+.recto{background:var(--ink);color:var(--paper)}
+.recto .tag{position:absolute;right:0;top:2.2mm;font-size:6.6pt;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--goldL)}
+#chamber{position:absolute;left:-6mm;right:-6mm;top:25mm}
+.rang{position:absolute;left:0;right:0;top:83mm;text-align:center;font-size:6.2pt;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--goldL)}
+.rang:before{content:"";display:block;width:.3mm;height:5mm;background:var(--goldL);margin:0 auto 1.6mm;opacity:.7}
+.recto h1{position:absolute;left:0;right:0;top:110mm;font-weight:600;font-size:36pt;line-height:1;letter-spacing:-.04em}
+.recto h1 em{display:block;color:var(--goldL);font-size:46pt;letter-spacing:-.01em;line-height:.95}
+.recto .lead{position:absolute;left:0;width:120mm;top:150mm;font-size:10.2pt;line-height:1.45;color:#D5D7DE}
+.recto .lead b{color:var(--paper)}
+.who{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:2.6mm;font-size:7.8pt;font-weight:500;color:var(--paper);border-top:.3mm solid rgba(216,188,122,.45);padding-top:3mm}
+.who i{width:1.3mm;height:1.3mm;border-radius:50%;background:var(--goldL);display:inline-block}
+.verso{background:var(--paper)}
+h2{font-weight:600;font-size:19pt;letter-spacing:-.03em;line-height:1.02}
+h2 em{color:var(--goldD);font-size:23pt}
+p,li{font-size:8.4pt;line-height:1.42;color:var(--body)}
+.intro{margin-top:2.6mm;font-size:8.6pt}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm;margin-top:4.6mm}
+.way{border-top:.45mm solid var(--ink);padding-top:1.6mm}
+.way .n{font-family:IS,serif;font-style:italic;font-size:20pt;line-height:1;color:var(--goldD)}
+.way .t{font-weight:600;font-size:10.2pt;letter-spacing:-.01em;margin:.8mm 0 .2mm}
+.way .w{font-size:6pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--goldD);margin-bottom:1.2mm}
+.way p{font-size:7.8pt}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4.5mm;margin-top:5.4mm}
+.cols h3{font-weight:600;font-size:10.4pt;border-top:.45mm solid var(--ink);padding-top:1.8mm;margin-bottom:1.6mm}
+.cols li{margin-bottom:1mm;padding-left:3.4mm;font-size:8pt}
+.cols li:before{width:1.4mm;height:1.4mm}
+.sommet{margin-top:5mm;background:var(--ink);color:var(--paper);border-radius:2.5mm;padding:3.4mm 4mm;display:grid;grid-template-columns:34mm 1fr;gap:3.5mm;align-items:center}
+.sommet .n{font-family:IS,serif;font-size:34pt;line-height:.9;color:var(--goldL)}
+.sommet .n small{display:block;font-family:G,sans-serif;font-size:6.2pt;letter-spacing:.14em;text-transform:uppercase;color:var(--goldL);margin-top:1mm;font-weight:600}
+.sommet p{color:#D5D7DE;font-size:8pt}
+.sommet b{color:var(--paper)}
+.end{position:absolute;left:0;right:0;bottom:8mm;display:grid;grid-template-columns:1fr 66mm;gap:4mm;align-items:center}
+.end .big{font-weight:600;font-size:12pt;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.end .big em{color:var(--goldD);font-size:14pt}
+.cta{background:var(--white);border:.4mm solid var(--gold);border-radius:2.5mm;padding:2.8mm;display:flex;gap:2.8mm;align-items:center}
+.qr,.qr-vide{width:21mm;height:21mm;flex:none}
+.qr svg{width:100%;height:100%;display:block}
+.qr-vide{border:.35mm dashed var(--stone);display:flex;align-items:center;justify-content:center;text-align:center;font-size:5pt;color:var(--stone)}
+.cta b{display:block;font-size:9.4pt;margin-bottom:.8mm}
+.cta p{font-size:7.4pt;line-height:1.4}
+.legal{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-size:5.4pt;color:var(--stone);border-top:.25mm solid var(--line);padding-top:1.5mm}
+</style></head><body>
+<section class="page recto"><div class="safe">
+  <img src="../identite/logos/logo-horizontal/logo-horizontal-inverse.svg" style="width:58mm">
+  <div class="tag">Aux partenaires fondateurs</div>
+  <div id="chamber"></div>
+  <div class="rang">Premier rang</div>
+  <h1>Le premier rang<em>vous est réservé.</em></h1>
+  <p class="lead">Élus, entreprises, fondations, collectivités : <b>entrez dans l'aventure Mandat Zéro dès le premier jour</b>, aux côtés des jeunes qui veulent s'engager dans la vie publique <b>mais n'ont aucun réseau</b>.</p>
+  <div class="who"><span>Transpartisan</span><i></i><span>Sans étiquette</span><i></i><span>Choisis sur le mérite, jamais sur les relations</span></div>
+</div></section>
+
+<section class="page verso"><div class="safe">
+  <div class="k">Mandat Zéro · Le réseau de ceux qui n'en ont pas</div>
+  <h2 style="margin-top:1.6mm">Trois façons d'entrer <em>dans l'aventure.</em></h2>
+  <p class="intro">Mandat Zéro est une application de <b>missions citoyennes</b> pour les 16–25 ans. Missions courtes, points, niveaux : plus un jeune s'engage, plus des portes s'ouvrent. Et la sélection se fait <b>à l'aveugle</b>.</p>
+  <div class="ways">
+    <div class="way"><div class="n">1</div><div class="t">Ouvrir une porte</div><div class="w">Élus · employeurs</div><p>Accueillez un jeune pour un café, une immersion ou un stage. Vous recevez trois finalistes anonymes, aucun CV à trier.</p></div>
+    <div class="way"><div class="n">2</div><div class="t">Soutenir</div><div class="w">Fondations · mécènes</div><p>Financez les missions, les déplacements et le Sommet des 348. Chaque euro apparaît dans nos comptes publiés.</p></div>
+    <div class="way"><div class="n">3</div><div class="t">Parrainer</div><div class="w">Tout le monde</div><p>Devenez parrain ou marraine d'une promotion, proposez des missions, faites connaître le projet autour de vous.</p></div>
+  </div>
+  <div class="cols">
+    <div><h3>Ce que vous y gagnez</h3><ul>
+      <li><b>Le titre de partenaire fondateur</b>, sur notre site, au Sommet et dans le rapport annuel.</li>
+      <li><b>Un impact mesuré</b> : compte rendu chaque année.</li>
+      <li><b>La rencontre d'une génération</b> engagée, et des talents à repérer.</li>
+      <li><b>Une action sans risque</b> : aucune couleur politique.</li></ul></div>
+    <div><h3>Nos garanties</h3><ul>
+      <li><b>Aucun parti</b> partenaire, aucune étiquette affichée.</li>
+      <li><b>Sélection anonyme</b> : ni nom, ni école, ni ville.</li>
+      <li><b>Mineurs encadrés</b> selon des règles écrites.</li>
+      <li><b>Réserve</b> en période électorale, <b>comptes publiés</b>.</li></ul></div>
+  </div>
+  <div class="sommet"><div class="n">348<small>Le Sommet au Sénat</small></div><p>Un jeune par siège de sénateur. Ensemble, ils votent <b>un texte que des parlementaires de plusieurs groupes déposent comme proposition de loi</b>, et choisissent <b>une question posée au gouvernement</b>.</p></div>
+  <div class="end">
+    <div class="big">Les premiers partenaires<br><em>écrivent les règles avec nous.</em></div>
+    <div class="cta">{{QR}}<div><b>Rejoignez le premier rang</b><p>{{EMAIL}}<br>{{SITE}}</p></div></div>
+  </div>
+  <div class="legal"><span>Mandat Zéro · association loi 1901 · RNA W662015270</span><span>Ne pas jeter sur la voie publique · Imprimé par {{IMPRIMEUR}}</span></div>
+</div></section>
+<script src="chamber.js"></script>
+</body></html>

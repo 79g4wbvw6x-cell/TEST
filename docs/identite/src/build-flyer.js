@@ -2,6 +2,7 @@
 // Usage : node build-flyer.js            → ../flyer/Mandat-Zero-flyer-A5-impression-RVB.pdf (+ aperçus PNG)
 // Le lien d'inscription se règle ci-dessous : tant qu'il est vide, un emplacement réservé remplace le QR code.
 const LIEN = process.env.LIEN || '';
+const IMPRIMEUR = process.env.IMPRIMEUR || '[imprimeur]';
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const { seats, DOT } = require('./symbol.js');
@@ -121,7 +122,7 @@ em{font-family:IS,serif;font-style:italic;font-weight:400}
     </div>
     <div class="cta">${qr}<div class="txt"><b>Rejoins-nous</b>Scanne le code pour t'inscrire et recevoir tes premières missions.</div></div>
   </div>
-  <div class="legal"><span>Mandat Zéro · association loi 1901 · RNA W662015270</span><span>Ne pas jeter sur la voie publique · Imprimé par [imprimeur]</span></div>
+  <div class="legal"><span>Mandat Zéro · association loi 1901 · RNA W662015270</span><span>Ne pas jeter sur la voie publique · Imprimé par ${IMPRIMEUR}</span></div>
 </div></section>
 </body></html>`;
 
