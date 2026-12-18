@@ -130,7 +130,7 @@ export const DoorShot: React.FC<{ cx: number; cy: number; w: number; h: number; 
   return (
     <AbsoluteFill>
       {/* l'hémicycle, derrière la porte : visible à travers l'ouverture, en parallaxe */}
-      <AbsoluteFill style={{ clipPath: hole }}>
+      <AbsoluteFill style={{ clipPath: hole, opacity: tw(open, 0, 0.2) }}>
         <AbsoluteFill style={{ background: "#FFF6DF" }} />
         <Img src={staticFile(`teaser/photos/${photo}`)} style={{ position: "absolute", inset: 0, width: VW, height: VH, objectFit: "cover", objectPosition: photoPos, transform: `scale(${P})`, transformOrigin: `${cx}px ${Math.min(cy, VH * 0.62)}px`, filter: `saturate(.85) sepia(.18) contrast(1.06) brightness(${1 + bloom * 0.7})`, opacity: tw(open, 0, 0.35) }} />
         <AbsoluteFill style={{ background: `radial-gradient(ellipse 60% 55% at ${cx}px ${cy + h * 0.2 * Z}px, rgba(255,248,228,${0.95 * bloom}), rgba(255,240,205,${0.25 * bloom}) 55%, transparent 80%)` }} />
