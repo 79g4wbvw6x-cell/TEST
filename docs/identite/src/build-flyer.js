@@ -116,7 +116,7 @@ em{font-family:IS,serif;font-style:italic;font-weight:400}
   </div>
   <div class="bottom">
     <div>
-      <div class="senat"><div class="big">348</div><p><b>jeunes au Sénat chaque année.</b><br>Un par siège de sénateur, dans chaque département, arrivés là par leur engagement.</p></div>
+      <div class="senat"><div class="big">348</div><p><b>jeunes au Sénat chaque année.</b><br>Ils y votent une loi que des parlementaires déposent ensuite pour de vrai, et posent leur question au gouvernement.</p></div>
       <div class="elus"><b>Vous êtes élu, de n'importe quel bord ?</b> Ouvrez votre porte : un café, une immersion ou un stage par an, et des jeunes choisis sans relation.</div>
     </div>
     <div class="cta">${qr}<div class="txt"><b>Rejoins-nous</b>Scanne le code pour t'inscrire et recevoir tes premières missions.</div></div>
