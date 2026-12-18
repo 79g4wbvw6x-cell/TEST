@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Img, random, staticFile, useCurrentFrame } from "remotion";
-import { C, EXPO, IN, INOUT, LIT_SEQ, LOGO_ROWS, Line, Pt, SANS, SENAT_ROWS, SERIF, STATIC_LIT, hemiSeats, lerp, makeNetwork, spr, tw } from "./core";
+import { C, EXPO, IN, INOUT, LIT_SEQ, LOGO_ROWS, Line, Pt, SANS, SENAT_ROWS, SERIF, SOFT, STATIC_LIT, hemiSeats, keys, lerp, makeNetwork, spr, tw } from "./core";
 
 /* ------------------------------------------------------------------ */
 /* Réseau : les gens qui se connaissent, et toi à l'écart              */
@@ -67,10 +67,10 @@ export const LogoBuild: React.FC<LogoProps> = ({ fromY, cx, cy, width, at = 0, w
   const origin = { x: 0, y: -16.5 }; // centre du logo : les sièges partent de là
   const lit = f < at + litFrom ? STATIC_LIT : LIT_SEQ[Math.floor((f - at - litFrom) / 10) % LIT_SEQ.length];
   // disque d'or qui se resserre jusqu'au siège central (raccord avec la scène précédente)
-  const disk = from > 0 ? lerp(from, 2.45 * k, tw(f, at, at + 16, 0, 1, INOUT)) : 0;
+  const disk = from > 0 ? lerp(from, 2.45 * k, tw(f, at, at + 26, 0, 1, INOUT)) : 0;
   return (
     <>
-      {from > 0 && disk > 2.45 * k + 0.5 && <div style={{ position: "absolute", left: cx + origin.x * k - disk, top: lerp(fromY ?? cy + origin.y * k, cy + origin.y * k, tw(f, at, at + 16, 0, 1, INOUT)) - disk, width: disk * 2, height: disk * 2, borderRadius: "50%", background: C.goldL }} />}
+      {from > 0 && disk > 2.45 * k + 0.5 && <div style={{ position: "absolute", left: cx + origin.x * k - disk, top: lerp(fromY ?? cy + origin.y * k, cy + origin.y * k, tw(f, at, at + 26, 0, 1, INOUT)) - disk, width: disk * 2, height: disk * 2, borderRadius: "50%", background: C.goldL }} />}
       <svg width={width * 1.2} height={width * 0.7} viewBox={`${-26 * 1.2} -30 ${52 * 1.2} 36`} style={{ position: "absolute", left: cx - width * 0.6, top: cy - (30 / 36) * width * 0.7, overflow: "visible" }}>
         {seats.map((s, i) => {
           const dist = Math.hypot(s.x - origin.x, s.y - origin.y);
@@ -96,7 +96,7 @@ export const DoorShot: React.FC<{ cx: number; cy: number; w: number; h: number; 
   const f = useCurrentFrame();
   const draw = tw(f, at, at + 22, 0, 1, INOUT);
   const open = tw(f, at + 16, at + 58, 0, 1, INOUT);
-  const zoom = 1 + tw(f, push, push + 34, 0, 1, IN) * 7;
+  const zoom = (1 + tw(f, at + 24, push, 0, 0.1, (x) => x)) * (1 + tw(f, push, push + 34, 0, 1, IN) * 7);
   const per = 2 * (w + h) - (w / 2) * (4 - Math.PI);
   const pth = `M ${-w / 2} ${h / 2} L ${-w / 2} ${-h / 2 + w / 2} A ${w / 2} ${w / 2} 0 0 1 ${w / 2} ${-h / 2 + w / 2} L ${w / 2} ${h / 2}`;
   return (
@@ -140,11 +140,12 @@ export const Field: React.FC<FieldProps> = ({ w, h, clusters, spread, cx, cy, sc
   const z = zoom ? tw(f, zoom[0], zoom[1], 1, zoom[2], INOUT) : 1;
   const ms = seats[MINE];
   const ox = cx + ms.x * scale, oy = cy + ms.y * scale;
+  const drift = (i: number, m = 0) => ({ x: net.nodes[i].x + (1 - m) * Math.sin(f / 19 + i * 1.7) * 6, y: net.nodes[i].y + (1 - m) * Math.cos(f / 23 + i * 2.3) * 6 });
   const inkC = (t: number) => `rgb(${Math.round(lerp(20, 247, t))},${Math.round(lerp(27, 243, t))},${Math.round(lerp(45, 234, t))})`;
   return (
     <svg width={w} height={h} style={{ position: "absolute", inset: 0, overflow: "visible", transform: `translateY(${zoom ? tw(f, zoom[0], zoom[1], 0, shift, INOUT) : 0}px) scale(${z})`, transformOrigin: `${ox}px ${oy}px` }}>
       {net.edges.map(([a, b], i) => {
-        const pa = net.nodes[a], pb = net.nodes[b];
+        const pa = drift(a), pb = drift(b);
         const d0 = random(`fe${i}`) * 30; const p = tw(f, build + d0, build + d0 + 16, 0, 1, EXPO);
         const s = tw(f, snap + random(`fs${i}`) * 16, snap + random(`fs${i}`) * 16 + 8, 0, 1, IN);
         if (p <= 0 || s >= 1) return null;
@@ -157,10 +158,11 @@ export const Field: React.FC<FieldProps> = ({ w, h, clusters, spread, cx, cy, sc
           </g>
         );
       })}
-      {net.nodes.map((p, i) => {
+      {net.nodes.map((_, i) => {
         // le i-ème point du réseau rejoint le siège de même rang (de gauche à droite)
         const seat = seats[order[i]];
         const m = tw(f, morph + (i / 348) * 26, morph + (i / 348) * 26 + 30, 0, 1, INOUT);
+        const p = drift(i, m);
         const x = lerp(p.x, cx + seat.x * scale, m), y = lerp(p.y, cy + seat.y * scale, m);
         const appear = spr(f - build - random(`fn${i}`) * 20, 0.6, 1.8);
         const r = lerp(dot * 0.62, dot, m) * Math.max(0, appear);
@@ -185,15 +187,15 @@ export const Count: React.FC<{ from: number; to: number; a: number; b: number; s
 /* ------------------------------------------------------------------ */
 /* Accroche : un siège vide, le tien, qu'un autre vient prendre        */
 /* ------------------------------------------------------------------ */
-type SeatHookProps = { cx: number; cy: number; zoom: [number, number, number, number]; take: number; ease?: (x: number) => number; dim?: number };
+type SeatHookProps = { cx: number; cy: number; zoom: [number, number][]; take: number; dim?: number };
 export const SEAT = 140;
-export const SeatHook: React.FC<SeatHookProps> = ({ cx, cy, zoom, take, ease = EXPO, dim = 0.32 }) => {
+export const SeatHook: React.FC<SeatHookProps> = ({ cx, cy, zoom, take, dim = 0.32 }) => {
   const f = useCurrentFrame();
   const seats = React.useMemo(() => hemiSeats(SENAT_ROWS, 110, 330), []);
   const t = seats[SEAT];
   // caméra : part collée au siège, recule pour montrer l'hémicycle, petit choc à l'impact
   const hit = Math.exp(-Math.max(0, f - take) / 5) * (f >= take ? 1 : 0);
-  const s = tw(f, zoom[0], zoom[1], zoom[2], zoom[3], ease) * (1 + hit * 0.05);
+  const s = keys(f, zoom, SOFT) * (1 + hit * 0.05);
   const fly = tw(f, take - 9, take, 0, 1, IN);
   const sx = t.x + 150, sy = t.y - 260; // l'intrus arrive d'en haut à droite
   const wave = tw(f, take, take + 22, 0, 1, EXPO);

@@ -1,25 +1,25 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
-import { C, Grain, IN, INOUT, Line, SANS, Stage, keys, lerp, loadFonts, spr, tw } from "./core";
+import { C, Cam, Dust, Grain, IN, INOUT, Line, SANS, Stage, keys, lerp, loadFonts, spr, tw } from "./core";
 import { DOOR_ROW_Y, Doors, HOME_ROW_Y, Home, BTN_Y, Level, Mission, Phone, SH, SW, Touch } from "./phone";
 import { Count, DoorShot, Field, LogoBuild, Network, SeatHook } from "./scenes";
 import credits from "../../../public/teaser/photos/credits.json";
 
 loadFonts();
-export const TEASER_DURATION = 1230; // 41 s à 30 i/s, calé sur la musique (120 BPM : un temps = 15 images)
+export const TEASER_DURATION = 1290; // 43 s à 30 i/s, calé sur la musique (120 BPM : un temps = 15 images)
 const W = 1080, H = 1920;
 const ABS = (top: number, extra: React.CSSProperties = {}): React.CSSProperties => ({ position: "absolute", left: 0, right: 0, top, ...extra });
 
-/* 0–4 s · le réseau, et toi dehors */
+/* 0–4 s · accroche : ta place, prise par piston */
 const CLUSTERS = [{ x: 0.26, y: 0.2 }, { x: 0.73, y: 0.17 }, { x: 0.3, y: 0.44 }, { x: 0.75, y: 0.41 }];
 const Hook: React.FC = () => (
   <Stage glow={0.16} gy={60}>
-    <SeatHook cx={540} cy={1180} zoom={[0, 24, 10, 3.4]} take={36} />
+    <SeatHook cx={540} cy={1180} zoom={[[0, 10], [56, 3.6], [120, 2.9]]} take={60} />
     <AbsoluteFill style={{ background: `linear-gradient(180deg, ${C.ink} 0%, rgba(20,27,45,.92) 28%, rgba(20,27,45,0) 46%)` }} />
-    <div style={ABS(250)}><Line text="Cette place" at={-8} out={24} size={130} /></div>
-    <div style={ABS(390)}><Line text="était pour toi." at={2} out={26} size={150} serif color={C.goldL} /></div>
-    <div style={ABS(250)}><Line text="Elle est prise." at={36} size={130} /></div>
-    <div style={ABS(390)}><Line text="Par piston." at={44} size={190} serif color={C.goldL} /></div>
+    <div style={ABS(250)}><Line text="Cette place" at={-16} out={44} size={130} dur={16} /></div>
+    <div style={ABS(390)}><Line text="était pour toi." at={-8} out={46} size={150} serif color={C.goldL} /></div>
+    <div style={ABS(250)}><Line text="Elle est prise." at={60} size={130} /></div>
+    <div style={ABS(390)}><Line text="Par piston." at={74} size={190} serif color={C.goldL} /></div>
   </Stage>
 );
 
@@ -44,10 +44,12 @@ const Rules: React.FC = () => {
   const r = 10.5 * (1 + spr(f - 4, 0.5, 1.4) * 1.6) * (1 + beat * 0.18) + tw(f, 92, 120, 0, 1500, IN);
   return (
     <Stage glow={0.1 + tw(f, 0, 90, 0, 0.18)}>
+      <Cam k={[[0, 1], [120, 1.1]]} ox={540} oy={1060}>
       <div style={{ position: "absolute", left: 540 - r * 3, top: y - r * 3, width: r * 6, height: r * 6, borderRadius: "50%", background: "radial-gradient(circle, rgba(216,188,122,.35), transparent 65%)" }} />
       <div style={{ position: "absolute", left: 540 - r, top: y - r, width: r * 2, height: r * 2, borderRadius: "50%", background: C.goldL }} />
       <div style={ABS(560)}><Line text="Et si on changeait" at={18} out={84} size={100} /></div>
       <div style={ABS(670)}><Line text="les règles ?" at={26} out={86} size={176} serif color={C.goldL} /></div>
+      </Cam>
     </Stage>
   );
 };
@@ -59,7 +61,7 @@ const Logo: React.FC = () => {
   return (
     <Stage glow={0.22}>
       <AbsoluteFill style={{ transform: `scale(${z})`, opacity: o, transformOrigin: "540px 860px" }}>
-        <LogoBuild cx={540} cy={860} width={760} at={0} from={1500} word={150} wordGap={96} tagline="Le réseau de ceux qui n'en ont pas." tagSize={44} />
+        <Cam k={[[0, 1], [98, 1.06]]} ox={540} oy={860}><LogoBuild cx={540} cy={860} width={760} at={0} from={1500} word={150} wordGap={96} tagline="Le réseau de ceux qui n'en ont pas." tagSize={44} /></Cam>
       </AbsoluteFill>
     </Stage>
   );
@@ -114,7 +116,7 @@ const Door: React.FC = () => (
     <div style={ABS(180)}><Line text="Celles qu'on" at={10} out={72} size={96} /></div>
     <div style={ABS(290)}><Line text="n'ouvrait que" at={16} out={74} size={96} /></div>
     <div style={ABS(390)}><Line text="par relation." at={22} out={76} size={156} serif color={C.goldL} /></div>
-    <AbsoluteFill style={{ background: C.paper, opacity: tw(useCurrentFrame(), 104, 118, 0, 1, IN) }} />
+    <AbsoluteFill style={{ background: C.paper, opacity: tw(useCurrentFrame(), 94, 120, 0, 1, INOUT) }} />
   </Stage>
 );
 
@@ -128,12 +130,14 @@ const Senate: React.FC = () => {
   const fp = { w: W, h: H, clusters: FCL, spread: 170, cx: 540, cy: 1240, scale: 1.45, build: 0, snap: 60, morph: 112, vote: 212, mine: 250, zoom: [262, 300, 2.4] as [number, number, number], dot: 11, fade: 284, shift: 300 };
   return (
     <AbsoluteFill style={{ background: C.paper, overflow: "hidden" }}>
+      <Cam k={[[0, 1], [262, 1.1]]} ox={553} oy={1221}>
       <Field {...fp} dark={0} />
       <AbsoluteFill style={{ clipPath: clip, background: C.ink }}>
         <Img src={staticFile("teaser/photos/senat-hemicycle-vertical.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(1) brightness(.8)", opacity: tw(f, 140, 180, 0, 0.1) * (1 - tw(f, 262, 290, 0, 1)), mixBlendMode: "screen" }} />
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 45% at 50% 52%, rgba(216,188,122,.16), transparent 70%)" }} />
         <Field {...fp} dark={1} />
       </AbsoluteFill>
+      </Cam>
       <div style={ABS(220)}><Line text="Ici, on te choisit" at={6} out={52} size={92} color={C.ink} /></div>
       <div style={ABS(330)}><Line text="pour ce que tu fais." at={12} out={54} size={116} serif color={C.goldD} /></div>
       <div style={ABS(220)}><Line text="Pas pour qui" at={60} out={102} size={110} color={C.ink} /></div>
@@ -154,7 +158,7 @@ const Outro: React.FC<{ music: boolean }> = ({ music }) => {
   const u = tw(f, 82, 104, 0, 1, INOUT);
   return (
     <Stage glow={0.2}>
-      <LogoBuild cx={540} cy={1000} width={620} at={0} from={34} fromY={1161} word={140} wordGap={86} tagline="Le réseau de ceux qui n'en ont pas." tagSize={42} />
+      <Cam k={[[0, 1], [150, 1.07]]} ox={540} oy={1161}><LogoBuild cx={540} cy={1000} width={620} at={0} from={34} fromY={1221} word={140} wordGap={86} tagline="Le réseau de ceux qui n'en ont pas." tagSize={42} /></Cam>
       <div style={ABS(1470)}><Line text="Bientôt sur ton téléphone" at={70} size={54} weight={500} stagger={0.6} tracking="-0.03em" /></div>
       <div style={{ position: "absolute", left: 540 - 300 * u, top: 1546, width: 600 * u, height: 3, background: C.goldL, borderRadius: 2 }} />
       <div style={{ ...ABS(1780), padding: "0 80px", textAlign: "center", fontFamily: SANS, fontSize: 18, lineHeight: 1.5, color: "#7E8396", opacity: tw(f, 90, 110) }}>
@@ -164,11 +168,18 @@ const Outro: React.FC<{ music: boolean }> = ({ music }) => {
   );
 };
 
-const SCENES: [React.FC<any>, number, number][] = [[Hook, 0, 60], [Net, 60, 60], [Rules, 120, 120], [Logo, 240, 120], [App, 360, 300], [Door, 660, 120], [Senate, 780, 300], [Outro, 1080, 150]];
+
+/* Enchaînement : chaque scène prolonge la précédente de quelques images, la suivante apparaît en fondu par-dessus. */
+const Fade: React.FC<{ d: number; children: React.ReactNode }> = ({ d, children }) => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill style={{ opacity: d ? tw(f, 0, d, 0, 1, INOUT) : 1 }}>{children}</AbsoluteFill>;
+};
+const SCENES: [React.FC<any>, number, number, number][] = [[Hook, 0, 120, 0], [Net, 120, 60, 8], [Rules, 180, 120, 0], [Logo, 300, 120, 0], [App, 420, 300, 0], [Door, 720, 120, 0], [Senate, 840, 300, 0], [Outro, 1140, 150, 0]];
 
 export const Teaser: React.FC<{ music?: boolean }> = ({ music = true }) => (
   <AbsoluteFill style={{ background: C.ink }}>
-    {SCENES.map(([S, from, d], i) => <Sequence key={i} from={from} durationInFrames={d}><S music={music} /></Sequence>)}
+    {SCENES.map(([S, from, d, xf], i) => <Sequence key={i} from={from} durationInFrames={d + (SCENES[i + 1]?.[3] ?? 0)}><Fade d={xf}><S music={music} /></Fade></Sequence>)}
+    <Dust w={W} h={H} />
     <Grain opacity={0.06} />
     {music && <Audio src={staticFile("teaser/musique.wav")} />}
   </AbsoluteFill>

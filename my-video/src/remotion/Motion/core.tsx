@@ -145,3 +145,30 @@ export const makeNetwork = (n: number, w: number, h: number, clusters: Pt[], see
   }
   return { nodes, edges };
 };
+
+/* ------------------------------------------------------------------ */
+/* Mouvement continu                                                    */
+/* ------------------------------------------------------------------ */
+/** Caméra lente : poussée régulière autour d'un point fixe (le point de raccord reste en place). */
+export const Cam: React.FC<{ k: [number, number][]; ox: number; oy: number; children: React.ReactNode }> = ({ k, ox, oy, children }) => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill style={{ transform: `scale(${keys(f, k, (x) => x)})`, transformOrigin: `${ox}px ${oy}px` }}>{children}</AbsoluteFill>;
+};
+/** Poussière dorée qui flotte en permanence au-dessus de tout. */
+export const Dust: React.FC<{ w: number; h: number; n?: number }> = ({ w, h, n = 46 }) => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <svg width={w} height={h}>
+        {Array.from({ length: n }, (_, i) => {
+          const r = (k: string) => random(`dust${k}${i}`);
+          const vx = (r("vx") - 0.5) * 0.6, vy = 0.35 + r("vy") * 0.9;
+          const x = (((r("x") * w + f * vx) % w) + w) % w;
+          const y = (((r("y") * h - f * vy) % h) + h) % h;
+          const tw2 = 0.5 + 0.5 * Math.sin(f / (14 + r("t") * 20) + i);
+          return <circle key={i} cx={x} cy={y} r={1.4 + r("s") * 3.2} fill={C.goldL} opacity={(0.12 + 0.3 * r("o")) * (0.4 + 0.6 * tw2)} />;
+        })}
+      </svg>
+    </AbsoluteFill>
+  );
+};
