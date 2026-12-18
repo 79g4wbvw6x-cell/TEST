@@ -11,7 +11,7 @@
 .qr{width:30mm;height:30mm;border:.4mm dashed var(--goldL);border-radius:2mm;display:flex;align-items:center;justify-content:center;font-size:6.5pt;color:var(--mist);padding:3mm}
 .qr svg{width:100%;height:100%}
 .qrbox{background:var(--paper);border-radius:2mm;padding:2.5mm;width:35mm;height:35mm}
-.toc .row{display:grid;grid-template-columns:7mm 1fr 8mm;padding:1.05mm 0;font-size:7.8pt;border-bottom:.3mm solid var(--line);align-items:baseline}
+.toc .row{display:grid;grid-template-columns:7mm 1fr 8mm;padding:.85mm 0;font-size:7.8pt;border-bottom:.3mm solid var(--line);align-items:baseline}
 .toc .row span:first-child{color:var(--gold);font-weight:600;font-size:7pt}
 .toc .row span:last-child{text-align:right;color:var(--stone);font-size:7pt}
 .path{position:relative;padding-left:9mm}
@@ -37,6 +37,7 @@
 .stat{display:flex;gap:6mm;margin:3mm 0 4mm}
 .stat div{flex:1}
 .stat .big{font-size:22pt}
+.tight td{padding:1.25mm 1.5mm 1.25mm 0;font-size:7.6pt}
 </style></head>
 <body>
 
@@ -59,34 +60,13 @@
   <div class="k">Avant de commencer</div>
   <h1>Ce livret répond à une question :<em>qu'est-ce qu'on fait, concrètement ?</em></h1>
   <p class="lead" style="margin-bottom:3.5mm">Il s'adresse à tous : au jeune qui veut s'inscrire, à ses parents, à l'élu qui hésite à ouvrir sa porte, au partenaire qui veut nous soutenir. Chaque règle y est écrite telle qu'elle s'applique.</p>
-  <div class="toc">
-    <div class="row"><span>01</span><span>Le problème : le piston</span><span>3</span></div>
-    <div class="row"><span>02</span><span>Notre réponse en une page</span><span>4</span></div>
-    <div class="row"><span>03</span><span>Le parcours en un coup d'œil</span><span>5</span></div>
-    <div class="row"><span>04</span><span>S'inscrire et apprendre les Codes</span><span>6</span></div>
-    <div class="row"><span>05</span><span>Les missions</span><span>7</span></div>
-    <div class="row"><span>06</span><span>Les points et les niveaux</span><span>8</span></div>
-    <div class="row"><span>07</span><span>Pourquoi on revient chaque semaine</span><span>9</span></div>
-    <div class="row"><span>08</span><span>Les portes</span><span>10</span></div>
-    <div class="row"><span>09</span><span>La candidature à l'aveugle</span><span>11</span></div>
-    <div class="row"><span>10</span><span>La priorité Zéro et les règles anti-piston</span><span>12</span></div>
-    <div class="row"><span>11</span><span>Après la porte : le réseau</span><span>13</span></div>
-    <div class="row"><span>12</span><span>Un parcours, du début à la fin</span><span>14</span></div>
-    <div class="row"><span>13</span><span>Le Sommet des 348 au Sénat</span><span>15</span></div>
-    <div class="row"><span>14</span><span>Les élus</span><span>17</span></div>
-    <div class="row"><span>15</span><span>Les partenaires et le financement</span><span>18</span></div>
-    <div class="row"><span>16</span><span>La neutralité</span><span>19</span></div>
-    <div class="row"><span>17</span><span>Les mineurs, les données, le droit</span><span>20</span></div>
-    <div class="row"><span>18</span><span>L'association</span><span>21</span></div>
-    <div class="row"><span>19</span><span>Le calendrier</span><span>22</span></div>
-    <div class="row"><span>20</span><span>Vos questions</span><span>23</span></div>
-  </div>
-  <div class="foot"><span><b>2</b></span><span>Mandat Zéro · Comment ça marche</span></div>
+  <div class="toc" id="toc"></div>
+  <div class="foot"><span><b></b></span><span>Mandat Zéro · Comment ça marche</span></div>
 </section>
 
 <!-- 3 · LE PROBLÈME -->
 <section class="page">
-  <div class="k"><i>01</i> Le problème</div>
+  <div class="k"><i></i> Le problème</div>
   <h1>Le piston n'est pas une triche.<em>C'est un dîner de famille.</em></h1>
   <p class="lead">Personne ne triche quand un député prend en stage le fils d'un ami. Il prend quelqu'un qu'on lui a recommandé, parce qu'il n'a pas le temps de lire deux cents CV. Résultat : pour ceux qui n'ont personne, la porte reste fermée sans qu'on la leur ait jamais refusée.</p>
   <div class="g2">
@@ -113,12 +93,12 @@
     <h3>Le moment est bon</h3>
     <p>Depuis la loi du 15 septembre 2017 pour la confiance dans la vie politique, un parlementaire, un ministre ou un maire ne peut plus employer sa famille proche comme collaborateur. La loi a fermé une porte. Mandat Zéro en ouvre d'autres, à ceux qui n'ont pas de famille dans le milieu.</p>
   </div>
-  <div class="foot"><span><b>3</b></span><span>Le problème</span></div>
+  <div class="foot"><span><b></b></span><span>Le problème</span></div>
 </section>
 
 <!-- 4 · LA RÉPONSE -->
 <section class="page even">
-  <div class="k"><i>02</i> Notre réponse</div>
+  <div class="k"><i></i> Notre réponse</div>
   <h1>On n'enlève pas le réseau.<em>On le donne à tout le monde.</em></h1>
   <p class="lead">Mandat Zéro est une application gratuite pour les 16-25 ans. On y fait des missions courtes et utiles, on gagne des points et des niveaux, et on accède à des opportunités qu'on n'obtenait jusqu'ici que par relation. Ces opportunités, ce sont des élus de tous les bords qui les offrent.</p>
   <div class="g2">
@@ -129,12 +109,12 @@
   </div>
   <div class="quote">« L'élu choisit, mais pas parmi ses amis. »</div>
   <p>Et chaque année, 348 jeunes, un par siège de sénateur, se retrouvent au Sénat pour voter un texte que des parlementaires déposent ensuite pour de vrai.</p>
-  <div class="foot"><span><b>4</b></span><span>Notre réponse</span></div>
+  <div class="foot"><span><b></b></span><span>Notre réponse</span></div>
 </section>
 
 <!-- 5 · LE PARCOURS -->
 <section class="page">
-  <div class="k"><i>03</i> Le parcours</div>
+  <div class="k"><i></i> Le parcours</div>
   <h1>Sept étapes,<em>de l'inscription au Sénat.</em></h1>
   <p class="lead">Chacun avance à son rythme. Personne n'a besoin de battre les autres pour progresser.</p>
   <div class="path">
@@ -146,12 +126,12 @@
     <div class="st on"><h3>6. Je postule, anonymement</h3><p>Une seule question, dix lignes ou une vidéo d'une minute. Trois finalistes sont présentés à l'élu, qui choisit.</p></div>
     <div class="st on"><h3>7. Je rejoins la Promotion</h3><p>Avec une recommandation, un parrain, un réseau. Et peut-être une place au Sommet des 348, au Sénat.</p></div>
   </div>
-  <div class="foot"><span><b>5</b></span><span>Le parcours</span></div>
+  <div class="foot"><span><b></b></span><span>Le parcours</span></div>
 </section>
 
 <!-- 6 · INSCRIPTION -->
 <section class="page even">
-  <div class="k"><i>04</i> S'inscrire</div>
+  <div class="k"><i></i> S'inscrire</div>
   <h1>Cinq minutes pour s'inscrire,<em>une heure pour apprendre les codes.</em></h1>
   <h2>Qui peut s'inscrire</h2>
   <ul>
@@ -176,12 +156,12 @@
     <tr><td><b>6</b></td><td>Réussir un échange de vingt minutes avec un élu.</td></tr>
   </table>
   <p class="small">Les Codes sont obligatoires pour atteindre le niveau 1. Ils remplacent ce que d'autres apprennent à table, en famille.</p>
-  <div class="foot"><span><b>6</b></span><span>S'inscrire</span></div>
+  <div class="foot"><span><b></b></span><span>S'inscrire</span></div>
 </section>
 
 <!-- 7 · MISSIONS -->
 <section class="page">
-  <div class="k"><i>05</i> Les missions</div>
+  <div class="k"><i></i> Les missions</div>
   <h1>Des missions courtes,<em>utiles et vérifiées.</em></h1>
   <p class="lead">Une mission est une tâche réelle, proposée par une mairie, une association ou un élu. Elle sert à quelqu'un, et elle apprend comment fonctionne la vie publique.</p>
   <div class="mtype"><div><h3>Éclair · 5 minutes, en ligne</h3><p>Donner son avis sur une consultation (les pistes cyclables de sa ville), répondre au quiz « Qui est ton député ? ».</p></div><div class="pts">+10</div></div>
@@ -194,12 +174,12 @@
     <div class="step"><div class="n">3</div><p><b>La structure valide,</b> d'un clic. Personne ne se déclare méritant soi-même : sans validation, pas de points.</p></div>
   </div>
   <p class="small">Les missions en équipe rapportent les mêmes points à chaque membre. Les missions Éclair sont plafonnées à 100 points par semaine : on ne monte pas de niveau avec des quiz.</p>
-  <div class="foot"><span><b>7</b></span><span>Les missions</span></div>
+  <div class="foot"><span><b></b></span><span>Les missions</span></div>
 </section>
 
 <!-- 8 · NIVEAUX -->
 <section class="page even">
-  <div class="k"><i>06</i> Points et niveaux</div>
+  <div class="k"><i></i> Points et niveaux</div>
   <h1>Quatre niveaux,<em>chacun ouvre des portes.</em></h1>
   <p class="lead">Les points mesurent l'engagement. Mais un niveau demande aussi des preuves précises, validées par d'autres : on ne monte pas en ne faisant qu'une seule chose.</p>
   <div class="lv"><div class="num">1</div><div><div class="name">Curieux</div><p><b>Pour l'atteindre :</b> s'inscrire et suivre les Codes.</p><p class="open">Ouvre : les missions et les places (séance publique, conseil régional, congrès).</p></div></div>
@@ -213,12 +193,12 @@
     <li><b>Le classement est départemental :</b> chacun se compare à des jeunes qui vivent la même réalité que lui.</li>
   </ul>
   <p class="small">Seuils de départ, ajustés après la phase d'essai et publiés dans le règlement de la saison.</p>
-  <div class="foot"><span><b>8</b></span><span>Points et niveaux</span></div>
+  <div class="foot"><span><b></b></span><span>Points et niveaux</span></div>
 </section>
 
 <!-- 9 · POURQUOI ON REVIENT -->
 <section class="page">
-  <div class="k"><i>07</i> Le rythme</div>
+  <div class="k"><i></i> Le rythme</div>
   <h1>Pourquoi on revient :<em>parce que les portes sont rares.</em></h1>
   <p class="lead">Chaque lundi peut apporter quelque chose qu'on n'obtiendrait nulle part ailleurs. C'est ce qui fait revenir celui qui rêve de politique sans connaître personne.</p>
   <table>
@@ -235,12 +215,12 @@
     <div class="rule"><h3>Le défi du lundi</h3><p>Une mission commune chaque semaine, à faire seul ou entre amis, avec un bonus.</p></div>
     <div class="rule"><h3>Le carnet</h3><p>Tout ce que tu as fait, vérifié, dans un carnet d'engagement à montrer partout : CV, Parcoursup, entretien.</p></div>
   </div>
-  <div class="foot"><span><b>9</b></span><span>Le rythme</span></div>
+  <div class="foot"><span><b></b></span><span>Le rythme</span></div>
 </section>
 
 <!-- 10 · LES PORTES -->
 <section class="page even">
-  <div class="k"><i>08</i> Les portes</div>
+  <div class="k"><i></i> Les portes</div>
   <h1>Chaque lundi,<em>de nouvelles portes.</em></h1>
   <p class="lead">Une porte est une opportunité réelle, offerte par un élu, un collaborateur ou une institution, que le réseau réservait jusqu'ici à quelques-uns.</p>
   <table>
@@ -255,12 +235,12 @@
     <div class="rule"><h3>D'où viennent les portes</h3><p>D'élus de tous les bords et de tous les échelons, de leurs collaborateurs, des collectivités et des institutions qui prennent des stagiaires.</p></div>
     <div class="rule"><h3>Les portes à distance</h3><p>Un jeune d'un village loin de tout doit pouvoir participer : les cafés en visio et les missions de rédaction se font à distance.</p></div>
   </div>
-  <div class="foot"><span><b>10</b></span><span>Les portes</span></div>
+  <div class="foot"><span><b></b></span><span>Les portes</span></div>
 </section>
 
 <!-- 11 · LA CANDIDATURE -->
 <section class="page">
-  <div class="k"><i>09</i> L'attribution</div>
+  <div class="k"><i></i> L'attribution</div>
   <h1>L'élu choisit,<em>mais pas parmi ses amis.</em></h1>
   <p class="lead">C'est la règle qui fait toute la différence avec une simple plateforme de stages. L'élu garde le dernier mot, puisque c'est lui qui accueille. Mais il choisit parmi trois finalistes sélectionnés sans connaître leur nom, leur école ni leur famille.</p>
   <div class="flow">
@@ -270,12 +250,12 @@
     <div class="fl"><div class="t">Sous quinze jours</div><p><b>L'élu choisit.</b> Il échange vingt minutes avec chaque finaliste, en visio. Il choisit, et dit pourquoi aux deux autres.</p></div>
   </div>
   <div class="note"><h3>Toujours une réponse</h3><p>Chaque candidat non retenu reçoit sa note et un conseil. On sait où l'on en est, et on progresse pour la porte suivante.</p></div>
-  <div class="foot"><span><b>11</b></span><span>L'attribution</span></div>
+  <div class="foot"><span><b></b></span><span>L'attribution</span></div>
 </section>
 
 <!-- 12 · PRIORITÉ ZÉRO -->
 <section class="page even">
-  <div class="k"><i>10</i> La priorité Zéro</div>
+  <div class="k"><i></i> La priorité Zéro</div>
   <h1>À mérite égal,<em>la place va à celui qui n'a personne.</em></h1>
   <p class="lead">À note égale, la place de finaliste revient à celui qui n'a aucun contact dans le milieu politique. Et parmi les trois finalistes, au moins deux sont dans ce cas.</p>
   <h2>Comment on le vérifie</h2>
@@ -289,12 +269,12 @@
     <div class="step"><div class="n">5</div><p><b>Des lecteurs contrôlés.</b> Un lecteur dont les notes s'écartent souvent de celles des autres perd son rôle.</p></div>
   </div>
   <p class="small">Tu as déjà un contact ? Tu peux participer comme tout le monde. La priorité ne joue qu'à mérite égal.</p>
-  <div class="foot"><span><b>12</b></span><span>La priorité Zéro</span></div>
+  <div class="foot"><span><b></b></span><span>La priorité Zéro</span></div>
 </section>
 
 <!-- 13 · LE RÉSEAU -->
 <section class="page">
-  <div class="k"><i>11</i> Après la porte</div>
+  <div class="k"><i></i> Après la porte</div>
   <h1>Un café, un parrain,<em>une promotion.</em></h1>
   <p class="lead">Le réseau, ce n'est pas seulement un stage. C'est pouvoir poser une question à quelqu'un qui sait, être conseillé avant un entretien, et connaître des gens de son âge qui font le même chemin.</p>
   <div class="g3" style="margin-bottom:4mm">
@@ -305,12 +285,12 @@
   <div class="quote">Après un an, un jeune sans contact peut avoir deux ou trois recommandations. C'est cela, un réseau.</div>
   <h2>Le rôle des anciens</h2>
   <p>Celui qui a obtenu un stage grâce à Mandat Zéro s'engage à rendre la pareille dans l'année : offrir deux cafés, relire des candidatures, ou devenir parrain une fois en poste. Chaque porte ouverte en ouvre d'autres. Au bout de quelques années, le réseau de ceux qui n'en avaient pas existe vraiment.</p>
-  <div class="foot"><span><b>13</b></span><span>Après la porte</span></div>
+  <div class="foot"><span><b></b></span><span>Après la porte</span></div>
 </section>
 
 <!-- 14 · LE PARCOURS DE LÉA -->
 <section class="page even lea">
-  <div class="k"><i>12</i> Exemple</div>
+  <div class="k"><i></i> Exemple</div>
   <h1>Un an avec Mandat Zéro,<em>du début à la fin.</em></h1>
   <p class="lead">Léa a 17 ans. Elle vit dans une commune rurale et ne connaît personne en politique. Voici, mois par mois, ce que le parcours peut lui apporter. Exemple fictif.</p>
   <div class="flow">
@@ -323,12 +303,12 @@
     <div class="fl"><div class="t">Mai</div><p>L'immersion se passe bien : la députée lui écrit une recommandation. <b>Niveau 4, Mandat Zéro.</b> Elle entre dans la Promotion.</p></div>
     <div class="fl"><div class="t">Juin</div><p>Elle est déléguée de son département au Sommet des 348. Au Sénat, elle vote la loi des 348, qui reprend son enquête sur les transports du soir.</p></div>
   </div>
-  <div class="foot"><span><b>14</b></span><span>Exemple</span></div>
+  <div class="foot"><span><b></b></span><span>Exemple</span></div>
 </section>
 
 <!-- 15 · SOMMET 1 -->
 <section class="page dark">
-  <div class="k"><i>13</i> Le Sommet des 348</div>
+  <div class="k"><i></i> Le Sommet des 348</div>
   <h1>348 sièges,<em>un par siège de sénateur.</em></h1>
   <p class="lead">Une fois par an, la Promotion se réunit au Sénat. Chaque département envoie autant de délégués qu'il a de sénateurs : un pour la Lozère, douze pour Paris. L'hémicycle est rempli et aucun territoire n'est oublié.</p>
   <div id="chamber2" style="margin:2mm 4mm 5mm"></div>
@@ -344,12 +324,12 @@
     <li>Quand un département a plusieurs sièges, on alterne femmes et hommes.</li>
     <li>Le voyage ne doit empêcher personne de venir : il est pris en charge pour ceux qui en ont besoin.</li>
   </ul>
-  <div class="foot"><span><b>15</b></span><span>Le Sommet des 348</span></div>
+  <div class="foot"><span><b></b></span><span>Le Sommet des 348</span></div>
 </section>
 
 <!-- 16 · SOMMET 2 -->
 <section class="page even dark">
-  <div class="k"><i>13</i> Le Sommet des 348</div>
+  <div class="k"><i></i> Le Sommet des 348</div>
   <h1>Une journée au Sénat<em>qui change vraiment quelque chose.</em></h1>
   <div class="g2" style="margin-bottom:3mm">
     <div class="rule"><h3>La loi des 348</h3><p>Les délégués débattent et votent un texte issu des missions de l'année. Des parlementaires de plusieurs groupes s'engagent à l'avance à le déposer comme proposition de loi.</p></div>
@@ -367,12 +347,12 @@
   <h2>Et après</h2>
   <p>Sous un mois, le texte est déposé et la question est posée. Son parcours est suivi et publié pendant un an. Les délégués deviennent les parrains de la saison suivante.</p>
   <p class="small">Programme proposé, soumis à l'accord du Sénat et des parlementaires partenaires. La première année, le Sommet pourra se tenir dans une salle du Sénat, avant l'hémicycle.</p>
-  <div class="foot"><span><b>16</b></span><span>Le Sommet des 348</span></div>
+  <div class="foot"><span><b></b></span><span>Le Sommet des 348</span></div>
 </section>
 
 <!-- 17 · ÉLUS -->
 <section class="page">
-  <div class="k"><i>14</i> Les élus</div>
+  <div class="k"><i></i> Les élus</div>
   <h1>Le pacte Porte ouverte,<em>en une phrase.</em></h1>
   <div class="quote" style="font-size:11.5pt">« Chaque année, j'ouvre par Mandat Zéro au moins une porte, je choisis parmi les finalistes qui me sont présentés, et je réponds à chacun. »</div>
   <table>
@@ -389,12 +369,12 @@
     <li><b>Un compte rendu annuel</b> de ce qui a été fait sur son territoire.</li>
   </ul>
   <p class="small">Tous les échelons (maires, conseillers départementaux et régionaux, députés, sénateurs, députés européens) et tous les bords, aux mêmes conditions. Les collaborateurs peuvent offrir des cafés et devenir parrains.</p>
-  <div class="foot"><span><b>17</b></span><span>Les élus</span></div>
+  <div class="foot"><span><b></b></span><span>Les élus</span></div>
 </section>
 
 <!-- 18 · PARTENAIRES -->
 <section class="page even">
-  <div class="k"><i>15</i> Partenaires et financement</div>
+  <div class="k"><i></i> Les partenaires</div>
   <h1>Trois façons<em>d'entrer dans l'aventure.</em></h1>
   <div class="steps" style="margin-bottom:3mm">
     <div class="step"><div class="n">1</div><div><h3>Ouvrir une porte · élus, employeurs</h3><p>Accueillir un jeune pour un café, une immersion ou un stage. Trois finalistes anonymes, aucun CV à trier.</p></div></div>
@@ -410,12 +390,115 @@
     <li><b>Aucune commission</b> sur les stages ou les postes. L'association n'est pas employeur : les conventions et contrats sont signés entre l'élu ou l'institution et le jeune.</li>
   </ul>
   <div class="note"><h3>Les partenaires fondateurs</h3><p>Les premiers élus et partenaires participent à l'écriture des règles avec nous. Leur nom figure sur notre site, au Sommet et dans le rapport annuel.</p></div>
-  <div class="foot"><span><b>18</b></span><span>Partenaires et financement</span></div>
+  <div class="foot"><span><b></b></span><span>Les partenaires</span></div>
+</section>
+
+<!-- F1 · BUDGET ÉTAPES -->
+<section class="page">
+  <div class="k"><i></i> Le financement</div>
+  <h1>Le budget grandit<em>avec les preuves.</em></h1>
+  <p class="lead">On ne demande pas 240 000 € à des inconnus. On commence avec presque rien pour montrer que ça marche, puis on revient vers les financeurs avec des résultats.</p>
+  <div class="flow">
+    <div class="fl"><div class="t">Phase d'essai<br><span style="font-size:8pt">janv. – mars 2027</span></div><div><p><b>Environ 500 €.</b> Un site d'une page, quelques déplacements, l'assurance. Pas d'application : un formulaire et un tableau partagé suffisent.</p><p class="small">Payé par : les cotisations des membres fondateurs et quelques dons.</p></div></div>
+    <div class="fl"><div class="t">Lancement<br><span style="font-size:8pt">avril – août 2027</span></div><div><p><b>Environ 21 500 €.</b> Droit, comptabilité et assurance 6 400 € · première version de l'application 5 000 € · communication et impression 5 000 € · déplacements et rencontres 2 000 € · réserve 3 100 €.</p><p class="small">Payé par : un financement participatif, deux ou trois premiers mécènes (5 000 à 10 000 € chacun), les adhésions.</p></div></div>
+    <div class="fl"><div class="t">Saison 1<br><span style="font-size:8pt">2027 – 2028</span></div><div><p><b>Environ 241 000 €,</b> dont le premier Sommet des 348. Une version plancher à 127 000 € existe (détail page suivante).</p><p class="small">Payé par : cinq mécènes nationaux, des apports en nature, des fonds européens, des dons.</p></div></div>
+    <div class="fl"><div class="t">Saisons 2 et 3<br><span style="font-size:8pt">2028 – 2030</span></div><div><p><b>350 000 € et plus.</b> Le projet s'étend à tous les départements.</p><p class="small">Payé par : l'État, par une convention avec le ministère chargé de la jeunesse. À trois ans d'existence s'ouvrent l'agrément national de jeunesse et d'éducation populaire et le concours La France s'engage (jusqu'à 300 000 € sur trois ans).</p></div></div>
+  </div>
+  <p class="small" style="margin-top:3mm">Les montants de recettes sont des objectifs, pas des promesses reçues.</p>
+  <div class="foot"><span><b></b></span><span>Le financement</span></div>
+</section>
+
+<!-- F2 · SAISON 1 -->
+<section class="page">
+  <div class="k"><i></i> Le financement</div>
+  <h1>Saison 1 :<em>241 000 €, poste par poste.</em></h1>
+  <div class="g2" style="gap:0 6mm">
+    <div>
+      <table class="tight">
+        <tr><th>Dépenses</th><th style="text-align:right;white-space:nowrap">€</th></tr>
+        <tr><td>Sommet des 348</td><td style="text-align:right;white-space:nowrap">86 200</td></tr>
+        <tr><td>Un coordinateur salarié, 12 mois</td><td style="text-align:right;white-space:nowrap">42 000</td></tr>
+        <tr><td>Application : développement et hébergement</td><td style="text-align:right;white-space:nowrap">33 000</td></tr>
+        <tr><td>Rencontres dans 18 régions</td><td style="text-align:right;white-space:nowrap">27 000</td></tr>
+        <tr><td>Communication</td><td style="text-align:right;white-space:nowrap">15 000</td></tr>
+        <tr><td>Droit, comptabilité, assurance</td><td style="text-align:right;white-space:nowrap">9 200</td></tr>
+        <tr><td>Déplacements de l'équipe</td><td style="text-align:right;white-space:nowrap">6 000</td></tr>
+        <tr><td>Badges, médailles, carnets</td><td style="text-align:right;white-space:nowrap">3 000</td></tr>
+        <tr><td>Deux services civiques, 8 mois</td><td style="text-align:right;white-space:nowrap">1 840</td></tr>
+        <tr><td>Imprévus, 8 %</td><td style="text-align:right;white-space:nowrap">17 860</td></tr>
+        <tr><td><b>Total</b></td><td style="text-align:right;white-space:nowrap"><b>241 100</b></td></tr>
+      </table>
+    </div>
+    <div>
+      <table class="tight">
+        <tr><th>Recettes visées</th><th style="text-align:right;white-space:nowrap">€</th></tr>
+        <tr><td>Cinq mécènes : entreprises et fondations</td><td style="text-align:right;white-space:nowrap">125 000</td></tr>
+        <tr><td>Apports en nature : train, salles, lits</td><td style="text-align:right;white-space:nowrap">40 000</td></tr>
+        <tr><td>Fonds européens pour la jeunesse</td><td style="text-align:right;white-space:nowrap">30 000</td></tr>
+        <tr><td>Dons et financement participatif</td><td style="text-align:right;white-space:nowrap">26 000</td></tr>
+        <tr><td>Subvention publique nationale</td><td style="text-align:right;white-space:nowrap">14 100</td></tr>
+        <tr><td>Adhésions et membres bienfaiteurs</td><td style="text-align:right;white-space:nowrap">6 000</td></tr>
+        <tr><td><b>Total</b></td><td style="text-align:right;white-space:nowrap"><b>241 100</b></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="note">
+    <h3>La version plancher : 127 000 €</h3>
+    <p>Sans salarié, avec une application développée par des bénévoles, le train offert en nature et des rencontres régionales allégées. Elle est tenable, mais repose entièrement sur le temps des fondateurs.</p>
+  </div>
+  <p class="small" style="margin-top:3mm">Coordinateur : 2 600 € brut par mois, charges comprises. Service civique : 114,85 € par mois et par volontaire à la charge de l'association en 2026, le reste étant versé par l'État.</p>
+  <div class="foot"><span><b></b></span><span>Le financement</span></div>
+</section>
+
+<!-- F3 · COÛT DU SOMMET -->
+<section class="page">
+  <div class="k"><i></i> Le financement</div>
+  <h1>Le Sommet :<em>99 500 €, ligne par ligne.</em></h1>
+  <p class="lead">Soit 286 € par délégué. Chaque ligne est un nombre de personnes multiplié par un prix. Ce sont des hypothèses, à remplacer par trois devis avant de signer quoi que ce soit.</p>
+  <table>
+    <tr><th>Poste</th><th>Calcul</th><th style="text-align:right;white-space:nowrap">€</th></tr>
+    <tr><td><b>Train, province</b></td><td>262 délégués × 95 € l'aller-retour</td><td style="text-align:right;white-space:nowrap">24 890</td></tr>
+    <tr><td><b>Vols, outre-mer</b></td><td>21 × 900 €, la ligne la plus incertaine</td><td style="text-align:right;white-space:nowrap">18 900</td></tr>
+    <tr><td><b>Accompagnateurs</b></td><td>70 adultes × 190 €, si un délégué sur cinq est mineur</td><td style="text-align:right;white-space:nowrap">13 300</td></tr>
+    <tr><td><b>Repas</b></td><td>348 × 35 €</td><td style="text-align:right;white-space:nowrap">12 180</td></tr>
+    <tr><td><b>Organisation</b></td><td>Badges, impression, technique, assurance</td><td style="text-align:right;white-space:nowrap">12 000</td></tr>
+    <tr><td><b>Hébergement</b></td><td>Auberge de jeunesse, environ 316 nuits × 37 €</td><td style="text-align:right;white-space:nowrap">11 692</td></tr>
+    <tr><td><b>Français de l'étranger</b></td><td>12 × 400 €</td><td style="text-align:right;white-space:nowrap">4 800</td></tr>
+    <tr><td><b>Transports à Paris</b></td><td>348 × 5 €</td><td style="text-align:right;white-space:nowrap">1 740</td></tr>
+    <tr><td><b>Total</b></td><td></td><td style="text-align:right;white-space:nowrap"><b>99 502</b></td></tr>
+  </table>
+  <div class="g2">
+    <div class="rule"><h3>Ce qui fait baisser la note</h3><ul><li>Le train offert par un partenaire transport.</li><li>La prise en charge sur demande : ceux qui le peuvent paient leur billet.</li><li>Des lits prêtés : internats, résidences étudiantes.</li></ul></div>
+    <div class="rule"><h3>Qui paie</h3><p>Les mécènes de la saison et un partenaire transport. Pas les collectivités locales : un événement national se finance au niveau national.</p><p class="small">Premiers devis : le service des groupes de la SNCF, deux auberges de jeunesse, un traiteur.</p></div>
+  </div>
+  <div class="foot"><span><b></b></span><span>Le financement</span></div>
+</section>
+
+<!-- F4 · QUI FINANCE -->
+<section class="page">
+  <div class="k"><i></i> Le financement</div>
+  <h1>Qui finance,<em>et dans quel ordre.</em></h1>
+  <p class="lead">L'ordre compte : chaque soutien obtenu sert d'argument pour le suivant. On ne va pas voir un mécène sans élus, ni l'État sans résultats.</p>
+  <table class="tight">
+    <tr><th style="width:6mm"></th><th>Qui</th><th>Ce qu'on demande</th></tr>
+    <tr><td><b>1</b></td><td><b>Les membres</b></td><td>Une cotisation annuelle, et les dons des fondateurs.</td></tr>
+    <tr><td><b>2</b></td><td><b>Le public</b></td><td>Un financement participatif, au lancement.</td></tr>
+    <tr><td><b>3</b></td><td><b>Les premiers mécènes</b><br><span class="small">transporteur, mutuelle, banque coopérative, fondation</span></td><td>5 000 à 10 000 € chacun pour le lancement, avec une option sur la saison 1.</td></tr>
+    <tr><td><b>4</b></td><td><b>Les apports en nature</b></td><td>Des billets de train, des salles prêtées, des lits d'internat. Ce n'est pas de l'argent, mais c'est autant de dépenses en moins.</td></tr>
+    <tr><td><b>5</b></td><td><b>L'Europe</b></td><td>Erasmus+ Jeunesse finance des projets de participation des jeunes, jusqu'à 60 000 € par projet selon le barème 2025.</td></tr>
+    <tr><td><b>6</b></td><td><b>Cinq mécènes nationaux</b></td><td>20 000 à 35 000 € chacun pour la saison 1, ou le voyage des 348 délégués.</td></tr>
+    <tr><td><b>7</b></td><td><b>L'État</b></td><td>D'abord ce qui ne coûte rien : un patronage, l'agrément de service civique. Puis une convention, avec des résultats en main.</td></tr>
+  </table>
+  <div class="g2">
+    <div class="rule"><h3>Les avantages fiscaux</h3><p>Si l'association est reconnue d'intérêt général, un don ouvre droit à une réduction d'impôt de 66 % pour un particulier et de 60 % pour une entreprise. Un rescrit fiscal permet de le confirmer.</p></div>
+    <div class="rule"><h3>Ceux qu'on refuse</h3><p>Les partis, les groupes d'élus et les comités de soutien : jamais. Et aucun financeur privé au-delà de 20 % du budget.</p></div>
+  </div>
+  <div class="foot"><span><b></b></span><span>Le financement</span></div>
 </section>
 
 <!-- 19 · NEUTRALITÉ -->
 <section class="page">
-  <div class="k"><i>16</i> La neutralité</div>
+  <div class="k"><i></i> La neutralité</div>
   <h1>Transpartisan,<em>et ça se vérifie.</em></h1>
   <p class="lead">L'association ne prend pas parti. Elle ouvre des portes chez tous ceux qui en proposent, et laisse chacun choisir où il veut entrer. La confiance de tous les bords tient à des règles écrites, signées par chaque partenaire.</p>
   <div class="steps">
@@ -427,12 +510,12 @@
     <div class="step"><div class="n">6</div><p><b>Réserve électorale.</b> Pendant une campagne officielle, les élus candidats disparaissent de la plateforme.</p></div>
     <div class="step"><div class="n">7</div><p><b>Des dirigeants neutres.</b> Ils ne sont ni candidats ni porte-parole d'un parti pendant leur mandat associatif.</p></div>
   </div>
-  <div class="foot"><span><b>19</b></span><span>La neutralité</span></div>
+  <div class="foot"><span><b></b></span><span>La neutralité</span></div>
 </section>
 
 <!-- 20 · MINEURS, DONNÉES, DROIT -->
 <section class="page even">
-  <div class="k"><i>17</i> Protection et droit</div>
+  <div class="k"><i></i> Protection et droit</div>
   <h1>Protéger les jeunes,<em>respecter la loi.</em></h1>
   <h2>Les mineurs</h2>
   <ul>
@@ -455,34 +538,119 @@
     <tr><td>Au-delà de deux mois, le stage est gratifié.</td><td>4,50 € de l'heure au minimum en 2026, soit environ 690 € par mois à temps plein. L'élu le prévoit.</td></tr>
     <tr><td>Une immersion n'est pas un stage.</td><td>Elle reste courte, sans travail productif, et couverte par une assurance.</td></tr>
   </table>
-  <div class="foot"><span><b>20</b></span><span>Protection et droit</span></div>
+  <div class="foot"><span><b></b></span><span>Protection et droit</span></div>
 </section>
 
-<!-- 21 · L'ASSOCIATION -->
+<!-- I1 · L'ASSOCIATION DE L'INTÉRIEUR -->
 <section class="page">
-  <div class="k"><i>18</i> L'association</div>
-  <h1>Qui sommes-nous,<em>qui décide de quoi.</em></h1>
-  <p class="lead">Mandat Zéro est une association loi 1901, déclarée le 7 mai 2026 à la préfecture des Pyrénées-Orientales (RNA W662015270). Elle a été fondée par deux étudiants, de Bompas (66) et de Leucate (11).</p>
-  <table>
-    <tr><th>Qui</th><th>Rôle</th></tr>
-    <tr><td><b>Le bureau</b></td><td>Fait tourner l'association. Ses membres ne postulent pas aux portes et ne notent aucune candidature.</td></tr>
-    <tr><td><b>Les lecteurs</b></td><td>Bénévoles formés, ils notent les candidatures à l'aveugle, par deux.</td></tr>
-    <tr><td><b>Le référent mineurs</b></td><td>Reçoit et traite tout signalement.</td></tr>
-    <tr><td><b>Les ambassadeurs</b></td><td>Un par département, ils trouvent des missions et des portes près de chez eux.</td></tr>
-    <tr><td><b>Les adhérents</b></td><td>Votent en assemblée générale le bilan et les orientations.</td></tr>
+  <div class="k"><i></i> L'association, de l'intérieur</div>
+  <h1>Qui décide de quoi,<em>et quand on se réunit.</em></h1>
+  <p class="lead">Mandat Zéro est une association loi 1901, déclarée le 7 mai 2026 à la préfecture des Pyrénées-Orientales (RNA W662015270), fondée par deux étudiants, de Bompas (66) et de Leucate (11).</p>
+  <div class="quote" style="font-size:12pt">Ceux qui dirigent ne notent pas. Ceux qui notent ne financent pas. Ceux qui financent ne décident pas.</div>
+  <table class="tight">
+    <tr><th>Instance</th><th>Qui</th><th>Rôle</th></tr>
+    <tr><td><b>L'assemblée générale</b><br><span class="small">une fois par an, en juin</span></td><td>Tous les adhérents à jour de cotisation.</td><td>Approuve les comptes et le bilan, vote les orientations, élit le bureau.</td></tr>
+    <tr><td><b>Le bureau</b><br><span class="small">une fois par mois</span></td><td>Président(e), trésorier(e), secrétaire, élus par l'assemblée.</td><td>Fait tourner l'association : budget, partenaires, équipe. Ne note aucune candidature.</td></tr>
+    <tr><td><b>Le comité de sélection</b></td><td>Les lecteurs bénévoles.</td><td>Lit les candidatures à l'aveugle. Ne finance pas, ne dirige pas.</td></tr>
+    <tr><td><b>Le conseil de neutralité</b><br><span class="small">un avis public par an</span></td><td>Des personnalités sans mandat ni engagement partisan.</td><td>Vérifie qu'aucune étiquette n'apparaît, traite les signalements.</td></tr>
+    <tr><td><b>Le référent mineurs</b></td><td>Un membre formé, nommé par le bureau.</td><td>Reçoit et traite tout signalement.</td></tr>
   </table>
-  <h2>Les textes qui encadrent tout</h2>
-  <div class="g2" style="gap:1mm 6mm">
-    <ul style="margin:0"><li>Charte de neutralité</li><li>Règlement de la saison</li><li>Charte de l'élu partenaire</li><li>Convention de mission</li></ul>
-    <ul style="margin:0"><li>Protection des mineurs</li><li>Données personnelles</li><li>Convention de mécénat</li><li>Règlement des instances</li></ul>
+  <h2>Le rythme de travail</h2>
+  <ul>
+    <li><b>Chaque lundi, 30 minutes en visio</b> pendant la phase d'essai : les portes publiées, les candidatures, les problèmes.</li>
+    <li><b>Chaque mois :</b> le bureau, avec le point sur le budget.</li>
+    <li><b>Chaque année :</b> l'assemblée générale, le rapport public et les comptes publiés.</li>
+  </ul>
+  <p class="small">Le détail est fixé par les statuts de l'association et le règlement des instances.</p>
+  <div class="foot"><span><b></b></span><span>L'association, de l'intérieur</span></div>
+</section>
+
+<!-- I2 · LES RÔLES -->
+<section class="page">
+  <div class="k"><i></i> L'association, de l'intérieur</div>
+  <h1>Les rôles des membres,<em>et le temps qu'ils demandent.</em></h1>
+  <p class="lead">Chaque membre choisit un rôle, ou plusieurs. Tous sont bénévoles. Chacun peut arrêter quand il veut, en prévenant l'équipe.</p>
+  <table>
+    <tr><th>Rôle</th><th>Ce qu'il fait</th><th style="width:17mm">Temps</th></tr>
+    <tr><td><b>Chargé des portes</b></td><td>Démarche les élus, recueille les portes, fait signer la charte de l'élu partenaire.</td><td>2 h par semaine</td></tr>
+    <tr><td><b>Ambassadeur</b><br><span class="small">un par département</span></td><td>Trouve des missions auprès des mairies et des associations, fait connaître Mandat Zéro dans les lycées, les universités, les missions locales.</td><td>2 h par semaine</td></tr>
+    <tr><td><b>Lecteur</b></td><td>Note les candidatures à l'aveugle, le week-end, avec un autre lecteur.</td><td>1 h par semaine</td></tr>
+    <tr><td><b>Parrain, marraine</b></td><td>Suit un jeune pendant six mois : un échange par mois, des relectures.</td><td>1 h par mois</td></tr>
+    <tr><td><b>Référent mineurs</b></td><td>Vérifie les autorisations parentales, reçoit les signalements.</td><td>À la demande</td></tr>
+    <tr><td><b>Trésorier</b></td><td>Tient les comptes, paie les dépenses validées, édite les reçus.</td><td>2 h par mois</td></tr>
+    <tr><td><b>Communication</b></td><td>Réseaux sociaux, vidéos, fil « Ils sont entrés ».</td><td>2 h par semaine</td></tr>
+    <tr><td><b>Application</b></td><td>Fait évoluer l'application avec l'équipe.</td><td>Selon le projet</td></tr>
+  </table>
+  <h2>Trois règles pour tous</h2>
+  <ul>
+    <li>Personne ne valide son propre travail.</li>
+    <li>Un lecteur qui connaît un candidat se retire de la lecture.</li>
+    <li>Ce qu'on apprend sur un jeune ou un élu reste confidentiel.</li>
+  </ul>
+  <div class="foot"><span><b></b></span><span>L'association, de l'intérieur</span></div>
+</section>
+
+<!-- I3 · LES COULISSES -->
+<section class="page">
+  <div class="k"><i></i> L'association, de l'intérieur</div>
+  <h1>Les coulisses :<em>d'un contact à une porte ouverte.</em></h1>
+  <p class="lead">Ce que le jeune voit dans l'application, le lundi matin, est le résultat d'un travail que l'équipe fait en amont. Voici ce circuit, étape par étape.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><p><b>Le contact.</b> Un chargé des portes rencontre un élu, à partir du carnet d'adresses des membres puis des élus déjà partenaires.</p></div>
+    <div class="step"><div class="n">2</div><p><b>La signature.</b> L'élu signe la charte de l'élu partenaire : neutralité, réponse à chaque finaliste, règles pour les mineurs.</p></div>
+    <div class="step"><div class="n">3</div><p><b>La fiche porte.</b> Dates, lieu, niveau requis, la question posée aux candidats, l'accueil des mineurs ou non. Un deuxième membre la relit.</p></div>
+    <div class="step"><div class="n">4</div><p><b>La publication.</b> Le lundi matin, avec une clôture le vendredi.</p></div>
+    <div class="step"><div class="n">5</div><p><b>La lecture.</b> Le week-end, deux lecteurs notent les réponses anonymisées. La priorité Zéro est appliquée.</p></div>
+    <div class="step"><div class="n">6</div><p><b>Les finalistes.</b> Le lundi suivant, l'équipe transmet trois dossiers à l'élu et prévient tous les candidats.</p></div>
+    <div class="step"><div class="n">7</div><p><b>Le suivi.</b> Après la porte, un court questionnaire au jeune et à l'élu, et la recommandation si tout s'est bien passé.</p></div>
   </div>
-  <p class="small" style="margin-top:3mm">Ces textes complètent les statuts de l'association et sont relus par un juriste avant adoption.</p>
-  <div class="foot"><span><b>21</b></span><span>L'association</span></div>
+  <div class="note">
+    <h3>Les missions suivent le même chemin</h3>
+    <p>Une mairie ou une association accepte la convention de mission, publie sa mission, et valide d'un clic celles qui ont été réalisées. Pendant la phase d'essai, tout passe par un formulaire en ligne et un tableau partagé ; l'application prend le relais ensuite.</p>
+  </div>
+  <div class="foot"><span><b></b></span><span>L'association, de l'intérieur</span></div>
+</section>
+
+<!-- I4 · L'ARGENT AU QUOTIDIEN -->
+<section class="page">
+  <div class="k"><i></i> L'association, de l'intérieur</div>
+  <h1>L'argent au quotidien,<em>en toute transparence.</em></h1>
+  <p class="lead">La confiance des financeurs et des élus de tous les bords tient aussi à la façon dont on gère chaque euro. Ces règles s'appliquent dès le premier.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><p><b>Un compte au nom de l'association,</b> jamais un compte personnel. Le trésorier et le président y ont accès.</p></div>
+    <div class="step"><div class="n">2</div><p><b>Deux validations.</b> Toute dépense de plus de 300 € est approuvée par deux membres du bureau avant d'être engagée.</p></div>
+    <div class="step"><div class="n">3</div><p><b>Un justificatif pour tout.</b> Les frais avancés par un bénévole sont remboursés sur facture ou ticket. Il peut aussi y renoncer et en faire un don.</p></div>
+    <div class="step"><div class="n">4</div><p><b>Aucun dirigeant rémunéré.</b> La gestion reste bénévole et désintéressée.</p></div>
+    <div class="step"><div class="n">5</div><p><b>Un budget voté</b> en début de saison, suivi chaque mois en bureau.</p></div>
+    <div class="step"><div class="n">6</div><p><b>Des reçus</b> pour chaque don, si l'association est reconnue d'intérêt général.</p></div>
+    <div class="step"><div class="n">7</div><p><b>Des comptes publiés.</b> Approuvés en assemblée générale, publiés chaque année avec la liste des financeurs.</p></div>
+  </div>
+  <div class="note"><h3>Quand l'association grandit</h3><p>Un expert-comptable dès la saison 1. Au-delà de 153 000 € de subventions publiques ou de dons par an, la loi impose de faire certifier et publier les comptes par un commissaire aux comptes.</p></div>
+  <div class="foot"><span><b></b></span><span>L'association, de l'intérieur</span></div>
+</section>
+
+<!-- I5 · REJOINDRE -->
+<section class="page dark">
+  <div class="k"><i></i> Nous rejoindre</div>
+  <h1>Devenir membre<em>de l'association.</em></h1>
+  <p class="lead">Utiliser l'application est gratuit et ne demande aucune adhésion. Devenir membre, c'est autre chose : c'est faire vivre Mandat Zéro de l'intérieur.</p>
+  <div class="g2" style="margin-bottom:3mm">
+    <div class="rule"><h3>Ce que fait un membre</h3><ul><li>Il vote à l'assemblée générale et peut être élu au bureau.</li><li>Il choisit un rôle : portes, ambassadeur, lecteur, parrain…</li><li>Il porte les règles de neutralité.</li></ul></div>
+    <div class="rule"><h3>Qui peut adhérer</h3><ul><li>Toute personne de 16 ans et plus, avec l'accord d'un parent avant 18 ans.</li><li>Un élu ou un militant peut adhérer, à titre personnel uniquement.</li><li>Pas les partis ni les groupes d'élus.</li></ul></div>
+  </div>
+  <h2>Comment adhérer</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><p><b>Remplir le bulletin d'adhésion</b> et signer la charte d'engagement du bénévole.</p></div>
+    <div class="step"><div class="n">2</div><p><b>Régler la cotisation annuelle,</b> dont le montant est fixé par l'association. Une adhésion gratuite est possible sur simple demande : l'argent ne doit écarter personne.</p></div>
+    <div class="step"><div class="n">3</div><p><b>Un premier échange</b> avec un membre du bureau, pour choisir son rôle.</p></div>
+  </div>
+  <div class="quote">Les premiers membres écrivent les règles avec nous.</div>
+  <div class="foot"><span><b></b></span><span>Nous rejoindre</span></div>
 </section>
 
 <!-- 22 · CALENDRIER -->
 <section class="page even">
-  <div class="k"><i>19</i> Le calendrier</div>
+  <div class="k"><i></i> Le calendrier</div>
   <h1>Petit, prouvé,<em>puis partout.</em></h1>
   <p class="lead">On ne construit pas tout d'un coup. On vérifie d'abord que le mécanisme fonctionne avec de vraies portes, puis on l'étend.</p>
   <div class="flow">
@@ -499,12 +667,12 @@
     <tr><td><b>Les jeunes</b></td><td>Combien reviennent chaque lundi, combien postulent deux fois.</td></tr>
   </table>
   <p class="small">Si ces objectifs ne sont pas atteints, on corrige les règles avant d'aller plus loin.</p>
-  <div class="foot"><span><b>22</b></span><span>Le calendrier</span></div>
+  <div class="foot"><span><b></b></span><span>Le calendrier</span></div>
 </section>
 
 <!-- 23 · FAQ -->
 <section class="page faq">
-  <div class="k"><i>20</i> Vos questions</div>
+  <div class="k"><i></i> Vos questions</div>
   <h1>Ce qu'on nous demande<em>le plus souvent.</em></h1>
   <div class="g2" style="gap:0 6mm">
     <div>
@@ -515,14 +683,14 @@
       <h3>Combien de temps ça prend ?</h3><p>Une mission Éclair prend cinq minutes. Tu avances à ton rythme, et tes niveaux restent acquis.</p>
     </div>
     <div>
-      <h3>J'ai moins de 18 ans.</h3><p>Tu peux t'inscrire dès 16 ans avec l'accord d'un parent. Des règles écrites te protègent (page 20).</p>
+      <h3>J'ai moins de 18 ans.</h3><p>Tu peux t'inscrire dès 16 ans avec l'accord d'un parent. Des règles écrites te protègent (page 24).</p>
       <h3>On peut tricher avec les points ?</h3><p>Chaque mission est validée par la structure qui l'a proposée, les missions Éclair sont plafonnées et les candidatures sont lues à l'aveugle.</p>
       <h3>Et si je connais déjà quelqu'un ?</h3><p>Tu participes comme tout le monde. La priorité Zéro ne joue qu'à mérite égal.</p>
       <h3>Une porte est-elle garantie ?</h3><p>Non : une vraie chance, et une réponse à chaque candidature, avec ta note et un conseil.</p>
       <h3>Que gagne l'association ?</h3><p>Rien sur les stages ni les postes : aucune commission. Elle vit de dons et de soutiens, comptes publiés.</p>
     </div>
   </div>
-  <div class="foot"><span><b>23</b></span><span>Vos questions</span></div>
+  <div class="foot"><span><b></b></span><span>Vos questions</span></div>
 </section>
 
 <!-- 24 · DOS -->
@@ -558,7 +726,9 @@
   };
   document.getElementById('chamber').innerHTML = svg('#D8BC7A', '#F7F3EA', 0.85);
   document.getElementById('chamber2').innerHTML = svg('#D8BC7A', '#F7F3EA', 0.3);
-  document.querySelectorAll('.page').forEach((p, i) => { if (i % 2 === 1) p.classList.add('even'); else p.classList.remove('even'); });
+  document.querySelectorAll('.page').forEach((p, i) => { if (i % 2 === 1) p.classList.add('even'); else p.classList.remove('even'); const b = p.querySelector('.foot b'); if (b) b.textContent = i + 1; });
+  const toc = document.getElementById('toc'); const seen = new Map(); let n = 0;
+  document.querySelectorAll('.page').forEach((p, i) => { const k = p.querySelector('.k'); if (!k || !k.querySelector('i')) return; const t = k.textContent.trim(); if (!seen.has(t)) { n++; seen.set(t, n); toc.insertAdjacentHTML('beforeend', `<div class="row"><span>${String(n).padStart(2, '0')}</span><span>${t}</span><span>${i + 1}</span></div>`); } k.querySelector('i').textContent = String(seen.get(t)).padStart(2, '0'); });
 })();
 </script>
 </body></html>

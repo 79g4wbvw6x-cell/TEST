@@ -1,0 +1,185 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Mandat Zéro · Adhésion</title>
+<style>
+@font-face{font-family:G;src:url('../identite/src/fonts/geist-sans-latin-400-normal.woff2');font-weight:400}
+@font-face{font-family:G;src:url('../identite/src/fonts/geist-sans-latin-500-normal.woff2');font-weight:500}
+@font-face{font-family:G;src:url('../identite/src/fonts/geist-sans-latin-600-normal.woff2');font-weight:600}
+@font-face{font-family:IS;font-style:italic;src:url('../identite/src/fonts/instrument-serif-latin-400-italic.woff2')}
+:root{--ink:#141B2D;--gold:#B08A3E;--goldD:#86661F;--stone:#6F6A5C;--line:#CFC6B2;--body:#2E3445;--paper2:#F3EEE3}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:G,sans-serif;color:var(--ink);font-size:8.8pt;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:210mm;height:297mm;padding:14mm 16mm 16mm;overflow:hidden;page-break-after:always;background:#fff}
+.top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6mm}
+.top img{height:9mm}
+.top .ref{font-size:7pt;color:var(--stone);text-align:right;line-height:1.4}
+em{font-family:IS,serif;font-style:italic;font-weight:400}
+h1{font-size:20pt;font-weight:600;letter-spacing:-.03em;line-height:1.05;margin-bottom:2mm}
+h1 em{color:var(--gold);font-size:1.12em}
+.intro{color:var(--body);margin-bottom:5mm;max-width:160mm}
+h2{font-size:7pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--goldD);margin:5mm 0 2.4mm;padding-bottom:1.2mm;border-bottom:.35mm solid var(--ink)}
+.row{display:flex;gap:5mm;margin-bottom:3.4mm}
+.f{flex:1;display:flex;flex-direction:column}
+.f label{font-size:6.8pt;color:var(--stone);margin-bottom:.6mm}
+.f .l{border-bottom:.3mm solid var(--line);height:6mm}
+.box{display:inline-block;width:3.4mm;height:3.4mm;border:.35mm solid var(--ink);border-radius:.6mm;vertical-align:-.6mm;margin-right:2mm}
+.opt{margin-bottom:2mm;color:var(--body)}
+.opt b{color:var(--ink)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1mm 8mm}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1mm 6mm}
+p{color:var(--body);margin-bottom:2mm}
+ol{margin:0 0 2mm 5mm;color:var(--body)} ol li{margin-bottom:1.6mm;padding-left:1mm}
+ul{list-style:none;margin-bottom:2mm} ul li{position:relative;padding-left:4mm;margin-bottom:1.4mm;color:var(--body)}
+ul li:before{content:"";position:absolute;left:.2mm;top:.6em;width:1.5mm;height:1.5mm;border-radius:50%;background:var(--gold)}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:4mm}
+.sign .s{border:.3mm solid var(--line);border-radius:1.5mm;height:24mm;padding:2mm 3mm;font-size:6.8pt;color:var(--stone)}
+.cut{position:absolute;left:16mm;right:16mm;bottom:16mm;border-top:.35mm dashed var(--stone);padding-top:3mm}
+.cut .sc{position:absolute;top:-2.6mm;left:0;background:#fff;padding-right:2mm;font-size:8pt;color:var(--stone)}
+.note{background:var(--paper2);border-radius:1.5mm;padding:2.6mm 3.4mm;margin-top:3mm;font-size:7.6pt}
+.note p:last-child{margin:0}
+.foot{position:absolute;left:16mm;right:16mm;bottom:7mm;font-size:6.6pt;color:var(--stone);display:flex;justify-content:space-between}
+.art{display:grid;grid-template-columns:7mm 1fr;gap:0 2mm;margin-bottom:2.6mm}
+.art .n{color:var(--gold);font-weight:600}
+.art h3{font-size:8.8pt;font-weight:600;margin-bottom:.6mm}
+.art p{margin:0}
+</style></head><body>
+
+<!-- 1 · BULLETIN -->
+<section class="page">
+  <div class="top"><img src="../identite/logos/logo-horizontal/logo-horizontal-couleur.svg"><div class="ref">Association loi 1901 · RNA W662015270<br>Saison {{SAISON}}</div></div>
+  <h1>Bulletin<em> d'adhésion</em></h1>
+  <p class="intro">À remplir lisiblement, à signer, et à remettre à un membre du bureau avec la cotisation et la charte d'engagement signée. Utiliser l'application Mandat Zéro est gratuit et n'exige aucune adhésion : ce bulletin sert à devenir membre de l'association.</p>
+
+  <h2>Vous</h2>
+  <div class="row"><div class="f"><label>Nom</label><div class="l"></div></div><div class="f"><label>Prénom</label><div class="l"></div></div><div class="f" style="flex:.55"><label>Date de naissance</label><div class="l"></div></div></div>
+  <div class="row"><div class="f"><label>Adresse</label><div class="l"></div></div></div>
+  <div class="row"><div class="f" style="flex:.4"><label>Code postal</label><div class="l"></div></div><div class="f"><label>Commune</label><div class="l"></div></div><div class="f" style="flex:.5"><label>Département</label><div class="l"></div></div></div>
+  <div class="row"><div class="f"><label>Téléphone</label><div class="l"></div></div><div class="f" style="flex:1.6"><label>Adresse e-mail</label><div class="l"></div></div></div>
+  <div class="row"><div class="f"><label>Études, emploi ou situation (facultatif)</label><div class="l"></div></div></div>
+
+  <h2>Votre adhésion</h2>
+  <div class="opt"><span class="box"></span><b>Membre actif</b> · cotisation annuelle de {{COTIS_ACTIF}} : participe à la vie de l'association et vote en assemblée générale.</div>
+  <div class="opt"><span class="box"></span><b>Membre bienfaiteur</b> · cotisation de {{COTIS_BIENFAITEUR}} ou plus : soutient l'association.</div>
+  <div class="opt"><span class="box"></span><b>Adhésion solidaire</b> · gratuite, sur simple demande : l'argent ne doit écarter personne.</div>
+  <div class="opt" style="margin-top:2.6mm">Règlement : <span class="box" style="margin-left:2mm"></span>espèces <span class="box" style="margin-left:4mm"></span>chèque à l'ordre de « Mandat Zéro » <span class="box" style="margin-left:4mm"></span>virement <span class="box" style="margin-left:4mm"></span>autre : ____________</div>
+
+  <h2>Le rôle qui vous intéresse <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--stone)">(plusieurs choix possibles, sans engagement)</span></h2>
+  <div class="cols3">
+    <div class="opt"><span class="box"></span>Chargé des portes</div>
+    <div class="opt"><span class="box"></span>Ambassadeur de mon département</div>
+    <div class="opt"><span class="box"></span>Lecteur des candidatures</div>
+    <div class="opt"><span class="box"></span>Parrain, marraine</div>
+    <div class="opt"><span class="box"></span>Communication, vidéo</div>
+    <div class="opt"><span class="box"></span>Application, numérique</div>
+    <div class="opt"><span class="box"></span>Trésorerie, administration</div>
+    <div class="opt"><span class="box"></span>Recherche de financements</div>
+    <div class="opt"><span class="box"></span>Je ne sais pas encore</div>
+  </div>
+
+  <h2>Vos engagements</h2>
+  <div class="opt"><span class="box"></span>J'ai pris connaissance des statuts de l'association et, s'il existe, de son règlement intérieur, et je m'engage à les respecter.</div>
+  <div class="opt"><span class="box"></span>J'adhère à titre personnel. Je ne représente ni un parti, ni un groupe d'élus, ni un comité de soutien.</div>
+  <div class="opt"><span class="box"></span>Je signe la charte d'engagement du bénévole jointe à ce bulletin.</div>
+  <div class="opt"><span class="box"></span>J'ai moins de 18 ans et je joins l'autorisation signée par un parent ou représentant légal.</div>
+  <div class="opt"><span class="box"></span>J'accepte d'apparaître sur les photos et vidéos de l'association (facultatif, révocable à tout moment).</div>
+
+  <div class="sign">
+    <div class="s">Fait à ____________________, le ____ / ____ / ________<br><br>Signature de l'adhérent</div>
+    <div class="s">Réservé à l'association<br>Reçu par : ____________________<br>Le ____ / ____ / ________ · Montant : ________ €<br>N° d'adhérent : __________</div>
+  </div>
+  <div class="foot"><span>Mandat Zéro · Bulletin d'adhésion</span><span>Les informations sur vos données personnelles figurent en page 4.</span></div>
+</section>
+
+<!-- 2 · CHARTE DU BÉNÉVOLE -->
+<section class="page">
+  <div class="top"><img src="../identite/logos/logo-horizontal/logo-horizontal-couleur.svg"><div class="ref">Annexe au bulletin d'adhésion<br>Saison {{SAISON}}</div></div>
+  <h1>Charte d'engagement<em> du bénévole</em></h1>
+  <p class="intro">Cette charte dit ce que l'association et le bénévole s'apportent l'un à l'autre. Elle ne crée aucun contrat de travail : le bénévole agit librement, sans rémunération ni lien de subordination, et peut arrêter à tout moment.</p>
+
+  <h2>Ce que Mandat Zéro s'engage à faire</h2>
+  <div class="art"><span class="n">1</span><div><h3>Accueillir et former</h3><p>Présenter le projet, ses règles et son équipe ; former au rôle choisi, en particulier à la lecture à l'aveugle et à la protection des mineurs.</p></div></div>
+  <div class="art"><span class="n">2</span><div><h3>Confier des missions claires</h3><p>Définir avec le bénévole son rôle, le temps qu'il peut donner et la personne à qui s'adresser.</p></div></div>
+  <div class="art"><span class="n">3</span><div><h3>Couvrir et rembourser</h3><p>Assurer les activités menées pour l'association par une assurance responsabilité civile, et rembourser les frais engagés avec son accord, sur justificatif.</p></div></div>
+  <div class="art"><span class="n">4</span><div><h3>Écouter et reconnaître</h3><p>Associer le bénévole aux décisions par l'assemblée générale, faire le point avec lui au moins une fois par an, et attester sur demande des compétences acquises.</p></div></div>
+
+  <h2>Ce que le bénévole s'engage à faire</h2>
+  <div class="art"><span class="n">5</span><div><h3>Respecter la neutralité</h3><p>Ne jamais utiliser Mandat Zéro pour soutenir un parti, un candidat ou une cause partisane ; ne jamais demander à un jeune son opinion ou son vote ; présenter tous les élus de la même façon.</p></div></div>
+  <div class="art"><span class="n">6</span><div><h3>Refuser tout piston</h3><p>Ne pas favoriser un proche ; se retirer de toute lecture, sélection ou décision qui concerne une personne qu'il connaît, et le signaler.</p></div></div>
+  <div class="art"><span class="n">7</span><div><h3>Protéger les mineurs</h3><p>Ne jamais se trouver seul avec un mineur dans un lieu fermé ; échanger avec les jeunes uniquement par les canaux de l'association ; signaler sans délai au référent toute situation inquiétante.</p></div></div>
+  <div class="art"><span class="n">8</span><div><h3>Garder la confidentialité</h3><p>Ne pas divulguer les informations personnelles des jeunes, des élus et des partenaires, ni les notes des candidatures, pendant et après son engagement.</p></div></div>
+  <div class="art"><span class="n">9</span><div><h3>Être fiable</h3><p>Tenir les engagements pris ou prévenir à temps ; ne pas engager de dépense ni parler au nom de l'association sans l'accord du bureau.</p></div></div>
+  <div class="art"><span class="n">10</span><div><h3>Respecter les personnes</h3><p>Agir avec courtoisie envers les jeunes, les élus de tous les bords, les partenaires et les autres membres, en ligne comme en personne.</p></div></div>
+
+  <h2>La fin de l'engagement</h2>
+  <p>Le bénévole peut arrêter quand il le souhaite, en prévenant l'équipe. Un manquement grave à cette charte, notamment à la neutralité ou à la protection des mineurs, peut conduire l'association à mettre fin à sa mission, selon la procédure prévue par ses statuts.</p>
+
+  <div class="sign">
+    <div class="s">Le bénévole · nom, date et signature<br>précédés de « lu et approuvé »</div>
+    <div class="s">Pour l'association · nom, fonction, date et signature</div>
+  </div>
+  <div class="foot"><span>Mandat Zéro · Charte d'engagement du bénévole</span><span>Un exemplaire pour chacun</span></div>
+</section>
+
+<!-- 3 · AUTORISATION PARENTALE -->
+<section class="page">
+  <div class="top"><img src="../identite/logos/logo-horizontal/logo-horizontal-couleur.svg"><div class="ref">Pour les adhérents de 16 et 17 ans<br>Saison {{SAISON}}</div></div>
+  <h1>Autorisation<em> parentale</em></h1>
+  <p class="intro">À remplir par un parent ou représentant légal lorsque l'adhérent a moins de 18 ans.</p>
+  <h2>Le représentant légal</h2>
+  <div class="row"><div class="f"><label>Nom</label><div class="l"></div></div><div class="f"><label>Prénom</label><div class="l"></div></div><div class="f" style="flex:.7"><label>Lien avec le jeune</label><div class="l"></div></div></div>
+  <div class="row"><div class="f"><label>Adresse, si différente de celle du jeune</label><div class="l"></div></div></div>
+  <div class="row"><div class="f"><label>Téléphone</label><div class="l"></div></div><div class="f" style="flex:1.6"><label>Adresse e-mail</label><div class="l"></div></div></div>
+  <h2>Le jeune</h2>
+  <div class="row"><div class="f"><label>Nom</label><div class="l"></div></div><div class="f"><label>Prénom</label><div class="l"></div></div><div class="f" style="flex:.55"><label>Date de naissance</label><div class="l"></div></div></div>
+  <h2>Autorisations</h2>
+  <p>Je soussigné(e), représentant légal du jeune nommé ci-dessus :</p>
+  <div class="opt"><span class="box"></span>l'autorise à adhérer à l'association Mandat Zéro et à y exercer une activité bénévole ;</div>
+  <div class="opt"><span class="box"></span>l'autorise à participer aux réunions et activités de l'association, de jour ;</div>
+  <div class="opt"><span class="box"></span>serai informé(e) à l'avance de tout déplacement, et donnerai un accord écrit séparé pour toute nuit hors du domicile ;</div>
+  <div class="opt"><span class="box"></span>autorise l'association à utiliser son image sur ses supports (facultatif, révocable à tout moment) ;</div>
+  <div class="opt"><span class="box"></span>reconnais avoir lu la charte d'engagement du bénévole et les règles de protection des mineurs de l'association.</div>
+  <h2>En cas d'urgence</h2>
+  <div class="row"><div class="f"><label>Personne à prévenir</label><div class="l"></div></div><div class="f"><label>Téléphone</label><div class="l"></div></div></div>
+  <div class="row"><div class="f"><label>Informations utiles (allergies, traitement…) · facultatif</label><div class="l"></div></div></div>
+  <div class="note"><p><b>Nos règles pour les mineurs.</b> Jamais de tête-à-tête avec un adulte dans un lieu fermé. Échanges uniquement par les canaux de l'association. Activités de jour. Un référent joignable pour tout signalement : {{REFERENT}}.</p></div>
+  <div class="sign">
+    <div class="s">Fait à ____________________, le ____ / ____ / ________<br><br>Signature du représentant légal</div>
+    <div class="s">Signature du jeune</div>
+  </div>
+  <div class="foot"><span>Mandat Zéro · Autorisation parentale</span><span>À joindre au bulletin d'adhésion</span></div>
+</section>
+
+<!-- 4 · À CONSERVER -->
+<section class="page">
+  <div class="top"><img src="../identite/logos/logo-horizontal/logo-horizontal-couleur.svg"><div class="ref">Page à conserver par l'adhérent<br>Saison {{SAISON}}</div></div>
+  <h1>Ce qu'il faut savoir<em> en adhérant</em></h1>
+  <h2>Votre adhésion</h2>
+  <ul>
+    <li>L'adhésion vaut pour la saison indiquée. Elle se renouvelle chaque année avec la cotisation.</li>
+    <li>Les membres à jour de cotisation sont convoqués à l'assemblée générale, où ils votent et peuvent être élus.</li>
+    <li>La cotisation est acquise à l'association et n'est pas remboursée en cours d'année.</li>
+    <li>Vous pouvez quitter l'association à tout moment, par simple message écrit au bureau. Les autres cas de perte de la qualité de membre sont prévus par les statuts.</li>
+    <li>Si l'association est reconnue d'intérêt général, un reçu fiscal pourra vous être délivré pour les dons et, selon les cas, pour la cotisation.</li>
+  </ul>
+  <h2>Vos données personnelles</h2>
+  <ul>
+    <li><b>Qui les traite :</b> l'association Mandat Zéro, responsable du traitement.</li>
+    <li><b>Pourquoi :</b> gérer votre adhésion, vous convoquer aux assemblées, organiser les activités bénévoles et tenir la comptabilité.</li>
+    <li><b>Ce qu'on ne demande jamais :</b> votre opinion politique, votre vote, votre appartenance à un parti ou à un syndicat, votre religion.</li>
+    <li><b>Qui les voit :</b> les membres du bureau et, pour votre rôle, la personne qui coordonne votre activité. Elles ne sont ni vendues ni cédées.</li>
+    <li><b>Combien de temps :</b> pendant votre adhésion, puis trois ans au plus, sauf obligation comptable plus longue.</li>
+    <li><b>Vos droits :</b> accès, rectification, effacement, limitation et opposition, en écrivant à {{EMAIL}}. Vous pouvez aussi saisir la CNIL (cnil.fr).</li>
+  </ul>
+  <h2>Vos contacts</h2>
+  <div class="row"><div class="f"><label>Votre référent dans l'association</label><div class="l"></div></div><div class="f"><label>Téléphone ou e-mail</label><div class="l"></div></div></div>
+  <p>Association : {{EMAIL}} · {{SITE}}<br>Référent protection des mineurs : {{REFERENT}}</p>
+
+  <div class="cut"><span class="sc">✂</span>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div><h3 style="font-size:10pt;margin-bottom:1.5mm">Reçu de cotisation · saison {{SAISON}}</h3>
+      <p style="margin:0">L'association Mandat Zéro (RNA W662015270) atteste avoir reçu de ________________________<br>la somme de ________ € au titre de la cotisation annuelle, le ____ / ____ / ________.</p></div>
+      <div style="width:50mm;height:18mm;border:.3mm solid var(--line);border-radius:1.5mm;padding:1.5mm 2.5mm;font-size:6.8pt;color:var(--stone)">Signature et fonction</div>
+    </div>
+  </div>
+  <div class="foot"><span>Mandat Zéro · Association loi 1901 · RNA W662015270</span><span>Modèle à faire relire avant diffusion</span></div>
+</section>
+</body></html>
