@@ -64,15 +64,17 @@ export const Line: React.FC<LineProps> = ({ text, at, out, size, serif = false, 
   if (f < at - 1) return <div style={{ height: size * 1.12, ...style }} />;
   let idx = 0;
   const words = text.split(" ");
+  // sortie : la ligne entière s'efface en montant (pas de lettres tranchées par le masque)
+  const xo = out === undefined ? 0 : tw(f, out, out + 12, 0, 1, INOUT);
+  if (xo >= 1) return <div style={{ height: size * 1.12, ...style }} />;
   return (
-    <div style={{ textAlign: align, fontFamily: serif ? SERIF : SANS, fontStyle: serif ? "italic" : "normal", fontWeight: serif ? 400 : weight, fontSize: size, lineHeight: 1.12, color, letterSpacing: tracking ?? (serif ? "-0.015em" : "-0.045em"), whiteSpace: "nowrap", ...style }}>
+    <div style={{ opacity: 1 - xo, transform: `translateY(${-xo * size * 0.28}px)`, filter: xo > 0 ? `blur(${xo * 10}px)` : undefined, textAlign: align, fontFamily: serif ? SERIF : SANS, fontStyle: serif ? "italic" : "normal", fontWeight: serif ? 400 : weight, fontSize: size, lineHeight: 1.12, color, letterSpacing: tracking ?? (serif ? "-0.015em" : "-0.045em"), whiteSpace: "nowrap", ...style }}>
       {words.map((w, wi) => (
         <span key={wi} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "top", padding: "0.12em 0.04em 0.18em", margin: "-0.12em -0.04em -0.18em" }}>
           {Array.from(w).map((ch) => {
             const i = idx++;
             const tin = tw(f, at + i * stagger, at + i * stagger + dur, 0, 1, EXPO);
-            const tout = out === undefined ? 0 : tw(f, out + i * stagger * 0.3, out + i * stagger * 0.3 + 10, 0, 1, IN);
-            const y = (1 - tin) * 130 - tout * 135;
+            const y = (1 - tin) * 130;
             return <span key={i} style={{ display: "inline-block", transform: `translateY(${y}%) rotate(${(1 - tin) * 6}deg)`, transformOrigin: "0% 100%" }}>{ch}</span>;
           })}
           {wi < words.length - 1 ? <span style={{ display: "inline-block", width: "0.26em" }} /> : null}

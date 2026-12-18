@@ -113,8 +113,8 @@ const App: React.FC = () => {
 /* 44–52 s · la porte */
 const Door: React.FC = () => (
   <Stage glow={0.14} gx={70} gy={60}>
-    <Cam k={[[0, 1], [204, 1.12]]} ox={1340} oy={600}><DoorShot cx={1340} cy={600} w={420} h={700} at={0} push={204} /></Cam>
-    <Title x={150} y={360} a="Des opportunités" b="qui passaient par relation." note="Désormais, elles se gagnent." at={14} out={190} />
+    <Cam k={[[0, 1], [204, 1.12]]} ox={1340} oy={600}><DoorShot cx={1340} cy={600} w={420} h={700} at={0} push={150} pushDur={56} zEnd={12} /></Cam>
+    <Title x={150} y={360} a="Des opportunités" b="qui passaient par relation." note="Désormais, elles se gagnent." at={14} out={152} />
     <AbsoluteFill style={{ background: C.paper, opacity: tw(useCurrentFrame(), 212, 240, 0, 1, INOUT) }} />
   </Stage>
 );

@@ -16,9 +16,9 @@ const Hook: React.FC = () => (
   <Stage glow={0.16} gy={60}>
     <SeatHook cx={540} cy={1180} zoom={[[0, 10], [56, 3.6], [120, 2.9]]} take={60} />
     <AbsoluteFill style={{ background: `linear-gradient(180deg, ${C.ink} 0%, rgba(20,27,45,.92) 28%, rgba(20,27,45,0) 46%)` }} />
-    <div style={ABS(250)}><Line text="Cette place" at={-16} out={44} size={130} dur={16} /></div>
-    <div style={ABS(390)}><Line text="était pour toi." at={-8} out={46} size={150} serif color={C.goldL} /></div>
-    <div style={ABS(250)}><Line text="Elle est prise." at={60} size={130} /></div>
+    <div style={ABS(250)}><Line text="Cette place" at={-16} out={46} size={130} dur={16} /></div>
+    <div style={ABS(390)}><Line text="était pour toi." at={-8} out={48} size={150} serif color={C.goldL} /></div>
+    <div style={ABS(250)}><Line text="Elle est prise." at={57} size={130} /></div>
     <div style={ABS(390)}><Line text="Par piston." at={74} size={190} serif color={C.goldL} /></div>
   </Stage>
 );
@@ -112,11 +112,11 @@ const App: React.FC = () => {
 /* 22–26 s · la porte */
 const Door: React.FC = () => (
   <Stage glow={0.16} gy={70}>
-    <DoorShot cx={540} cy={1250} w={520} h={860} at={0} push={80} />
-    <div style={ABS(180)}><Line text="Celles qu'on" at={10} out={72} size={96} /></div>
-    <div style={ABS(290)}><Line text="n'ouvrait que" at={16} out={74} size={96} /></div>
-    <div style={ABS(390)}><Line text="par relation." at={22} out={76} size={156} serif color={C.goldL} /></div>
-    <AbsoluteFill style={{ background: C.paper, opacity: tw(useCurrentFrame(), 94, 120, 0, 1, INOUT) }} />
+    <DoorShot cx={540} cy={1250} w={520} h={860} at={0} push={54} pushDur={48} photoPos="50% 60%" />
+    <div style={ABS(180)}><Line text="Celles qu'on" at={8} out={56} size={96} /></div>
+    <div style={ABS(290)}><Line text="n'ouvrait que" at={13} out={58} size={96} /></div>
+    <div style={ABS(390)}><Line text="par relation." at={18} out={60} size={156} serif color={C.goldL} /></div>
+    <AbsoluteFill style={{ background: C.paper, opacity: tw(useCurrentFrame(), 100, 120, 0, 1, INOUT) }} />
   </Stage>
 );
 

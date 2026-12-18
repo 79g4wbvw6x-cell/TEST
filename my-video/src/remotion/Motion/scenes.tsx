@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Img, random, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, random, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, EXPO, IN, INOUT, LIT_SEQ, LOGO_ROWS, Line, Pt, SANS, SENAT_ROWS, SERIF, SOFT, STATIC_LIT, hemiSeats, keys, lerp, makeNetwork, spr, tw } from "./core";
 
 /* ------------------------------------------------------------------ */
@@ -92,35 +92,71 @@ export const LogoBuild: React.FC<LogoProps> = ({ fromY, cx, cy, width, at = 0, w
 /* ------------------------------------------------------------------ */
 /* Porte qui s'ouvre sur la lumière                                    */
 /* ------------------------------------------------------------------ */
-export const DoorShot: React.FC<{ cx: number; cy: number; w: number; h: number; at?: number; push?: number; photo?: string }> = ({ cx, cy, w, h, at = 0, push = 9999, photo = "senat-hemicycle.jpg" }) => {
+const DOOR_EASE = Easing.bezier(0.55, 0, 0.12, 1);
+/* Une grande porte à deux battants. Un filet de lumière, elle s'ouvre vers l'intérieur,
+   et la caméra traverse le seuil pour entrer dans l'hémicycle du Sénat (photo). */
+export const DoorShot: React.FC<{ cx: number; cy: number; w: number; h: number; at?: number; push?: number; pushDur?: number; photo?: string; photoPos?: string; zEnd?: number }> = ({ cx, cy, w, h, at = 0, push = 60, pushDur = 46, zEnd = 7, photo = "senat-hemicycle.jpg", photoPos = "50% 62%" }) => {
   const f = useCurrentFrame();
-  const draw = tw(f, at, at + 22, 0, 1, INOUT);
-  const open = tw(f, at + 16, at + 58, 0, 1, INOUT);
-  const zoom = (1 + tw(f, at + 24, push, 0, 0.1, (x) => x)) * (1 + tw(f, push, push + 34, 0, 1, IN) * 7);
+  const { width: VW, height: VH } = useVideoConfig();
+  const draw = tw(f, at, at + 20, 0, 1, INOUT);
+  const seam = tw(f, at + 6, at + 20, 0, 1, INOUT);
+  const open = tw(f, at + 18, at + 66, 0, 1, DOOR_EASE);
+  // travelling : lente approche, puis traversée (interpolation exponentielle = vitesse perçue constante)
+  const Z = (1 + tw(f, at, push + 10, 0, 0.1, (x) => x)) * Math.exp(Math.log(zEnd) * tw(f, push, push + pushDur, 0, 1, Easing.bezier(0.5, 0, 0.3, 1)));
+  const P = Math.pow(Z, 0.22) * (1 + tw(f, push + pushDur, push + pushDur + 90, 0, 0.06, (x) => x)); // la photo est « loin » : parallaxe
+  const hw = (w / 2) * Z, top = cy - (h / 2) * Z, bot = cy + (h / 2) * Z, spring = top + hw;
+  const hole = `path('M ${cx - hw} ${bot} L ${cx - hw} ${spring} A ${hw} ${hw} 0 0 1 ${cx + hw} ${spring} L ${cx + hw} ${bot} Z')`;
   const per = 2 * (w + h) - (w / 2) * (4 - Math.PI);
   const pth = `M ${-w / 2} ${h / 2} L ${-w / 2} ${-h / 2 + w / 2} A ${w / 2} ${w / 2} 0 0 1 ${w / 2} ${-h / 2 + w / 2} L ${w / 2} ${h / 2}`;
-  return (
-    <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: `${cx}px ${cy}px` }}>
-      {/* lumière au sol */}
-      <div style={{ position: "absolute", left: cx - w * 1.4, top: cy + h / 2, width: w * 2.8, height: h * 0.9, background: `radial-gradient(ellipse 50% 60% at 50% 0%, rgba(216,188,122,${0.55 * open}), transparent 70%)`, clipPath: `polygon(${50 - 16}% 0, ${50 + 16}% 0, 100% 100%, 0 100%)` }} />
-      {/* ouverture : la lumière et le Sénat derrière */}
-      <div style={{ position: "absolute", left: cx - w / 2, top: cy - h / 2, width: w, height: h, borderRadius: `${w / 2}px ${w / 2}px 0 0`, overflow: "hidden", background: C.ink2 }}>
-        <Img src={staticFile(`teaser/photos/${photo}`)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(1) contrast(1.1)", transform: `scale(${1.3 - open * 0.15})`, opacity: open }} />
-        <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, ${C.goldL} 0%, #F3E3B5 55%, #FFF8E6 100%)`, mixBlendMode: "multiply", opacity: open }} />
-        <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse at 50% 70%, rgba(255,250,235,${0.85 * open}), transparent 65%)` }} />
-      </div>
-      {/* battant */}
-      <div style={{ position: "absolute", left: cx - w / 2, top: cy - h / 2, width: w, height: h, perspective: 1800, perspectiveOrigin: "0% 50%" }}>
-        <div style={{ width: w, height: h, transformOrigin: "0% 50%", transform: `rotateY(${-open * 82}deg)`, borderRadius: `${w / 2}px ${w / 2}px 0 0`, background: `linear-gradient(90deg, ${C.ink3}, ${C.ink2} 60%, #2F3A5C)`, boxShadow: "inset 0 0 0 2px rgba(216,188,122,.25)", opacity: draw }}>
-          <div style={{ position: "absolute", left: w * 0.14, right: w * 0.14, top: w * 0.2, height: h * 0.36, borderRadius: `${w * 0.36}px ${w * 0.36}px 8px 8px`, border: "2px solid rgba(216,188,122,.22)" }} />
-          <div style={{ position: "absolute", left: w * 0.14, right: w * 0.14, bottom: h * 0.08, height: h * 0.34, borderRadius: 8, border: "2px solid rgba(216,188,122,.22)" }} />
-          <div style={{ position: "absolute", right: w * 0.09, top: h * 0.56, width: 16, height: 16, borderRadius: 8, background: C.goldL }} />
+  const bloom = open * (1 - tw(f, push + 10, push + pushDur, 0, 0.75, INOUT));
+  const leaf = (side: -1 | 1) => {
+    const lw = w / 2;
+    return (
+      <div style={{ position: "absolute", left: side < 0 ? 0 : lw, top: 0, width: lw, height: h, transformStyle: "preserve-3d", transformOrigin: side < 0 ? "0% 50%" : "100% 50%", transform: `rotateY(${side * -open * 78}deg)` }}>
+        <div style={{ position: "absolute", inset: 0, borderRadius: side < 0 ? `${lw}px 0 0 0` : `0 ${lw}px 0 0`, background: `linear-gradient(${side < 0 ? 90 : 270}deg, #121827, #1D2438 70%, #283150)`, filter: `brightness(${1 - open * 0.55})`, overflow: "hidden" }}>
+          {/* moulures */}
+          <div style={{ position: "absolute", left: lw * 0.18, right: lw * 0.18, top: lw * 0.42, height: h * 0.38, borderRadius: side < 0 ? `${lw * 0.6}px 6px 6px 6px` : `6px ${lw * 0.6}px 6px 6px`, border: "2px solid rgba(216,188,122,.32)", boxShadow: "inset 0 0 0 9px rgba(20,27,45,.35), inset 0 0 0 11px rgba(216,188,122,.12)" }} />
+          <div style={{ position: "absolute", left: lw * 0.18, right: lw * 0.18, bottom: h * 0.07, height: h * 0.3, borderRadius: 6, border: "2px solid rgba(216,188,122,.32)", boxShadow: "inset 0 0 0 9px rgba(20,27,45,.35), inset 0 0 0 11px rgba(216,188,122,.12)" }} />
+          {/* reflet qui glisse quand le battant tourne */}
+          <div style={{ position: "absolute", inset: 0, background: `linear-gradient(${side < 0 ? 100 : 260}deg, transparent ${20 + open * 50}%, rgba(255,240,205,${0.1 * (1 - open)}) ${30 + open * 50}%, transparent ${42 + open * 50}%)` }} />
         </div>
+        {/* poignée */}
+        <div style={{ position: "absolute", [side < 0 ? "right" : "left"]: lw * 0.08, top: h * 0.53, width: 10, height: 64, borderRadius: 5, background: `linear-gradient(180deg, #F0DDA8, ${C.gold})`, boxShadow: "0 2px 6px rgba(0,0,0,.4)" } as React.CSSProperties} />
+        {/* tranche du battant (épaisseur) */}
+        <div style={{ position: "absolute", top: lw * 0.02, height: h - lw * 0.02, width: 22, [side < 0 ? "left" : "left"]: side < 0 ? lw - 11 : -11, transform: "rotateY(90deg)", background: `linear-gradient(180deg, #F3E3B5, ${C.goldL})`, opacity: 0.9 * tw(open, 0.02, 0.2) } as React.CSSProperties} />
       </div>
-      {/* chambranle tracé */}
-      <svg style={{ position: "absolute", left: cx, top: cy, overflow: "visible" }} width="1" height="1">
-        <path d={pth} fill="none" stroke={C.goldL} strokeWidth={5} strokeDasharray={per} strokeDashoffset={per * (1 - draw)} strokeLinecap="round" />
-      </svg>
+    );
+  };
+  return (
+    <AbsoluteFill>
+      {/* l'hémicycle, derrière la porte : visible à travers l'ouverture, en parallaxe */}
+      <AbsoluteFill style={{ clipPath: hole }}>
+        <AbsoluteFill style={{ background: "#FFF6DF" }} />
+        <Img src={staticFile(`teaser/photos/${photo}`)} style={{ position: "absolute", inset: 0, width: VW, height: VH, objectFit: "cover", objectPosition: photoPos, transform: `scale(${P})`, transformOrigin: `${cx}px ${Math.min(cy, VH * 0.62)}px`, filter: `saturate(.85) sepia(.18) contrast(1.06) brightness(${1 + bloom * 0.7})`, opacity: tw(open, 0, 0.35) }} />
+        <AbsoluteFill style={{ background: `radial-gradient(ellipse 60% 55% at ${cx}px ${cy + h * 0.2 * Z}px, rgba(255,248,228,${0.95 * bloom}), rgba(255,240,205,${0.25 * bloom}) 55%, transparent 80%)` }} />
+        <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 70% at 50% 50%, transparent 55%, rgba(20,27,45,.45))" }} />
+      </AbsoluteFill>
+      {/* la porte, le chambranle et la lumière : avancent avec la caméra */}
+      <AbsoluteFill style={{ transform: `scale(${Z})`, transformOrigin: `${cx}px ${cy}px` }}>
+        {/* lumière au sol qui sort de la porte */}
+        <div style={{ position: "absolute", left: cx - w * 1.6, top: cy + h / 2, width: w * 3.2, height: h, background: `radial-gradient(ellipse 50% 70% at 50% 0%, rgba(255,236,190,${0.6 * open}), rgba(216,188,122,${0.18 * open}) 45%, transparent 75%)`, clipPath: `polygon(${50 - 15.6 - 0.4 * (1 - open)}% 0, ${50 + 15.6 + 0.4 * (1 - open)}% 0, ${100 - 40 * (1 - open)}% 100%, ${40 * (1 - open)}% 100%)` }} />
+        {/* filet de lumière sous la porte et entre les battants, avant l'ouverture */}
+        <div style={{ position: "absolute", left: cx - w / 2, top: cy + h / 2 - 3, width: w, height: 6, background: "#FFF1CC", opacity: seam * (1 - open) * 0.9, filter: "blur(2px)", boxShadow: "0 0 30px 8px rgba(255,226,160,.6)" }} />
+        <div style={{ position: "absolute", left: cx - 3, top: cy - h / 2 + 10, width: 6, height: h - 10, background: "#FFF1CC", opacity: seam * (1 - tw(open, 0.3, 0.6)), filter: "blur(1.5px)", boxShadow: "0 0 40px 10px rgba(255,226,160,.55)", transform: `scaleX(${1 + open * 10})` }} />
+        {/* les battants */}
+        <div style={{ position: "absolute", left: cx - w / 2, top: cy - h / 2, width: w, height: h, perspective: 1100, perspectiveOrigin: "50% 50%", transformStyle: "preserve-3d", opacity: tw(draw, 0, 0.5) }}>
+          {leaf(-1)}{leaf(1)}
+        </div>
+        {/* halo autour de l'ouverture */}
+        <div style={{ position: "absolute", left: cx - w * 1.2, top: cy - h * 0.85, width: w * 2.4, height: h * 1.7, background: `radial-gradient(ellipse 45% 45% at 50% 55%, rgba(255,230,170,${0.22 * open}), transparent 70%)`, mixBlendMode: "screen" }} />
+        {/* chambranle tracé, double filet */}
+        <svg style={{ position: "absolute", left: cx, top: cy, overflow: "visible" }} width="1" height="1">
+          <path d={pth} fill="none" stroke={C.goldL} strokeWidth={5} strokeDasharray={per} strokeDashoffset={per * (1 - draw)} strokeLinecap="round" />
+          <g transform={`scale(${(w + 44) / w} ${(h + 22) / h}) translate(0 ${-11 * h / (h + 22) * 0})`}>
+            <path d={pth} fill="none" stroke="rgba(216,188,122,.35)" strokeWidth={2} strokeDasharray={per} strokeDashoffset={per * (1 - tw(f, at + 6, at + 30, 0, 1, INOUT))} />
+          </g>
+        </svg>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
