@@ -181,3 +181,34 @@ export const Count: React.FC<{ from: number; to: number; a: number; b: number; s
   const k = tw(f, a - 4, a + 10, 0, 1, EXPO);
   return <div style={{ fontFamily: serif ? SERIF : SANS, fontWeight: serif ? 400 : 700, fontSize: size, color, letterSpacing: "-0.06em", lineHeight: 0.9, fontVariantNumeric: "tabular-nums", opacity: k, transform: `translateY(${(1 - k) * 40}px)`, textAlign: "center" }}>{v}</div>;
 };
+
+/* ------------------------------------------------------------------ */
+/* Accroche : un siège vide, le tien, qu'un autre vient prendre        */
+/* ------------------------------------------------------------------ */
+type SeatHookProps = { cx: number; cy: number; zoom: [number, number, number, number]; take: number; ease?: (x: number) => number; dim?: number };
+export const SEAT = 140;
+export const SeatHook: React.FC<SeatHookProps> = ({ cx, cy, zoom, take, ease = EXPO, dim = 0.32 }) => {
+  const f = useCurrentFrame();
+  const seats = React.useMemo(() => hemiSeats(SENAT_ROWS, 110, 330), []);
+  const t = seats[SEAT];
+  // caméra : part collée au siège, recule pour montrer l'hémicycle, petit choc à l'impact
+  const hit = Math.exp(-Math.max(0, f - take) / 5) * (f >= take ? 1 : 0);
+  const s = tw(f, zoom[0], zoom[1], zoom[2], zoom[3], ease) * (1 + hit * 0.05);
+  const fly = tw(f, take - 9, take, 0, 1, IN);
+  const sx = t.x + 150, sy = t.y - 260; // l'intrus arrive d'en haut à droite
+  const wave = tw(f, take, take + 22, 0, 1, EXPO);
+  const breathe = f < take ? 1 + 0.12 * Math.sin(f / 4) : 1;
+  return (
+    <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+      <g transform={`translate(${cx} ${cy}) scale(${s}) translate(${-t.x} ${-t.y})`}>
+        {seats.map((p, i) => i === SEAT ? null : <circle key={i} cx={p.x} cy={p.y} r={8.6} fill={C.paper} opacity={dim + 0.25 * Math.max(0, 1 - Math.hypot(p.x - t.x, p.y - t.y) / 200)} />)}
+        <defs><radialGradient id="halo"><stop offset="0%" stopColor={C.goldL} stopOpacity=".55" /><stop offset="100%" stopColor={C.goldL} stopOpacity="0" /></radialGradient></defs>
+        {f < take + 6 && <circle cx={t.x} cy={t.y} r={30 * breathe} fill="url(#halo)" opacity={1 - tw(f, take, take + 6, 0, 1)} />}
+        <circle cx={t.x} cy={t.y} r={8.6 * breathe} fill="none" stroke={C.goldL} strokeWidth={2.2} opacity={f < take ? 1 : 0.5} />
+        {f < take && <circle cx={t.x} cy={t.y} r={4} fill={C.goldL} opacity={0.35 + 0.35 * Math.sin(f / 4)} />}
+        {f >= take - 9 && <circle cx={lerp(sx, t.x, fly)} cy={lerp(sy, t.y, fly)} r={8.6} fill={C.paper} />}
+        {f >= take && <circle cx={t.x} cy={t.y} r={8.6 + wave * 34} fill="none" stroke={C.goldL} strokeWidth={2.4 * (1 - wave)} opacity={1 - wave} />}
+      </g>
+    </svg>
+  );
+};

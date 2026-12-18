@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { C, Grain, IN, INOUT, Line, SANS, Stage, keys, lerp, loadFonts, spr, tw } from "./core";
 import { DOOR_ROW_Y, Doors, HOME_ROW_Y, Home, BTN_Y, Level, Mission, Phone, SH, SW, Touch } from "./phone";
-import { Count, DoorShot, Field, LogoBuild, Network } from "./scenes";
+import { Count, DoorShot, Field, LogoBuild, Network, SeatHook } from "./scenes";
 import credits from "../../../public/teaser/photos/credits.json";
 
 loadFonts();
@@ -12,17 +12,26 @@ const ABS = (top: number, extra: React.CSSProperties = {}): React.CSSProperties 
 
 /* 0–4 s · le réseau, et toi dehors */
 const CLUSTERS = [{ x: 0.26, y: 0.2 }, { x: 0.73, y: 0.17 }, { x: 0.3, y: 0.44 }, { x: 0.75, y: 0.41 }];
-const Hook: React.FC = () => {
+const Hook: React.FC = () => (
+  <Stage glow={0.16} gy={60}>
+    <SeatHook cx={540} cy={1180} zoom={[0, 24, 10, 3.4]} take={36} />
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, ${C.ink} 0%, rgba(20,27,45,.92) 28%, rgba(20,27,45,0) 46%)` }} />
+    <div style={ABS(250)}><Line text="Cette place" at={-8} out={24} size={130} /></div>
+    <div style={ABS(390)}><Line text="était pour toi." at={2} out={26} size={150} serif color={C.goldL} /></div>
+    <div style={ABS(250)}><Line text="Elle est prise." at={36} size={130} /></div>
+    <div style={ABS(390)}><Line text="Par piston." at={44} size={190} serif color={C.goldL} /></div>
+  </Stage>
+);
+
+/* 2–4 s · pas de réseau, pas de place */
+const Net: React.FC = () => {
   const f = useCurrentFrame();
-  const ty = tw(f, 58, 104, 0, -260, INOUT);
+  const ty = tw(f, 22, 58, 0, -260, INOUT);
   return (
     <Stage glow={0.12}>
-      <Network w={W} h={H} clusters={CLUSTERS} n={64} spread={150} seed="hook" build={0} dot={7} color={C.paper} edge="rgba(247,243,234,.3)" lone={{ x: 540, y: 1560, at: 52, reach: 80 }} dim={tw(f, 60, 84)} ty={ty} />
-      <div style={ABS(1070)}><Line text="En politique," at={4} out={42} size={96} /></div>
-      <div style={ABS(1180)}><Line text="tout passe par" at={10} out={44} size={96} /></div>
-      <div style={ABS(1284)}><Line text="le réseau." at={17} out={46} size={150} serif color={C.goldL} /></div>
-      <div style={ABS(880)}><Line text="Et toi ?" at={68} out={108} size={120} /></div>
-      <div style={ABS(1000)}><Line text="Personne." at={76} out={110} size={150} serif color={C.goldL} /></div>
+      <Network w={W} h={H} clusters={CLUSTERS} n={64} spread={150} seed="hook" build={-16} dot={7} color={C.paper} edge="rgba(247,243,234,.3)" lone={{ x: 540, y: 1560, at: 10, reach: 30 }} dim={tw(f, 26, 44)} ty={ty} />
+      <div style={ABS(1090)}><Line text="Pas de réseau ?" at={0} out={28} size={120} /></div>
+      <div style={ABS(960)}><Line text="Pas de place." at={30} out={56} size={170} serif color={C.goldL} /></div>
     </Stage>
   );
 };
@@ -104,7 +113,7 @@ const Door: React.FC = () => (
     <DoorShot cx={540} cy={1250} w={520} h={860} at={0} push={80} />
     <div style={ABS(180)}><Line text="Celles qu'on" at={10} out={72} size={96} /></div>
     <div style={ABS(290)}><Line text="n'ouvrait que" at={16} out={74} size={96} /></div>
-    <div style={ABS(390)}><Line text="par piston." at={22} out={76} size={156} serif color={C.goldL} /></div>
+    <div style={ABS(390)}><Line text="par relation." at={22} out={76} size={156} serif color={C.goldL} /></div>
     <AbsoluteFill style={{ background: C.paper, opacity: tw(useCurrentFrame(), 104, 118, 0, 1, IN) }} />
   </Stage>
 );
@@ -155,7 +164,7 @@ const Outro: React.FC<{ music: boolean }> = ({ music }) => {
   );
 };
 
-const SCENES: [React.FC<any>, number, number][] = [[Hook, 0, 120], [Rules, 120, 120], [Logo, 240, 120], [App, 360, 300], [Door, 660, 120], [Senate, 780, 300], [Outro, 1080, 150]];
+const SCENES: [React.FC<any>, number, number][] = [[Hook, 0, 60], [Net, 60, 60], [Rules, 120, 120], [Logo, 240, 120], [App, 360, 300], [Door, 660, 120], [Senate, 780, 300], [Outro, 1080, 150]];
 
 export const Teaser: React.FC<{ music?: boolean }> = ({ music = true }) => (
   <AbsoluteFill style={{ background: C.ink }}>

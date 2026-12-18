@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { C, Grain, IN, INOUT, Line, SANS, Stage, keys, lerp, loadFonts, spr, tw } from "./core";
 import { BTN_Y, DOOR_ROW_Y, Doors, HOME_ROW_Y, Home, Level, Mission, Phone, SH, SW, Touch } from "./phone";
-import { Count, DoorShot, Field, LogoBuild, Network } from "./scenes";
+import { Count, DoorShot, Field, LogoBuild, Network, SeatHook } from "./scenes";
 import credits from "../../../public/teaser/photos/credits.json";
 
 loadFonts();
@@ -25,13 +25,20 @@ const Title: React.FC<{ x: number; y: number; a: string; b: string; note?: strin
 
 /* 0–10 s · le réseau */
 const CL = [{ x: 0.18, y: 0.3 }, { x: 0.4, y: 0.22 }, { x: 0.62, y: 0.34 }, { x: 0.83, y: 0.24 }];
-const Hook: React.FC = () => {
+const Hook: React.FC = () => (
+  <Stage glow={0.14} gy={40}>
+    <SeatHook cx={960} cy={360} zoom={[0, 50, 8, 2.2]} take={78} ease={INOUT} dim={0.26} />
+    <AbsoluteFill style={{ background: `linear-gradient(0deg, ${C.ink} 0%, rgba(20,27,45,.92) 36%, rgba(20,27,45,0) 56%)` }} />
+    <Title x={0} y={560} align="center" a="Qui obtient le premier stage" b="en politique ?" at={6} out={70} size={68} />
+    <Title x={0} y={560} align="center" a="Celui qui connaît" b="déjà quelqu'un." at={84} out={140} size={68} />
+  </Stage>
+);
+const Net: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <Stage glow={0.1}>
-      <Network w={W} h={H} clusters={CL} n={84} spread={120} seed="pres" build={6} dot={6} color={C.paper} edge="rgba(247,243,234,.28)" lone={{ x: 960, y: 960, at: 150, reach: 186 }} dim={tw(f, 150, 190)} />
-      <Title x={0} y={590} align="center" a="En politique, les premières portes" b="s'ouvrent par relation." at={24} out={136} size={64} />
-      <Title x={0} y={590} align="center" a="Ceux qui n'en ont pas" b="restent dehors." at={156} out={276} size={64} />
+      <Network w={W} h={H} clusters={CL} n={84} spread={120} seed="pres" build={-10} dot={6} color={C.paper} edge="rgba(247,243,234,.28)" lone={{ x: 960, y: 960, at: 30, reach: 66 }} dim={tw(f, 30, 70)} />
+      <Title x={0} y={590} align="center" a="Ceux qui n'ont aucun réseau" b="restent à la porte." at={14} out={128} size={64} />
     </Stage>
   );
 };
@@ -152,7 +159,7 @@ const Outro: React.FC = () => {
   );
 };
 
-const SCENES: [React.FC, number, number][] = [[Hook, 0, 300], [Turn, 300, 120], [Logo, 420, 240], [App, 660, 660], [Door, 1320, 240], [Senate, 1560, 600], [Outro, 2160, 300]];
+const SCENES: [React.FC, number, number][] = [[Hook, 0, 150], [Net, 150, 150], [Turn, 300, 120], [Logo, 420, 240], [App, 660, 660], [Door, 1320, 240], [Senate, 1560, 600], [Outro, 2160, 300]];
 
 export const Presentation: React.FC = () => (
   <AbsoluteFill style={{ background: C.ink }}>
