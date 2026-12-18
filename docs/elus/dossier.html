@@ -1,0 +1,254 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+@page{size:A4;margin:0}
+.page{width:210mm;height:297mm;padding:17mm 18mm 20mm;position:relative;overflow:hidden;page-break-after:always;background:var(--paper)}
+.dark{background:var(--ink);color:var(--paper)}
+.foot{position:absolute;left:18mm;right:18mm;bottom:9mm;display:flex;justify-content:space-between;font-size:6.8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);border-top:.3mm solid var(--line);padding-top:2.4mm}
+.dark .foot{color:#8D92A3;border-color:#33405e}
+h2{font-weight:600;font-size:25pt;letter-spacing:-.035em;line-height:1.04;margin:2.5mm 0 4.5mm}
+h2 em{color:var(--goldD);font-size:30pt;letter-spacing:-.01em}
+.dark h2 em{color:var(--goldL)}
+h3{font-weight:600;font-size:12.4pt;letter-spacing:-.01em;margin-bottom:1.3mm;line-height:1.2}
+p,li{font-size:10pt;line-height:1.52;color:var(--body)}
+.dark p,.dark li{color:#D5D7DE}
+.lead{font-size:12pt;line-height:1.5;margin-bottom:7mm;max-width:170mm}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5mm}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4.5mm}
+.box{background:var(--white);border:.3mm solid var(--line);border-radius:2.5mm;padding:5.2mm}
+.box.ink{background:var(--ink);border-color:var(--ink)}
+.box.ink h3,.box.ink b{color:var(--paper)}
+.box.ink p,.box.ink li{color:#D5D7DE}
+.box.gold{background:var(--paper2);border-color:var(--paper2)}
+.top{border-top:.5mm solid var(--ink);padding-top:2.8mm}
+.dark .top{border-color:var(--goldL)}
+.big{font-family:IS,serif;font-size:30pt;line-height:1;color:var(--goldD)}
+.dark .big{color:var(--goldL)}
+table{width:100%;border-collapse:collapse;font-size:9.4pt;line-height:1.45}
+th{text-align:left;font-size:6.6pt;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);font-weight:600;padding:0 2.4mm 2mm;border-bottom:.5mm solid var(--ink)}
+td{padding:3mm 2.4mm;border-bottom:.3mm solid var(--line);vertical-align:top;color:var(--body)}
+td.n{font-weight:600;color:var(--ink);width:36mm}
+.mt{margin-top:5mm}.mt2{margin-top:7mm}
+.quote{font-family:IS,serif;font-style:italic;font-size:17pt;line-height:1.25;border-left:.8mm solid var(--gold);padding-left:4.5mm;margin:6mm 0 0}
+.tl{display:grid;grid-template-columns:24mm 1fr;gap:0}
+.tl .h{font-weight:600;font-size:9pt;padding:2.6mm 0;border-top:.3mm solid var(--line);color:var(--goldD)}
+.tl .d{padding:2.6mm 0 2.6mm 3mm;border-top:.3mm solid var(--line)}
+.tl .d h3{font-size:10.5pt;margin-bottom:.6mm}
+.tier .lvl{font-size:6.8pt;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--goldD)}
+.box.ink .lvl{color:var(--goldL)}
+.tier .t{font-weight:600;font-size:15pt;letter-spacing:-.02em;margin:1mm 0 .6mm}
+.tier .time{font-family:IS,serif;font-style:italic;font-size:13pt;color:var(--goldD);margin-bottom:2.5mm}
+.box.ink .time{color:var(--goldL)}
+.qa{display:grid;grid-template-columns:62mm 1fr;gap:5mm;padding:3mm 0;border-top:.3mm solid var(--line)}
+.qa .q{font-weight:600;font-size:10pt;line-height:1.3}
+.cover{background:var(--ink);color:var(--paper);padding:20mm}
+</style></head><body>
+
+<!-- 1 Couverture -->
+<section class="page cover">
+  <img src="../identite/logos/logo-horizontal/logo-horizontal-inverse.svg" style="width:62mm">
+  <div style="position:absolute;left:4mm;right:4mm;top:40mm" id="chamber"></div>
+  <div style="position:absolute;left:20mm;right:20mm;top:160mm">
+    <div class="k">Dossier à l'attention des élus</div>
+    <div style="font-weight:600;font-size:50pt;letter-spacing:-.045em;line-height:.98;margin-top:5mm">Ouvrez<br>votre <em style="color:var(--goldL);font-size:62pt">porte.</em></div>
+    <p style="font-size:12.5pt;color:#D5D7DE;margin-top:7mm;max-width:140mm;line-height:1.5">Des jeunes de votre territoire, motivés, préparés et choisis sans relation. Ce que nous vous demandons, ce que vous y gagnez, et le Sommet des 348 au Sénat.</p>
+  </div>
+  <div style="position:absolute;left:20mm;right:20mm;bottom:16mm;display:flex;justify-content:space-between;font-size:7pt;letter-spacing:.16em;text-transform:uppercase;color:#8D92A3;border-top:.3mm solid #33405e;padding-top:3.5mm"><span>Association transpartisane · loi 1901</span><span>Décembre 2026</span></div>
+</section>
+
+<!-- 2 Essentiel -->
+<section class="page">
+  <div class="k">L'essentiel</div>
+  <h2>Une journée par an,<br><em>pour changer un parcours.</em></h2>
+  <p class="lead">Mandat Zéro est une application où les 16-25 ans font des missions courtes pour leur commune, gagnent de l'expérience de la vie publique, et accèdent à des opportunités qu'on obtient d'habitude par relation. Ces opportunités, ce sont les élus qui les offrent.</p>
+  <div class="g3">
+    <div class="box"><div class="big">2 min</div><h3>pour publier une mission</h3><p>Depuis votre téléphone : un comptage, une enquête, un coup de main pour un événement. Un jeune de votre territoire s'en charge.</p></div>
+    <div class="box"><div class="big">1 jour</div><h3>par an, en moyenne</h3><p>Deux cafés de 30 minutes, une immersion, trois entretiens avec des finalistes. Vous choisissez ce que vous offrez.</p></div>
+    <div class="box ink"><div class="big">0 €</div><h3>et aucune étiquette</h3><p>L'engagement est gratuit et personnel. Aucun parti n'est partenaire, aucun bord n'est affiché.</p></div>
+  </div>
+  <div class="g2 mt2">
+    <div class="top"><h3>Ce que vous y gagnez</h3><ul>
+      <li><b>Un coup de main</b> sur des tâches que personne n'a le temps de faire.</li>
+      <li><b>Le lien</b> avec des jeunes qui ne viennent jamais en réunion publique.</li>
+      <li><b>Un vivier</b> de futurs bénévoles, stagiaires, collaborateurs et colistiers.</li>
+      <li><b>La preuve</b> que votre porte est ouverte, avec le label « Élu Porte ouverte ».</li>
+      <li><b>Une place au Sommet</b> des 348, au Sénat.</li></ul></div>
+    <div class="top"><h3>Ce que l'association fait pour vous</h3><ul>
+      <li><b>La présélection</b> : trois finalistes anonymes au lieu de deux cents candidatures.</li>
+      <li><b>La préparation</b> : chaque jeune a suivi une formation aux codes de la vie publique.</li>
+      <li><b>L'encadrement</b> des mineurs, selon des règles écrites.</li>
+      <li><b>Le suivi</b> : un compte rendu annuel de ce qui a été fait dans votre territoire.</li>
+      <li><b>La neutralité</b>, garantie par une charte signée par tous.</li></ul></div>
+  </div>
+  <div class="box gold mt2"><h3>Le parcours d'un jeune, avant d'arriver chez vous</h3>
+    <div class="g3" style="margin-top:2mm"><p><b>1. Des missions</b><br>De 5 minutes à une journée, validées par des mairies et des associations.</p><p><b>2. Des points et des niveaux</b><br>Qui prouvent un engagement réel et régulier.</p><p><b>3. Une candidature anonyme</b><br>Jugée sur l'engagement, avec priorité à ceux qui n'ont aucun contact.</p></div></div>
+  <div class="quote">« L'élu choisit, mais pas parmi ses amis. »</div>
+  <div class="foot"><span>Mandat Zéro · Dossier élus</span><span>02</span></div>
+</section>
+
+<!-- 3 Pourquoi -->
+<section class="page">
+  <div class="k">Pourquoi participer</div>
+  <h2>Chaque élu a <em>sa raison.</em></h2>
+  <p class="lead">Un élu ne s'engage pas par principe, mais parce que le projet répond à un besoin qu'il a déjà. Voici, profil par profil, ce que Mandat Zéro lui apporte.</p>
+  <table>
+    <tr><th>Qui</th><th>Son besoin</th><th>Ce que Mandat Zéro lui apporte</th></tr>
+    <tr><td class="n">Maire d'une commune rurale</td><td>Trouver des bras, faire revenir les jeunes, préparer la relève du conseil municipal.</td><td>Des missions faites par les jeunes du canton, des habitants qui découvrent la mairie de l'intérieur, et peut-être ses futurs conseillers municipaux.</td></tr>
+    <tr><td class="n">Maire d'une ville</td><td>Toucher les 16-25 ans, que les dispositifs classiques n'atteignent pas.</td><td>Un canal direct vers des jeunes actifs, des enquêtes de terrain réalisées pour ses services, une belle histoire pour le bulletin municipal.</td></tr>
+    <tr><td class="n">Conseiller départemental ou régional</td><td>Rendre visibles des compétences mal connues : collèges, lycées, transports, solidarités.</td><td>Des jeunes qui découvrent concrètement ce que fait leur département ou leur région, et des immersions faciles à organiser.</td></tr>
+    <tr><td class="n">Député</td><td>Garder le lien avec sa circonscription, recruter des stagiaires de confiance.</td><td>Des remontées de terrain de sa circonscription, des stagiaires présélectionnés et formés, l'image d'un élu qui ouvre son équipe.</td></tr>
+    <tr><td class="n">Sénateur</td><td>Représenter les territoires et les faire connaître au Palais du Luxembourg.</td><td>Le délégué de son département au Sommet, assis à sa place dans l'hémicycle, et une journée dont la presse locale parle.</td></tr>
+    <tr><td class="n">Député européen</td><td>Rendre l'Europe concrète pour les jeunes, loin de Bruxelles.</td><td>Des cafés à distance, des missions sur des projets financés par l'Europe dans la région.</td></tr>
+  </table>
+  <div class="g2 mt2">
+    <div class="box gold"><h3>Le moment est favorable</h3><p>Depuis 2017, un élu ne peut plus employer sa famille proche comme collaborateur. Beaucoup cherchent à montrer que leur équipe est recrutée autrement. Mandat Zéro leur en donne le moyen, preuves à l'appui.</p></div>
+    <div class="box"><h3>Ce qu'un élu nous dira</h3><p style="font-family:IS,serif;font-style:italic;font-size:12.5pt;line-height:1.35;color:var(--ink)">« Je reçois des dizaines de candidatures spontanées. Je préfère trois jeunes de mon territoire, motivés et préparés, que je n'aurais jamais rencontrés autrement. »</p></div>
+  </div>
+  <div class="foot"><span>Mandat Zéro · Dossier élus</span><span>03</span></div>
+</section>
+
+<!-- 4 Engagement -->
+<section class="page">
+  <div class="k">Ce que nous vous demandons</div>
+  <h2>Trois niveaux d'engagement,<br><em>à votre mesure.</em></h2>
+  <p class="lead" style="margin-bottom:5mm">Vous choisissez votre niveau chaque année. Tous donnent droit au label et au compte rendu annuel. Les temps sont des estimations.</p>
+  <div class="g3">
+    <div class="box tier"><div class="lvl">Niveau 1</div><div class="t">Porte entrouverte</div><div class="time">environ 2 heures par an</div><ul>
+      <li>Publier au moins trois missions dans l'année.</li><li>Offrir deux cafés de 30 minutes, en visio ou sur place.</li><li>Valider les missions réalisées, d'un clic.</li></ul></div>
+    <div class="box tier"><div class="lvl">Niveau 2</div><div class="t">Porte ouverte</div><div class="time">environ une journée par an</div><ul>
+      <li>Tout le niveau 1.</li><li>Une immersion d'un à trois jours, pour un ou deux jeunes.</li><li>Trois entretiens de 20 minutes avec les finalistes.</li><li>Une recommandation écrite si l'immersion s'est bien passée.</li></ul></div>
+    <div class="box ink tier"><div class="lvl">Niveau 3</div><div class="t">Hôte</div><div class="time">quelques jours par an</div><ul>
+      <li>Tout le niveau 2.</li><li>Un stage proposé par Mandat Zéro.</li><li>Le parrainage d'un jeune pendant six mois.</li><li>La participation au Sommet des 348.</li></ul></div>
+  </div>
+  <h3 class="mt2" style="font-size:13pt;margin-bottom:3mm">Comment se passe une immersion</h3>
+  <div class="tl">
+    <div class="h">Avant</div><div class="d"><h3>Vous décrivez l'immersion</h3><p>Dates, lieu, ce que le jeune verra. L'association la publie et réunit les candidatures.</p></div>
+    <div class="h">J − 15</div><div class="d"><h3>Vous rencontrez trois finalistes</h3><p>Sélectionnés à l'aveugle sur leur engagement. Vingt minutes chacun, en visio. Vous choisissez.</p></div>
+    <div class="h">Le jour J</div><div class="d"><h3>Le jeune vous suit</h3><p>Permanence, conseil, réunion, terrain. Pas de travail productif exigé : il observe et pose des questions.</p></div>
+    <div class="h">Après</div><div class="d"><h3>Quelques lignes de recommandation</h3><p>Si l'immersion s'est bien passée. Pour un jeune sans réseau, c'est souvent la première de sa vie.</p></div>
+  </div>
+  <div class="box gold mt"><p><b>Pour les mineurs</b> : jamais de tête-à-tête fermé, l'accord écrit des parents, un référent. Vous pouvez aussi réserver vos immersions aux majeurs.</p></div>
+  <div class="foot"><span>Mandat Zéro · Dossier élus</span><span>04</span></div>
+</section>
+
+<!-- 5 Ce que vous recevez -->
+<section class="page">
+  <div class="k">Ce que vous recevez</div>
+  <h2>Du concret,<br><em>pas une plaque de plus.</em></h2>
+  <div class="g2">
+    <div>
+      <div class="top"><h3>Des missions accomplies</h3><p>Des comptages, des enquêtes auprès des habitants, des coups de main pour vos événements, des synthèses de consultations. Vous recevez le résultat, avec photo avant et après.</p></div>
+      <div class="top mt"><h3>Des remontées de terrain</h3><p>Quand vous proposez une mission d'enquête, les jeunes interrogent les habitants de votre territoire et vous rendent une synthèse. Sans sondage payant, sans intermédiaire.</p></div>
+      <div class="top mt"><h3>Un vivier de talents</h3><p>Les jeunes qui vous ont plu restent visibles dans votre espace. Vous pouvez les recontacter pour un stage, un poste de collaborateur, ou une place sur une liste, s'ils le souhaitent.</p></div>
+    </div>
+    <div>
+      <div class="top"><h3>Le label « Élu Porte ouverte »</h3><p>Public, sur la carte des élus partenaires, et utilisable sur vos supports pour l'année. Il se perd si les engagements ne sont pas tenus : c'est ce qui lui donne sa valeur.</p></div>
+      <div class="top mt"><h3>Le compte rendu annuel</h3><p>Une page, chaque mois de juin : missions réalisées dans votre territoire, jeunes accueillis, cafés donnés, avis anonymes des participants. À joindre à votre bilan de mandat.</p></div>
+      <div class="top mt"><h3>Une place au Sommet</h3><p>Les élus de niveau Hôte sont invités au Sommet des 348, au Sénat, aux côtés des délégués de leur territoire.</p></div>
+    </div>
+  </div>
+  <div class="box ink mt2"><div class="g2" style="align-items:center">
+    <div><img src="../identite/logos/logo-signature/logo-signature-inverse.svg" style="width:72mm"></div>
+    <p>Le label n'est jamais classé par parti ni par nombre de portes ouvertes. La carte des élus partenaires est présentée par département et par ordre alphabétique : aucun élu ne sert de vitrine à un autre.</p>
+  </div></div>
+  <h3 class="mt2" style="font-size:13pt;margin-bottom:3mm">Exemple de compte rendu annuel</h3>
+  <div class="box" style="border-color:var(--gold)"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="k">Compte rendu · saison 2027-2028</div><span style="font-size:9pt;color:var(--stone)">Exemple fictif</span></div>
+    <div style="font-weight:600;font-size:14pt;letter-spacing:-.02em;margin:1.5mm 0 3mm">Mairie d'une commune de 2 400 habitants</div>
+    <div class="g3" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      <div class="top"><div class="big">14</div><p>missions réalisées</p></div><div class="top"><div class="big">31</div><p>jeunes de la commune et des environs</p></div><div class="top"><div class="big">2</div><p>immersions et 4 cafés</p></div><div class="top"><div class="big">9,1</div><p>sur 10 : avis des participants</p></div>
+    </div></div>
+  <div class="foot"><span>Mandat Zéro · Dossier élus</span><span>05</span></div>
+</section>
+
+<!-- 6 Sommet -->
+<section class="page dark">
+  <div class="k">Le Sommet des 348</div>
+  <h2>Une journée au Sénat <em>dont tout le monde se souviendra.</em></h2>
+  <p class="lead" style="color:#D5D7DE">Chaque année, 348 délégués, un par siège de sénateur, choisis dans chaque département parmi les jeunes les plus engagés. Pas une visite : une journée où ils sont vraiment attendus.</p>
+  <div class="g3">
+    <div class="top"><div class="big">1</div><h3 style="color:var(--paper)">Le binôme de siège</h3><p>Chaque délégué occupe dans l'hémicycle le siège d'un sénateur de son département. Le matin, il le rencontre dans son bureau.</p></div>
+    <div class="top"><div class="big">2</div><h3 style="color:var(--paper)">Dix propositions, deux parrains</h3><p>Les délégués adoptent dix propositions issues des missions de l'année. Chacune est parrainée par deux élus de bords différents.</p></div>
+    <div class="top"><div class="big">3</div><h3 style="color:var(--paper)">Le forum des portes</h3><p>Élus, collectivités, administrations et médias y proposent des stages et des postes. Les délégués y ont la priorité.</p></div>
+  </div>
+  <h3 class="mt2" style="font-size:13pt;color:var(--paper);margin-bottom:2mm">Le déroulé</h3>
+  <table style="color:#D5D7DE">
+    <tr><td class="n" style="color:var(--goldL);border-color:#33405e">8 h 30</td><td style="color:#D5D7DE;border-color:#33405e"><b style="color:var(--paper)">L'accueil des délégations</b>, département par département, et la remise de la carte de délégué.</td></tr>
+    <tr><td class="n" style="color:var(--goldL);border-color:#33405e">9 h 30</td><td style="color:#D5D7DE;border-color:#33405e"><b style="color:var(--paper)">Le binôme de siège</b> : une demi-heure dans le bureau du sénateur dont le délégué occupera la place.</td></tr>
+    <tr><td class="n" style="color:var(--goldL);border-color:#33405e">10 h 30</td><td style="color:#D5D7DE;border-color:#33405e"><b style="color:var(--paper)">L'appel des départements</b> dans l'hémicycle. Chaque délégué rejoint son siège.</td></tr>
+    <tr><td class="n" style="color:var(--goldL);border-color:#33405e">11 h</td><td style="color:#D5D7DE;border-color:#33405e"><b style="color:var(--paper)">La séance</b> : présentation des dix propositions par leurs auteurs, questions, vote électronique.</td></tr>
+    <tr><td class="n" style="color:var(--goldL);border-color:#33405e">13 h</td><td style="color:#D5D7DE;border-color:#33405e"><b style="color:var(--paper)">Le déjeuner des territoires</b> : une table par région, avec ses élus.</td></tr>
+    <tr><td class="n" style="color:var(--goldL);border-color:#33405e">14 h 30</td><td style="color:#D5D7DE;border-color:#33405e"><b style="color:var(--paper)">Le forum des portes</b> et les ateliers des métiers : collaborateur, journaliste politique, agent territorial, maire.</td></tr>
+    <tr><td class="n" style="color:var(--goldL);border-color:#33405e">17 h</td><td style="color:#D5D7DE;border-color:#33405e"><b style="color:var(--paper)">La remise du Cahier des 348</b> et l'annonce des parrains de chaque proposition.</td></tr>
+    <tr><td class="n" style="color:var(--goldL);border-color:#33405e">17 h 45</td><td style="color:#D5D7DE;border-color:#33405e"><b style="color:var(--paper)">La photo de promotion</b> dans l'hémicycle.</td></tr>
+  </table>
+  <p style="font-size:8pt;color:#8D92A3;margin-top:4mm">Programme proposé, soumis à l'accord du Sénat. Un samedi, quand l'hémicycle ne siège pas. En repli : une salle du Sénat, le Conseil économique, social et environnemental ou un hôtel de région.</p>
+  <div class="foot"><span>Mandat Zéro · Dossier élus</span><span>06</span></div>
+</section>
+
+<!-- 7 Ce que le Sommet apporte -->
+<section class="page">
+  <div class="k">Pourquoi le Sommet compte</div>
+  <h2>Une image rare :<br><em>tous les bords sur la même tribune.</em></h2>
+  <p class="lead">Les occasions de voir des élus de bords opposés faire quelque chose ensemble sont rares, et le public les remarque. Le Sommet en est une, chaque année.</p>
+  <div class="g2">
+    <div class="box"><h3>Pour les élus présents</h3><ul>
+      <li>Rencontrer les jeunes les plus engagés de leur territoire.</li>
+      <li>Parrainer une proposition avec un élu d'un autre bord.</li>
+      <li>Repartir avec des solutions déjà travaillées, à tester chez eux.</li>
+      <li>Une couverture par la presse locale, département par département.</li></ul></div>
+    <div class="box"><h3>Pour le Sénat</h3><ul>
+      <li>Une journée qui incarne sa mission : représenter les territoires.</li>
+      <li>348 jeunes de tous les départements, outre-mer compris.</li>
+      <li>Un rendez-vous annuel, à fort écho dans chaque département.</li>
+      <li>Le Sénat remet déjà une médaille de la citoyenneté à des jeunes : le Sommet peut s'en rapprocher.</li></ul></div>
+  </div>
+  <h3 class="mt2" style="font-size:13pt;margin-bottom:3mm">Et après le Sommet</h3>
+  <div class="g3">
+    <div class="top"><div class="big">6 mois</div><p>Chaque paire de parrains dit ce qu'elle a fait de sa proposition. Le bilan est publié.</p></div>
+    <div class="top"><div class="big">1 an</div><p>Les communes volontaires testent les propositions. Les résultats ouvrent le Sommet suivant.</p></div>
+    <div class="top"><div class="big">348</div><p>Les délégués deviennent mentors de la saison suivante et forment une promotion, avec son annuaire.</p></div>
+  </div>
+  <div class="box mt2" style="border-color:var(--gold)"><div class="k">Cahier des 348 · proposition n° 4 · exemple fictif</div>
+    <div style="font-weight:600;font-size:14pt;letter-spacing:-.02em;margin:1.5mm 0 2mm">Une navette de soirée entre les villages et le lycée, les jours de sport et de théâtre.</div>
+    <p>Issue de 23 missions d'enquête dans trois départements. Adoptée par 291 voix sur 348.</p>
+    <div style="display:flex;gap:6mm;margin-top:3mm;font-size:9.5pt"><span><b>Parrain</b> · un sénateur</span><span><b>Parraine</b> · une députée d'un autre bord</span><span style="color:var(--stone)">Bilan publié à six mois</span></div></div>
+  <div class="quote">« Deux élus que tout oppose, une proposition de lycéens, et la même signature en bas. »</div>
+  <div class="foot"><span>Mandat Zéro · Dossier élus</span><span>07</span></div>
+</section>
+
+<!-- 8 Objections -->
+<section class="page">
+  <div class="k">Vos questions</div>
+  <h2>Ce que les élus nous demandent <em>le plus souvent.</em></h2>
+  <div class="qa"><div class="q">« Je n'ai pas le temps. »</div><p>Le premier niveau demande environ deux heures par an. Publier une mission prend deux minutes. Les cafés peuvent être confiés à un collaborateur. L'association fait tout le reste : présélection, préparation, suivi.</p></div>
+  <div class="qa"><div class="q">« Je ne veux pas être associé à mes adversaires. »</div><p>Aucune étiquette n'apparaît, ni sur la plateforme ni dans nos communications. Vous participez à titre personnel. Au Sommet, chaque proposition est parrainée par deux élus de bords différents : c'est une force, pas une compromission.</p></div>
+  <div class="qa"><div class="q">« Et si c'était récupéré politiquement ? »</div><p>L'association ne soutient aucun candidat et n'accepte aucun financement de parti. Pendant une campagne, les élus candidats disparaissent de la plateforme. Ces règles sont écrites dans une charte signée par tous.</p></div>
+  <div class="qa"><div class="q">« Les jeunes sont-ils fiables ? »</div><p>Ceux qui arrivent jusqu'à une immersion ont déjà accompli des missions validées par des mairies et suivi une formation aux codes de la vie publique. Vous les rencontrez avant de dire oui.</p></div>
+  <div class="qa"><div class="q">« Que faire d'un mineur dans mon bureau ? »</div><p>Il vient de jour, jamais seul avec un adulte, avec l'accord écrit de ses parents. Vous pouvez aussi réserver vos immersions aux majeurs.</p></div>
+  <div class="qa"><div class="q">« Et si un jeune critique ma politique ? »</div><p>Les missions et les propositions portent sur des sujets concrets, jamais sur une personne ou un parti. Un regard neuf est une chance : vous restez libre de vos décisions.</p></div>
+  <div class="qa"><div class="q">« J'ai déjà mon conseil municipal des jeunes. »</div><p>Tant mieux : Mandat Zéro le complète. Vos jeunes conseillers peuvent y faire des missions, et vous touchez aussi les 18-25 ans, que ces conseils atteignent rarement.</p></div>
+  <div class="qa" style="border-bottom:.3mm solid var(--line)"><div class="q">« Qui finance ? »</div><p>Des fondations, des entreprises mécènes, des dons et, à terme, des subventions publiques. Jamais un parti. Aucun financeur privé ne dépasse 20 % du budget, et les comptes sont publiés.</p></div>
+  <div class="foot"><span>Mandat Zéro · Dossier élus</span><span>08</span></div>
+</section>
+
+<!-- 9 Rejoindre -->
+<section class="page dark">
+  <div class="k">Nous rejoindre</div>
+  <h2>Trois étapes,<br><em>une signature.</em></h2>
+  <div class="g3">
+    <div class="top"><div class="big">1</div><h3 style="color:var(--paper)">Un échange de 20 minutes</h3><p>Avec l'un des coprésidents, pour voir ce qui vous convient.</p></div>
+    <div class="top"><div class="big">2</div><h3 style="color:var(--paper)">La charte de l'élu partenaire</h3><p>Une page : vos engagements et les nôtres, dont la neutralité.</p></div>
+    <div class="top"><div class="big">3</div><h3 style="color:var(--paper)">Vos premières portes</h3><p>Une mission et un café pour commencer. Les jeunes arrivent.</p></div>
+  </div>
+  <div class="box mt2" style="background:var(--ink2);border-color:var(--ink2)">
+    <div class="g2" style="align-items:center">
+      <div><h3 style="color:var(--paper);font-size:14pt">Devenir élu fondateur</h3><p>Les cinquante premiers élus partenaires, de tous les échelons et de tous les bords, participent à l'écriture des règles et reçoivent les premiers participants. Leur liste est publique.</p></div>
+      <div style="text-align:center"><div style="display:inline-block;width:34mm;height:34mm;border:.4mm dashed #8D92A3;border-radius:2mm;color:#8D92A3;font-size:7pt;padding-top:14mm">QR code de contact</div></div>
+    </div>
+  </div>
+  <div style="position:absolute;left:18mm;right:18mm;bottom:24mm;display:flex;justify-content:space-between;align-items:flex-end">
+    <img src="../identite/logos/logo-signature/logo-signature-inverse.svg" style="width:96mm">
+    <p style="text-align:right;font-size:9pt;color:#B9BCC7">[Prénom Nom], coprésident · [téléphone]<br>[Prénom Nom], coprésident · [téléphone]<br>[adresse e-mail]</p>
+  </div>
+  <div class="foot"><span>Mandat Zéro · association loi 1901 · RNA W662015270</span><span>09</span></div>
+</section>
+<script src="chamber.js"></script>
+</body></html>

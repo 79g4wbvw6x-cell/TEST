@@ -1,0 +1,84 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+@page{size:154mm 216mm;margin:0}
+.page{width:154mm;height:216mm;position:relative;overflow:hidden;page-break-after:always}
+.safe{position:absolute;left:11mm;right:11mm;top:11mm;bottom:11mm}
+.recto{background:var(--ink);color:var(--paper)}
+.recto .tag{position:absolute;right:0;top:2.2mm;font-size:6.6pt;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--goldL)}
+#chamber{position:absolute;left:-6mm;right:-6mm;top:24mm}
+.recto h1{position:absolute;left:0;right:0;top:112mm;font-weight:600;font-size:40pt;line-height:.98;letter-spacing:-.04em}
+.recto h1 em{color:var(--goldL);font-size:50pt;letter-spacing:-.01em}
+.recto .lead{position:absolute;left:0;width:116mm;top:148mm;font-size:10.4pt;line-height:1.45;color:#D5D7DE}
+.recto .lead b{color:var(--paper)}
+.pills{position:absolute;left:0;bottom:0;display:flex;gap:2mm}
+.pill{border:.35mm solid var(--goldL);border-radius:10mm;padding:1.3mm 3.4mm;font-size:7.6pt;font-weight:500}
+.verso{background:var(--paper)}
+h2{font-weight:600;font-size:19pt;letter-spacing:-.03em;line-height:1.02}
+h2 em{color:var(--goldD);font-size:23pt}
+p,li{font-size:8.6pt;line-height:1.42;color:var(--body)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4mm;margin-top:3.4mm}
+.tier{background:var(--white);border:.3mm solid var(--line);border-radius:2mm;padding:3.4mm}
+.tier.ink{background:var(--ink);border-color:var(--ink)}
+.tier .l{font-size:5.8pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--goldD)}
+.tier.ink .l{color:var(--goldL)}
+.tier .t{font-weight:600;font-size:10pt;letter-spacing:-.01em;margin:.6mm 0 .2mm}
+.tier.ink .t{color:var(--paper)}
+.tier .d{font-family:IS,serif;font-style:italic;font-size:9.5pt;color:var(--goldD);margin-bottom:1.2mm}
+.tier.ink .d{color:var(--goldL)}
+.tier p{font-size:7.8pt}
+.tier.ink p{color:#D5D7DE}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4.5mm;margin-top:6mm}
+.cols h3{font-weight:600;font-size:10.6pt;border-top:.45mm solid var(--ink);padding-top:1.8mm;margin-bottom:1.6mm}
+.cols li{margin-bottom:1.1mm;padding-left:3.4mm}
+.cols li:before{width:1.4mm;height:1.4mm}
+.sommet{margin-top:6mm;background:var(--ink);color:var(--paper);border-radius:2.5mm;padding:3.6mm 4mm;display:grid;grid-template-columns:36mm 1fr;gap:3.5mm;align-items:center}
+.sommet .n{font-family:IS,serif;font-size:34pt;line-height:.9;color:var(--goldL)}
+.sommet .n small{display:block;font-family:G,sans-serif;font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase;color:var(--goldL);margin-top:1mm;font-weight:600}
+.sommet p{color:#D5D7DE;font-size:8.2pt}
+.sommet b{color:var(--paper)}
+.end{margin-top:6mm;display:grid;grid-template-columns:1fr 62mm;gap:4mm;align-items:center}
+.cta{background:var(--white);border:.4mm solid var(--gold);border-radius:2.5mm;padding:2.8mm;display:flex;gap:2.6mm;align-items:center}
+.qr{width:20mm;height:20mm;flex:none;border:.35mm dashed var(--stone);display:flex;align-items:center;justify-content:center;text-align:center;font-size:5pt;color:var(--stone)}
+.cta b{display:block;font-size:9.6pt;white-space:nowrap;margin-bottom:.6mm}
+.cta p{font-size:7.4pt}
+.guar{position:absolute;left:0;right:0;bottom:9mm;display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}.guar span{border-top:.45mm solid var(--gold);padding-top:1.6mm;font-size:7.4pt;font-weight:600;line-height:1.3}
+.legal{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-size:5.4pt;color:var(--stone);border-top:.25mm solid var(--line);padding-top:1.5mm}
+</style></head><body>
+<section class="page recto"><div class="safe">
+  <img src="../identite/logos/logo-horizontal/logo-horizontal-inverse.svg" style="width:58mm">
+  <div class="tag">Aux élus de tous les bords</div>
+  <div id="chamber"></div>
+  <h1>Ouvrez votre<br><em>porte.</em></h1>
+  <p class="lead">Des jeunes de votre territoire, <b>motivés</b>, <b>préparés</b> et <b>choisis sans relation</b>, pour un café, une immersion ou un stage. Une journée par an peut changer un parcours.</p>
+  <div class="pills"><span class="pill">Tous les bords</span><span class="pill">Gratuit</span><span class="pill">Aucune étiquette</span></div>
+</div></section>
+
+<section class="page verso"><div class="safe">
+  <div class="k">Mandat Zéro · Le réseau de ceux qui n'en ont pas</div>
+  <h2 style="margin-top:1.6mm">Choisissez <em>votre engagement.</em></h2>
+  <div class="tiers">
+    <div class="tier"><div class="l">Niveau 1</div><div class="t">Porte entrouverte</div><div class="d">2 heures par an</div><p>Trois missions publiées et deux cafés de 30 minutes.</p></div>
+    <div class="tier"><div class="l">Niveau 2</div><div class="t">Porte ouverte</div><div class="d">1 journée par an</div><p>En plus : une immersion et trois entretiens avec des finalistes.</p></div>
+    <div class="tier ink"><div class="l">Niveau 3</div><div class="t">Hôte</div><div class="d">quelques jours</div><p>En plus : un stage, un parrainage de six mois, le Sommet.</p></div>
+  </div>
+  <div class="cols">
+    <div><h3>Ce que vous y gagnez</h3><ul>
+      <li><b>Des missions accomplies</b> : enquêtes, comptages, événements.</li>
+      <li><b>Le lien</b> avec les jeunes qui ne viennent jamais en réunion.</li>
+      <li><b>Un vivier</b> de stagiaires, collaborateurs et futurs colistiers.</li>
+      <li><b>Le label « Élu Porte ouverte »</b> et un compte rendu annuel.</li></ul></div>
+    <div><h3>Ce que nous faisons pour vous</h3><ul>
+      <li><b>Trois finalistes</b> anonymes au lieu de deux cents CV.</li>
+      <li><b>Des jeunes formés</b> aux codes de la vie publique.</li>
+      <li><b>L'encadrement</b> des mineurs, selon des règles écrites.</li>
+      <li><b>La neutralité</b> : aucun parti, aucune étiquette affichée.</li></ul></div>
+  </div>
+  <div class="sommet"><div class="n">348<small>Le Sommet au Sénat</small></div><p>Chaque année, un délégué par siège de sénateur. Il rencontre le sénateur de son département et <b>siège à sa place dans l'hémicycle</b>. Dix propositions y sont adoptées, chacune <b>parrainée par deux élus de bords différents</b>.</p></div>
+  <div class="end">
+    <p style="font-size:8.2pt;line-height:1.42">Rejoignez les <b>cinquante élus fondateurs</b>, de tous les échelons et de tous les bords, qui écrivent les règles avec nous.</p>
+    <div class="cta"><div class="qr">QR code<br>de contact</div><div><b>Échangeons 20 min</b><p>[Prénom Nom] · [téléphone]<br>[adresse e-mail]</p></div></div>
+  </div>
+  <div class="guar"><span>Aucun parti partenaire</span><span>Aucune étiquette affichée</span><span>Réserve en période électorale</span><span>Comptes publiés</span></div>
+  <div class="legal"><span>Mandat Zéro · association loi 1901 · RNA W662015270</span><span>Ne pas jeter sur la voie publique · Imprimé par [imprimeur]</span></div>
+</div></section>
+<script src="chamber.js"></script>
+</body></html>
