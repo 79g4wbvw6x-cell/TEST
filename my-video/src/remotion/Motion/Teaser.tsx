@@ -162,7 +162,7 @@ const Outro: React.FC<{ music: boolean }> = ({ music }) => {
       <div style={ABS(1470)}><Line text="Bientôt sur ton téléphone" at={70} size={54} weight={500} stagger={0.6} tracking="-0.03em" /></div>
       <div style={{ position: "absolute", left: 540 - 300 * u, top: 1546, width: 600 * u, height: 3, background: C.goldL, borderRadius: 2 }} />
       <div style={{ ...ABS(1780), padding: "0 80px", textAlign: "center", fontFamily: SANS, fontSize: 18, lineHeight: 1.5, color: "#7E8396", opacity: tw(f, 90, 110) }}>
-        {music ? "Musique : « Take a Chance », Kevin MacLeod (incompetech.com), CC BY 4.0 · " : ""}Photos : {(credits as { auteur: string; licence: string }[]).map((c) => `${c.auteur} (${c.licence})`).join(" · ")} · via Wikimedia Commons
+        {music ? "Musique : « Exit the Premises », Kevin MacLeod (incompetech.com), CC BY 4.0 · " : ""}Photos : {(credits as { auteur: string; licence: string }[]).map((c) => `${c.auteur} (${c.licence})`).join(" · ")} · via Wikimedia Commons
       </div>
     </Stage>
   );
