@@ -2,6 +2,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { DynamicComp } from "./DynamicComp";
 import { MandatZero } from "./MandatZero";
+import { Explainer, EXPLAINER_DURATION } from "./Explainer";
 
 const defaultCode = `import { AbsoluteFill } from "remotion";
 export const MyAnimation = () => <AbsoluteFill style={{ backgroundColor: "#000" }} />;`;
@@ -16,6 +17,14 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+      />
+      <Composition
+        id="Explainer"
+        component={Explainer}
+        durationInFrames={EXPLAINER_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
       />
       <Composition
         id="DynamicComp"

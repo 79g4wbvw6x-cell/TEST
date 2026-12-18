@@ -37,3 +37,5 @@ next-env.d.ts
 out/
 .env
 build
+# Modèles de voix Piper (téléchargés, trop lourds pour le dépôt)
+/scripts/.voices
