@@ -49,6 +49,9 @@ const dotsPath = lit => SEATS.filter(p => p[2] === lit).flatMap(([x, y]) => { co
 const CREAM_D = dotsPath(false), GOLD_D = dotsPath(true);
 const logo = w => ZStack({ width: w, height: 27.5 * w / 52, label: "Logo Mandat Zéro" }, Path({ d: CREAM_D, fill: CREAM }), Path({ d: GOLD_D, fill: GOLD, accentable: true }));
 
+// écran verrouillé : iOS enlève les couleurs, donc les 3 sièges allumés en plein et les autres en secondaire
+const lockLogo = w => ZStack({ width: w, height: 27.5 * w / 52, label: "Logo Mandat Zéro" }, Path({ d: CREAM_D, fill: "secondary", opacity: 0.7 }), Path({ d: GOLD_D, fill: "white" }));
+
 const LEFT = { maxWidth: "infinity", frameAlign: "leading" };
 const info = ctx => { const today = dayOf(ctx.now, ctx.timeZone), n = today - FOUNDED + 1, i = ((today + ctx.state.skip) % MISSIONS.length + MISSIONS.length) % MISSIONS.length; return { today, n, i, jour: n >= 1 ? "Jour " + n : "Bientôt" }; };
 const mission = (text, font, lines, o = {}) => t(text, font, "semibold", { lineLimit: lines, ...LEFT, ...o });
@@ -89,9 +92,9 @@ widget = {
   },
   extraWide: ctx => widget.render(ctx),
   lockScreen: {
-    circular: ctx => { const k = info(ctx); return VStack({ spacing: 0 }, Text(k.n >= 1 ? "Jour" : "MZ", { font: 13, color: "secondary" }), Text(k.n >= 1 ? String(k.n) : "—", { font: 20, weight: "bold", lineLimit: 1, minScale: 0.6 })); },
-    rectangular: ctx => { const k = info(ctx); return VStack({ align: "leading", spacing: 0, maxWidth: "infinity", frameAlign: "leading" },
-      Text("Mandat Zéro", { font: 15, weight: "semibold", lineLimit: 1 }), Text(k.jour, { font: 15, lineLimit: 1, minScale: 0.6 }), Text("depuis le 7 mai 2026", { font: 15, lineLimit: 1, minScale: 0.6, color: "secondary" })); },
+    circular: ctx => lockLogo(50),
+    rectangular: ctx => HStack({ spacing: 10, align: "center", maxWidth: "infinity", frameAlign: "leading" }, lockLogo(72),
+      VStack({ align: "leading", spacing: 0 }, Text("Mandat", { font: 17, weight: "semibold", lineLimit: 1 }), Text("Zéro", { font: 17, weight: "semibold", italic: true, lineLimit: 1 }))),
     inline: ctx => Text("Mandat Zéro · " + info(ctx).jour, { lineLimit: 1 }),
   },
 };
