@@ -1,9 +1,9 @@
 # Imprimer le livret Mandat Zéro (24 pages A5)
 
 ## Option 1 : chez soi ou au CDI (le plus simple)
-Fichier : `Mandat-Zero-livret-A4-a-imprimer-soi-meme.pdf` (6 feuilles A4 par livret).
+Fichier : `Mandat-Zero-livret-A4-a-imprimer-soi-meme.pdf` (8 feuilles A4 par livret).
 1. Imprimer en **recto verso**, **retournement sur le bord court**, à **taille réelle (100 %)**, sans « ajuster à la page ».
-2. Garder les 6 feuilles dans l'ordre de sortie, la couverture dessus.
+2. Garder les 8 feuilles dans l'ordre de sortie, la couverture dessus.
 3. Plier la pile en deux d'un coup, bien marquer le pli (avec une règle).
 4. Agrafer 2 agrafes dans le pli, à environ 5 cm du haut et du bas.
    - Idéal : une **agrafeuse à bras long** (environ 10 à 20 €).
