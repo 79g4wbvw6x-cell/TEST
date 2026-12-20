@@ -1,0 +1,180 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
+@font-face{font-family:G;src:url('../identite/src/fonts/geist-sans-latin-500-normal.woff2');font-weight:500}
+@font-face{font-family:G;src:url('../identite/src/fonts/geist-sans-latin-600-normal.woff2');font-weight:600}
+@font-face{font-family:G;src:url('../identite/src/fonts/geist-sans-latin-700-normal.woff2');font-weight:700}
+@font-face{font-family:IS;font-style:italic;src:url('../identite/src/fonts/instrument-serif-latin-400-italic.woff2')}
+@font-face{font-family:ISN;src:url('../identite/src/fonts/instrument-serif-latin-400-normal.woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#555;font-family:G,sans-serif;-webkit-font-smoothing:antialiased;padding:40px;display:flex;flex-direction:column;gap:40px;align-items:flex-start}
+.it{font-family:IS,serif;font-style:italic;font-weight:400}
+.foil{background:linear-gradient(115deg,#86661F 0%,#D8BC7A 22%,#fff3cf 32%,#B08A3E 46%,#E9D39B 62%,#86661F 80%,#D8BC7A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- AFFICHE 1200x1800 ---------- */
+#poster{width:1200px;height:1800px;position:relative;overflow:hidden;background:#05070d;color:#F7F3EA}
+#poster .sky{position:absolute;inset:0;background:radial-gradient(60% 38% at 50% 50%,rgba(216,188,122,.30),transparent 70%),radial-gradient(120% 60% at 50% 100%,#1a2340 0%,#0b0f1a 55%,#05070d 100%)}
+#poster .stars{position:absolute;inset:0}
+#poster .hemi{position:absolute;left:-90px;top:560px;width:1380px}
+#poster .beam{position:absolute;left:50%;top:430px;width:420px;height:830px;margin-left:-210px;background:linear-gradient(rgba(255,236,190,0),rgba(255,236,190,.16) 60%,rgba(255,236,190,.0));clip-path:polygon(46% 0,54% 0,100% 100%,0 100%)}
+#poster .floor{position:absolute;left:0;right:0;top:1260px;bottom:0;background:linear-gradient(#0b0f1a,#05070d)}
+#poster .floor::before{content:"";position:absolute;left:50%;top:0;width:900px;height:200px;margin-left:-450px;background:radial-gradient(50% 50% at 50% 0,rgba(216,188,122,.35),transparent 70%)}
+#poster .kid{position:absolute;left:50%;top:1152px;width:70px;margin-left:-35px}
+#poster .shadow{position:absolute;left:50%;top:1258px;width:60px;height:300px;margin-left:-30px;background:linear-gradient(rgba(0,0,0,.75),transparent);transform:perspective(400px) rotateX(70deg);transform-origin:50% 0;filter:blur(3px)}
+#poster .tag{position:absolute;top:110px;left:0;right:0;text-align:center;font-size:30px;letter-spacing:.42em;text-transform:uppercase;font-weight:600;color:#D8BC7A}
+#poster .quote{position:absolute;top:180px;left:0;right:0;text-align:center;font-family:IS,serif;font-style:italic;font-size:64px;line-height:1.05;color:#F7F3EA}
+#poster .title{position:absolute;top:1255px;left:0;right:0;text-align:center;font-weight:700;font-size:300px;letter-spacing:-.06em;line-height:.8}
+#poster .sub{position:absolute;top:1508px;left:0;right:0;text-align:center;font-size:30px;letter-spacing:.5em;text-transform:uppercase;font-weight:700;color:#F7F3EA}
+#poster .bill{position:absolute;left:110px;right:110px;bottom:56px;text-align:center;font-size:17px;line-height:1.25;letter-spacing:.08em;text-transform:uppercase;color:#8d93a6;font-weight:500;transform:scaleY(1.45);transform-origin:50% 100%}
+#poster .bill b{color:#B9BCC7;font-weight:700}
+#poster .laurel{position:absolute;top:400px;width:250px;text-align:center}
+#poster .laurel.l{left:70px}#poster .laurel.r{right:70px}
+#poster .laurel svg{position:absolute;inset:-30px -10px;width:270px;height:200px}
+#poster .laurel div{position:relative;padding-top:50px;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#D8BC7A;font-weight:700;line-height:1.35}
+#poster .laurel div i{display:block;font-family:IS,serif;font-size:30px;letter-spacing:0;text-transform:none;font-weight:400;color:#F7F3EA}
+#poster .date{position:absolute;top:1556px;left:0;right:0;text-align:center;font-family:IS,serif;font-style:italic;font-size:40px;color:#D8BC7A}
+
+/* ---------- CARTES 630x880 ---------- */
+.cards{display:flex;gap:40px;flex-wrap:wrap}
+.card{width:630px;height:880px;border-radius:34px;position:relative;overflow:hidden;padding:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.card .in{position:relative;height:100%;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;padding:26px 30px 0}
+.card .nm{font-size:46px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.card .nm .it{font-size:52px}
+.card .no{font-size:18px;font-weight:600;letter-spacing:.2em}
+.card .rar{padding:6px 30px 0;font-size:16px;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+.card .art{margin:20px 30px 0;height:330px;border-radius:16px;position:relative;overflow:hidden;display:grid;place-items:center}
+.card .art svg{width:86%}
+.card .stats{display:grid;grid-template-columns:1fr 1fr;margin:22px 30px 0;gap:0}
+.card .stats div{padding:12px 0;border-top:2px solid}
+.card .stats div+div{padding-left:18px;border-left:2px solid}
+.card .stats small{display:block;font-size:14px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;opacity:.65}
+.card .stats b{display:block;font-size:34px;letter-spacing:-.03em;margin-top:2px}
+.card .txt{margin:14px 30px 0;font-size:20px;line-height:1.35;font-weight:500}
+.card .txt b{font-weight:700}
+.card .ft{margin-top:auto;padding:0 30px 22px;display:flex;justify-content:space-between;align-items:center;font-size:15px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;opacity:.75}
+.card .ft svg{height:22px}
+.c1{background:#D9D0BC}.c1 .in{background:#F7F3EA;color:#141B2D}.c1 .art{background:#EEE7D6}.c1 .rar{color:#6F6A5C}.c1 .stats div{border-color:#D9D0BC}
+.c2{background:#6F6A5C}.c2 .in{background:#EEE7D6;color:#141B2D}.c2 .art{background:#141B2D}.c2 .rar{color:#86661F}.c2 .stats div{border-color:#CFC5AE}
+.c3{background:linear-gradient(135deg,#86661F,#E9D39B 35%,#B08A3E 60%,#FFF3CF 80%,#86661F)}.c3 .in{background:#141B2D;color:#F7F3EA}.c3 .art{background:radial-gradient(circle at 50% 70%,#2A3452,#0b0f1a)}.c3 .rar{color:#D8BC7A}.c3 .stats div{border-color:rgba(216,188,122,.35)}
+.c4{background:conic-gradient(from 200deg,#FFF3CF,#D8BC7A,#9fd8e8,#e7b6e8,#FFF3CF,#B08A3E,#a9e5c6,#FFF3CF)}
+.c4 .in{background:linear-gradient(160deg,#0b0f1a,#1E2740 55%,#0b0f1a);color:#F7F3EA}
+.c4 .holo{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,243,207,0) 0 40px,rgba(159,216,232,.10) 60px,rgba(231,182,232,.12) 80px,rgba(255,243,207,.14) 100px,rgba(255,243,207,0) 130px);mix-blend-mode:screen;pointer-events:none}
+.c4 .art{background:radial-gradient(circle at 50% 75%,rgba(216,188,122,.45),transparent 65%),#0b0f1a}
+.c4 .rar{color:#FFF3CF}.c4 .stats div{border-color:rgba(216,188,122,.45)}
+.back{background:#141B2D}.back .in{background:radial-gradient(circle at 50% 45%,#2A3452,#141B2D 70%);border:3px solid rgba(216,188,122,.6);display:grid;place-items:center;text-align:center;color:#D8BC7A}
+.back .in .mid svg{width:300px}
+.back .in .mid div{margin-top:30px;font-size:20px;letter-spacing:.4em;text-transform:uppercase;font-weight:700}
+
+/* ---------- STICKERS A4 1240x1754 ---------- */
+#stk{width:1240px;height:1754px;position:relative;background:#EDEAE3;overflow:hidden}
+#stk .hd{position:absolute;left:70px;top:60px;font-size:20px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:#86661F}
+#stk .s{position:absolute;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 8px 10px rgba(0,0,0,.18))}
+#stk .s>*{outline:none}
+.wb{border:12px solid #fff}
+</style></head><body>
+
+<div id="poster">
+  <div class="sky"></div><svg class="stars" id="stars" viewBox="0 0 1200 1800"></svg>
+  <div class="beam"></div>
+  <div class="hemi" id="phemi"></div>
+  <div class="floor"></div>
+  <div class="shadow"></div>
+  <svg class="kid" viewBox="0 0 70 110"><circle cx="35" cy="14" r="11" fill="#0b0f1a"/><path d="M18 34c0-6 7-10 17-10s17 4 17 10l3 32c0 3-3 4-5 3l-4-22-1 60h-8l-2-36-2 36h-8l-1-60-4 22c-2 1-5 0-5-3z" fill="#0b0f1a"/><path d="M35 3a11 11 0 0 1 11 11" stroke="#D8BC7A" stroke-width="1.6" fill="none" opacity=".8"/></svg>
+  <div class="tag">Mandat Zéro présente</div>
+  <div class="quote">Pas de piston. Pas de réseau.<br>Juste une place à prendre.</div>
+  <div class="laurel l"><svg viewBox="0 0 270 200" id="lau1"></svg><div>Sélection<br>officielle<i>à l'aveugle</i></div></div>
+  <div class="laurel r"><svg viewBox="0 0 270 200" id="lau2"></svg><div>Prix du<br>public<i>sans piston</i></div></div>
+  <div class="title foil">348</div>
+  <div class="sub">Un siège. Une voix. Toi.</div>
+  <div class="date">Prochainement dans ton département</div>
+  <div class="bill"><b>Mandat Zéro</b> présente une production associative loi 1901 · <b>avec</b> 348 jeunes de 16 à 25 ans qui ne connaissent personne · <b>et</b> des élus qui ouvrent leur porte · <b>sélection</b> à l'aveugle · <b>budget piston</b> 0 € · <b>scénario</b> écrit par ceux qui n'avaient pas de réseau · <b>tournage</b> au Palais du Luxembourg · une appli gratuite pour toutes et tous</div>
+</div>
+
+<div class="cards">
+  <div class="card c1" id="k1"><div class="in">
+    <div class="hd"><div class="nm">Curieux·<span class="it">se</span></div><div class="no">1/4</div></div>
+    <div class="rar">Niveau 1 · Commun</div>
+    <div class="art" data-lv="1"></div>
+    <div class="stats"><div><small>Points</small><b>0</b></div><div><small>Pour entrer</small><b>Télécharger</b></div></div>
+    <div class="txt"><b>Pouvoir :</b> missions éclair, quiz, comptes rendus. Tu découvres comment ça marche, de l'intérieur.</div>
+    <div class="ft"><span>Mandat Zéro</span><span>Série 1</span></div>
+  </div></div>
+  <div class="card c2" id="k2"><div class="in">
+    <div class="hd"><div class="nm">Engagé·<span class="it">e</span></div><div class="no">2/4</div></div>
+    <div class="rar">Niveau 2 · Peu commun</div>
+    <div class="art" data-lv="2"></div>
+    <div class="stats"><div><small>Points</small><b>500</b></div><div><small>Terrain</small><b>2 missions</b></div></div>
+    <div class="txt"><b>Pouvoir :</b> les missions de terrain, et ton premier café avec un élu de ton territoire.</div>
+    <div class="ft"><span>Mandat Zéro</span><span>Série 1</span></div>
+  </div></div>
+  <div class="card c3" id="k3"><div class="in">
+    <div class="hd"><div class="nm">Acteur·<span class="it">rice</span></div><div class="no">3/4</div></div>
+    <div class="rar">Niveau 3 · Rare</div>
+    <div class="art" data-lv="3"></div>
+    <div class="stats"><div><small>Points</small><b>1 250</b></div><div><small>Requis</small><b>Grande mission</b></div></div>
+    <div class="txt"><b>Pouvoir :</b> les immersions. Une journée dans un cabinet, une mairie, une assemblée.</div>
+    <div class="ft"><span>Mandat Zéro</span><span>Série 1</span></div>
+  </div></div>
+  <div class="card c4" id="k4"><div class="in">
+    <div class="hd"><div class="nm foil">Mandat <span class="it">Zéro</span></div><div class="no">4/4</div></div>
+    <div class="rar">Niveau 4 · Légendaire</div>
+    <div class="art" data-lv="4"></div>
+    <div class="stats"><div><small>Points</small><b>2 500</b></div><div><small>Requis</small><b>Recommandation</b></div></div>
+    <div class="txt"><b>Pouvoir ultime :</b> stages, postes, et ta place au Sommet des 348. Sans connaître personne.</div>
+    <div class="ft"><span>Mandat Zéro</span><span>Série 1</span></div>
+    <div class="holo"></div>
+  </div></div>
+  <div class="card back" id="k0"><div class="in"><div class="mid"><svg viewBox="-27 -27 54 29" id="backlogo"></svg><div>Sans piston</div></div></div></div>
+</div>
+
+<div id="stk"><div class="hd">Planche d'autocollants · Mandat Zéro</div></div>
+
+<script src="lt.js"></script>
+<script>
+const ROWS=[24,28,32,36,40,44,46,48,50];
+function chamber(opt){const {rin=150,rout=440,dot=9.4,cx=470,cy=470,lit=()=>0,base='#F7F3EA',op=.2,gold='#D8BC7A'}=opt;let c='',idx=0;
+ROWS.forEach((n,ri)=>{const r=rin+(rout-rin)*ri/8;for(let k=0;k<n;k++){const a=Math.PI-Math.PI*k/(n-1);const x=cx+r*Math.cos(a),y=cy-r*Math.sin(a);const L=lit(idx,ri,k,n);
+if(L===2)c+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${dot*2.4}" fill="url(#gl)"/>`;
+c+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${dot}" fill="${L?gold:base}" opacity="${L?1:op}"/>`;idx++}});return c}
+const GL=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#FFE9B8" stop-opacity=".9"/><stop offset="1" stop-color="#D8BC7A" stop-opacity="0"/></radialGradient></defs>`;
+const LR=[5,9,13],LIT=[[2,3],[0,2],[1,6]];
+const logo=(col,gold)=>LR.map((n,ri)=>{const r=9.5+7*ri;return Array.from({length:n},(_,k)=>{const a=Math.PI-Math.PI*k/(n-1);const on=LIT.some(([x,y])=>x===ri&&y===k);return `<circle cx="${(r*Math.cos(a)).toFixed(2)}" cy="${(-r*Math.sin(a)).toFixed(2)}" r="2.45" fill="${on?gold:col}"/>`}).join('')}).join('');
+const logotype=(col)=>`<g transform="translate(16 108.36)" fill="${col}">${LT.map(d=>`<path d="${d}"/>`).join('')}</g>`;
+
+/* affiche */
+let rs=11;const R=()=>(rs=(rs*16807)%2147483647)/2147483647;
+document.getElementById('stars').innerHTML=Array.from({length:220},()=>{const x=R()*1200,y=R()*1100;return `<circle cx="${x}" cy="${y}" r="${(R()*1.6+.3).toFixed(2)}" fill="#F7F3EA" opacity="${(R()*.6+.1).toFixed(2)}"/>`}).join('');
+document.getElementById('phemi').innerHTML=`<svg viewBox="0 0 940 480" style="width:100%;display:block;overflow:visible">${GL}${chamber({op:.32,dot:9,lit:(i)=>i===140?2:((i*37)%9===0?1:0)})}</svg>`;
+function laurel(){let c='';for(const side of [-1,1]){for(let i=0;i<10;i++){const th=(side<0?100+i*14:80-i*14)*Math.PI/180;const x=135+92*Math.cos(th),y=92+92*Math.sin(th);const rot=(side<0?100+i*14:80-i*14)+(side<0?-28:28);c+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="7.5" ry="18" fill="#D8BC7A" transform="rotate(${rot.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}}return c}
+document.getElementById('lau1').innerHTML=laurel();document.getElementById('lau2').innerHTML=laurel();
+
+/* cartes */
+document.querySelectorAll('.art').forEach(e=>{const lv=+e.dataset.lv;
+const base=lv===1?'#141B2D':'#F7F3EA',op=lv===1?.16:lv===2?.22:.25;
+const lit=lv===1?(i)=>i===140?1:0:lv===2?(i,ri)=>i===140?2:(ri===0&&i%3===0?1:0):lv===3?(i,ri)=>i===140?2:(ri<4&&(i*7)%5===0?1:0):(i)=>i===140?2:((i*37)%3===0?1:0);
+e.innerHTML=`<svg viewBox="0 0 940 490">${GL}${chamber({op,base,lit,gold:lv===1?'#B08A3E':'#D8BC7A'})}</svg>`});
+document.getElementById('backlogo').innerHTML=logo('#F7F3EA','#D8BC7A');
+document.querySelectorAll('.ft span:first-child').forEach(s=>s.innerHTML='Mandat Zéro');
+
+/* stickers */
+const S=document.getElementById('stk');
+const add=(x,y,html,rot=0)=>{const d=document.createElement('div');d.className='s';d.style.cssText=`left:${x}px;top:${y}px;transform:rotate(${rot}deg)`;d.innerHTML=html;S.appendChild(d)};
+const ink='#141B2D',gold='#D8BC7A',paper='#F7F3EA';
+// 1 badge rond SANS PISTON
+add(80,130,`<svg width="420" height="420" viewBox="0 0 420 420"><circle cx="210" cy="210" r="204" fill="#fff"/><circle cx="210" cy="210" r="190" fill="${ink}"/><circle cx="210" cy="210" r="172" fill="none" stroke="${gold}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><defs><path id="ca" d="M60 210a150 150 0 0 1 300 0"/><path id="cb" d="M50 210a160 160 0 0 0 320 0"/></defs><text font-family="G" font-weight="700" font-size="40" letter-spacing="10" fill="${paper}"><textPath href="#ca" startOffset="50%" text-anchor="middle">SANS PISTON</textPath></text><text font-family="G" font-weight="700" font-size="23" letter-spacing="4" fill="${gold}"><textPath href="#cb" startOffset="50%" text-anchor="middle">100 % MÉRITE · 0 % RÉSEAU</textPath></text><g transform="translate(210 250) scale(3.6)">${logo(paper,gold)}</g></svg>`,-6);
+// 2 348 géant
+add(560,120,`<div class="wb" style="background:${gold};border-radius:40px;padding:26px 44px 30px;color:${ink};text-align:center"><div style="font-weight:700;font-size:190px;letter-spacing:-.06em;line-height:.85">348</div><div style="font-size:24px;letter-spacing:.32em;font-weight:700;margin-top:10px">JEUNES AU SÉNAT</div></div>`,4);
+// 3 bulle Ta place t'attend
+add(640,480,`<svg width="520" height="300" viewBox="0 0 520 300"><path d="M40 12h440a28 28 0 0 1 28 28v150a28 28 0 0 1-28 28H170l-70 70 8-70H40a28 28 0 0 1-28-28V40a28 28 0 0 1 28-28z" fill="#fff"/><path d="M48 26h424a20 20 0 0 1 20 20v138a20 20 0 0 1-20 20H164l-50 50 6-50H48a20 20 0 0 1-20-20V46a20 20 0 0 1 20-20z" fill="${paper}"/><text x="260" y="112" text-anchor="middle" font-family="G" font-weight="700" font-size="66" letter-spacing="-2.5" fill="${ink}">Ta place</text><text x="260" y="178" text-anchor="middle" font-family="IS" font-style="italic" font-size="72" fill="#B08A3E">t'attend.</text></svg>`,-3);
+// 4 porte ouverte
+add(90,610,`<svg width="300" height="420" viewBox="0 0 300 420"><rect x="0" y="0" width="300" height="420" rx="34" fill="#fff"/><rect x="14" y="14" width="272" height="392" rx="24" fill="${ink}"/><rect x="70" y="70" width="160" height="250" fill="#2a2210"/><rect x="70" y="70" width="160" height="250" fill="url(#lt)"/><defs><linearGradient id="lt" x1="0" x2="1"><stop offset="0" stop-color="#FFF3CF"/><stop offset="1" stop-color="#D8BC7A"/></linearGradient></defs><path d="M70 70 L130 92 L130 342 L70 320Z" fill="#1E2740" stroke="${gold}" stroke-width="3"/><circle cx="120" cy="210" r="5" fill="${gold}"/><rect x="62" y="62" width="176" height="266" fill="none" stroke="${gold}" stroke-width="5"/><text x="150" y="372" text-anchor="middle" font-family="G" font-weight="700" font-size="21" letter-spacing="3" fill="${paper}">PORTE OUVERTE</text></svg>`,5);
+// 5 logotype
+add(420,800,`<div class="wb" style="background:${ink};border-radius:30px;padding:30px 40px;display:flex;align-items:center;gap:22px"><svg viewBox="-27 -27 54 29" width="110">${logo(paper,gold)}</svg><svg viewBox="0 0 578.8 133.6" width="330">${logotype(paper)}</svg></div>`,-2);
+// 6 J'ai pas de piston
+add(470,1050,`<div class="wb" style="background:${paper};border-radius:999px;padding:34px 56px;color:${ink};text-align:center;line-height:1.05"><div style="font-weight:700;font-size:50px;letter-spacing:-.04em">J'ai pas de piston.</div><div class="it" style="font-size:60px;color:#B08A3E">J'ai Mandat Zéro.</div></div>`,3);
+// 7 siège n° ___ à remplir
+add(80,1110,`<div class="wb" style="width:330px;height:330px;border-radius:50%;background:${ink};display:grid;place-items:center;text-align:center;color:${paper}"><div><div style="font-size:22px;letter-spacing:.34em;font-weight:700;color:${gold}">JE SIÈGE</div><div style="font-size:30px;font-weight:700;margin-top:8px">n°</div><div style="width:170px;height:4px;background:${gold};margin:56px auto 0;border-radius:2px"></div><div class="it" style="font-size:30px;margin-top:16px;color:${gold}">écris ton siège</div></div></div>`,-8);
+// 8 étoile 0 € piston
+add(930,1330,`<svg width="250" height="250" viewBox="0 0 250 250"><polygon points="${Array.from({length:32},(_,i)=>{const r=i%2?100:122;const a=i*Math.PI/16;return (125+r*Math.cos(a)).toFixed(1)+','+(125+r*Math.sin(a)).toFixed(1)}).join(' ')}" fill="#fff"/><polygon points="${Array.from({length:32},(_,i)=>{const r=i%2?90:110;const a=i*Math.PI/16;return (125+r*Math.cos(a)).toFixed(1)+','+(125+r*Math.sin(a)).toFixed(1)}).join(' ')}" fill="${gold}"/><text x="125" y="128" text-anchor="middle" font-family="G" font-weight="700" font-size="66" letter-spacing="-3" fill="${ink}">0 €</text><text x="125" y="162" text-anchor="middle" font-family="G" font-weight="700" font-size="17" letter-spacing="4" fill="${ink}">DE PISTON</text></svg>`,10);
+// 9 mini hémicycle
+add(460,1370,`<div class="wb" style="background:${ink};border-radius:28px;padding:26px 30px 20px;width:430px"><svg viewBox="0 0 940 480" style="width:100%;display:block">${GL}${chamber({op:.25,lit:(i)=>i===140?2:0})}</svg><div style="text-align:center;color:${paper};font-size:20px;letter-spacing:.3em;font-weight:700;margin-top:8px">UNE PLACE EST À TOI</div></div>`,-4);
+</script></body></html>
