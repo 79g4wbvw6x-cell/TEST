@@ -29,8 +29,8 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:9
 .hint{position:absolute;left:50%;bottom:calc(4vh + env(safe-area-inset-bottom,0px));width:1px;height:46px;margin-left:-.5px;background:linear-gradient(rgba(244,239,228,0),rgba(244,239,228,.6));transform-origin:top;animation:hint 2.2s cubic-bezier(.6,0,.2,1) infinite;transition:opacity .5s}
 @keyframes hint{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
-.end{position:relative;min-height:100svh;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px max(5vw,20px) calc(80px + env(safe-area-inset-bottom,0px))}
-.end svg{width:min(180px,40vw);margin-bottom:48px}
+.end{position:relative;min-height:90svh;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px max(5vw,20px) calc(80px + env(safe-area-inset-bottom,0px))}
+.end svg{width:min(150px,36vw);margin-bottom:44px}
 .end h2{font-size:clamp(48px,8.4vw,132px);line-height:.92;letter-spacing:-.06em;font-weight:500}
 .end h2 span{color:#9a8f78}
 .end p{margin-top:26px;font-size:clamp(17px,1.5vw,20px);color:#6f6a5c;max-width:460px}
@@ -38,6 +38,57 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:9
 .btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:16px;font-weight:500}
 .btn i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(20,27,45,.18)}
+
+/* ta route */
+.here{position:relative;height:100vh;height:100svh;min-height:620px;background:var(--deep);overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;cursor:default}
+.ask{position:absolute;left:0;right:0;top:calc(13vh + env(safe-area-inset-top,0px));text-align:center;padding:0 24px;z-index:2;pointer-events:none}
+.ask h2{font-size:clamp(28px,3.6vw,52px);line-height:1.08;letter-spacing:-.035em;font-weight:500}
+.ask h2 span{display:block;color:var(--mist)}
+.field{position:relative;width:min(400px,100%);margin:30px auto 0;pointer-events:auto}
+.field input{width:100%;height:56px;border-radius:999px;border:1px solid rgba(244,239,228,.18);background:rgba(244,239,228,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--paper);font:500 17px var(--sans);padding:0 26px;outline:none;text-align:center;transition:border-color .3s,background .3s}
+.field input::placeholder{color:rgba(244,239,228,.45)}
+.field input:focus{border-color:rgba(216,188,122,.6);background:rgba(244,239,228,.1)}
+.sug{position:absolute;left:0;right:0;top:64px;list-style:none;border-radius:24px;padding:6px;background:rgba(22,28,44,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(244,239,228,.12);text-align:left;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s,transform .2s}
+.sug.on{opacity:1;transform:none;pointer-events:auto}
+.sug li{display:flex;gap:14px;align-items:center;padding:12px 18px;border-radius:18px;cursor:pointer;font-size:16px}
+.sug li b{width:32px;color:var(--gold);font-weight:500}
+.sug li.cur,.sug li:hover{background:rgba(244,239,228,.08)}
+.arrive{position:absolute;left:0;right:0;bottom:calc(10vh + env(safe-area-inset-bottom,0px));text-align:center;padding:0 24px;pointer-events:none}
+.arrive p{font-size:clamp(24px,3vw,44px);line-height:1.12;letter-spacing:-.035em;font-weight:500;opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.1,1)}
+.arrive p span{display:block;color:var(--mist)}
+.arrive p.on{opacity:1;transform:none}
+.again{margin-top:22px;pointer-events:auto;opacity:0;transition:opacity .6s .4s}
+.arrive.done .again{opacity:1}
+.again button{font:500 15px var(--sans);color:var(--paper);height:44px;padding:0 20px;border-radius:999px;background:transparent;border:1px solid rgba(244,239,228,.18);cursor:pointer}
+.again button:hover{background:rgba(244,239,228,.08)}
+
+/* lever du jour */
+.dawn{position:relative;height:200vh;background:linear-gradient(180deg,#0A0D16 0%,#121829 18%,#2a2d3d 36%,#5f5652 52%,#a99273 66%,#dccdb0 80%,#F4EFE4 94%)}
+.dawn .in{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
+.sun{position:absolute;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff0cd;box-shadow:0 0 30px 10px rgba(216,188,122,.55),0 0 120px 40px rgba(216,188,122,.25)}
+.dawn h2{position:relative;color:var(--ink);opacity:0;text-align:center;padding:0 24px;font-size:clamp(34px,5.4vw,84px);line-height:1;letter-spacing:-.05em;font-weight:500}
+.dawn h2 span{display:block;opacity:.55}
+
+/* essaie-la */
+.try{background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6vw;align-items:center;max-width:1180px;margin:0 auto;padding:16vh max(5vw,20px) 10vh}
+.try h2{font-size:clamp(48px,7vw,112px);line-height:.92;letter-spacing:-.06em;font-weight:500}
+.try h2 span{display:block;color:#9a8f78}
+.try p{margin-top:28px;font-size:clamp(17px,1.4vw,20px);color:#6f6a5c;max-width:400px}
+.try .btn{margin-top:36px}
+.phone{--k:1;width:calc(402px * var(--k));height:calc(852px * var(--k));position:relative}
+.phone .bz{position:absolute;left:0;top:0;width:402px;height:852px;transform:scale(var(--k));transform-origin:0 0;border-radius:60px;background:#05070d;padding:11px;box-shadow:0 0 0 1.5px #2a3452,0 50px 90px -40px rgba(20,27,45,.55),0 30px 60px -30px rgba(20,27,45,.35)}
+.phone .bz::before{content:"";position:absolute;top:22px;left:50%;width:118px;height:34px;margin-left:-59px;border-radius:20px;background:#05070d;z-index:2;pointer-events:none}
+.phone iframe{display:block;width:380px;height:830px;border:0;border-radius:49px;background:var(--paper)}
+.btn.soft{background:transparent;color:var(--ink);border:1px solid rgba(20,27,45,.18)}
+@media (min-width:900px){
+.ask{left:8vw;right:auto;top:31%;width:min(460px,38vw);text-align:left;padding:0}
+.ask h2{font-size:clamp(40px,4.4vw,68px)}
+.field{margin:36px 0 0}
+.field input{text-align:left}
+.arrive{left:8vw;right:auto;top:calc(31% + 250px);bottom:auto;width:min(620px,42vw);text-align:left;padding:0}
+}
+@media (max-width:860px){.try{grid-template-columns:1fr;justify-items:center;text-align:center;padding-top:12vh}.try p{margin-left:auto;margin-right:auto}}
 @media (prefers-reduced-motion:reduce){.lines p{transition:none}.hint{animation:none}}
 </style>
 
@@ -69,6 +120,34 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:9
     </div>
     <div class="hint" id="hint"></div>
   </div>
+</section>
+
+<section class="here" id="route" aria-label="Ta route jusqu'au Sénat">
+  <canvas id="map" aria-hidden="true"></canvas>
+  <div class="ask">
+    <h2>Et toi, <span>tu pars d'où ?</span></h2>
+    <div class="field">
+      <input id="dep" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Ton département" aria-label="Ton département, nom ou numéro" role="combobox" aria-expanded="false" aria-controls="sug">
+      <ul class="sug" id="sug" role="listbox"></ul>
+    </div>
+  </div>
+  <div class="arrive" id="arrive" aria-live="polite">
+    <p id="km"></p>
+    <div class="again"><button type="button" id="again">Choisir un autre département</button></div>
+  </div>
+</section>
+
+<section class="dawn" id="dawn" aria-label="Tout commence par une mission">
+  <div class="in"><div class="sun" id="sun"></div><h2 id="dawnT">Tout commence <span>par une mission.</span></h2></div>
+</section>
+
+<section class="try" id="essai" aria-label="Essayer l'appli">
+  <div>
+    <h2>Essaie-la. <span>Maintenant.</span></h2>
+    <p>Le vrai parcours, en deux minutes : ton profil, ta première mission, tes premiers points.</p>
+    <a class="btn soft" href="appli/index.html" target="_blank" rel="noopener">Ouvrir en plein écran</a>
+  </div>
+  <div class="phone" id="phone"><div class="bz"><iframe src="appli/index.html#embed" title="Prototype de l'appli Mandat Zéro" loading="lazy"></iframe></div></div>
 </section>
 
 <section class="end" id="fin">
@@ -272,9 +351,117 @@ function frame(now) {
   if (r.bottom > 0) draw();
   lines.forEach(p => p.classList.toggle('on', B >= +p.dataset.a && B < +p.dataset.b));
   hint.style.opacity = B > .4 ? 0 : 1;
-  top.classList.toggle('light', r.bottom < 40);
   requestAnimationFrame(frame);
 }
 size(); requestAnimationFrame(frame);
+}
+
+/* ta route */
+{
+const G = {"step":0.2,"K":0.68835,"x0":-3.5131,"y0":-51.0884,"dots":[101,0,59,105,0,59,95,1,62,99,1,62,103,1,59,93,2,62,97,2,62,101,2,62,105,2,59,109,2,62,113,2,59,95,3,62,99,3,62,103,3,62,107,3,62,111,3,62,115,3,59,119,3,59,93,4,80,97,4,80,101,4,62,105,4,62,109,4,62,113,4,59,117,4,59,121,4,59,125,4,59,91,5,80,95,5,80,99,5,80,103,5,80,107,5,62,111,5,62,115,5,59,119,5,59,123,5,59,127,5,59,89,6,76,93,6,80,97,6,80,101,6,80,105,6,80,109,6,80,113,6,80,117,6,1,121,6,1,125,6,1,129,6,7,133,6,7,79,7,76,83,7,76,87,7,76,91,7,76,95,7,80,99,7,80,103,7,80,107,7,80,111,7,80,115,7,1,119,7,1,123,7,1,127,7,1,131,7,7,135,7,7,139,7,7,45,8,50,49,8,50,73,8,76,77,8,76,81,8,76,85,8,76,89,8,76,93,8,76,97,8,60,101,8,60,105,8,60,109,8,60,113,8,60,117,8,1,121,8,1,125,8,1,129,8,7,133,8,7,137,8,7,141,8,7,47,9,50,51,9,50,75,9,25,79,9,25,83,9,76,87,9,76,91,9,25,95,9,60,99,9,60,103,9,60,107,9,60,111,9,60,115,9,1,119,9,1,123,9,1,127,9,7,131,9,7,135,9,7,139,9,7,143,9,55,147,9,54,151,9,54,155,9,57,159,9,57,49,10,50,53,10,50,57,10,13,61,10,13,65,10,13,69,10,13,73,10,13,77,10,25,81,10,25,85,10,25,89,10,25,93,10,25,97,10,60,101,10,60,105,10,60,109,10,60,113,10,1,117,10,1,121,10,51,125,10,51,129,10,51,133,10,51,137,10,7,141,10,55,145,10,55,149,10,55,153,10,54,157,10,57,161,10,57,51,11,50,55,11,50,59,11,13,63,11,13,67,11,13,71,11,13,75,11,13,79,11,25,83,11,25,87,11,25,91,11,25,95,11,95,99,11,95,103,11,95,107,11,77,111,11,60,115,11,1,119,11,1,123,11,51,127,11,51,131,11,51,135,11,51,139,11,51,143,11,55,147,11,55,151,11,54,155,11,57,159,11,57,163,11,57,167,11,57,171,11,57,49,12,50,53,12,50,57,12,13,61,12,13,65,12,13,69,12,13,73,12,61,77,12,25,81,12,25,85,12,25,89,12,25,93,12,78,97,12,78,101,12,92,105,12,93,109,12,77,113,12,77,117,12,1,121,12,51,125,12,51,129,12,51,133,12,51,137,12,51,141,12,55,145,12,55,149,12,55,153,12,54,157,12,54,161,12,57,165,12,57,169,12,67,173,12,67,177,12,67,181,12,67,23,13,20,27,13,20,51,13,50,55,13,50,59,13,61,63,13,61,67,13,61,71,13,61,75,13,61,79,13,61,83,13,25,87,13,26,91,13,26,95,13,78,99,13,78,103,13,94,107,13,77,111,13,77,115,13,77,119,13,51,123,13,51,127,13,51,131,13,51,135,13,51,139,13,51,143,13,55,147,13,55,151,13,54,155,13,54,159,13,54,163,13,57,167,13,57,171,13,67,175,13,67,179,13,67,9,14,27,13,14,27,17,14,27,21,14,20,25,14,20,29,14,20,37,14,20,41,14,20,45,14,35,49,14,35,53,14,50,57,14,50,61,14,61,65,14,61,69,14,61,73,14,61,77,14,61,81,14,61,85,14,26,89,14,26,93,14,26,97,14,78,101,14,91,105,14,77,109,14,77,113,14,77,117,14,77,121,14,51,125,14,9,129,14,9,133,14,51,137,14,52,141,14,52,145,14,55,149,14,54,153,14,54,157,14,54,161,14,54,165,14,54,169,14,57,173,14,67,177,14,67,7,15,27,11,15,27,15,15,27,19,15,27,23,15,20,27,15,20,31,15,20,35,15,20,39,15,20,43,15,20,47,15,35,51,15,35,55,15,35,59,15,53,63,15,53,67,15,53,71,15,61,75,15,72,79,15,61,83,15,61,87,15,26,91,15,26,95,15,26,99,15,91,103,15,91,107,15,77,111,15,77,115,15,77,119,15,9,123,15,9,127,15,9,131,15,9,135,15,9,139,15,52,143,15,52,147,15,88,151,15,88,155,15,88,159,15,88,163,15,88,167,15,88,171,15,67,175,15,67,13,16,27,17,16,27,21,16,27,25,16,20,29,16,20,33,16,20,37,16,20,41,16,35,45,16,35,49,16,35,53,16,35,57,16,53,61,16,53,65,16,53,69,16,72,73,16,72,77,16,72,81,16,61,85,16,26,89,16,26,93,16,26,97,16,26,101,16,45,105,16,77,109,16,77,113,16,89,117,16,89,121,16,9,125,16,9,129,16,9,133,16,9,137,16,9,141,16,52,145,16,52,149,16,88,153,16,88,157,16,88,161,16,88,165,16,88,169,16,68,173,16,67,7,17,27,11,17,27,15,17,27,19,17,27,23,17,56,27,17,56,31,17,56,35,17,56,39,17,56,43,17,35,47,17,35,51,17,35,55,17,35,59,17,53,63,17,53,67,17,72,71,17,72,75,17,72,79,17,72,83,17,41,87,17,26,91,17,26,95,17,45,99,17,45,103,17,45,107,17,45,111,17,45,115,17,89,119,17,89,123,17,9,127,17,9,131,17,9,135,17,9,139,17,52,143,17,52,147,17,52,151,17,88,155,17,88,159,17,88,163,17,88,167,17,68,171,17,68,13,18,27,17,18,27,21,18,27,25,18,56,29,18,56,33,18,56,37,18,56,41,18,56,45,18,35,49,18,35,53,18,35,57,18,53,61,18,53,65,18,53,69,18,72,73,18,72,77,18,72,81,18,41,85,18,41,89,18,41,93,18,45,97,18,45,101,18,45,105,18,45,109,18,45,113,18,89,117,18,89,121,18,89,125,18,89,129,18,19,133,18,19,137,18,19,141,18,52,145,18,52,149,18,52,153,18,70,157,18,70,161,18,70,165,18,88,169,18,68,173,18,68,31,19,56,35,19,56,39,19,56,43,19,35,47,19,44,51,19,44,55,19,49,59,19,49,63,19,49,67,19,49,71,19,72,75,19,72,79,19,37,83,19,41,87,19,41,91,19,41,95,19,45,99,19,45,103,19,45,107,19,45,111,19,89,115,19,89,119,19,89,123,19,89,127,19,89,131,19,19,135,19,19,139,19,52,143,19,52,147,19,70,151,19,70,155,19,70,159,19,70,163,19,70,167,19,90,171,19,68,33,20,56,37,20,56,41,20,44,45,20,44,49,20,44,53,20,44,57,20,49,61,20,49,65,20,49,69,20,49,73,20,49,77,20,37,81,20,37,85,20,41,89,20,41,93,20,41,97,20,41,101,20,17,105,20,17,109,20,45,113,20,58,117,20,89,121,20,89,125,20,89,129,20,19,133,20,19,137,20,19,141,20,19,145,20,19,149,20,70,153,20,70,157,20,70,161,20,23,165,20,23,169,20,68,173,20,68,39,21,44,43,21,44,47,21,44,51,21,44,55,21,49,59,21,49,63,21,49,67,21,49,71,21,49,75,21,37,79,21,37,83,21,37,87,21,41,91,21,41,95,21,41,99,21,41,103,21,17,107,21,17,111,21,58,115,21,58,119,21,58,123,21,58,127,21,19,131,21,19,135,21,19,139,21,19,143,21,19,147,21,70,151,21,70,155,21,23,159,21,23,163,21,23,167,21,23,41,22,44,45,22,44,49,22,44,53,22,44,57,22,49,61,22,49,65,22,49,69,22,49,73,22,37,77,22,37,81,22,37,85,22,37,89,22,36,93,22,36,97,22,17,101,22,17,105,22,17,109,22,17,113,22,58,117,22,58,121,22,58,125,22,58,129,22,19,133,22,19,137,22,19,141,22,19,145,22,19,149,22,39,153,22,23,157,22,23,161,22,23,39,23,85,43,23,85,47,23,44,51,23,44,55,23,85,59,23,49,63,23,79,67,23,79,71,23,86,75,23,37,79,23,37,83,23,37,87,23,36,91,23,36,95,23,36,99,23,36,103,23,17,107,23,17,111,23,17,115,23,58,119,23,58,123,23,58,127,23,71,131,23,71,135,23,19,139,23,19,143,23,19,147,23,39,151,23,39,155,23,23,159,23,23,41,24,85,45,24,85,49,24,85,53,24,85,57,24,85,61,24,79,65,24,79,69,24,79,73,24,86,77,24,86,81,24,86,85,24,36,89,24,36,93,24,36,97,24,36,101,24,17,105,24,17,109,24,17,113,24,58,117,24,58,121,24,58,125,24,58,129,24,71,133,24,71,137,24,71,141,24,71,145,24,71,149,24,39,153,24,39,157,24,23,47,25,85,51,25,85,55,25,85,59,25,85,63,25,79,67,25,79,71,25,86,75,25,86,79,25,86,83,25,36,87,25,36,91,25,36,95,25,36,99,25,36,103,25,17,107,25,2,111,25,2,115,25,2,119,25,2,123,25,71,127,25,71,131,25,71,135,25,71,139,25,71,143,25,71,147,25,39,151,25,39,155,25,23,49,26,85,53,26,85,57,26,85,61,26,85,65,26,79,69,26,79,73,26,86,77,26,86,81,26,86,85,26,86,89,26,36,93,26,36,97,26,36,101,26,17,105,26,2,109,26,2,113,26,2,117,26,2,121,26,2,125,26,71,129,26,71,133,26,71,137,26,71,141,26,0,145,26,39,149,26,39,153,26,39,55,27,16,59,27,16,63,27,79,67,27,79,71,27,79,75,27,86,79,27,86,83,27,86,87,27,87,91,27,21,95,27,21,99,27,21,103,27,21,107,27,2,111,27,2,115,27,2,119,27,2,123,27,2,127,27,71,131,27,71,135,27,71,139,27,0,143,27,0,147,27,39,151,27,39,159,27,74,163,27,74,57,28,16,61,28,16,65,28,79,69,28,79,73,28,79,77,28,86,81,28,86,85,28,87,89,28,87,93,28,21,97,28,21,101,28,21,105,28,21,109,28,63,113,28,2,117,28,2,121,28,2,125,28,42,129,28,42,133,28,69,137,28,0,141,28,0,145,28,0,149,28,0,153,28,74,157,28,74,161,28,74,59,29,16,63,29,16,67,29,16,71,29,15,75,29,15,79,29,15,83,29,15,87,29,87,91,29,87,95,29,21,99,29,21,103,29,21,107,29,63,111,29,63,115,29,63,119,29,63,123,29,42,127,29,42,131,29,69,135,29,69,139,29,0,143,29,0,147,29,0,151,29,74,155,29,74,159,29,74,163,29,74,57,30,16,61,30,16,65,30,16,69,30,15,73,30,15,77,30,15,81,30,87,85,30,87,89,30,87,93,30,87,97,30,21,101,30,21,105,30,63,109,30,63,113,30,63,117,30,63,121,30,63,125,30,42,129,30,42,133,30,69,137,30,69,141,30,38,145,30,38,149,30,0,153,30,74,157,30,74,161,30,73,59,31,16,63,31,16,67,31,15,71,31,15,75,31,15,79,31,22,83,31,87,87,31,87,91,31,87,95,31,18,99,31,18,103,31,18,107,31,63,111,31,63,115,31,63,119,31,63,123,31,63,127,31,42,131,31,42,135,31,69,139,31,69,143,31,38,147,31,38,151,31,73,155,31,73,159,31,73,163,31,73,57,32,33,61,32,16,65,32,16,69,32,15,73,32,15,77,32,22,81,32,22,85,32,22,89,32,18,93,32,18,97,32,18,101,32,18,105,32,14,109,32,63,113,32,63,117,32,63,121,32,63,125,32,42,129,32,42,133,32,42,137,32,38,141,32,38,145,32,38,149,32,38,153,32,38,157,32,73,161,32,73,165,32,73,55,33,33,59,33,33,63,33,33,67,33,16,71,33,15,75,33,22,79,33,22,83,33,22,87,33,22,91,33,18,95,33,18,99,33,18,103,33,14,107,33,14,111,33,14,115,33,43,119,33,43,123,33,43,127,33,43,131,33,43,135,33,6,139,33,24,143,33,38,147,33,38,151,33,38,155,33,73,159,33,73,163,33,73,167,33,73,57,34,33,65,34,33,69,34,33,73,34,22,77,34,22,81,34,22,85,34,22,89,34,22,93,34,18,97,34,18,101,34,14,105,34,14,109,34,14,113,34,14,117,34,43,121,34,43,125,34,43,129,34,43,133,34,6,137,34,24,141,34,24,145,34,38,149,34,38,153,34,38,157,34,4,161,34,4,55,35,33,59,35,33,63,35,33,67,35,33,71,35,22,75,35,22,79,35,22,83,35,22,87,35,22,91,35,46,95,35,46,99,35,14,103,35,14,107,35,14,111,35,14,115,35,48,119,35,43,123,35,43,127,35,43,131,35,6,135,35,6,139,35,24,143,35,24,147,35,38,151,35,38,155,35,38,159,35,4,163,35,4,57,36,33,61,36,33,65,36,33,69,36,33,73,36,33,77,36,22,81,36,22,85,36,22,89,36,46,93,36,46,97,36,46,101,36,14,105,36,14,109,36,11,113,36,48,117,36,48,121,36,48,125,36,6,129,36,6,133,36,6,137,36,24,141,36,24,145,36,24,149,36,38,153,36,4,157,36,4,161,36,4,165,36,4,55,37,33,59,37,33,63,37,33,67,37,33,71,37,33,75,37,47,79,37,47,83,37,47,87,37,46,91,37,46,95,37,46,99,37,11,103,37,11,107,37,11,111,37,11,115,37,48,119,37,48,123,37,48,127,37,6,131,37,6,135,37,6,139,37,24,143,37,24,147,37,24,151,37,4,155,37,4,159,37,4,163,37,4,53,38,40,57,38,40,61,38,40,65,38,33,69,38,33,73,38,47,77,38,47,81,38,47,85,38,46,89,38,46,93,38,46,97,38,11,101,38,11,105,38,11,109,38,11,113,38,11,117,38,48,121,38,48,125,38,30,129,38,6,133,38,6,137,38,24,141,38,24,145,38,24,149,38,4,153,38,3,157,38,3,161,38,3,165,38,3,55,39,40,59,39,40,63,39,40,67,39,33,71,39,47,75,39,47,79,39,47,83,39,82,87,39,82,91,39,82,95,39,82,99,39,11,103,39,11,107,39,11,111,39,11,115,39,48,119,39,48,123,39,48,127,39,30,131,39,30,135,39,84,139,39,84,143,39,24,147,39,24,151,39,4,155,39,3,159,39,3,163,39,5,53,40,40,57,40,40,61,40,40,65,40,40,69,40,40,73,40,47,77,40,47,81,40,82,85,40,82,89,40,82,93,40,82,97,40,81,101,40,81,105,40,11,109,40,11,113,40,11,117,40,30,121,40,30,125,40,30,129,40,30,133,40,30,137,40,84,141,40,84,145,40,84,149,40,3,153,40,3,157,40,3,161,40,3,165,40,5,169,40,5,173,40,5,55,41,40,59,41,40,63,41,40,67,41,40,71,41,32,75,41,32,79,41,32,83,41,82,87,41,82,91,41,31,95,41,81,99,41,81,103,41,81,107,41,11,111,41,11,115,41,11,119,41,30,123,41,30,127,41,30,131,41,30,135,41,12,139,41,84,143,41,84,147,41,84,151,41,3,155,41,3,159,41,3,163,41,3,167,41,5,171,41,5,53,42,40,57,42,40,61,42,40,65,42,40,69,42,32,73,42,32,77,42,32,81,42,32,85,42,31,89,42,31,93,42,31,97,42,81,101,42,81,105,42,81,109,42,81,113,42,34,117,42,34,121,42,34,125,42,34,129,42,30,133,42,30,137,42,12,141,42,12,145,42,84,149,42,84,153,42,3,157,42,83,161,42,83,165,42,5,169,42,5,51,43,40,55,43,40,59,43,64,63,43,64,67,43,64,71,43,32,75,43,32,79,43,32,83,43,32,87,43,31,91,43,31,95,43,31,99,43,81,103,43,81,107,43,34,111,43,34,115,43,34,119,43,34,123,43,34,131,43,12,135,43,12,139,43,12,143,43,12,147,43,12,151,43,83,155,43,83,159,43,83,163,43,83,49,44,64,53,44,64,57,44,64,61,44,64,65,44,64,69,44,64,73,44,65,77,44,32,81,44,31,85,44,31,89,44,31,93,44,31,97,44,10,101,44,10,105,44,10,109,44,34,113,44,34,117,44,34,137,44,12,141,44,12,145,44,12,149,44,83,153,44,83,157,44,83,161,44,83,55,45,64,59,45,64,63,45,64,67,45,64,71,45,65,75,45,65,79,45,31,83,45,31,87,45,31,91,45,8,95,45,10,99,45,10,103,45,10,107,45,10,111,45,10,147,45,12,151,45,83,155,45,83,159,45,83,57,46,64,61,46,64,65,46,64,69,46,65,73,46,65,77,46,65,81,46,31,85,46,8,89,46,8,93,46,8,97,46,8,101,46,10,105,46,10,109,46,10,63,47,64,67,47,65,71,47,65,75,47,65,79,47,31,83,47,8,87,47,8,91,47,8,95,47,8,99,47,10,103,47,10,107,47,10,111,47,66,199,47,29,93,48,8,97,48,8,101,48,66,105,48,66,109,48,66,197,48,29,95,49,66,99,49,66,103,49,66,107,49,66,111,49,66,191,49,29,195,49,29,199,49,29,193,50,29,197,50,29,201,50,29,191,51,28,195,51,28,199,51,29,193,52,28,197,52,28,191,53,28,195,53,28,199,53,28,193,54,28,197,54,28,195,55,28],"deps":[["01","Ain",46.123,5.283],["02","Aisne",49.535,3.564],["03","Allier",46.414,3.198],["04","Alpes-de-Haute-Provence",44.107,6.281],["05","Hautes-Alpes",44.716,6.332],["06","Alpes-Maritimes",43.952,7.081],["07","Ard\u00e8che",44.753,4.436],["08","Ardennes",49.615,4.63],["09","Ari\u00e8ge",42.911,1.506],["10","Aube",48.271,4.203],["11","Aude",43.12,2.378],["12","Aveyron",44.294,2.647],["13","Bouches-du-Rh\u00f4ne",43.526,5.053],["14","Calvados",49.096,-0.372],["15","Cantal",45.062,2.575],["16","Charente",45.712,0.221],["17","Charente-Maritime",45.839,-0.653],["18","Cher",47.07,2.469],["19","Corr\u00e8ze",45.388,1.87],["21","C\u00f4te-d'Or",47.404,4.772],["22","C\u00f4tes-d'Armor",48.441,-2.86],["23","Creuse",46.099,2.043],["24","Dordogne",45.116,0.738],["25","Doubs",47.191,6.446],["26","Dr\u00f4me",44.688,5.175],["27","Eure",49.134,0.985],["28","Eure-et-Loir",48.378,1.434],["29","Finist\u00e8re",48.217,-4.057],["2A","Corse-du-Sud",41.843,9.032],["2B","Haute-Corse",42.463,9.19],["30","Gard",44.011,4.08],["31","Haute-Garonne",43.411,1.198],["32","Gers",43.671,0.405],["33","Gironde",44.833,-0.534],["34","H\u00e9rault",43.555,3.31],["35","Ille-et-Vilaine",48.156,-1.596],["36","Indre",46.803,1.563],["37","Indre-et-Loire",47.271,0.635],["38","Is\u00e8re",45.3,5.566],["39","Jura",46.687,5.744],["40","Landes",43.986,-0.818],["41","Loir-et-Cher",47.617,1.361],["42","Loire",45.761,4.161],["43","Haute-Loire",45.128,3.831],["44","Loire-Atlantique",47.351,-1.69],["45","Loiret",47.882,2.314],["46","Lot",44.643,1.533],["47","Lot-et-Garonne",44.344,0.463],["48","Loz\u00e8re",44.537,3.48],["49","Maine-et-Loire",47.415,-0.535],["50","Manche",49.083,-1.378],["51","Marne",48.934,4.26],["52","Haute-Marne",48.106,5.232],["53","Mayenne",48.138,-0.633],["54","Meurthe-et-Moselle",48.861,6.114],["55","Meuse",49.011,5.417],["56","Morbihan",47.848,-2.707],["57","Moselle",49.046,6.684],["58","Ni\u00e8vre",47.124,3.477],["59","Nord",50.446,3.23],["60","Oise",49.418,2.465],["61","Orne",48.594,0.139],["62","Pas-de-Calais",50.48,2.351],["63","Puy-de-D\u00f4me",45.729,3.158],["64","Pyr\u00e9n\u00e9es-Atlantiques",43.266,-0.69],["65","Hautes-Pyr\u00e9n\u00e9es",43.04,0.15],["66","Pyr\u00e9n\u00e9es-Orientales",42.598,2.491],["67","Bas-Rhin",48.665,7.572],["68","Haut-Rhin",47.849,7.263],["69","Rh\u00f4ne",45.842,4.682],["70","Haute-Sa\u00f4ne",47.644,6.088],["71","Sa\u00f4ne-et-Loire",46.65,4.55],["72","Sarthe",48.017,0.21],["73","Savoie",45.475,6.494],["74","Haute-Savoie",46.044,6.327],["75","Paris",48.852,2.355],["76","Seine-Maritime",49.656,1.026],["77","Seine-et-Marne",48.598,2.901],["78","Yvelines",48.771,1.884],["79","Deux-S\u00e8vres",46.543,-0.276],["80","Somme",49.98,2.207],["81","Tarn",43.793,2.22],["82","Tarn-et-Garonne",44.095,1.245],["83","Var",43.434,6.245],["84","Vaucluse",43.974,5.211],["85","Vend\u00e9e",46.734,-1.408],["86","Vienne",46.539,0.517],["87","Haute-Vienne",45.879,1.24],["88","Vosges",48.217,6.337],["89","Yonne",47.817,3.513],["90","Territoire de Belfort",47.698,7.027],["91","Essonne",48.448,2.233],["92","Hauts-de-Seine",48.91,2.233],["93","Seine-Saint-Denis",48.91,2.523],["94","Val-de-Marne",48.737,2.378],["95","Val-d'Oise",49.083,2.087]]};
+const DOM = [['971', 'Guadeloupe', 16.0, -61.7, -.1, .74], ['972', 'Martinique', 14.6, -61.07, -.1, .7], ['973', 'Guyane', 4.94, -52.33, -.1, .78], ['974', 'La Réunion', -20.88, 55.45, 1.1, .78], ['976', 'Mayotte', -12.78, 45.23, 1.1, .72]];
+const SEN = [48.848, 2.337];
+const deps = G.deps.map(([c, n, la, lo], i) => ({ c, n, la, lo, i })).concat(DOM.map(([c, n, la, lo, ex, ey]) => ({ c, n, la, lo, ex, ey, dom: 1 })));
+const N = deps.length; const dots = []; for (let k = 0; k < G.dots.length; k += 3) dots.push({ x: G.dots[k] / 4, y: .5 + G.dots[k + 1] * .866, d: G.dots[k + 2], ph: Math.random() * 6.28 });
+const MW = Math.max(...dots.map(d => d.x)) + 1, MH = Math.max(...dots.map(d => d.y)) + 1;
+const proj = (la, lo) => [(lo * G.K - G.x0) / G.step, (-la - G.y0) / G.step];
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+deps.forEach(d => { d.k = norm(d.n); [d.mx, d.my] = d.dom ? [0, 0] : proj(d.la, d.lo); });
+const hav = (a, b) => { const r = Math.PI / 180, dl = (b[0] - a[0]) * r, dn = (b[1] - a[1]) * r; const h = Math.sin(dl / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dn / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(h)); };
+const fmt = n => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, '\u2009');
+const [SX, SY] = proj(...SEN);
+
+const cv = document.getElementById('map'), ctx = cv.getContext('2d'), sec = document.getElementById('route'), inp = document.getElementById('dep'), sug = document.getElementById('sug'), arrive = document.getElementById('arrive'), km = document.getElementById('km');
+let W = 0, H = 0, DPR = 1, sc = 1, ox = 0, oy = 0, hover = -1, sel = null, t0 = 0, now = 0, vis = false;
+function size() { DPR = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  if (W >= 900) { const aw = W * .44, ah = H * .74; sc = Math.min(aw / MW, ah / MH); ox = W * .5 + (aw - MW * sc) / 2; oy = H * .14 + (ah - MH * sc) / 2; return; }
+  const top = H * .36, avail = H - top - H * .22; sc = Math.min((W * .88) / MW, avail / MH); ox = (W - MW * sc) / 2; oy = top + (avail - MH * sc) / 2; }
+new ResizeObserver(size).observe(cv);
+new IntersectionObserver(e => { vis = e[0].isIntersecting; }, { rootMargin: '100px' }).observe(sec);
+
+const glow = document.createElement('canvas'); glow.width = glow.height = 64;
+{ const g = glow.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,238,196,1)'); gr.addColorStop(.22, 'rgba(216,188,122,.5)'); gr.addColorStop(1, 'rgba(216,188,122,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
+const halo = (x, y, r, a) => { if (a <= .01) return; ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.min(1, a); ctx.drawImage(glow, x - r, y - r, 2 * r, 2 * r); ctx.globalCompositeOperation = 'source-over'; };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), seg = (x, a, b) => clamp((x - a) / (b - a));
+const io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, out3 = t => 1 - Math.pow(1 - t, 3);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const X = x => ox + x * sc, Y = y => oy + y * sc;
+
+function route() { // départ, contrôle, arrivée en pixels
+  const b = [X(SX), Y(SY)]; let a;
+  if (sel.dom) a = [sel.ex < .5 ? (W >= 900 ? W * .47 : -40) : W + 40, H * sel.ey]; else a = [X(sel.mx), Y(sel.my)];
+  const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, bend = Math.min(L * .28, 120);
+  const s = dx >= 0 ? 1 : -1; return [a, [mx + dy / L * bend * s, my - dx / L * bend * s], b];
+}
+const qb = (p, t) => { const u = 1 - t; return [u * u * p[0][0] + 2 * u * t * p[1][0] + t * t * p[2][0], u * u * p[0][1] + 2 * u * t * p[1][1] + t * t * p[2][1]]; };
+
+function draw() {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+  const r = Math.max(1.1, sc * .2), e = sel ? (now - t0) / 1000 : 0, T = RM ? 99 : e;
+  const sp = sel && !sel.dom ? [X(sel.mx), Y(sel.my)] : null, reach = Math.hypot(W, H) * .5;
+  for (const d of dots) {
+    const x = X(d.x), y = Y(d.y); let a = .22, col = '244,239,228';
+    if (d.d === hover && !sel) a = .55;
+    if (sel) { a = .16; if (d.d === sel.i) { const w = sp ? seg(T * 900 - Math.hypot(x - sp[0], y - sp[1]) * 3, 0, 200) : 1; a = .16 + .84 * w; if (w > .3) col = '216,188,122'; } }
+    ctx.globalAlpha = a; ctx.fillStyle = `rgb(${col})`; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+  }
+  // le Sénat
+  const sx = X(SX), sy = Y(SY), arr = sel ? seg(T, 2.35, 2.9) : 0;
+  ctx.globalAlpha = .9; ctx.fillStyle = arr > 0 ? 'rgb(255,240,205)' : 'rgb(244,239,228)'; ctx.beginPath(); ctx.arc(sx, sy, r * 1.6, 0, 6.2832); ctx.fill();
+  ctx.strokeStyle = 'rgba(244,239,228,.5)'; ctx.lineWidth = 1; ctx.globalAlpha = .7 * (1 - arr); ctx.beginPath(); ctx.arc(sx, sy, r * 4.5 + Math.sin(now / 500) * 1.2, 0, 6.2832); ctx.stroke();
+  if (sel) {
+    const p = route(), tr = io(seg(T, .55, 2.35));
+    if (tr > 0) {
+      ctx.globalAlpha = .9; ctx.strokeStyle = 'rgb(216,188,122)'; ctx.lineWidth = 1.6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...p[0]);
+      const n = 80; for (let k = 1; k <= n * tr; k++) ctx.lineTo(...qb(p, k / n)); ctx.lineTo(...qb(p, tr)); ctx.stroke();
+      const h = qb(p, tr); if (tr < 1) { halo(h[0], h[1], 34, .9); ctx.globalAlpha = 1; ctx.fillStyle = 'rgb(255,240,205)'; ctx.beginPath(); ctx.arc(h[0], h[1], 3.6, 0, 6.2832); ctx.fill(); }
+    }
+    if (!sel.dom && T < 2.4) halo(sp[0], sp[1], 40, .6 * seg(T, 0, .4));
+    if (arr > 0) { halo(sx, sy, 46, .9 * (1 - arr * .4) + .15 * Math.sin(now / 400)); const ph = ((T - 2.35) * .7) % 1; ctx.globalAlpha = (1 - ph) * .8; ctx.strokeStyle = 'rgb(216,188,122)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(sx, sy, 8 + ph * 40, 0, 6.2832); ctx.stroke(); }
+    if (T > 2.9 && !km.classList.contains('on')) { km.classList.add('on'); arrive.classList.add('done'); }
+  }
+  ctx.globalAlpha = 1;
+}
+function loop(t) { now = t; if (vis && W) draw(); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+
+function choose(d) {
+  sel = d; t0 = performance.now(); hover = -1; inp.value = d.n; inp.blur(); close();
+  const dist = Math.round(hav([d.la, d.lo], SEN) / 10) * 10;
+  km.classList.remove('on'); arrive.classList.remove('done');
+  km.innerHTML = d.c === '75' ? 'Le Sénat est à côté. <span>Un siège t\u2019attend.</span>' : dist < 40 ? `${dist} km jusqu\u2019au Sénat. <span>Un siège t\u2019attend.</span>` : `${fmt(dist)} km jusqu\u2019au Sénat. <span>Un siège t\u2019attend, toi aussi.</span>`;
+  try { localStorage.setItem('mz-dep', d.c); } catch (e) {}
+}
+let list = [], cur = 0;
+function close() { sug.classList.remove('on'); inp.setAttribute('aria-expanded', 'false'); }
+function find(q) { const n = norm(q); if (!n) return []; const byCode = deps.filter(d => d.c.toLowerCase().startsWith(n.replace(/ /g, ''))); const byName = deps.filter(d => !byCode.includes(d) && (d.k.startsWith(n) || d.k.includes(' ' + n))); const loose = deps.filter(d => !byCode.includes(d) && !byName.includes(d) && d.k.includes(n)); return byCode.concat(byName, loose).slice(0, 5); }
+function render() { sug.innerHTML = list.map((d, i) => `<li role="option" id="o${i}" class="${i === cur ? 'cur' : ''}" aria-selected="${i === cur}" data-i="${i}"><b>${d.c}</b>${d.n}</li>`).join(''); sug.classList.toggle('on', list.length > 0); inp.setAttribute('aria-expanded', list.length > 0); if (list.length) inp.setAttribute('aria-activedescendant', 'o' + cur); }
+inp.addEventListener('input', () => { list = find(inp.value); cur = 0; render(); });
+inp.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' && list.length) { cur = (cur + 1) % list.length; render(); e.preventDefault(); }
+  else if (e.key === 'ArrowUp' && list.length) { cur = (cur - 1 + list.length) % list.length; render(); e.preventDefault(); }
+  else if (e.key === 'Enter') { if (list[cur]) choose(list[cur]); e.preventDefault(); }
+  else if (e.key === 'Escape') close();
+});
+inp.addEventListener('focus', () => { if (sel) { inp.select(); } });
+sug.addEventListener('pointerdown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); choose(list[+li.dataset.i]); } });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.field')) close(); });
+function pick(e) { const b = cv.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top; let best = -1, bd = (sc * .9) ** 2; for (const d of dots) { const dx = X(d.x) - mx, dy = Y(d.y) - my, q = dx * dx + dy * dy; if (q < bd) { bd = q; best = d.d; } } return best; }
+cv.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; hover = pick(e); cv.style.cursor = hover >= 0 && !sel ? 'pointer' : 'default'; });
+cv.addEventListener('pointerleave', () => { hover = -1; });
+cv.addEventListener('click', e => { const i = pick(e); if (i >= 0) choose(deps[i]); });
+document.getElementById('again').addEventListener('click', () => { sel = null; inp.value = ''; km.classList.remove('on'); arrive.classList.remove('done'); inp.focus(); });
+
+/* lever du jour */
+const dawn = document.getElementById('dawn'), sun = document.getElementById('sun'), dt = document.getElementById('dawnT'), topb = document.getElementById('top'), phone = document.getElementById('phone');
+function onScroll() {
+  const r = dawn.getBoundingClientRect(), span = dawn.offsetHeight - innerHeight, p = clamp(-r.top / span);
+  const tin = out3(seg(p, .62, .86)); dt.style.opacity = tin; dt.style.transform = `translateY(${(1 - tin) * 24}px)`;
+  sun.style.top = `${(1 - out3(seg(p, .02, .66))) * 78 + 16}%`; sun.style.opacity = 1 - seg(p, .58, .78);
+  topb.classList.toggle('light', p > .74 || r.bottom < 0);
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+function fitPhone() { const k = Math.min(1, (innerHeight * .84) / 852, (innerWidth - 40) / 402); phone.style.setProperty('--k', k.toFixed(3)); }
+addEventListener('resize', fitPhone); fitPhone();
 }
 </script>
