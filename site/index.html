@@ -1,8 +1,31 @@
-<title>Mandat Zéro</title>
-<meta name="claude:search" content="Site de lancement de Mandat Zéro, qui ouvre la politique aux 16-25 ans sans réseau. Une seule histoire racontée au défilement, comme une bande-annonce : l'hémicycle du Sénat, une place prise par piston, trois sièges de gauche, du centre et de droite qui se rejoignent en un point, puis ce point doré traverse l'appli, la mairie, les niveaux, une porte, et reprend sa place au Sénat. Fond bleu nuit, dessin au trait, très peu de texte.">
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mandat Zéro · La politique, sans piston</title>
+<meta name="description" content="Mandat Zéro ouvre la politique aux 16-25 ans, sans piston : des missions près de chez toi, des portes qui s'ouvrent au mérite, et 348 jeunes au Sénat.">
+<meta name="claude:search" content="Site de Mandat Zéro, association qui ouvre la politique aux 16-25 ans sans réseau. Une histoire racontée au défilement comme une bande-annonce (l'hémicycle du Sénat, une place prise par piston, trois sièges qui se rejoignent en un point doré), puis la route de ton département jusqu'au Sénat, l'appli à essayer, un formulaire de contact, mentions légales et confidentialité.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0A0D16">
+<link rel="canonical" href="https://www.votre-domaine.fr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Mandat Zéro">
+<meta property="og:title" content="Mandat Zéro · Ta place t'attend.">
+<meta property="og:description" content="Mandat Zéro ouvre la politique aux 16-25 ans, sans piston : des missions près de chez toi, des portes qui s'ouvrent au mérite, et 348 jeunes au Sénat.">
+<meta property="og:url" content="https://www.votre-domaine.fr/">
+<meta property="og:image" content="https://www.votre-domaine.fr/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="L'hémicycle du Sénat en points, une place dorée au centre. Mandat Zéro, ta place t'attend.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/geist-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:dark;--deep:#0A0D16;--ink:#141B2D;--paper:#F4EFE4;--gold:#D8BC7A;--mist:#8E93A3;--sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -33,8 +56,7 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:9
 .end svg{width:min(150px,36vw);margin-bottom:44px}
 .end h2{font-size:clamp(48px,8.4vw,132px);line-height:.92;letter-spacing:-.06em;font-weight:500}
 .end h2 span{color:#9a8f78}
-.end p{margin-top:26px;font-size:clamp(17px,1.5vw,20px);color:#6f6a5c;max-width:460px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:40px}
+.endL p{font-size:clamp(17px,1.5vw,20px);color:#6f6a5c}
 .btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:16px;font-weight:500}
 .btn i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(20,27,45,.18)}
@@ -89,14 +111,65 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:9
 .arrive{left:8vw;right:auto;top:calc(31% + 250px);bottom:auto;width:min(620px,42vw);text-align:left;padding:0}
 }
 @media (max-width:860px){.try{grid-template-columns:1fr;justify-items:center;text-align:center;padding-top:12vh}.try p{margin-left:auto;margin-right:auto}}
+
+.skip{position:fixed;left:16px;top:16px;z-index:20;padding:12px 20px;border-radius:999px;background:var(--paper);color:var(--ink);font-weight:500;transform:translateY(-200%);transition:transform .2s}
+.skip:focus{transform:none}
+/* contact */
+.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:7vw;align-items:center;text-align:left;justify-content:initial;flex-direction:initial;max-width:1180px;margin:0 auto;box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax);padding:14vh max(5vw,20px) 12vh}
+.end .endL p{margin-top:26px;max-width:420px}
+.end h2{font-size:clamp(48px,6.6vw,104px)}
+.form{display:grid;gap:14px}
+.chips{border:0;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chips legend{font-size:15px;color:#6f6a5c;margin-bottom:12px;float:left;width:100%}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(20,27,45,.16);font-size:15px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.chips input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips input:focus-visible+span{outline:2px solid #B08A3E;outline-offset:3px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:grid;gap:8px;font-size:15px;color:#6f6a5c}
+.fld input,.fld textarea{width:100%;border:1px solid rgba(20,27,45,.14);background:#FBF8F1;border-radius:22px;padding:15px 20px;font:16px/1.45 var(--sans);color:var(--ink);outline:none;transition:border-color .2s,background .2s,box-shadow .2s;resize:vertical}
+.fld textarea{min-height:140px;border-radius:24px}
+.fld input:focus,.fld textarea:focus{border-color:#B08A3E;background:#fff;box-shadow:0 0 0 4px rgba(176,138,62,.12)}
+.fld.bad input,.fld.bad textarea{border-color:#b4533c}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ok{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:#6f6a5c;cursor:pointer;line-height:1.45}
+.ok input{position:absolute;opacity:0;width:1px;height:1px}
+.ok i{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid rgba(20,27,45,.25);margin-top:-1px;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.ok i::after{content:"";width:8px;height:8px;border-radius:50%;background:#D8BC7A;transform:scale(0);transition:transform .2s}
+.ok input:checked+i{background:var(--ink);border-color:var(--ink)}
+.ok input:checked+i::after{transform:none}
+.ok input:focus-visible+i{outline:2px solid #B08A3E;outline-offset:3px}
+.ok.bad i{border-color:#b4533c}
+.ok a{text-decoration:underline;text-underline-offset:3px}
+.send{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:8px}
+.send .btn{border:0;cursor:pointer;font-family:var(--sans)}
+.send .btn[disabled]{opacity:.55;cursor:progress}
+.status{font-size:15px;color:#6f6a5c;margin:0}
+.status.err{color:#a3462f}
+.form.sent>*:not(.done){display:none}
+.done{display:none}
+.form.sent .done{display:block}
+.done h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;font-weight:500;line-height:1.05}
+.done h3 span{display:block;color:#9a8f78}
+.done p{margin-top:16px;color:#6f6a5c}
+.foot{background:var(--paper);color:#6f6a5c;font-size:14px;display:flex;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;padding:28px max(5vw,20px) calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(20,27,45,.08)}
+.foot nav{display:flex;gap:24px;flex-wrap:wrap}
+.foot a:hover{color:var(--ink)}
+@media (max-width:860px){.end{grid-template-columns:1fr;text-align:center;gap:56px;padding-top:12vh}.end .endL p,.end svg{margin-left:auto;margin-right:auto}.form{text-align:left}}
+@media (max-width:520px){.row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.lines p{transition:none}.hint{animation:none}}
 </style>
+</head>
+<body>
+<a class="skip" href="#route">Passer l'histoire</a>
 
 <header class="top" id="top">
   <a href="#story" aria-label="Mandat Zéro, revenir au début"><svg viewBox="-27 -27 54 29" id="sym" aria-hidden="true"></svg></a>
-  <a class="pill" href="#fin"><i></i>Rejoindre</a>
+  <a class="pill" href="#contact" data-sujet="rejoindre"><i></i>Rejoindre</a>
 </header>
 
+<main>
 <section id="story" aria-label="L'histoire de Mandat Zéro">
   <div class="stage">
     <canvas id="cv" aria-hidden="true"></canvas>
@@ -150,12 +223,37 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:9
   <div class="phone" id="phone"><div class="bz"><iframe src="appli/index.html#embed" title="Prototype de l'appli Mandat Zéro" loading="lazy"></iframe></div></div>
 </section>
 
-<section class="end" id="fin">
-  <svg viewBox="-27 -27 54 29" id="sym2" aria-hidden="true"></svg>
-  <h2>Ta place<br><span>t'attend.</span></h2>
-  <p>Mandat Zéro, l'appli gratuite qui ouvre la politique aux 16-25 ans. Sans piston.</p>
-  <div class="cta"><span class="btn"><i></i>Bientôt sur iPhone et Android</span><a class="btn ghost" href="#story">Revoir l'histoire</a></div>
+<section class="end" id="contact" aria-labelledby="contactT">
+  <div class="endL">
+    <svg viewBox="-27 -27 54 29" id="sym2" aria-hidden="true"></svg>
+    <h2 id="contactT">Ta place<br><span>t'attend.</span></h2>
+    <p>Une question, une envie de nous rejoindre, une porte à ouvrir ? Écris-nous, on répond à chaque message.</p>
+  </div>
+  <form class="form" id="form" action="contact.php" method="post" novalidate>
+    <fieldset class="chips">
+      <legend>Tu es</legend>
+      <label><input type="radio" name="sujet" value="rejoindre" checked><span>Je veux rejoindre</span></label>
+      <label><input type="radio" name="sujet" value="partenaire"><span>Élu·e ou partenaire</span></label>
+      <label><input type="radio" name="sujet" value="presse"><span>Presse</span></label>
+      <label><input type="radio" name="sujet" value="autre"><span>Autre</span></label>
+    </fieldset>
+    <div class="row">
+      <label class="fld"><span>Prénom</span><input name="prenom" autocomplete="given-name" required maxlength="60"></label>
+      <label class="fld"><span>E-mail</span><input name="email" type="email" autocomplete="email" required maxlength="160" inputmode="email"></label>
+    </div>
+    <label class="fld"><span>Message</span><textarea name="message" rows="5" required minlength="10" maxlength="4000"></textarea></label>
+    <label class="hp" aria-hidden="true">Site web<input name="site_web" tabindex="-1" autocomplete="off"></label>
+    <input type="hidden" name="t" id="formT">
+    <label class="ok"><input type="checkbox" name="accord" value="1" required><i></i><span>J'accepte que Mandat Zéro utilise ces informations pour me répondre. <a href="confidentialite.html">En savoir plus</a></span></label>
+    <div class="send"><button class="btn" type="submit"><i></i>Envoyer</button><p class="status" id="status" role="status" aria-live="polite"></p></div>
+  </form>
 </section>
+</main>
+
+<footer class="foot">
+  <span>Mandat Zéro · association loi 1901</span>
+  <nav aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="#contact" data-sujet="presse">Presse</a></nav>
+</footer>
 
 <script>
 {
@@ -464,4 +562,35 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
 function fitPhone() { const k = Math.min(1, (innerHeight * .84) / 852, (innerWidth - 40) / 402); phone.style.setProperty('--k', k.toFixed(3)); }
 addEventListener('resize', fitPhone); fitPhone();
 }
+
+/* contact */
+{
+const f = document.getElementById('form'), st = document.getElementById('status'), btn = f.querySelector('button[type=submit]');
+document.getElementById('formT').value = Date.now();
+document.querySelectorAll('[data-sujet]').forEach(a => a.addEventListener('click', () => { const r = f.querySelector(`input[name=sujet][value=${a.dataset.sujet}]`); if (r) r.checked = true; }));
+const say = (m, err) => { st.textContent = m; st.classList.toggle('err', !!err); };
+f.addEventListener('input', e => { const l = e.target.closest('.fld,.ok'); if (l) l.classList.remove('bad'); });
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const bad = [];
+  const v = n => f.elements[n].value.trim();
+  if (!v('prenom')) bad.push(f.elements.prenom);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) bad.push(f.elements.email);
+  if (v('message').length < 10) bad.push(f.elements.message);
+  if (!f.elements.accord.checked) bad.push(f.elements.accord);
+  f.querySelectorAll('.bad').forEach(x => x.classList.remove('bad'));
+  if (bad.length) { bad.forEach(x => x.closest('.fld,.ok').classList.add('bad')); say(bad[0] === f.elements.accord ? 'Coche la case pour qu\u2019on puisse te répondre.' : bad[0] === f.elements.email ? 'Ton adresse e-mail semble incomplète.' : bad[0] === f.elements.message ? 'Ton message est un peu court.' : 'Il manque ton prénom.', 1); bad[0].focus(); return; }
+  btn.disabled = true; say('Envoi\u2026');
+  try {
+    const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+    let j = null; try { j = await r.json(); } catch (x) {}
+    if (!j) throw new Error('offline');
+    if (j.ok) { const d = document.createElement('div'); d.className = 'done'; d.innerHTML = `<h3>Merci ${f.elements.prenom.value.trim().replace(/[<>&"]/g, '')}. <span>Ton message est bien arrivé.</span></h3><p>On te répond très vite, à l\u2019adresse que tu nous as donnée.</p>`; f.appendChild(d); f.classList.add('sent'); d.setAttribute('tabindex', '-1'); d.focus(); }
+    else say(j.message || 'L\u2019envoi n\u2019a pas fonctionné. Réessaie dans un instant.', 1);
+  } catch (x) { say('Le formulaire fonctionnera une fois le site en ligne.', 1); }
+  btn.disabled = false;
+});
+}
 </script>
+</body>
+</html>

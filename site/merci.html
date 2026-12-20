@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Message envoyé · Mandat Zéro</title>
+<meta name="description" content="Ton message est bien arrivé.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4EFE4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--ink:#141B2D;--paper:#F4EFE4;--deep:#0A0D16;--stone:#6f6a5c;--gold:#B08A3E;--sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(22px + env(safe-area-inset-top,0px)) max(4vw,20px) 0}
+.top svg{width:38px;display:block}
+.pill{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;border:1px solid rgba(20,27,45,.16);transition:background .2s}
+.pill:hover{background:rgba(20,27,45,.05)}
+.pill i{width:6px;height:6px;border-radius:50%;background:#D8BC7A}
+main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:12vh max(5vw,20px) 10vh}
+h1{font-size:clamp(44px,6.4vw,88px);line-height:.95;letter-spacing:-.055em;font-weight:500}
+h1 span{display:block;color:#9a8f78}
+.lead{margin-top:24px;font-size:clamp(18px,1.6vw,21px);color:var(--stone);max-width:560px}
+h2{margin-top:56px;font-size:22px;letter-spacing:-.02em;font-weight:500}
+main p,main li{margin-top:12px;color:#3d4152}
+main ul{padding-left:20px}
+main a{text-underline-offset:3px}
+.todo{background:#f3e3b8;border-radius:6px;padding:1px 6px;color:#6b4e12;font-weight:500}
+main .cta{margin-top:40px;color:inherit}
+.foot{display:flex;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;padding:28px max(5vw,20px) calc(28px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--stone);border-top:1px solid rgba(20,27,45,.08)}
+.foot nav{display:flex;gap:24px;flex-wrap:wrap}
+.foot a{text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top"><a href="./" aria-label="Mandat Zéro, accueil"><svg viewBox="-27 -27 54 29" aria-hidden="true"><circle cx="-9.50" cy="-0.00" r="2.45" fill="currentColor"/><circle cx="-6.72" cy="-6.72" r="2.45" fill="currentColor"/><circle cx="0.00" cy="-9.50" r="2.45" fill="#B08A3E"/><circle cx="6.72" cy="-6.72" r="2.45" fill="currentColor"/><circle cx="9.50" cy="-0.00" r="2.45" fill="currentColor"/><circle cx="-16.50" cy="-0.00" r="2.45" fill="currentColor"/><circle cx="-15.24" cy="-6.31" r="2.45" fill="currentColor"/><circle cx="-11.67" cy="-11.67" r="2.45" fill="currentColor"/><circle cx="-6.31" cy="-15.24" r="2.45" fill="currentColor"/><circle cx="0.00" cy="-16.50" r="2.45" fill="currentColor"/><circle cx="6.31" cy="-15.24" r="2.45" fill="currentColor"/><circle cx="11.67" cy="-11.67" r="2.45" fill="#B08A3E"/><circle cx="15.24" cy="-6.31" r="2.45" fill="currentColor"/><circle cx="16.50" cy="-0.00" r="2.45" fill="currentColor"/><circle cx="-23.50" cy="-0.00" r="2.45" fill="currentColor"/><circle cx="-22.70" cy="-6.08" r="2.45" fill="currentColor"/><circle cx="-20.35" cy="-11.75" r="2.45" fill="currentColor"/><circle cx="-16.62" cy="-16.62" r="2.45" fill="#B08A3E"/><circle cx="-11.75" cy="-20.35" r="2.45" fill="currentColor"/><circle cx="-6.08" cy="-22.70" r="2.45" fill="currentColor"/><circle cx="0.00" cy="-23.50" r="2.45" fill="currentColor"/><circle cx="6.08" cy="-22.70" r="2.45" fill="currentColor"/><circle cx="11.75" cy="-20.35" r="2.45" fill="currentColor"/><circle cx="16.62" cy="-16.62" r="2.45" fill="currentColor"/><circle cx="20.35" cy="-11.75" r="2.45" fill="currentColor"/><circle cx="22.70" cy="-6.08" r="2.45" fill="currentColor"/><circle cx="23.50" cy="-0.00" r="2.45" fill="currentColor"/></svg></a><a class="pill" href="./"><i></i>Retour au site</a></header>
+<main>
+<h1>Merci. <span>Ton message est bien arrivé.</span></h1>
+<p class="lead">On te répond très vite, à l’adresse que tu nous as donnée.</p>
+<p class="cta"><a class="pill" href="./"><i></i>Revenir au site</a></p>
+</main>
+<footer class="foot"><span>Mandat Zéro · association loi 1901</span><nav aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="./#contact">Contact</a></nav></footer>
+</body>
+</html>
