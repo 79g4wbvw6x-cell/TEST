@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "Mandat Zero brand on the home screen: the hemicycle logo with its three gold seats, the name, how many days since the association was founded (7 May 2026), and a short civic mission of the day",
+  "asked": "a Mandat Zero widget for the home screen, logo and name, really beautiful",
+  "theme": false,
+  "build": "word",
+  "things": ["hemicycle seats", "a lit seat", "a ballot card", "a mandate badge", "a session bell", "a membership number"],
+  "ideas": [
+    {"name": "Lit hemicycle", "body": "the 27-dot hemicycle logo drawn as dots on deep night blue, three seats in gold, name under it", "holds": "logo is the hero, day count as a large number beside it, mission of the day as a line", "detail": "no glow, no texture", "own": false, "ground": "#0A0D16 #141B2D #F4EFE4 #D8BC7A, dark twin #0A0D16", "type": "default", "rows": "none, one mission line", "fit": 4, "calm": false},
+    {"name": "Paper card", "body": "cream card, ink-blue dots, gold seats, serif-free type", "holds": "day count as hero at left, logo at right", "detail": "no mission in small", "own": false, "ground": "#F4EFE4 #141B2D #B08A3E, dark twin #0A0D16", "type": "default", "rows": "none", "fit": 3, "calm": false},
+    {"name": "Seat number", "body": "one big gold dot with the day number inside, like a seat number plate", "holds": "number inside the seat", "detail": "logo reduced to a mark", "own": false, "ground": "#141B2D #D8BC7A #F4EFE4", "type": "rounded", "rows": "none", "fit": 3, "calm": false},
+    {"name": "Plain ink", "body": "white card, ink text, gold for the three seats only", "holds": "day count and mission as text, small logo mark", "detail": "no ground color", "own": false, "ground": "#FFFFFF #141B2D #B08A3E, dark twin #0A0D16", "type": "default", "rows": "none", "fit": 3, "calm": true}
+  ]
+}
