@@ -43,7 +43,7 @@ bokeh(){ // symbole géant, profondeur de champ
     ctx.fillStyle=p.lit?rg(p.X-r*.2,p.Y-r*.25,r*1.1,[[0,'#FFF1CF'],[.6,'#E2C483'],[1,'#B8954A']]):'#ECE6DA';ctx.beginPath();ctx.arc(p.X,p.Y,r,0,7);ctx.fill()});
   ctx.filter='none';ctx.globalAlpha=1;
   const f=ctx.createLinearGradient(0,H*.86,0,H);f.addColorStop(0,'rgba(8,11,20,0)');f.addColorStop(1,'rgba(8,11,20,.9)');ctx.fillStyle=f;ctx.fillRect(0,H*.86,W,H*.14);
-  wordmark(cx,H*.43,500,'#F4EFE4','#D8BC7A');
+  if(!window.NOTXT)wordmark(cx,H*.43,500,'#F4EFE4','#D8BC7A');
   grain(7);
 },
 papier(){
@@ -55,6 +55,19 @@ papier(){
     ctx.fillStyle=lit?'#C29A4E':'#141B2D';ctx.beginPath();ctx.arc(X,Y,r,0,7);ctx.fill()});
   wordmark(cx,cy+15.5*L+150,440,'#141B2D','#B08A3E');
   grain(6);
+}
+,blanc(){ // la même chose, sur papier blanc
+  ctx.globalAlpha=1;ctx.filter='none';bg([[0,'#FFFFFF'],[.55,'#FAF8F3'],[1,'#F1ECE1']]);
+  const cx=W/2,cy=H*.80,L=40;
+  const pts=LOGO.map(([x,y,lit],k)=>({X:cx+x*L,Y:cy+y*L,lit,k,z:Math.abs(x)/23.5}));
+  pts.forEach(p=>{if(p.lit){ctx.save();ctx.fillStyle=rg(p.X,p.Y,560,[[0,'rgba(216,178,100,.35)'],[.4,'rgba(216,188,122,.12)'],[1,'rgba(216,188,122,0)']]);ctx.fillRect(p.X-560,p.Y-560,1120,1120);ctx.restore();}});
+  pts.forEach(p=>{const r=2.5*L,b=p.lit?3:6+p.z*34;ctx.filter=`blur(${b}px)`;
+    ctx.globalAlpha=p.lit?1:.5-p.z*.22;
+    ctx.fillStyle=p.lit?rg(p.X-r*.2,p.Y-r*.25,r*1.1,[[0,'#F3DDA6'],[.6,'#CFA85C'],[1,'#A8833E']]):'#1A2236';ctx.beginPath();ctx.arc(p.X,p.Y,r,0,7);ctx.fill()});
+  ctx.filter='none';ctx.globalAlpha=1;
+  const f=ctx.createLinearGradient(0,H*.86,0,H);f.addColorStop(0,'rgba(241,236,225,0)');f.addColorStop(1,'rgba(241,236,225,.85)');ctx.fillStyle=f;ctx.fillRect(0,H*.86,W,H*.14);
+  if(!window.NOTXT)wordmark(cx,H*.43,500,'#141B2D','#B08A3E');
+  grain(5);
 }
 ,anim(t){ // intro 4,5 s : les points tombent en place, les trois sièges s'allument, le nom apparaît
   const E=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3), sg=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
@@ -72,6 +85,6 @@ papier(){
   const out=sg(t,4.6,5);if(out>0){ctx.globalAlpha=out;ctx.fillStyle='#05070D';ctx.fillRect(0,0,W,H)}
   ctx.globalAlpha=1;
 }};
-window.render=async n=>{V[n]()};window.frame=t=>V.anim(t);
+window.render=async n=>{const [k,opt]=n.split(':');window.NOTXT=opt==='seul';V[k]()};window.frame=t=>V.anim(t);
 fetch('lt.json').then(r=>r.json()).then(j=>{LT=j;window.ready=1});
 </script></body></html>
