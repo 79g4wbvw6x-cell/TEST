@@ -41,8 +41,9 @@ a{color:inherit;text-decoration:none}
 .top.light .pill{background:rgba(20,27,45,.06);border-color:rgba(20,27,45,.14)}
 a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:999px}
 
-#story{position:relative;height:2000vh}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(80% 60% at 50% 45%,#121829 0%,var(--deep) 70%)}
+#story{position:relative;height:2420vh}
+#route.anchor{position:absolute;left:0;top:calc((2420vh - 100vh) * 20.7 / 23);height:1px;width:1px}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;background:radial-gradient(80% 60% at 50% 45%,#121829 0%,var(--deep) 70%)}
 #cv{position:absolute;inset:0;width:100%;height:100%}
 .grain{position:absolute;inset:-50%;opacity:.07;pointer-events:none;background-size:180px}
 .lines{position:absolute;left:0;right:0;bottom:calc(12vh + env(safe-area-inset-bottom,0px));text-align:center;padding:0 24px;pointer-events:none}
@@ -67,9 +68,10 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:9
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(20,27,45,.18)}
 
 /* ta route */
-.here{position:relative;height:100vh;height:100svh;min-height:620px;background:var(--deep);overflow:hidden}
-#map{position:absolute;inset:0;width:100%;height:100%;cursor:default}
-.ask{position:absolute;left:0;right:0;top:calc(13vh + env(safe-area-inset-top,0px));text-align:center;padding:0 24px;z-index:2;pointer-events:none}
+#map{position:absolute;inset:0;width:100%;height:100%;cursor:default;opacity:0;pointer-events:none}
+.stage.map #map{opacity:1;pointer-events:auto}
+.ask{position:absolute;left:0;right:0;top:calc(13vh + env(safe-area-inset-top,0px));text-align:center;padding:0 24px;z-index:2;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.1,1),visibility 0s .8s}
+.stage.map .ask{opacity:1;visibility:visible;transform:none;transition:opacity .8s ease .15s,transform 1s cubic-bezier(.2,.7,.1,1) .15s,visibility 0s}
 .ask h2{font-size:clamp(28px,3.6vw,52px);line-height:1.08;letter-spacing:-.035em;font-weight:500}
 .ask h2 span{display:block;color:var(--mist)}
 .field{position:relative;width:min(400px,100%);margin:30px auto 0;pointer-events:auto}
@@ -81,12 +83,13 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:9
 .sug li{display:flex;gap:14px;align-items:center;padding:12px 18px;border-radius:18px;cursor:pointer;font-size:16px}
 .sug li b{width:32px;color:var(--gold);font-weight:500}
 .sug li.cur,.sug li:hover{background:rgba(244,239,228,.08)}
-.arrive{position:absolute;left:0;right:0;bottom:calc(10vh + env(safe-area-inset-bottom,0px));text-align:center;padding:0 24px;pointer-events:none}
+.arrive{position:absolute;left:0;right:0;bottom:calc(10vh + env(safe-area-inset-bottom,0px));text-align:center;padding:0 24px;pointer-events:none;z-index:2}
+.stage:not(.map) .arrive{opacity:0;visibility:hidden}
 .arrive p{font-size:clamp(24px,3vw,44px);line-height:1.12;letter-spacing:-.035em;font-weight:500;opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.1,1)}
 .arrive p span{display:block;color:var(--mist)}
 .arrive p.on{opacity:1;transform:none}
 .again{margin-top:22px;pointer-events:auto;opacity:0;transition:opacity .6s .4s}
-.arrive.done .again{opacity:1}
+.arrive.arrived .again{opacity:1}
 .again button{font:500 15px var(--sans);color:var(--paper);height:44px;padding:0 20px;border-radius:999px;background:transparent;border:1px solid rgba(244,239,228,.18);cursor:pointer}
 .again button:hover{background:rgba(244,239,228,.08)}
 
@@ -163,6 +166,17 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:9
 .foot a:hover{color:var(--ink)}
 @media (max-width:860px){.end{grid-template-columns:1fr;text-align:center;gap:56px;padding-top:12vh}.end .endL p,.end svg{margin-left:auto;margin-right:auto}.form{text-align:left}}
 @media (max-width:520px){.row{grid-template-columns:1fr}}
+
+.play{position:absolute;right:max(4vw,20px);bottom:calc(4vh + env(safe-area-inset-bottom,0px));z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid rgba(244,239,228,.16);background:rgba(244,239,228,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--paper);display:grid;place-items:center;cursor:pointer;transition:opacity .5s,background .2s}
+.play:hover{background:rgba(244,239,228,.14)}
+.play svg{width:18px;height:18px;fill:currentColor}
+.play .pa,.play[aria-pressed=true] .pl{display:none}
+.play[aria-pressed=true] .pa{display:inline}
+.play:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.stage.map .play{opacity:0;pointer-events:none}
+.drop{position:absolute;left:50%;top:38%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff0cd;box-shadow:0 0 24px 8px rgba(216,188,122,.6),0 0 90px 30px rgba(216,188,122,.25);z-index:3;pointer-events:none;opacity:0;will-change:transform}
+.veil{position:absolute;inset:11px;border-radius:49px;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 38%,rgba(255,240,205,var(--fl,0)) 0,rgba(216,188,122,calc(var(--fl,0) * .5)) calc(var(--r,0) * 1%),#0B0F1A calc(var(--r,0) * 1% + 18%));opacity:var(--v,1)}
+.phone .bz{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.lines p,.lines .w{transition:none;filter:none}.hint{animation:none}}
 </style>
 </head>
@@ -180,7 +194,7 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:9
     <canvas id="cv" aria-hidden="true"></canvas>
     <div class="grain" id="grain"></div>
     <div class="lines" id="lines">
-      <p data-a="-1" data-b=".9" class="on">Il y a 348 places au Sénat.</p>
+      <p data-a="-1" data-b=".9">Il y a 348 places au Sénat.</p>
       <p data-a="1" data-b="1.9">L'une d'elles était pour toi.</p>
       <p data-a="2" data-b="2.9">Elle a été prise.</p>
       <p data-a="3" data-b="3.9">Par quelqu'un <span>qui connaissait quelqu'un.</span></p>
@@ -196,26 +210,27 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:9
       <p data-a="13" data-b="14.1">Et les portes s'ouvrent.</p>
       <p data-a="14.5" data-b="15.6">Sans ton nom. Sans ton réseau. <span>Juste ce que tu as fait.</span></p>
       <p data-a="16" data-b="16.9">Un jour, tu reprends ta place.</p>
-      <p data-a="17" data-b="19">348 jeunes au Sénat. <span>Un par siège.</span></p>
+      <p data-a="17" data-b="18.9">348 jeunes au Sénat. <span>Un par siège.</span></p>
+      <p data-a="19.1" data-b="20.3">Ces 348 places, <span>c'est toute la France.</span></p>
     </div>
     <div class="hint" id="hint"></div>
+    <canvas id="map" aria-hidden="true"></canvas>
+    <div class="ask">
+      <h2>Et toi, <span>tu pars d'où ?</span></h2>
+      <div class="field">
+        <input id="dep" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Ton département" aria-label="Ton département, nom ou numéro" role="combobox" aria-expanded="false" aria-controls="sug">
+        <ul class="sug" id="sug" role="listbox"></ul>
+      </div>
+    </div>
+    <div class="arrive" id="arrive" aria-live="polite">
+      <p id="km"></p>
+      <div class="again"><button type="button" id="again">Choisir un autre département</button></div>
+    </div>
+    <button class="play" id="play" type="button" aria-label="Lecture automatique de l'histoire" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l11-6.5z"/><path class="pa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
   </div>
+  <span id="route" class="anchor" aria-hidden="true"></span>
 </section>
 
-<section class="here" id="route" aria-label="Ta route jusqu'au Sénat">
-  <canvas id="map" aria-hidden="true"></canvas>
-  <div class="ask">
-    <h2>Et toi, <span>tu pars d'où ?</span></h2>
-    <div class="field">
-      <input id="dep" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Ton département" aria-label="Ton département, nom ou numéro" role="combobox" aria-expanded="false" aria-controls="sug">
-      <ul class="sug" id="sug" role="listbox"></ul>
-    </div>
-  </div>
-  <div class="arrive" id="arrive" aria-live="polite">
-    <p id="km"></p>
-    <div class="again"><button type="button" id="again">Choisir un autre département</button></div>
-  </div>
-</section>
 
 <section class="dawn" id="dawn" aria-label="Tout commence par une mission">
   <div class="in"><div class="sun" id="sun"></div><h2 id="dawnT">Tout commence <span>par une mission.</span></h2></div>
@@ -225,9 +240,8 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:9
   <div>
     <h2>Essaie-la. <span>Maintenant.</span></h2>
     <p>Le vrai parcours, en deux minutes : ton profil, ta première mission, tes premiers points.</p>
-    <a class="btn soft" href="appli/index.html" target="_blank" rel="noopener">Ouvrir en plein écran</a>
   </div>
-  <div class="phone" id="phone"><div class="bz"><iframe src="appli/index.html#embed" title="Prototype de l'appli Mandat Zéro" loading="lazy"></iframe></div></div>
+  <div class="phone" id="phone"><div class="drop" aria-hidden="true"></div><div class="bz"><div class="veil" aria-hidden="true"></div><iframe src="appli/index.html" title="Prototype de l'appli Mandat Zéro" loading="lazy"></iframe></div></div>
 </section>
 
 <section class="end" id="contact" aria-labelledby="contactT">
@@ -263,6 +277,7 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:9
 </footer>
 
 <script>
+const ROUTE = { active: false };
 {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -360,8 +375,31 @@ function hemiPos(i) { const q = proj(SW[i]); return q ? [q[0], q[1]] : [W / 2, -
 // le réseau du piston : ta place reliée à des sièges, eux-mêmes reliés à d'autres
 const NET = (() => { const out = [], hub = [12, 61, 203, 266, 331]; hub.forEach((h, k) => { out.push([ME, h, k * .08]); [(h * 7 + 19) % 348, (h * 13 + 101) % 348].forEach((j, m) => out.push([h, j, .3 + k * .07 + m * .05])); }); return out; })();
 
+/* ouverture : les 27 points du logo deviennent les 348 sièges */
+const LOGO = []; LR.forEach((n, ri) => { const r = 9.5 + 7 * ri; for (let k = 0; k < n; k++) { const a = Math.PI - Math.PI * k / (n - 1); LOGO.push([r * Math.cos(a), -r * Math.sin(a) + 13, LIT.some(([x, y]) => x === ri && y === k)]); } });
+const LOGO_ORDER = LOGO.map((_, k) => k).sort((a, b) => LOGO[a][0] - LOGO[b][0]);
+function logoPt(k) { const L = Math.min(W * .5, 230) / 54, p = LOGO[k]; return [W / 2 + p[0] * L, H * .44 + p[1] * L, 2.45 * L, p[2]]; }
+function fly(i, x, y, r) {                 // position d'un siège pendant l'ouverture
+  if (RM) return [x, y, r, 1, false];
+  const k = i % 27, d = 1.05 + (seats[i].rx * .45) + (k / 27) * .25, f = io(seg(tt, d, d + 1.05));
+  if (f >= 1) return [x, y, r, 1, false];
+  const [lx, ly, lr, g] = logoPt(k);
+  return [lerp(lx, x, f), lerp(ly, y, f) - Math.sin(f * Math.PI) * 30 * S * (seats[i].ry - .3), lerp(lr, r, f), f, g && f < .6];
+}
+/* la souris écarte les sièges */
+const M = { x: -999, y: -999, tx: -999, ty: -999, s: 0, last: -9 };
+addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const b = cv.getBoundingClientRect(); M.tx = e.clientX - b.left; M.ty = e.clientY - b.top; if (M.x < -900) { M.x = M.tx; M.y = M.ty; } M.last = tt; }, { passive: true });
+document.addEventListener('pointerleave', () => { M.last = -9; });
+function push(x, y) {
+  if (M.s < .01) return [x, y, 0];
+  const dx = x - M.x, dy = y - M.y, d = Math.hypot(dx, dy) || 1, Rm = 130 * S;
+  if (d > Rm) return [x, y, 0];
+  const k = Math.pow(1 - d / Rm, 2) * M.s; return [x + dx / d * k * 26 * S, y + dy / d * k * 26 * S, k];
+}
+
 function draw() {
   if (!W) return;
+  M.x = lerp(M.x, M.tx, .18); M.y = lerp(M.y, M.ty, .18); M.s = lerp(M.s, tt - M.last < 2.5 && B < 23 ? 1 : 0, .06);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
   const cx = W / 2, mob = W < 700, Rr = Math.min(W * .44, H * (mob ? .3 : .46)), hy = H * (mob ? .52 : .63), py = H * (mob ? .4 : .42);
   const bob = RM ? 0 : Math.sin(tt * 1.6) * 3 * S;
@@ -379,13 +417,15 @@ function draw() {
     pts.sort((u, v) => v[0][3] - u[0][3]);
     const netSeats = new Set(NET.map(n => n[1]));
     for (const [q, i] of pts) {
-      const s = seats[i], appear = seg(intro, s.ri / 12, s.ri / 12 + .3);
-      const r = dr * q[2], blur = Math.abs(q[3] - C.d) / C.d, big = r * blur * 2.4;            // profondeur de champ
-      let a = .5 * appear * hemiA, col = PAPER;
+      const s = seats[i];
+      const r0 = dr * q[2], blur = Math.abs(q[3] - C.d) / C.d, big = r0 * blur * 2.4;            // profondeur de champ
+      const [fx, fy, r, f, g] = fly(i, q[0], q[1], r0), [x, y, hov] = push(fx, fy);
+      let a = (.5 + hov * .5) * hemiA * (f < 1 ? .55 + .45 * f : 1), col = g ? GOLD : PAPER;
       if (netSeats.has(i) && net > 0) { a = lerp(a, .85 * hemiA, net * netOut); col = '158,163,179'; }
-      if (big > .8) { dot(q[0], q[1], r + big, col, a * Math.pow(r / (r + big), 1.3)); }
-      else dot(q[0], q[1] + (1 - out3(appear)) * 8, r, col, a);
+      if (big > .8 && f >= 1) { dot(x, y, r + big, col, a * Math.pow(r / (r + big), 1.3)); }
+      else dot(x, y, r, col, a);
     }
+    if (!RM && tt < 2.4) LOGO_ORDER.forEach((k, n) => { const [lx, ly, lr, g] = logoPt(k), ap = out3(seg(tt, .15 + n * .022, .45 + n * .022)), gone = seg(tt, 1.05, 1.9); dot(lx, ly + (1 - ap) * 10, lr * (.6 + .4 * ap), g ? GOLD : PAPER, ap * (1 - gone)); if (g) halo(lx, ly, lr * 5, ap * (1 - gone) * .6); });
     // le réseau
     if (net > 0 && netOut > 0) NET.forEach(([i, j, d0]) => { const A = hemiPos(i), Bp = hemiPos(j), t = seg(net, d0, d0 + .45); if (t > 0) { ctx.globalAlpha = .7 * netOut * hemiA; ctx.strokeStyle = 'rgb(170,176,196)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(lerp(A[0], Bp[0], out3(t)), lerp(A[1], Bp[1], out3(t))); ctx.stroke(); } });
     // ta place : allumée, puis prise
@@ -393,7 +433,8 @@ function draw() {
     if (qm) {
       const [mx, my] = qm, mr = dr * qm[2];
       if (taken < 1) {
-        dot(mx, my, mr * (1 + sel * .35), sel > 0 ? GOLD : PAPER, lerp(.5, 1, sel) * hemiA * intro);
+        const [fmx, fmy, fmr, ff] = fly(ME, mx, my, mr);
+        dot(fmx, fmy, fmr * (1 + sel * .35), sel > 0 ? GOLD : PAPER, lerp(.5, 1, sel) * hemiA * (.55 + .45 * ff));
         halo(mx, my, mr * 9, sel * (1 - taken) * (.75 + .25 * Math.sin(tt * 3)) * hemiA);
         if (sel > 0) { const ph = (tt * .6) % 1; ctx.strokeStyle = `rgb(${GOLD})`; ctx.lineWidth = 1.2; ctx.globalAlpha = sel * (1 - taken) * (1 - ph); ctx.beginPath(); ctx.arc(mx, my, mr * (2 + ph * 4), 0, 6.2832); ctx.stroke(); }
       }
@@ -412,8 +453,9 @@ function draw() {
     TRIO.forEach((i, j) => {
       const q = proj(SW[i]); if (!q) return;
       const lit = seg(B, 4.15 + j * .35, 4.35 + j * .35);
-      const X = lerp(q[0], cx, merge), Y = lerp(q[1], py, merge) - Math.sin(merge * Math.PI) * (j - 1 === 0 ? 50 : 20) * S;
-      if (merge < 1) { dot(X, Y, lerp(dr * q[2] * (1 + lit * .3), pr, merge), lit > 0 ? GOLD : PAPER, Math.max(.5 * intro * (1 - io(seg(B, 5.2, 6.3))), lit)); halo(X, Y, dr * q[2] * 8, lit * .8); }
+      const [tx0, ty0, tr0, tf] = fly(i, q[0], q[1], dr * q[2]);
+      const X = lerp(tx0, cx, merge), Y = lerp(ty0, py, merge) - Math.sin(merge * Math.PI) * (j - 1 === 0 ? 50 : 20) * S;
+      if (merge < 1) { dot(X, Y, lerp(tr0 * (1 + lit * .3), pr, merge), lit > 0 ? GOLD : PAPER, Math.max(.5 * (.55 + .45 * tf) * (1 - io(seg(B, 5.2, 6.3))), lit)); halo(X, Y, dr * q[2] * 8, lit * .8); }
     });
   }
 
@@ -489,7 +531,8 @@ function draw() {
   }
 
   /* 8. retour au Sénat */
-  if (fin > 0) {
+  const morph = seg(B, 18.9, 20.4), mapPts = morph > 0 && ROUTE.pts ? ROUTE.pts() : null;
+  if (fin > 0 && B < 20.4) {
     const [mx, my] = hemiPos(ME), mq = proj(WM);
     for (let i = 0; i < 348; i++) {
       const s = seats[i], qq = proj(SW[i]); if (!qq) continue; const [sx, sy] = qq, sdr = dr * qq[2];
@@ -501,28 +544,50 @@ function draw() {
       const wave = seg(fin, .62, .9), d = Math.hypot(sx - mx, sy - my) / (Rr * 2), e = (wave * 1.3 - d) * 5;
       let col = PAPER, a = .45 * (ci >= 0 ? 1 : seg(fin, .05, .3)), g = 0;
       if (e > 0) { const fl = Math.exp(-Math.pow(e - 1, 2) * 1.2); a = Math.max(a, .4 + fl * .6); g = fl * .35; if (e > 1.5) { col = s.lit ? GOLD : PAPER; a = s.lit ? 1 : .8; g = s.lit ? .18 * (.7 + .3 * Math.sin(tt * 2 + s.ph)) : 0; } }
-      dot(x, y, sdr, col, a); if (g > 0) halo(x, y, sdr * 4, g);
+      if (mapPts) continue;
+      const [hx, hy2, hov] = push(x, y);
+      dot(hx, hy2, sdr, col, Math.min(1, a + hov * .4)); if (g > 0) halo(hx, hy2, sdr * 4, g);
+    }
+    // l'hémicycle se déplie en carte de France : chaque siège se démultiplie
+    if (mapPts) {
+      const n = mapPts.length, rr = ROUTE.r;
+      for (let k = 0; k < n; k++) {
+        const i = k % 348, s = seats[i], qq = proj(SW[i]); if (!qq) continue;
+        const [tx, ty] = mapPts[k], dl = (ty / H) * .3 + s.rx * .12, t = io(seg(morph, dl, dl + .55));
+        const x = lerp(qq[0], tx, t) + Math.sin(t * Math.PI) * (s.rx - .5) * 60 * S, y = lerp(qq[1], ty, t) - Math.sin(t * Math.PI) * 40 * S * s.ry;
+        const c0 = s.lit ? GOLD : PAPER, a0 = s.lit ? 1 : .8;
+        dot(x, y, lerp(dr * qq[2], rr, t), t > .7 ? PAPER : c0, lerp(a0, .22, t));
+      }
     }
     const go = io(seg(fin, .3, .58));
     PX = lerp(PX, mx, go); PY = lerp(PY, my, go) - Math.sin(go * Math.PI) * 60 * S; PR = lerp(pr, dr * (mq ? mq[2] : 1) * 1.5, go); PG = 1 + .6 * Math.exp(-Math.pow((fin - .6) * 12, 2));
+    if (mapPts) { const sn = ROUTE.sen(), t = io(seg(morph, .15, .85)); PX = lerp(PX, sn[0], t); PY = lerp(PY, sn[1], t) - Math.sin(t * Math.PI) * 50 * S; PR = lerp(PR, ROUTE.r * 1.6, t); PG *= 1 - t; }
   }
 
   /* le point */
+  if (B >= 20.4) { ctx.globalAlpha = 1; return; }
   if (PA > 0) { halo(PX, PY, PR * 7, PG * .9 * PA); dot(PX, PY, PR, '255,240,205', PA); }
   ctx.globalAlpha = 1;
 }
 
 /* défilement */
 let target = 0;
-function measure() { const r = story.getBoundingClientRect(), span = story.offsetHeight - innerHeight; target = clamp(-r.top / span) * 19; }
+const stage = document.querySelector('.stage'), play = $('play'); let playing = false;
+stage.addEventListener('scroll', () => { stage.scrollTop = 0; stage.scrollLeft = 0; });
+function setPlay(on) { playing = on; play.setAttribute('aria-pressed', on); play.setAttribute('aria-label', on ? 'Mettre l\u2019histoire en pause' : 'Lecture automatique de l\u2019histoire'); }
+play.addEventListener('click', () => setPlay(!playing));
+['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, e => { if (playing && !(ev === 'keydown' && e.target === play)) setPlay(false); }, { passive: true }));
+function measure() { const r = story.getBoundingClientRect(), span = story.offsetHeight - innerHeight; target = clamp(-r.top / span) * 23; }
 let prev = performance.now();
 function frame(now) {
   const dt = Math.min(.05, (now - prev) / 1000); prev = now; tt += dt;
   measure(); B += (target - B) * (RM ? 1 : 1 - Math.exp(-dt * 5));
   const r = story.getBoundingClientRect();
   if (r.bottom > 0) draw();
-  lines.forEach(p => p.classList.toggle('on', B >= +p.dataset.a && B < +p.dataset.b));
-  hint.style.opacity = B > .4 ? 0 : 1;
+  lines.forEach(p => p.classList.toggle('on', B >= +p.dataset.a && B < +p.dataset.b && (+p.dataset.a > -1 || tt > 2.3 || RM)));
+  hint.style.opacity = B > .4 || (tt < 2.6 && !RM) ? 0 : 1;
+  ROUTE.active = B >= 20.4 && r.bottom > 0; stage.classList.toggle('map', B >= 20.4);
+  if (playing) { const span = story.offsetHeight - innerHeight; scrollTo(0, scrollY + span / 23 / 3.2 * dt); if (B >= 20.35 || target >= 20.4) setPlay(false); }
   requestAnimationFrame(frame);
 }
 size(); requestAnimationFrame(frame);
@@ -543,13 +608,12 @@ const hav = (a, b) => { const r = Math.PI / 180, dl = (b[0] - a[0]) * r, dn = (b
 const fmt = n => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, '\u2009');
 const [SX, SY] = proj(...SEN);
 
-const cv = document.getElementById('map'), ctx = cv.getContext('2d'), sec = document.getElementById('route'), inp = document.getElementById('dep'), sug = document.getElementById('sug'), arrive = document.getElementById('arrive'), km = document.getElementById('km');
+const cv = document.getElementById('map'), ctx = cv.getContext('2d'), inp = document.getElementById('dep'), sug = document.getElementById('sug'), arrive = document.getElementById('arrive'), km = document.getElementById('km');
 let W = 0, H = 0, DPR = 1, sc = 1, ox = 0, oy = 0, hover = -1, sel = null, t0 = 0, now = 0, vis = false;
 function size() { DPR = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   if (W >= 900) { const aw = W * .44, ah = H * .74; sc = Math.min(aw / MW, ah / MH); ox = W * .5 + (aw - MW * sc) / 2; oy = H * .14 + (ah - MH * sc) / 2; return; }
   const top = H * .36, avail = H - top - H * .22; sc = Math.min((W * .88) / MW, avail / MH); ox = (W - MW * sc) / 2; oy = top + (avail - MH * sc) / 2; }
 new ResizeObserver(size).observe(cv);
-new IntersectionObserver(e => { vis = e[0].isIntersecting; }, { rootMargin: '100px' }).observe(sec);
 
 const glow = document.createElement('canvas'); glow.width = glow.height = 64;
 { const g = glow.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,238,196,1)'); gr.addColorStop(.22, 'rgba(216,188,122,.5)'); gr.addColorStop(1, 'rgba(216,188,122,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
@@ -558,6 +622,7 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), seg = (x, a, b) 
 const io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, out3 = t => 1 - Math.pow(1 - t, 3);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const X = x => ox + x * sc, Y = y => oy + y * sc;
+ROUTE.pts = () => dots.map(d => [X(d.x), Y(d.y)]); ROUTE.sen = () => [X(SX), Y(SY)]; Object.defineProperty(ROUTE, 'r', { get: () => Math.max(1.1, sc * .2) });
 
 function route() { // départ, contrôle, arrivée en pixels
   const b = [X(SX), Y(SY)]; let a;
@@ -590,17 +655,17 @@ function draw() {
     }
     if (!sel.dom && T < 2.4) halo(sp[0], sp[1], 40, .6 * seg(T, 0, .4));
     if (arr > 0) { halo(sx, sy, 46, .9 * (1 - arr * .4) + .15 * Math.sin(now / 400)); const ph = ((T - 2.35) * .7) % 1; ctx.globalAlpha = (1 - ph) * .8; ctx.strokeStyle = 'rgb(216,188,122)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(sx, sy, 8 + ph * 40, 0, 6.2832); ctx.stroke(); }
-    if (T > 2.9 && !km.classList.contains('on')) { km.classList.add('on'); arrive.classList.add('done'); }
+    if (T > 2.9 && !km.classList.contains('on')) { km.classList.add('on'); arrive.classList.add('arrived'); }
   }
   ctx.globalAlpha = 1;
 }
-function loop(t) { now = t; if (vis && W) draw(); requestAnimationFrame(loop); }
+function loop(t) { now = t; if (ROUTE.active && W) draw(); requestAnimationFrame(loop); }
 requestAnimationFrame(loop);
 
 function choose(d) {
   sel = d; t0 = performance.now(); hover = -1; inp.value = d.n; inp.blur(); close();
   const dist = Math.round(hav([d.la, d.lo], SEN) / 10) * 10;
-  km.classList.remove('on'); arrive.classList.remove('done');
+  km.classList.remove('on'); arrive.classList.remove('arrived');
   km.innerHTML = d.c === '75' ? 'Le Sénat est à côté. <span>Un siège t\u2019attend.</span>' : dist < 40 ? `${dist} km jusqu\u2019au Sénat. <span>Un siège t\u2019attend.</span>` : `${fmt(dist)} km jusqu\u2019au Sénat. <span>Un siège t\u2019attend, toi aussi.</span>`;
   try { localStorage.setItem('mz-dep', d.c); } catch (e) {}
 }
@@ -622,7 +687,7 @@ function pick(e) { const b = cv.getBoundingClientRect(), mx = e.clientX - b.left
 cv.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; hover = pick(e); cv.style.cursor = hover >= 0 && !sel ? 'pointer' : 'default'; });
 cv.addEventListener('pointerleave', () => { hover = -1; });
 cv.addEventListener('click', e => { const i = pick(e); if (i >= 0) choose(deps[i]); });
-document.getElementById('again').addEventListener('click', () => { sel = null; inp.value = ''; km.classList.remove('on'); arrive.classList.remove('done'); inp.focus(); });
+document.getElementById('again').addEventListener('click', () => { sel = null; inp.value = ''; km.classList.remove('on'); arrive.classList.remove('arrived'); inp.focus(); });
 
 /* lever du jour */
 const dawn = document.getElementById('dawn'), sun = document.getElementById('sun'), dt = document.getElementById('dawnT'), topb = document.getElementById('top'), phone = document.getElementById('phone');
@@ -633,6 +698,17 @@ function onScroll() {
   topb.classList.toggle('light', p > .74 || r.bottom < 0);
 }
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const essai = document.getElementById('essai'), drop = phone.querySelector('.drop'), veil = phone.querySelector('.veil');
+function plunge() {
+  const r = phone.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight * .9));   // 0 : le téléphone entre, 1 : il est bien visible
+  const f = RM ? 1 : p, fall = out3(seg(f, .05, .55)), hit = seg(f, .5, .62), open = io(seg(f, .55, .95));
+  drop.style.opacity = f > .02 && hit < 1 ? 1 : 0;
+  drop.style.transform = `translateY(${(1 - fall) * -innerHeight * .55}px) scale(${1 + (1 - fall) * .8})`;
+  veil.style.setProperty('--fl', (Math.sin(hit * Math.PI) * .9 + open * .1).toFixed(3));
+  veil.style.setProperty('--r', (open * 90).toFixed(1));
+  veil.style.setProperty('--v', (1 - seg(f, .8, 1)).toFixed(3));
+}
+addEventListener('scroll', plunge, { passive: true }); addEventListener('resize', plunge); plunge();
 function fitPhone() { const k = Math.min(1, (innerHeight * .84) / 852, (innerWidth - 40) / 402); phone.style.setProperty('--k', k.toFixed(3)); }
 addEventListener('resize', fitPhone); fitPhone();
 }
