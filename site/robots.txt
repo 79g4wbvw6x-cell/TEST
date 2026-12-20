@@ -3,4 +3,4 @@ Allow: /
 Disallow: /appli/
 Disallow: /contact.php
 
-Sitemap: https://www.votre-domaine.fr/sitemap.xml
+Sitemap: https://mandatzero.fr/sitemap.xml

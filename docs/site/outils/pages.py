@@ -57,16 +57,17 @@ main .cta{{margin-top:40px;color:inherit}}
     open(os.path.join(OUT, fn), 'w').write(html)
 
 T = lambda s: f'<span class="todo">{s}</span>'
-MAIL = '<a href="mailto:contact@votre-domaine.fr">contact@votre-domaine.fr</a>'
+MAIL = '<a href="mailto:contact@mandatzero.fr">contact@mandatzero.fr</a>'
 
 page('mentions-legales.html', 'Mentions légales · Mandat Zéro', 'Mentions légales du site de l’association Mandat Zéro.', f'''<h1>Mentions <span>légales.</span></h1>
 <h2>Éditeur du site</h2>
 <p>Mandat Zéro, association régie par la loi du 1<sup>er</sup> juillet 1901, déclarée en préfecture des Pyrénées-Orientales le 7 mai 2026.<br>
 Numéro RNA : W662015270<br>
-Siège social : {T("adresse du siège à compléter")}<br>
+Siège social : 17 rue Marie Laurencin, 66430 Bompas, France<br>
 Contact : {MAIL}</p>
-<h2>Directeur ou directrice de la publication</h2>
-<p>{T("prénom et nom de la personne qui préside l’association")}, en qualité de {T("président ou présidente")}.</p>
+<h2>Directeur de la publication</h2>
+<p>Nolan Villedieu Borrat, président de l’association.</p>
+<p>L’association est co-présidée par Nolan Villedieu Borrat et Giovani Py.</p>
 <h2>Hébergement</h2>
 <p>OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. Téléphone : 1007.</p>
 <h2>Propriété intellectuelle</h2>

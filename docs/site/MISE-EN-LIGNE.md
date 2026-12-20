@@ -5,30 +5,28 @@ Tout le site est dans le dossier `site/`. C'est **le contenu de ce dossier** qu'
 ## 1. Acheter le domaine et l'hébergement
 
 1. Sur ovhcloud.com, prends une offre d'**hébergement web** (l'offre « Perso » suffit). Elle inclut un nom de domaine gratuit la première année et des adresses e-mail.
-2. Choisis le domaine (par exemple `mandatzero.fr`). Réserve-le **au nom de l'association** (n° RNA W662015270), pas au nom d'une personne : il restera à l'asso même si le bureau change.
+2. Choisis le domaine `mandatzero.fr`. Réserve-le **au nom de l'association** (n° RNA W662015270), pas au nom d'une personne : il restera à l'asso même si le bureau change.
 3. Dans l'espace client OVH, va dans **Web Cloud → Hébergements → ton hébergement → Multisite**. Vérifie que le domaine et sa version `www.` y sont, avec **SSL activé** (c'est gratuit, Let's Encrypt). Il faut parfois attendre quelques heures.
 
-## 2. Créer l'adresse e-mail
+## 2. Créer les adresses e-mail
 
-Dans **Web Cloud → E-mails**, crée :
+L'offre Perso inclut 10 adresses. Dans **Web Cloud → E-mails → mandatzero.fr**, crée ces 5 boîtes :
 
-- `contact@ton-domaine.fr` : c'est elle qui reçoit les messages du formulaire ;
-- `site@ton-domaine.fr` : elle sert seulement d'expéditeur au formulaire. Tu peux aussi en faire une redirection vers `contact@`.
-
-## 3. Remplacer ce qui reste à compléter
-
-Ouvre les fichiers avec un éditeur de texte (Bloc-notes, TextEdit en mode texte, ou VS Code) :
-
-| Fichier | Quoi changer |
+| Adresse | Pour qui |
 |---|---|
-| `config.php` | les deux adresses e-mail |
-| `index.html`, `robots.txt`, `sitemap.xml` | `www.votre-domaine.fr` → ton vrai domaine |
-| `mentions-legales.html` | l'adresse du siège, le prénom et nom du ou de la présidente, puis `votre-domaine.fr` |
-| `confidentialite.html` | `votre-domaine.fr` |
+| `contact@mandatzero.fr` | l'adresse publique ; elle reçoit aussi les messages du formulaire du site |
+| `presidence@mandatzero.fr` | les deux co-présidents |
+| `tresorerie@mandatzero.fr` | la banque, les subventions, les factures |
+| `secretariat@mandatzero.fr` | les papiers de l'asso, la préfecture, les adhésions |
+| `partenariats@mandatzero.fr` | les élus, les mairies, la presse |
 
-Astuce : dans VS Code, « Rechercher dans les fichiers » `votre-domaine` puis `todo` montre tout ce qu'il reste. Les passages surlignés en jaune dans les mentions légales sont ceux à remplir ; une fois remplis, enlève les balises `<span class="todo">` autour.
+Puis, dans **Redirections**, crée `site@mandatzero.fr` → `contact@mandatzero.fr`. C'est l'adresse d'expéditeur du formulaire ; elle n'a pas besoin d'être une vraie boîte.
 
-Les mentions légales sont **obligatoires** pour un site d'association (adresse du siège et directeur ou directrice de la publication).
+Les mails se lisent sur webmail.mail.ovh.net, ou dans l'appli Mail du téléphone (le guide OVH « Configurer son adresse e-mail sur iPhone / Android » donne les réglages).
+
+## 3. Ce qui est déjà rempli
+
+Le domaine `mandatzero.fr`, l'adresse du siège, le directeur de la publication et les adresses e-mail sont déjà dans les fichiers. Il n'y a rien à modifier avant l'envoi.
 
 ## 4. Envoyer les fichiers
 
@@ -39,9 +37,9 @@ Les mentions légales sont **obligatoires** pour un site d'association (adresse 
 
 ## 5. Vérifier
 
-- `https://ton-domaine.fr` affiche l'histoire, la carte, l'appli et le formulaire.
+- `https://mandatzero.fr` affiche l'histoire, la carte, l'appli et le formulaire.
 - Envoie-toi un message avec le formulaire : il doit arriver dans `contact@`. Si rien n'arrive, regarde les spams, puis vérifie l'adresse `expediteur` de `config.php` : elle doit être sur ton domaine.
-- `https://ton-domaine.fr/nimporte-quoi` affiche la page « Cette place est vide. ».
+- `https://mandatzero.fr/nimporte-quoi` affiche la page « Cette place est vide. ».
 - Colle le lien dans WhatsApp ou Messenger : l'aperçu montre l'hémicycle et « Ta place t'attend. ».
 
 Le formulaire demande **PHP 7.4 ou plus récent**. C'est le cas par défaut chez OVH ; sinon, ça se règle dans Hébergement → Informations générales → Version PHP.
@@ -57,7 +55,7 @@ Le formulaire demande **PHP 7.4 ou plus récent**. C'est le cas par défaut chez
 | `404.html` | page des liens cassés |
 | `appli/` | le prototype de l'appli, jouable dans le site |
 | `fonts/` | les polices, hébergées sur le site (aucun appel à Google, donc pas de bandeau cookies) |
-| `.htaccess` | HTTPS obligatoire, page 404, sécurité, mise en cache |
+| `.htaccess` | HTTPS obligatoire, `www.` renvoie vers `mandatzero.fr`, page 404, sécurité, mise en cache |
 | `favicon.svg`, `*.png`, `site.webmanifest` | icônes de l'onglet et de l'écran d'accueil du téléphone |
 | `partage.jpg` | l'image qui s'affiche quand on partage le lien |
 | `robots.txt`, `sitemap.xml` | pour Google |
