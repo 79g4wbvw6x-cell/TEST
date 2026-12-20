@@ -1,0 +1,155 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Mandat Zéro · Dossier de presse</title>
+<link rel="stylesheet" href="../../site/fonts/fonts.css">
+<style>
+@page{size:A4;margin:0}
+:root{--deep:#0A0D16;--ink:#141B2D;--paper:#F4EFE4;--gold:#D8BC7A;--gold2:#B08A3E;--mist:#8E93A3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;font-family:Geist,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--paper);margin:0 auto;page-break-after:always}
+.dark{background:linear-gradient(180deg,#070A12,#111829);color:var(--paper)}
+canvas.bg{position:absolute;inset:0;width:100%;height:100%}
+.pad{position:absolute;inset:22mm 20mm 20mm}
+.kick{font:500 8.5pt Geist;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+.dark .kick{color:var(--gold)}
+h1{font:400 50pt/1 'Instrument Serif';letter-spacing:-.01em}
+h1 em{color:var(--gold);font-style:italic}
+h2{font:400 30pt/1.05 'Instrument Serif';margin:5mm 0 7mm}
+h2 em{font-style:italic;color:var(--gold2)}
+p{font:400 10.8pt/1.62 Geist}
+
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;margin-top:14mm;padding-top:9mm;border-top:1px solid rgba(20,27,45,.15)}
+.nums b{display:block;font:400 54pt/1 'Instrument Serif';color:var(--ink)}.nums b em{color:var(--gold2)}
+.nums span{display:block;font:400 9.5pt/1.45 Geist;color:#4b5164;margin-top:2mm}
+.saisine{display:grid;grid-template-columns:34mm 1fr;gap:7mm;align-items:start;margin:0 0 9mm;padding:7mm 0;border-top:1px solid rgba(20,27,45,.15);border-bottom:1px solid rgba(20,27,45,.15)}
+.saisine b{font:400 20pt/1.05 'Instrument Serif'}.saisine b em{color:var(--gold2)}
+.lead{font:400 16.5pt/1.42 'Instrument Serif';margin-bottom:6mm}
+.foot{position:absolute;left:20mm;right:20mm;bottom:11mm;display:flex;justify-content:space-between;font:500 7.5pt Geist;letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+.cols{display:grid;grid-template-columns:1.55fr 1fr;gap:12mm}
+.facts{border-left:1px solid rgba(20,27,45,.15);padding-left:8mm}
+.fact{margin-bottom:6mm}.fact b{display:block;font:500 7.5pt Geist;letter-spacing:.16em;text-transform:uppercase;color:var(--mist);margin-bottom:1.2mm}
+.fact span{font:400 13pt/1.25 'Instrument Serif'}
+.fact span i{color:var(--gold2)}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:6mm 9mm;margin:2mm 0 9mm}
+.card h3{font:400 17pt 'Instrument Serif';margin-bottom:1.5mm;display:flex;align-items:center;gap:3mm}
+.card h3 i{width:3.2mm;height:3.2mm;border-radius:50%;background:var(--gold2);display:inline-block}
+.card p{font-size:9.4pt;line-height:1.55}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:3mm 0 9mm;position:relative}
+.lv{padding-top:7mm;position:relative}
+.lv:before{content:"";position:absolute;top:0;left:0;width:4mm;height:4mm;border-radius:50%;background:var(--ink);opacity:.25}
+.lv:nth-child(3):before,.lv:nth-child(4):before{opacity:1;background:var(--gold2)}
+.lv:after{content:"";position:absolute;top:1.9mm;left:5.5mm;right:1.5mm;height:.3mm;background:rgba(20,27,45,.18)}
+.lv:last-child:after{display:none}
+.lv b{font:400 15pt 'Instrument Serif';display:block}.lv small{font:400 8.6pt/1.45 Geist;color:#4b5164;display:block;margin-top:1mm;padding-right:3mm}
+.band{background:var(--ink);color:var(--paper);border-radius:5mm;padding:8mm 9mm;position:relative;overflow:hidden}
+.band canvas{position:absolute;right:-6mm;bottom:-8mm;width:82mm;height:46mm}
+.band h3{font:400 22pt/1.1 'Instrument Serif';margin:2mm 0 3mm;max-width:95mm}.band h3 em{color:var(--gold)}
+.band p{font-size:9.3pt;max-width:92mm;color:rgba(244,239,228,.82)}
+.quote{font:italic 400 32pt/1.18 'Instrument Serif';margin:4mm 0 3mm;max-width:150mm}
+.quote:before{content:"« "}.quote:after{content:" »"}
+.who{font:500 9.5pt Geist;color:#4b5164;margin-bottom:12mm}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin:6mm 0 18mm}
+.person{display:flex;gap:5mm;align-items:center}
+.person .av{width:17mm;height:17mm;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:var(--gold);font:400 18pt 'Instrument Serif';flex:none}
+.person b{font:400 15pt 'Instrument Serif';display:block}.person span{font:400 9pt Geist;color:#4b5164}
+.contact{background:var(--ink);color:var(--paper);border-radius:5mm;padding:9mm;display:grid;grid-template-columns:1fr 1fr;gap:6mm 10mm}
+.contact b{display:block;font:500 7.5pt Geist;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5mm}
+.contact span{font:400 14pt 'Instrument Serif'}
+.legal{margin-top:7mm;font:400 8pt/1.5 Geist;color:var(--mist)}
+</style></head><body>
+
+<!-- 1. Couverture -->
+<section class="page dark"><canvas class="bg" id="c1"></canvas>
+ <div class="pad">
+  <div class="kick">Dossier de presse · Décembre 2026</div>
+  <div style="position:absolute;left:0;right:0;top:46mm">
+   <h1>Le mandat<br>avant <em>le mandat.</em></h1>
+   <p style="font:400 13.5pt/1.5 Geist;max-width:125mm;margin-top:9mm;color:rgba(244,239,228,.8)">Une association des Pyrénées-Orientales veut ouvrir la politique aux jeunes qui n'ont ni réseau, ni nom, ni piston.</p>
+  </div>
+  <canvas id="wm1" style="position:absolute;left:0;bottom:0;width:78mm;height:13mm"></canvas>
+ </div>
+</section>
+
+<!-- 2. L'essentiel -->
+<section class="page"><div class="pad">
+ <div class="kick">01 · L'essentiel</div>
+ <h2>On n'enlève pas le réseau.<br><em>On le donne à tout le monde.</em></h2>
+ <div class="cols">
+  <div>
+   <p class="lead">En France, entrer en politique passe encore souvent par un carnet d'adresses : un parent élu, un stage obtenu par relation, un parti qui vous repère. Ceux qui n'ont rien de tout ça restent dehors.</p>
+   <p>Mandat Zéro est née à Bompas, dans les Pyrénées-Orientales, déclarée en préfecture le 7 mai 2026. Son idée tient en une phrase : avant le premier mandat, il y en a un autre, sans pouvoir, sans indemnité et sans étiquette, que n'importe qui peut exercer là où il vit.</p>
+   <p style="margin-top:3.5mm">Concrètement, l'association prépare une application de missions. Agir dans sa commune, proposer une solution, écouter d'autres avis que le sien, aider les autres à progresser : chaque mission rapporte des points, chaque niveau ouvre une porte. Les contributions sont évaluées à l'aveugle, sur leur rigueur et jamais sur l'opinion qu'elles défendent.</p>
+   <p style="margin-top:3.5mm">Le parcours est gratuit, sans cotisation, et transpartisan : ni les participants ni les élus partenaires n'affichent de parti. Certains iront ensuite vers une élection, d'autres non. Tous auront appris comment se prend une décision publique.</p>
+  </div>
+  <div class="facts">
+   <div class="fact"><b>Création</b><span>7 mai 2026</span></div>
+   <div class="fact"><b>Siège</b><span>Bompas, <i>Pyrénées-Orientales</i></span></div>
+   <div class="fact"><b>Statut</b><span>Association loi 1901<br>RNA W662015270</span></div>
+   <div class="fact"><b>Pour qui</b><span>Les jeunes, <i>dès 16 ans</i></span></div>
+   <div class="fact"><b>Prix</b><span>Gratuit, <i>aucune cotisation</i></span></div>
+   <div class="fact"><b>Couleur politique</b><span>Aucune. <i>Le mérite n'a pas de parti.</i></span></div>
+  </div>
+ </div>
+ <div class="nums">
+  <div><b>0 <em>€</em></b><span>de cotisation, pour tout le monde, sans condition.</span></div>
+  <div><b>0</b><span>étiquette politique, ni chez les jeunes, ni chez les élus.</span></div>
+  <div><b><em>348</em></b><span>places visées au Sommet, autant que de sénateurs.</span></div>
+ </div>
+</div><div class="foot"><span>Mandat Zéro · Dossier de presse</span><span>2</span></div></section>
+
+<!-- 3. Le parcours -->
+<section class="page"><div class="pad">
+ <div class="kick">02 · Comment ça marche</div>
+ <h2>Un parcours, <em>pas une course.</em></h2>
+ <div class="grid4">
+  <div class="card"><h3><i></i>Terrain</h3><p>Agir près de chez soi : une mission attestée par une mairie ou une association. On ne se déclare pas méritant soi-même.</p></div>
+  <div class="card"><h3><i></i>Idées</h3><p>Proposer une solution, par écrit ou en trois minutes d'audio ou de vidéo. L'écrit n'est pas un passage obligé.</p></div>
+  <div class="card"><h3><i></i>Écoute</h3><p>Recueillir d'autres avis que le sien, animer un débat, restituer fidèlement une position qu'on ne partage pas.</p></div>
+  <div class="card"><h3><i></i>Transmission</h3><p>Faire monter les autres : expliquer un budget communal, relire le travail d'un pair, accompagner un nouveau.</p></div>
+ </div>
+ <div class="kick" style="color:var(--mist)">Quatre niveaux, ouverts à tous</div>
+ <div class="levels">
+  <div class="lv"><b>Découverte</b><small>Attestation d'engagement, ateliers locaux.</small></div>
+  <div class="lv"><b>Contribution</b><small>Certificat de compétences, atelier avec un élu.</small></div>
+  <div class="lv"><b>Référence</b><small>Un mentor, une journée d'immersion auprès d'un élu.</small></div>
+  <div class="lv"><b>Mandat Zéro</b><small>Immersion longue, lettre de recommandation.</small></div>
+ </div>
+ <div class="saisine"><b>La <em>saisine</em></b><p style="font-size:10pt">Un maire ou un parlementaire pose une vraie question, par exemple : comment garder un médecin dans un village de 800 habitants ? Les jeunes y travaillent six semaines. L'élu reçoit les trois meilleures réponses et s'engage à répondre par écrit.</p></div>
+ <div class="band"><canvas id="c3"></canvas>
+  <div class="kick">L'objectif</div>
+  <h3>Le Sommet des 348 : <em>un jeune par siège de sénateur.</em></h3>
+  <p>Chaque département enverrait autant de participants qu'il a de sénateurs, de un pour la Lozère à douze pour Paris, choisis sur leur travail. Deux jours pour défendre dix propositions devant des élus, et une réponse écrite à chacune.</p>
+ </div>
+</div><div class="foot"><span>Mandat Zéro · Dossier de presse</span><span>3</span></div></section>
+
+<!-- 4. Les fondateurs et contact -->
+<section class="page"><div class="pad">
+ <div class="kick">03 · Qui sommes-nous</div>
+ <p class="quote">On ne demande à personne d'où il vient. On regarde ce qu'il fait.</p>
+ <div class="who">Nolan Villedieu Borrat et Giovani Py, co-présidents</div>
+ <div class="people">
+  <div class="person"><div class="av">N</div><div><b>Nolan Villedieu Borrat</b><span>Co-président, directeur de la publication</span></div></div>
+  <div class="person"><div class="av">G</div><div><b>Giovani Py</b><span>Co-président</span></div></div>
+ </div>
+ <h2 style="margin-top:0">Parlons-en.</h2>
+ <p style="max-width:140mm;margin-bottom:10mm">Interview, reportage, présentation à des jeunes ou à des élus : l'équipe se déplace dans les Pyrénées-Orientales et répond en visio partout ailleurs. Logos et visuels en haute définition sur demande.</p>
+ <div class="contact">
+  <div><b>Presse et contact</b><span>contact@mandatzero.fr</span></div>
+  <div><b>Site</b><span>mandatzero.fr</span></div>
+  <div><b>Présidence</b><span>presidence@mandatzero.fr</span></div>
+  <div><b>Siège</b><span>17 rue Marie Laurencin<br>66430 Bompas</span></div>
+ </div>
+ <p class="legal">Mandat Zéro, association loi 1901 déclarée le 7 mai 2026, RNA W662015270. Association indépendante de tout parti politique.</p>
+ <canvas id="wm4" style="position:absolute;left:0;bottom:6mm;width:62mm;height:10.5mm"></canvas>
+</div></section>
+
+<script>
+const ROWS=[24,28,32,36,40,44,46,48,50],S=[];ROWS.forEach((n,ri)=>{for(let k=0;k<n;k++){const a=Math.PI-Math.PI*k/(n-1);S.push({a,rr:(150+270*ri/8)/420})}});
+function fit(c){const r=c.getBoundingClientRect(),d=3;c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d');return [g,c.width,c.height]}
+function glow(g,x,y,R,a){const q=g.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,`rgba(255,226,170,${a})`);q.addColorStop(.25,`rgba(216,188,122,${a*.4})`);q.addColorStop(1,'rgba(216,188,122,0)');g.fillStyle=q;g.fillRect(x-R,y-R,2*R,2*R)}
+function hemi(g,cx,cy,SC,r,base,flat=.9){S.forEach((s,i)=>{const x=cx+Math.cos(s.a)*s.rr*SC,y=cy-Math.sin(s.a)*s.rr*SC*flat;if(i===140){glow(g,x,y,r*12,.6);g.fillStyle='#D8BC7A';g.beginPath();g.arc(x,y,r*1.45,0,7);g.fill()}else{g.globalAlpha=base+.5*(1-s.rr);g.fillStyle='#F4EFE4';g.beginPath();g.arc(x,y,r,0,7);g.fill();g.globalAlpha=1}})}
+function wm(id,c1,c2,LT){const c=document.getElementById(id),[g,w,h]=fit(c),s=w/531;g.scale(s,s);g.translate(-32+16,-32+108.36);g.fillStyle=c1;g.fill(new Path2D(LT[0]));g.fillStyle=c2;g.fill(new Path2D(LT[1]))}
+fetch('lt.json').then(r=>r.json()).then(LT=>{
+ {const [g,w,h]=fit(document.getElementById('c1'));const q=g.createRadialGradient(w*.5,h*.78,0,w*.5,h*.78,w*.8);q.addColorStop(0,'rgba(64,86,156,.4)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,w,h);hemi(g,w*.62,h*.93,w*1.05,w*.0065,.15)}
+ {const [g,w,h]=fit(document.getElementById('c3'));hemi(g,w*.5,h*.98,w*.98,w*.007,.12)}
+ wm('wm1','#F4EFE4','#D8BC7A',LT);wm('wm4','#141B2D','#B08A3E',LT);window.ready=1});
+</script></body></html>
