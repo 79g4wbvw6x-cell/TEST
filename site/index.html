@@ -41,8 +41,8 @@ a{color:inherit;text-decoration:none}
 .top.light .pill{background:rgba(20,27,45,.06);border-color:rgba(20,27,45,.14)}
 a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:999px}
 
-#story{position:relative;height:2420vh}
-#route.anchor{position:absolute;left:0;top:calc((2420vh - 100vh) * 20.7 / 23);height:1px;width:1px}
+#story{position:relative;height:2640vh}
+#route.anchor{position:absolute;left:0;top:calc((2640vh - 100vh) * 22.7 / 25);height:1px;width:1px}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;background:radial-gradient(80% 60% at 50% 45%,#121829 0%,var(--deep) 70%)}
 #cv{position:absolute;inset:0;width:100%;height:100%}
 .grain{position:absolute;inset:-50%;opacity:.07;pointer-events:none;background-size:180px}
@@ -241,7 +241,7 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:9
     <h2>Essaie-la. <span>Maintenant.</span></h2>
     <p>Le vrai parcours, en deux minutes : ton profil, ta première mission, tes premiers points.</p>
   </div>
-  <div class="phone" id="phone"><div class="drop" aria-hidden="true"></div><div class="bz"><div class="veil" aria-hidden="true"></div><iframe src="appli/index.html" title="Prototype de l'appli Mandat Zéro" loading="lazy"></iframe></div></div>
+  <div class="phone" id="phone"><div class="drop" aria-hidden="true"></div><div class="bz"><div class="veil" aria-hidden="true"></div><iframe data-src="appli/index.html" title="Prototype de l'appli Mandat Zéro"></iframe></div></div>
 </section>
 
 <section class="end" id="contact" aria-labelledby="contactT">
@@ -359,8 +359,6 @@ function camera(Rr) {
   for (const key in DEF) C[key] = lerp(p0[key], p1[key], B < b0 ? 0 : t);
   const intro = RM ? 1 : out3(clamp(tt / 2.6));                    // descente du drone au chargement
   C.yaw += (1 - intro) * -46 + (RM ? 0 : Math.sin(tt * .23) * 3.5); C.pitch += (1 - intro) * 34; C.d += (1 - intro) * 1.6;
-  const sh = RM ? 0 : Math.exp(-Math.pow((B - 2.58) * 9, 2)) * 1.4;  // secousse quand la place est prise
-  C.yaw += Math.sin(tt * 61) * sh; C.pitch += Math.cos(tt * 47) * sh;
   C.cy = Math.cos(C.yaw * D2R); C.syw = Math.sin(C.yaw * D2R); C.cp = Math.cos(C.pitch * D2R); C.sp = Math.sin(C.pitch * D2R);
   C.F = Rr * DEF.d * 1.12; C.ox = W / 2; C.oy = H * C.sy;
 }
@@ -463,57 +461,56 @@ function draw() {
   const born = seg(B, 6.05, 6.2);
   let PX = cx, PY = py + bob, PR = pr, PA = born, PG = born * (1 + 1.5 * Math.exp(-Math.pow((B - 6.15) * 6, 2)));
 
-  /* 3. le téléphone */
+  /* 3. Mandat Zéro s'ouvre : les 27 points du logo viennent se ranger autour de toi */
   { const u = seg(B, 8.2, 10); if (u > 0 && u < 1) {
-    const ox = slide(u), w = 150 * S, h = 300 * S, x = cx - w / 2 + ox, y = py - 70 * S, t = seg(u, .05, .42);
-    poly(rrect(x, y, w, h, 26 * S), t, .75);
-    poly([[cx - 20 * S + ox, y + 14 * S], [cx + 20 * S + ox, y + 14 * S]], seg(u, .35, .45), .6, 3 * S);
-    for (let k = 0; k < 3; k++) { const yy = py + 60 * S + k * 40 * S; poly([[x + 24 * S, yy], [x + w - 24 * S, yy]], seg(u, .38 + k * .06, .5 + k * .06), .35, 10 * S); dot(x + w - 30 * S, yy, 3 * S, GOLD, seg(u, .45 + k * .06, .5 + k * .06)); }
-    poly(arcPts(PX + ox, PY, 22 * S, -Math.PI / 2, -Math.PI / 2 + 6.2832 * .7), seg(u, .45, .7), .6, 1.4);
-    PX += ox;
+    const L = Math.min(W * .55, 250 * S) / 54, ax = LOGO[2][0], ay = LOGO[2][1];      // le point devient le siège doré du haut
+    const out = in3(seg(u, .8, 1)), ox = -W * .7 * out;
+    LOGO.forEach((p, k) => { if (k === 2) return;
+      const tx = cx + (p[0] - ax) * L + ox, ty = py + (p[1] - ay) * L;
+      const a0 = k * 2.39996, fx = cx + Math.cos(a0) * W * .7, fy = py + Math.sin(a0) * H * .7;
+      const t = out3(seg(u, .04 + (k % 9) * .025, .34 + (k % 9) * .025));
+      const x = lerp(fx, tx, t), y = lerp(fy, ty, t), g = p[2];
+      dot(x, y, 2.45 * L * (g ? 1 : .92), g ? GOLD : PAPER, t * (g ? 1 : .85)); if (g) halo(x, y, 2.45 * L * 4, t * .5);
+    });
+    PX += ox; PR = lerp(PR, 2.45 * L, seg(u, .3, .45));
   } }
 
-  /* 4. la mairie */
+  /* 4. les missions : un quartier de points, ta trace dorée relie ce que tu as fait */
   { const u = seg(B, 9.8, 11.6); if (u > 0 && u < 1) {
-    const ox = slide(u), bw = 300 * S, base = py + 34 * S, x0 = cx - bw / 2 + ox, t = seg(u, .05, .5);
-    const parts = [
-      [[x0 - 20 * S, base], [x0 + bw + 20 * S, base]],
-      [[x0, base], [x0, base - 150 * S], [x0 + bw, base - 150 * S], [x0 + bw, base]],
-      [[x0 - 12 * S, base - 150 * S], [cx + ox, base - 220 * S], [x0 + bw + 12 * S, base - 150 * S], [x0 - 12 * S, base - 150 * S]],
-      ...[0, 1, 3, 4].map(k => [[x0 + bw * (.12 + k * .19), base], [x0 + bw * (.12 + k * .19), base - 130 * S]]),
-      [...arcPts(cx + ox, base - 52 * S, 26 * S, Math.PI, 2 * Math.PI, 16).map(p => p), [cx + 26 * S + ox, base], [cx - 26 * S + ox, base], [cx - 26 * S + ox, base - 52 * S]],
-      [[cx + ox, base - 220 * S], [cx + ox, base - 280 * S], [cx + 34 * S + ox, base - 272 * S], [cx + ox, base - 262 * S]]
-    ];
-    parts.forEach((p, k) => poly(p, seg(t, k * .08, k * .08 + .35), k === parts.length - 1 ? .9 : .6));
-    PX += ox; PY = lerp(PY, base - 16 * S, seg(u, .3, .45));
-    // étincelles : les points gagnés
-    const sp = seg(u, .45, .8); if (sp > 0 && sp < 1) for (let k = 0; k < 14; k++) { const a = -Math.PI / 2 + (k / 13 - .5) * 2.2, d = out3(sp) * (60 + (k % 4) * 18) * S; dot(PX + Math.cos(a) * d, PY + Math.sin(a) * d, 2 * S, GOLD, (1 - sp) * .9); }
+    const ox = slide(u), inA = out3(seg(u, 0, .25)) * (1 - seg(u, .85, 1));
+    const MS = [[-150, 40], [-40, -60], [95, 10], [190, -70]].map(([x, y]) => [cx + x * S + ox, py + y * S]);
+    for (let k = 0; k < 70; k++) { const a = k * 2.39996, rr = Math.sqrt((k + .5) / 70); const x = cx + Math.cos(a) * rr * 250 * S + ox, y = py + Math.sin(a) * rr * 120 * S; dot(x, y, 2.6 * S, PAPER, .26 * inA); }
+    const path = [[cx - 260 * S + ox, py + 10 * S], ...MS], tr = seg(u, .22, .78), segs = path.length - 1, pos = tr * segs, si = Math.min(segs - 1, Math.floor(pos)), sf = pos - si;
+    ctx.globalAlpha = .7 * inA; ctx.strokeStyle = `rgb(${GOLD})`; ctx.lineWidth = 1.3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...path[0]);
+    for (let k = 1; k <= si; k++) ctx.lineTo(...path[k]);
+    const hx = lerp(path[si][0], path[si + 1][0], sf), hy3 = lerp(path[si][1], path[si + 1][1], sf); ctx.lineTo(hx, hy3); ctx.stroke();
+    MS.forEach((m, k) => { const on = seg(pos, k + 1 - .02, k + 1.2); dot(m[0], m[1], 4.2 * S, on > 0 ? GOLD : PAPER, (.5 + .5 * on) * inA); if (on > 0 && on < 1) { ctx.globalAlpha = (1 - on) * inA; ctx.strokeStyle = `rgb(${GOLD})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(m[0], m[1], 6 * S + on * 30 * S, 0, 6.2832); ctx.stroke(); } if (on > 0) halo(m[0], m[1], 26 * S, .45 * on * inA); });
+    const k0 = seg(u, .12, .22); PX = lerp(PX + ox, hx, k0); PY = lerp(PY, hy3, k0);
+    const back = seg(u, .8, .95); PX = lerp(PX, cx + ox, back); PY = lerp(PY, py + bob, back);
   } }
 
-  /* 5. les niveaux */
+  /* 5. les niveaux : trois anneaux de points qui se remplissent */
   { const u = seg(B, 11.5, 12.9); if (u > 0 && u < 1) {
-    const fade = 1 - seg(u, .82, 1);
-    [26, 40, 56].forEach((r, k) => { const t = seg(u, .12 + k * .18, .32 + k * .18); poly(arcPts(PX, PY, r * S, -Math.PI / 2, -Math.PI / 2 + 6.2832, 64), out3(t), (.75 - k * .15) * fade, 1.3); if (t >= 1) halo(PX, PY, (r + 30) * S, Math.max(0, .35 - (u - (.32 + k * .18)) * 2) * fade); });
+    const fade = seg(u, 0, .12) * (1 - seg(u, .84, 1));
+    [[34, 16], [56, 26], [80, 38]].forEach(([r, n], k) => { const fill = seg(u, .14 + k * .2, .38 + k * .2);
+      for (let j = 0; j < n; j++) { const a = -Math.PI / 2 + j / n * 6.2832, on = fill * n > j, x = PX + Math.cos(a) * r * S, y = PY + Math.sin(a) * r * S; dot(x, y, (on ? 2.6 : 2) * S, on ? GOLD : PAPER, (on ? .95 : .22) * fade); }
+      if (fill >= 1) halo(PX, PY, (r + 30) * S, Math.max(0, .3 - (u - (.38 + k * .2)) * 2) * fade);
+    });
     PG += .4 * seg(u, .7, .8);
   } }
 
-  /* 6. la porte */
+  /* 6. les portes : un mur de points s'écarte, la lumière passe, tu traverses */
   { const u = seg(B, 12.8, 14.4); if (u > 0 && u < 1) {
-    const zoom = 1 + in3(seg(u, .6, 1)) * 7, op = 1 - seg(u, .85, 1);
-    const ox = W * .7 * (1 - out3(seg(u, 0, .28))), dw = 130 * S * zoom, dh = 230 * S * zoom, x = cx - dw / 2 + ox, yb = py + dh * .42;
-    const open = io(seg(u, .3, .58));
-    ctx.save(); ctx.globalAlpha = 1;
-    if (open > 0) { const gr = ctx.createRadialGradient(cx + ox, yb - dh * .4, 0, cx + ox, yb - dh * .4, dh * .8); gr.addColorStop(0, `rgba(255,240,205,${.55 * open * op})`); gr.addColorStop(1, 'rgba(216,188,122,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(x, yb); ctx.lineTo(x, yb - dh + dw / 2); ctx.arc(cx + ox, yb - dh + dw / 2, dw / 2, Math.PI, 0); ctx.lineTo(x + dw, yb); ctx.closePath(); ctx.fill(); }
-    ctx.restore();
-    const frame = [[x, yb], [x, yb - dh + dw / 2], ...arcPts(cx + ox, yb - dh + dw / 2, dw / 2, Math.PI, 2 * Math.PI, 24), [x + dw, yb]];
-    poly(frame, seg(u, .05, .3), .8 * op);
-    // vantaux en perspective
-    const c = Math.cos(open * 1.35), sk = Math.sin(open * 1.35) * dh * .07;
-    if (seg(u, .2, .3) > 0) {
-      const lw = dw / 2;
-      [[x, 1], [x + dw, -1]].forEach(([hx, dir]) => { const fx = hx + dir * lw * c; ctx.globalAlpha = .9 * op * seg(u, .2, .3); ctx.fillStyle = '#151c2e'; ctx.beginPath(); ctx.moveTo(hx, yb); ctx.lineTo(hx, yb - dh + dw / 2); ctx.lineTo(fx, yb - dh + dw / 2 - sk); ctx.lineTo(fx, yb + sk); ctx.closePath(); ctx.fill(); ctx.strokeStyle = `rgba(${PAPER},.55)`; ctx.lineWidth = 1; ctx.stroke(); });
+    const cols = 14, rows = 13, gw = 22 * S, gh = 22 * S, inA = out3(seg(u, 0, .22)), open = io(seg(u, .3, .6)), zoom = 1 + in3(seg(u, .62, 1)) * 5, op = 1 - seg(u, .82, 1);
+    const gap = open * 90 * S;
+    if (open > 0) { const gr = ctx.createLinearGradient(cx - gap * zoom, 0, cx + gap * zoom, 0); gr.addColorStop(0, 'rgba(216,188,122,0)'); gr.addColorStop(.5, `rgba(255,240,205,${.35 * open * op})`); gr.addColorStop(1, 'rgba(216,188,122,0)'); ctx.globalAlpha = 1; ctx.fillStyle = gr; ctx.fillRect(cx - gap * zoom, py - rows * gh * zoom / 2, gap * 2 * zoom, rows * gh * zoom); }
+    for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) {
+      const side = c < cols / 2 ? -1 : 1, bx = (c - (cols - 1) / 2) * gw + side * gap, by = (r - (rows - 1) / 2) * gh;
+      const sc0 = ((c * 7 + r * 13) % 17) / 17, ix = bx + (sc0 - .5) * 300 * S * (1 - inA), iy = by + (((c * 5 + r * 3) % 11) / 11 - .5) * 200 * S * (1 - inA);
+      const x = cx + ix * zoom, y = py + iy * zoom, edge = Math.abs(c - (cols - 1) / 2) < 1 ? open : 0;
+      dot(x, y, 2.6 * S * zoom, edge > .3 ? GOLD : PAPER, (.42 + edge * .4) * inA * op);
     }
-    PX += ox; PR *= 1 + in3(seg(u, .6, 1)) * .6; PA *= 1 - seg(u, .8, .95) * .3;
+    PR *= 1 + in3(seg(u, .62, 1)) * .8; PA *= 1 - seg(u, .85, .97) * .3; PG += open * .4;
   } }
 
   /* 7. la foule : tous pareils */
@@ -577,7 +574,9 @@ stage.addEventListener('scroll', () => { stage.scrollTop = 0; stage.scrollLeft =
 function setPlay(on) { playing = on; play.setAttribute('aria-pressed', on); play.setAttribute('aria-label', on ? 'Mettre l\u2019histoire en pause' : 'Lecture automatique de l\u2019histoire'); }
 play.addEventListener('click', () => setPlay(!playing));
 ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, e => { if (playing && !(ev === 'keydown' && e.target === play)) setPlay(false); }, { passive: true }));
-function measure() { const r = story.getBoundingClientRect(), span = story.offsetHeight - innerHeight; target = clamp(-r.top / span) * 23; }
+function measure() { const r = story.getBoundingClientRect(), span = story.offsetHeight - innerHeight; target = warp(clamp(-r.top / span) * 25); }
+// le passage gauche, centre, droite (temps 4 à 5,3) prend 3,3 temps de défilement au lieu de 1,3
+function warp(u) { return u < 4 ? u : u < 7.3 ? 4 + (u - 4) * 1.3 / 3.3 : u - 2; }
 let prev = performance.now();
 function frame(now) {
   const dt = Math.min(.05, (now - prev) / 1000); prev = now; tt += dt;
@@ -587,7 +586,7 @@ function frame(now) {
   lines.forEach(p => p.classList.toggle('on', B >= +p.dataset.a && B < +p.dataset.b && (+p.dataset.a > -1 || tt > 2.3 || RM)));
   hint.style.opacity = B > .4 || (tt < 2.6 && !RM) ? 0 : 1;
   ROUTE.active = B >= 20.4 && r.bottom > 0; stage.classList.toggle('map', B >= 20.4);
-  if (playing) { const span = story.offsetHeight - innerHeight; scrollTo(0, scrollY + span / 23 / 3.2 * dt); if (B >= 20.35 || target >= 20.4) setPlay(false); }
+  if (playing) { const span = story.offsetHeight - innerHeight; scrollTo(0, scrollY + span / 25 / 3.2 * dt); if (B >= 20.35 || target >= 20.4) setPlay(false); }
   requestAnimationFrame(frame);
 }
 size(); requestAnimationFrame(frame);
@@ -709,6 +708,7 @@ function plunge() {
   veil.style.setProperty('--v', (1 - seg(f, .8, 1)).toFixed(3));
 }
 addEventListener('scroll', plunge, { passive: true }); addEventListener('resize', plunge); plunge();
+{ const fr = phone.querySelector('iframe'), go = () => { if (!fr.src) fr.src = fr.dataset.src; }; addEventListener('load', () => setTimeout(go, 1200)); addEventListener('scroll', () => { if (scrollY > innerHeight * 3) go(); }, { passive: true }); }
 function fitPhone() { const k = Math.min(1, (innerHeight * .84) / 852, (innerWidth - 40) / 402); phone.style.setProperty('--k', k.toFixed(3)); }
 addEventListener('resize', fitPhone); fitPhone();
 }
