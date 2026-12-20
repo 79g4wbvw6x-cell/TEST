@@ -1,0 +1,117 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:G;font-weight:500;src:url(file:///home/user/TEST/site/fonts/geist-sans-latin-500-normal.woff2)}
+@font-face{font-family:G;font-weight:700;src:url(file:///home/user/TEST/site/fonts/geist-sans-latin-700-normal.woff2)}
+@font-face{font-family:IS;font-style:normal;src:url(file:///home/user/TEST/site/fonts/instrument-serif-latin-400-normal.woff2)}
+@font-face{font-family:IS;font-style:italic;src:url(file:///home/user/TEST/site/fonts/instrument-serif-latin-400-italic.woff2)}
+html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c"></canvas><script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W,H,LT;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,sg=(t,a,b)=>clamp((t-a)/(b-a)),E=x=>1-Math.pow(1-clamp(x),3),IO=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const NAVY='#0A0D16',INK='#141B2D',CREAM='#F4EFE4',GOLD='#D8BC7A';
+function size(w,h){W=cv.width=w;H=cv.height=h}
+function rg(x,y,r,st){const g=ctx.createRadialGradient(x,y,0,x,y,r);st.forEach(([o,c])=>g.addColorStop(o,c));return g}
+function glow(x,y,R,a){if(a<=0)return;ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=rg(x,y,R,[[0,`rgba(255,226,170,${a})`],[.2,`rgba(216,188,122,${a*.45})`],[.55,`rgba(216,188,122,${a*.1})`],[1,'rgba(216,188,122,0)']]);ctx.fillRect(x-R,y-R,2*R,2*R);ctx.restore()}
+function dot(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1}
+function wordmark(cx,cy,w,c1,c2,a=1){const s=w/531;ctx.save();ctx.globalAlpha=a;ctx.translate(cx-(32+531/2)*s,cy-(32+86/2)*s);ctx.scale(s,s);ctx.translate(16,108.36);ctx.fillStyle=c1;ctx.fill(new Path2D(LT[0]));ctx.fillStyle=c2;ctx.fill(new Path2D(LT[1]));ctx.restore()}
+function grain(amt,seed=11){const id=ctx.getImageData(0,0,W,H),p=id.data;let s=seed;for(let k=0;k<p.length;k+=4){s=(s*16807)%2147483647;const n=(s/2147483647-.5)*amt;p[k]+=n;p[k+1]+=n;p[k+2]+=n}ctx.putImageData(id,0,0)}
+// 348 sièges (vue de dessus)
+const ROWS=[24,28,32,36,40,44,46,48,50],SEATS=[];ROWS.forEach((n,ri)=>{for(let k=0;k<n;k++){const a=Math.PI-Math.PI*k/(n-1);SEATS.push({ri,k,a,rr:(150+270*ri/8)/420})}});
+const ME=140;
+let rs=7;const R=()=>(rs=(rs*16807)%2147483647)/2147483647;
+const LOGO=[];[5,9,13].forEach((n,ri)=>{const r=9.5+7*ri;for(let k=0;k<n;k++){const a=Math.PI-Math.PI*k/(n-1);LOGO.push([r*Math.cos(a),-r*Math.sin(a)+13,[[2,3],[0,2],[1,6]].some(([x,y])=>x===ri&&y===k)])}});
+
+/* ---------- 1. Vœux 2027 (vidéo 1080x1920) ---------- */
+let TXT=null;
+function sampleText(str,font,w,h,step){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.font=font;g.textAlign='center';g.textBaseline='middle';g.fillText(str,w/2,h/2);
+  const d=g.getImageData(0,0,w,h).data,pts=[];for(let y=0;y<h;y+=step)for(let x=((y/step)%2)*step/2;x<w;x+=step)if(d[(Math.floor(y)*w+Math.floor(x))*4+3]>128)pts.push([x-w/2,y-h/2]);return pts}
+function prepVoeux(){
+  let st=24,pts;for(let it=0;it<30;it++){pts=sampleText('2027','700 420px G',1040,520,st);if(pts.length>=348&&pts.length<=362)break;st*=Math.sqrt(pts.length/355)}
+  // exactement 348 points : on retire ou on duplique proprement
+  while(pts.length>348)pts.splice(Math.floor(R()*pts.length),1);
+  while(pts.length<348)pts.push(pts[Math.floor(R()*pts.length)]);
+  pts.sort((a,b)=>a[0]-b[0]);
+  const order=SEATS.map((s,i)=>i).sort((a,b)=>Math.cos(SEATS[a].a)*SEATS[a].rr-Math.cos(SEATS[b].a)*SEATS[b].rr);
+  TXT=new Array(348);order.forEach((si,j)=>TXT[si]=pts[j]);
+  SEATS.forEach(s=>{s.d=R()*.5;s.ph=R()*6.28});
+}
+function voeux(t){ // 0..10 s
+  ctx.globalAlpha=1;let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#05070D');g.addColorStop(.5,NAVY);g.addColorStop(1,'#0E1426');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const cx=W/2,cy=H*.46;
+  ctx.fillStyle=rg(cx,cy,W*.9,[[0,`rgba(60,82,150,${.32*E(sg(t,0,2))})`],[.6,'rgba(30,42,90,.08)'],[1,'rgba(0,0,0,0)']]);ctx.fillRect(0,0,W,H);
+  const SC=W*.92/2; // rayon hémicycle
+  const toTxt=t=>IO(sg(t,2.2,4.0)), toLogo=IO(sg(t,6.4,7.9));
+  const me=SEATS[ME];
+  SEATS.forEach((s,i)=>{
+    const appear=E(sg(t,.2+s.d+s.ri*.06,1.1+s.d+s.ri*.06));if(appear<=0)return;
+    // hémicycle
+    const hx=cx+Math.cos(s.a)*s.rr*SC, hy=cy+H*.1-Math.sin(s.a)*s.rr*SC*.62;
+    const tx=cx+TXT[i][0]*.9, ty=cy+TXT[i][1]*.9;
+    const k=sg(t,2.2+s.d*.6,3.8+s.d*.6), m=IO(k);
+    let x=lerp(hx,tx,m), y=lerp(hy,ty,m)-Math.sin(m*Math.PI)*60*(s.rr);
+    // vers le logo : les points se retirent, seuls 27 restent
+    let a=appear, r=7.5;
+    if(toLogo>0){const j=i%27, L=LOGO[j], lx=cx+L[0]*14, ly=cy+L[1]*14; if(i<27){x=lerp(x,lx,toLogo);y=lerp(y,ly,toLogo);r=lerp(r,35,toLogo)}else{a*=1-sg(t,6.3,6.9);x=lerp(x,cx,toLogo*.3);y=lerp(y,cy,toLogo*.3)}}
+    const lit=(i<27&&LOGO[i][2]), isMe=i===ME;
+    let col=CREAM;
+    if(isMe&&toLogo<.5){col=GOLD;glow(x,y,120,.5*a*(1-toLogo*2))}
+    if(lit&&toLogo>0){const gg=sg(t,7.6,8.3);if(gg>0){col=`rgb(${Math.round(lerp(244,216,gg))},${Math.round(lerp(239,188,gg))},${Math.round(lerp(228,122,gg))})`;glow(x,y,260,.5*gg)}}
+    dot(x,y,r,col,a*(isMe?1:.92));
+  });
+  // textes
+  const f1=E(sg(t,4.1,4.9))*(1-sg(t,6.0,6.5));
+  if(f1>0){ctx.globalAlpha=f1;ctx.fillStyle=CREAM;ctx.textAlign='center';ctx.font='italic 96px IS';ctx.fillText('Belle année',cx,cy-300+(1-f1)*16);ctx.globalAlpha=f1*.75;ctx.font='500 40px G';ctx.fillText('Une année pour prendre ta place.',cx,cy+330);ctx.globalAlpha=1}
+  const f2=E(sg(t,8.2,9.0));
+  if(f2>0){wordmark(cx,cy+330+(1-f2)*14,520,CREAM,GOLD,f2);ctx.globalAlpha=f2*.7;ctx.fillStyle=CREAM;ctx.textAlign='center';ctx.font='italic 64px IS';ctx.fillText('Bonne année 2027',cx,cy-260);ctx.globalAlpha=1}
+}
+
+/* ---------- 2. Billet du Sommet des 348 (2000x760) ---------- */
+function billet(){
+  size(2000,760);const r=48,stub=1540;
+  ctx.fillStyle='#E9E4D8';ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.translate(40,40);const w=W-80,h=H-80;
+  // forme du billet, encoches au niveau de la souche
+  ctx.beginPath();ctx.moveTo(r,0);ctx.lineTo(stub-40-36,0);ctx.arc(stub-40,0,36,Math.PI,0,true);ctx.lineTo(w-r,0);ctx.quadraticCurveTo(w,0,w,r);ctx.lineTo(w,h-r);ctx.quadraticCurveTo(w,h,w-r,h);ctx.lineTo(stub-40+36,h);ctx.arc(stub-40,h,36,0,Math.PI,true);ctx.lineTo(r,h);ctx.quadraticCurveTo(0,h,0,h-r);ctx.lineTo(0,r);ctx.quadraticCurveTo(0,0,r,0);ctx.closePath();
+  ctx.save();ctx.shadowColor='rgba(20,20,30,.28)';ctx.shadowBlur=60;ctx.shadowOffsetY=24;ctx.fillStyle=INK;ctx.fill();ctx.restore();
+  ctx.clip();
+  let g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#0B0F1C');g.addColorStop(1,'#18213A');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  // hémicycle à droite de la partie principale
+  const cx=1080,cy=560,SC=430;
+  ctx.fillStyle=rg(cx,cy-120,600,[[0,'rgba(70,92,160,.28)'],[1,'rgba(0,0,0,0)']]);ctx.fillRect(0,0,w,h);
+  SEATS.forEach((s,i)=>{const x=cx+Math.cos(s.a)*s.rr*SC,y=cy-Math.sin(s.a)*s.rr*SC*.78;if(i===ME){glow(x,y,90,.6);dot(x,y,8.5,GOLD)}else dot(x,y,5.6,CREAM,.16+.3*(1-s.rr))});
+  // textes
+  ctx.textAlign='left';ctx.fillStyle=GOLD;ctx.font='500 22px G';ctx.letterSpacing='6px';ctx.fillText('MANDAT ZÉRO  ·  ADMISSION',70,96);ctx.letterSpacing='0px';
+  ctx.fillStyle=CREAM;ctx.font='italic 120px IS';ctx.fillText('Le Sommet',66,250);ctx.font='120px IS';ctx.fillText('des 348',66,370);
+  ctx.globalAlpha=.7;ctx.font='500 30px G';ctx.fillText('Palais du Luxembourg · Sénat · Paris',70,450);ctx.globalAlpha=1;
+  const lab=(x,y,a,b)=>{ctx.globalAlpha=.55;ctx.font='500 20px G';ctx.letterSpacing='4px';ctx.fillText(a,x,y);ctx.letterSpacing='0px';ctx.globalAlpha=1;ctx.font='500 40px G';ctx.fillText(b,x,y+50)};
+  lab(70,560,'RANG','5');lab(230,560,'SIÈGE','140');lab(420,560,'ACCÈS','Sans piston');
+  // perforation
+  ctx.strokeStyle='rgba(244,239,228,.35)';ctx.lineWidth=3;ctx.setLineDash([2,16]);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(stub-40,50);ctx.lineTo(stub-40,h-50);ctx.stroke();ctx.setLineDash([]);
+  // souche
+  const sx=stub+10;ctx.save();ctx.translate(sx+170,h/2);
+  ctx.textAlign='center';ctx.fillStyle=GOLD;ctx.font='500 20px G';ctx.letterSpacing='5px';ctx.fillText('SIÈGE',0,-150);ctx.letterSpacing='0px';
+  ctx.fillStyle=CREAM;ctx.font='160px IS';ctx.fillText('140',0,-10);
+  ctx.globalAlpha=.6;ctx.font='500 24px G';ctx.fillText('sur 348',0,40);ctx.globalAlpha=1;
+  // mini logo
+  LOGO.forEach(([x,y,lit])=>dot(x*4.2,140+y*4.2,10.5,lit?GOLD:CREAM,lit?1:.85));
+  ctx.restore();
+  ctx.restore();grain(5);
+}
+
+/* ---------- 3. Affiche A3 « Une est à toi » (2480x3508 = A4@300 / A3@212) ---------- */
+function affiche(){
+  size(2480,3508);
+  let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#F7F3EA');g.addColorStop(1,'#EEE7D8');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const cx=W/2,cy=1980,SC=1120;
+  SEATS.forEach((s,i)=>{const x=cx+Math.cos(s.a)*s.rr*SC,y=cy-Math.sin(s.a)*s.rr*SC;
+    if(i===ME){ctx.save();ctx.fillStyle=rg(x,y,260,[[0,'rgba(216,178,100,.45)'],[1,'rgba(216,188,122,0)']]);ctx.fillRect(x-260,y-260,520,520);ctx.restore();dot(x,y,22,'#C29A4E')}
+    else dot(x,y,15.5,INK,.9)});
+  ctx.textAlign='center';ctx.fillStyle=INK;
+  ctx.font='330px IS';ctx.fillText('348 places.',cx,2560);
+  ctx.font='italic 330px IS';ctx.fillStyle='#B08A3E';ctx.fillText('Une est à toi.',cx,2880);
+  ctx.fillStyle=INK;ctx.globalAlpha=.75;ctx.font='500 64px G';ctx.fillText('La politique, sans piston. De 16 à 25 ans.',cx,3080);ctx.globalAlpha=1;
+  wordmark(cx,3330,640,INK,'#B08A3E');
+  ctx.globalAlpha=.6;ctx.font='500 46px G';ctx.fillStyle=INK;ctx.fillText('mandatzero.fr',cx,700);ctx.globalAlpha=1;
+  grain(5);
+}
+window.go=async(n,t)=>{if(n==='voeux'){if(!TXT){size(1080,1920);prepVoeux()}voeux(t)}else if(n==='billet')billet();else affiche();};
+Promise.all([fetch('lt.json').then(r=>r.json()).then(j=>LT=j),document.fonts.load('700 520px G'),document.fonts.load('500 20px G'),document.fonts.load('120px IS'),document.fonts.load('italic 120px IS')]).then(()=>window.ready=1);
+</script></body></html>
