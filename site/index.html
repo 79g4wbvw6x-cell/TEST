@@ -48,7 +48,12 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:9
 .lines{position:absolute;left:0;right:0;bottom:calc(12vh + env(safe-area-inset-bottom,0px));text-align:center;padding:0 24px;pointer-events:none}
 .lines p{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:1100px;padding:0 24px;font-size:clamp(22px,3.4vw,50px);line-height:1.12;letter-spacing:-.035em;font-weight:500;opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform 1s cubic-bezier(.2,.7,.1,1)}
 .lines p.on{opacity:1;transform:none}
-.lines p span{display:block;color:var(--mist)}
+.lines p.l{text-align:left;padding-left:max(8vw,24px);transform:translateX(-40px)}
+.lines p.r{text-align:right;padding-right:max(8vw,24px);transform:translateX(40px)}
+.lines p.l.on,.lines p.r.on{transform:none}
+.lines .w{color:inherit;display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.35em);transition:opacity .6s ease,filter .7s ease,transform .9s cubic-bezier(.2,.7,.1,1);transition-delay:calc(var(--i) * 55ms)}
+.lines p.on .w{opacity:1;filter:none;transform:none}
+.lines p>span:not(.w){display:block;color:var(--mist)}
 .hint{position:absolute;left:50%;bottom:calc(4vh + env(safe-area-inset-bottom,0px));width:1px;height:46px;margin-left:-.5px;background:linear-gradient(rgba(244,239,228,0),rgba(244,239,228,.6));transform-origin:top;animation:hint 2.2s cubic-bezier(.6,0,.2,1) infinite;transition:opacity .5s}
 @keyframes hint{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
@@ -158,7 +163,7 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:9
 .foot a:hover{color:var(--ink)}
 @media (max-width:860px){.end{grid-template-columns:1fr;text-align:center;gap:56px;padding-top:12vh}.end .endL p,.end svg{margin-left:auto;margin-right:auto}.form{text-align:left}}
 @media (max-width:520px){.row{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.lines p{transition:none}.hint{animation:none}}
+@media (prefers-reduced-motion:reduce){.lines p,.lines .w{transition:none;filter:none}.hint{animation:none}}
 </style>
 </head>
 <body>
@@ -179,7 +184,9 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:9
       <p data-a="1" data-b="1.9">L'une d'elles était pour toi.</p>
       <p data-a="2" data-b="2.9">Elle a été prise.</p>
       <p data-a="3" data-b="3.9">Par quelqu'un <span>qui connaissait quelqu'un.</span></p>
-      <p data-a="4.1" data-b="5.1">À gauche. Au centre. À droite.</p>
+      <p data-a="4.15" data-b="4.5" class="l">À gauche.</p>
+      <p data-a="4.5" data-b="4.85">Au centre.</p>
+      <p data-a="4.85" data-b="5.2" class="r">À droite.</p>
       <p data-a="5.3" data-b="6.4">Sur un point, <span>tout le monde est d'accord.</span></p>
       <p data-a="6.5" data-b="7.4">Ta place ne doit dépendre <span>de personne.</span></p>
       <p data-a="7.5" data-b="8.3">Ce point, c'est toi.</p>
@@ -275,6 +282,7 @@ $('sym').innerHTML = logo('currentColor', '#D8BC7A'); $('sym2').innerHTML = logo
 { const g = document.createElement('canvas'); g.width = g.height = 180; const x = g.getContext('2d'), d = x.createImageData(180, 180); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); $('grain').style.backgroundImage = `url(${g.toDataURL()})`; }
 
 /* scène */
+document.querySelectorAll('#lines p').forEach(p => { let i = 0; const walk = n => [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.append(t); else { const w = document.createElement('span'); w.className = 'w'; w.style.setProperty('--i', i++); w.textContent = t; f.append(w); } }); c.replaceWith(f); } else walk(c); }); walk(p); });
 const cv = $('cv'), ctx = cv.getContext('2d'), story = $('story'), lines = [...document.querySelectorAll('#lines p')], hint = $('hint'), top = $('top');
 let W = 0, H = 0, DPR = 1, S = 1;
 function size() { DPR = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); S = Math.min(W / 640, H / 720, 1.5); }
@@ -304,7 +312,53 @@ function rrect(x, y, w, h, r) { const p = []; const c = (cx, cy, a0) => arcPts(c
 const slide = u => W * .7 * (1 - out3(seg(u, 0, .3))) - W * .7 * in3(seg(u, .78, 1));
 
 let B = 0, tt = 0;
-function hemiPos(i, cx, hy, Rr) { const s = seats[i]; return [cx + Rr * s.rr * Math.cos(s.a), hy - Rr * s.rr * Math.sin(s.a) * .9]; }
+
+/* caméra 3D sur l'hémicycle : x à droite, y vers le haut (gradins), z en profondeur */
+const SW = seats.map(s => [s.rr * Math.cos(s.a), .03 + s.ri * .05, s.rr * Math.sin(s.a)]);
+const D2R = Math.PI / 180;
+const DEF = { yaw: 0, pitch: 46, d: 2.7, tx: 0, ty: .12, tz: .42, sy: .52 };
+const at = (w, o) => Object.assign({}, DEF, { tx: w[0], ty: w[1], tz: w[2] }, o);
+const P = o => Object.assign({}, DEF, o);
+const [WM, WL, WC, WR] = [SW[ME], SW[TRIO[0]], SW[TRIO[1]], SW[TRIO[2]]];
+const KEYS = [
+  [.55, P({})],
+  [1.4, at(WM, { yaw: 16, pitch: 24, d: .9, sy: .48 })],          // on plonge vers ta place
+  [2.0, at(WM, { yaw: 9, pitch: 22, d: .78, sy: .48 })],
+  [2.9, at(WM, { yaw: 2, pitch: 26, d: .95, sy: .48 })],
+  [3.75, P({ yaw: -12, pitch: 64, d: 3.25, sy: .56 })],          // recul : le réseau apparaît
+  [4.05, P({ yaw: -10, pitch: 62, d: 3.1, sy: .56 })],
+  [4.35, at([WL[0] * .55, .1, .35], { yaw: 34, pitch: 34, d: 1.9, sy: .5 })],   // à gauche
+  [4.7, at([0, .1, WC[2] * .75], { yaw: 0, pitch: 34, d: 1.9, sy: .5 })],       // au centre
+  [5.05, at([WR[0] * .55, .1, .35], { yaw: -34, pitch: 34, d: 1.9, sy: .5 })],  // à droite
+  [5.3, at([WR[0] * .55, .1, .35], { yaw: -34, pitch: 34, d: 1.9, sy: .5 })],
+  [6.2, P({ yaw: 0, pitch: 74, d: 3.4, sy: .6 })],
+  [15.6, P({ yaw: -28, pitch: 28, d: 2.5, sy: .6 })],            // retour : on arrive de côté
+  [17.3, P({ yaw: 0, pitch: 44, d: 2.55 })],
+  [19.5, P({ yaw: 5, pitch: 42, d: 2.35 })]
+];
+const C = {};
+function camera(Rr) {
+  let k = 0; while (k < KEYS.length - 1 && B >= KEYS[k + 1][0]) k++;
+  const [b0, p0] = KEYS[k], [b1, p1] = KEYS[Math.min(k + 1, KEYS.length - 1)];
+  const t = b1 > b0 ? io(seg(B, b0, b1)) : 0;
+  for (const key in DEF) C[key] = lerp(p0[key], p1[key], B < b0 ? 0 : t);
+  const intro = RM ? 1 : out3(clamp(tt / 2.6));                    // descente du drone au chargement
+  C.yaw += (1 - intro) * -46 + (RM ? 0 : Math.sin(tt * .23) * 3.5); C.pitch += (1 - intro) * 34; C.d += (1 - intro) * 1.6;
+  const sh = RM ? 0 : Math.exp(-Math.pow((B - 2.58) * 9, 2)) * 1.4;  // secousse quand la place est prise
+  C.yaw += Math.sin(tt * 61) * sh; C.pitch += Math.cos(tt * 47) * sh;
+  C.cy = Math.cos(C.yaw * D2R); C.syw = Math.sin(C.yaw * D2R); C.cp = Math.cos(C.pitch * D2R); C.sp = Math.sin(C.pitch * D2R);
+  C.F = Rr * DEF.d * 1.12; C.ox = W / 2; C.oy = H * C.sy;
+}
+function proj(w) {
+  const px = w[0] - C.tx, py = w[1] - C.ty, pz = w[2] - C.tz;
+  const x1 = px * C.cy - pz * C.syw, z1 = px * C.syw + pz * C.cy;
+  const cX = x1, cY = py * C.cp + z1 * C.sp, cZ = -py * C.sp + z1 * C.cp + C.d;
+  if (cZ < .06) return null;
+  return [C.ox + C.F * cX / cZ, C.oy - C.F * cY / cZ, DEF.d / cZ, cZ];
+}
+function hemiPos(i) { const q = proj(SW[i]); return q ? [q[0], q[1]] : [W / 2, -100]; }
+// le réseau du piston : ta place reliée à des sièges, eux-mêmes reliés à d'autres
+const NET = (() => { const out = [], hub = [12, 61, 203, 266, 331]; hub.forEach((h, k) => { out.push([ME, h, k * .08]); [(h * 7 + 19) % 348, (h * 13 + 101) % 348].forEach((j, m) => out.push([h, j, .3 + k * .07 + m * .05])); }); return out; })();
 
 function draw() {
   if (!W) return;
@@ -314,32 +368,52 @@ function draw() {
   const dr = 4.4 * S * (Rr / (420 * S)) * 1.15, pr = 7.5 * S;
   ctx.lineWidth = 1;
 
-  /* 1. hémicycle d'ouverture */
+  /* 1. hémicycle d'ouverture, filmé en 3D */
+  camera(Rr);
   const intro = RM ? 1 : clamp(tt / 1.6);
-  const hemiA = (1 - .62 * io(seg(B, 2.9, 3.6))) * (1 - io(seg(B, 5.2, 6.3)));
+  const hemiA = (1 - .45 * io(seg(B, 3.1, 3.7))) * (1 - io(seg(B, 5.25, 6.3)));
   if (hemiA > 0 && B < 6.5) {
-    for (let i = 0; i < 348; i++) {
-      const s = seats[i]; if (i === ME || TRIO.includes(i)) continue;
-      const appear = seg(intro, s.ri / 12, s.ri / 12 + .3);
-      const [x, y] = hemiPos(i, cx, hy, Rr);
-      dot(x, y + (1 - out3(appear)) * 8, dr, PAPER, .5 * appear * hemiA);
+    const sel = seg(B, .95, 1.4), taken = seg(B, 2.05, 2.6), net = seg(B, 3.0, 3.9), netOut = 1 - seg(B, 4.0, 4.4);
+    const pts = [];
+    for (let i = 0; i < 348; i++) { if (i === ME || TRIO.includes(i)) continue; const q = proj(SW[i]); if (q && q[0] > -60 && q[0] < W + 60 && q[1] > -60 && q[1] < H + 60) pts.push([q, i]); }
+    pts.sort((u, v) => v[0][3] - u[0][3]);
+    const netSeats = new Set(NET.map(n => n[1]));
+    for (const [q, i] of pts) {
+      const s = seats[i], appear = seg(intro, s.ri / 12, s.ri / 12 + .3);
+      const r = dr * q[2], blur = Math.abs(q[3] - C.d) / C.d, big = r * blur * 2.4;            // profondeur de champ
+      let a = .5 * appear * hemiA, col = PAPER;
+      if (netSeats.has(i) && net > 0) { a = lerp(a, .85 * hemiA, net * netOut); col = '158,163,179'; }
+      if (big > .8) { dot(q[0], q[1], r + big, col, a * Math.pow(r / (r + big), 1.3)); }
+      else dot(q[0], q[1] + (1 - out3(appear)) * 8, r, col, a);
     }
+    // le réseau
+    if (net > 0 && netOut > 0) NET.forEach(([i, j, d0]) => { const A = hemiPos(i), Bp = hemiPos(j), t = seg(net, d0, d0 + .45); if (t > 0) { ctx.globalAlpha = .7 * netOut * hemiA; ctx.strokeStyle = 'rgb(170,176,196)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(lerp(A[0], Bp[0], out3(t)), lerp(A[1], Bp[1], out3(t))); ctx.stroke(); } });
     // ta place : allumée, puis prise
-    const [mx, my] = hemiPos(ME, cx, hy, Rr);
-    const sel = seg(B, .95, 1.4), taken = seg(B, 2.05, 2.6);
-    const flick = taken > 0 && taken < 1 ? (Math.sin(tt * 40) > 0 ? 1 : .2) : 1;
-    const meA = lerp(.5, 1, sel) * hemiA * intro;
-    const col = taken >= 1 ? SLATE : sel > 0 ? GOLD : PAPER;
-    dot(mx, my, dr * (1 + sel * .35 * (1 - taken)), col, meA * (taken > 0 && taken < 1 ? flick : 1));
-    if (taken >= 1) { ctx.globalAlpha = hemiA * .9; ctx.strokeStyle = `rgb(${SLATE})`; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(mx, my, dr * 2.2, 0, 6.2832); ctx.stroke(); }
-    halo(mx, my, dr * 9, sel * (1 - taken) * (.75 + .25 * Math.sin(tt * 3)) * hemiA);
-    if (sel > 0 && taken < 1) { const ph = (tt * .6) % 1; ctx.strokeStyle = `rgb(${GOLD})`; ctx.lineWidth = 1.2; ctx.globalAlpha = sel * (1 - taken) * (1 - ph); ctx.beginPath(); ctx.arc(mx, my, dr * (2 + ph * 4), 0, 6.2832); ctx.stroke(); }
+    const qm = proj(WM);
+    if (qm) {
+      const [mx, my] = qm, mr = dr * qm[2];
+      if (taken < 1) {
+        dot(mx, my, mr * (1 + sel * .35), sel > 0 ? GOLD : PAPER, lerp(.5, 1, sel) * hemiA * intro);
+        halo(mx, my, mr * 9, sel * (1 - taken) * (.75 + .25 * Math.sin(tt * 3)) * hemiA);
+        if (sel > 0) { const ph = (tt * .6) % 1; ctx.strokeStyle = `rgb(${GOLD})`; ctx.lineWidth = 1.2; ctx.globalAlpha = sel * (1 - taken) * (1 - ph); ctx.beginPath(); ctx.arc(mx, my, mr * (2 + ph * 4), 0, 6.2832); ctx.stroke(); }
+      }
+      // quelqu'un arrive de la gauche et s'assoit à ta place
+      if (taken > 0) {
+        const k = io(taken), from = proj([WM[0] - 1.4, WM[1] + .5, WM[2] - .5]) || [-80, my];
+        const ix = lerp(from[0], mx, k), iy = lerp(from[1], my, k) - Math.sin(k * Math.PI) * 40 * S;
+        if (taken < 1) { ctx.globalAlpha = .35; ctx.strokeStyle = `rgb(${SLATE})`; ctx.lineWidth = mr * 1.2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(lerp(from[0], mx, Math.max(0, k - .12)), lerp(from[1], my, Math.max(0, k - .12))); ctx.lineTo(ix, iy); ctx.stroke(); }
+        dot(ix, iy, mr * 1.15, '96,106,138', hemiA);
+        if (taken >= 1) { ctx.globalAlpha = hemiA * .8; ctx.strokeStyle = 'rgb(96,106,138)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(mx, my, mr * 2.3, 0, 6.2832); ctx.stroke(); }
+        const imp = Math.exp(-Math.pow((B - 2.6) * 7, 2)); if (imp > .02) { ctx.globalAlpha = imp * .6 * hemiA; ctx.strokeStyle = 'rgb(158,163,179)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(mx, my, mr * (2 + (1 - imp) * 8), 0, 6.2832); ctx.stroke(); }
+      }
+    }
     // gauche, centre, droite
-    const lightT = seg(B, 4.05, 4.6), merge = io(seg(B, 5.25, 6.15));
+    const merge = io(seg(B, 5.25, 6.15));
     TRIO.forEach((i, j) => {
-      const [x, y] = hemiPos(i, cx, hy, Rr), lit = seg(lightT, j * .25, j * .25 + .4);
-      const X = lerp(x, cx, merge), Y = lerp(y, py, merge) + Math.sin(merge * Math.PI) * -40 * S * (j - 1) * 0;
-      if (merge < 1) { dot(X, Y, lerp(dr, pr, merge), lit > 0 ? GOLD : PAPER, Math.max(.5 * intro * (1 - io(seg(B, 5.2, 6.3))), lit)); halo(X, Y, dr * 8, lit * .8); }
+      const q = proj(SW[i]); if (!q) return;
+      const lit = seg(B, 4.15 + j * .35, 4.35 + j * .35);
+      const X = lerp(q[0], cx, merge), Y = lerp(q[1], py, merge) - Math.sin(merge * Math.PI) * (j - 1 === 0 ? 50 : 20) * S;
+      if (merge < 1) { dot(X, Y, lerp(dr * q[2] * (1 + lit * .3), pr, merge), lit > 0 ? GOLD : PAPER, Math.max(.5 * intro * (1 - io(seg(B, 5.2, 6.3))), lit)); halo(X, Y, dr * q[2] * 8, lit * .8); }
     });
   }
 
@@ -416,21 +490,21 @@ function draw() {
 
   /* 8. retour au Sénat */
   if (fin > 0) {
-    let mx, my;
+    const [mx, my] = hemiPos(ME), mq = proj(WM);
     for (let i = 0; i < 348; i++) {
-      const s = seats[i], [sx, sy] = hemiPos(i, cx, hy, Rr);
-      if (i === ME) { mx = sx; my = sy; continue; }
+      const s = seats[i], qq = proj(SW[i]); if (!qq) continue; const [sx, sy] = qq, sdr = dr * qq[2];
+      if (i === ME) continue;
       const ci = crowdSeat.indexOf(i); let x0, y0;
       if (ci >= 0) { const p = crowd[ci]; x0 = cx + p.c * stepX; y0 = py + p.r * stepY; } else { x0 = cx + (s.rx - .5) * W * 1.3; y0 = H + 40 + s.ry * H * .5; }
       const t = io(seg(fin, .02 + (ci >= 0 ? 0 : s.ry * .18), .32 + (ci >= 0 ? 0 : s.ry * .18)));
       const x = lerp(x0, sx, t), y = lerp(y0, sy, t);
-      const wave = seg(fin, .62, .9), d = Math.hypot(sx - hemiPos(ME, cx, hy, Rr)[0], sy - hemiPos(ME, cx, hy, Rr)[1]) / (Rr * 2), e = (wave * 1.3 - d) * 5;
+      const wave = seg(fin, .62, .9), d = Math.hypot(sx - mx, sy - my) / (Rr * 2), e = (wave * 1.3 - d) * 5;
       let col = PAPER, a = .45 * (ci >= 0 ? 1 : seg(fin, .05, .3)), g = 0;
       if (e > 0) { const fl = Math.exp(-Math.pow(e - 1, 2) * 1.2); a = Math.max(a, .4 + fl * .6); g = fl * .35; if (e > 1.5) { col = s.lit ? GOLD : PAPER; a = s.lit ? 1 : .8; g = s.lit ? .18 * (.7 + .3 * Math.sin(tt * 2 + s.ph)) : 0; } }
-      dot(x, y, dr, col, a); if (g > 0) halo(x, y, dr * 4, g);
+      dot(x, y, sdr, col, a); if (g > 0) halo(x, y, sdr * 4, g);
     }
     const go = io(seg(fin, .3, .58));
-    PX = lerp(PX, mx, go); PY = lerp(PY, my, go) - Math.sin(go * Math.PI) * 60 * S; PR = lerp(pr, dr * 1.5, go); PG = 1 + .6 * Math.exp(-Math.pow((fin - .6) * 12, 2));
+    PX = lerp(PX, mx, go); PY = lerp(PY, my, go) - Math.sin(go * Math.PI) * 60 * S; PR = lerp(pr, dr * (mq ? mq[2] : 1) * 1.5, go); PG = 1 + .6 * Math.exp(-Math.pow((fin - .6) * 12, 2));
   }
 
   /* le point */
