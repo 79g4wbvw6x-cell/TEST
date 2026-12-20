@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:G;font-weight:500;src:url(file:///home/user/TEST/site/fonts/geist-sans-latin-500-normal.woff2)}
+@font-face{font-family:G;font-weight:700;src:url(file:///home/user/TEST/site/fonts/geist-sans-latin-700-normal.woff2)}
+@font-face{font-family:IS;font-style:italic;src:url(file:///home/user/TEST/site/fonts/instrument-serif-latin-400-italic.woff2)}
+@font-face{font-family:IS;font-style:normal;src:url(file:///home/user/TEST/site/fonts/instrument-serif-latin-400-normal.woff2)}
+html,body{margin:0}canvas{display:block}</style></head><body><canvas id="c"></canvas><script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W,H,LT;
+const NAVY='#0A0D16',INK='#141B2D',CREAM='#F4EFE4',GOLD='#D8BC7A';
+const size=(w,h)=>{W=cv.width=w;H=cv.height=h};
+function rg(x,y,r,st){const g=ctx.createRadialGradient(x,y,0,x,y,r);st.forEach(([o,c])=>g.addColorStop(o,c));return g}
+function glow(x,y,R,a){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=rg(x,y,R,[[0,`rgba(255,226,170,${a})`],[.25,`rgba(216,188,122,${a*.4})`],[1,'rgba(216,188,122,0)']]);ctx.fillRect(x-R,y-R,2*R,2*R);ctx.restore()}
+function dot(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1}
+function wordmark(cx,cy,w,c1,c2,a=1){const s=w/531;ctx.save();ctx.globalAlpha=a;ctx.translate(cx-(32+531/2)*s,cy-(32+86/2)*s);ctx.scale(s,s);ctx.translate(16,108.36);ctx.fillStyle=c1;ctx.fill(new Path2D(LT[0]));ctx.fillStyle=c2;ctx.fill(new Path2D(LT[1]));ctx.restore()}
+function grain(a){const id=ctx.getImageData(0,0,W,H),p=id.data;let s=11;for(let k=0;k<p.length;k+=4){s=(s*16807)%2147483647;const n=(s/2147483647-.5)*a;p[k]+=n;p[k+1]+=n;p[k+2]+=n}ctx.putImageData(id,0,0)}
+function ground(){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070A12');g.addColorStop(1,'#111829');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+const ROWS=[24,28,32,36,40,44,46,48,50],SEATS=[];ROWS.forEach((n,ri)=>{for(let k=0;k<n;k++){const a=Math.PI-Math.PI*k/(n-1);SEATS.push({ri,a,rr:(150+270*ri/8)/420})}});
+const LOGO=[];[5,9,13].forEach((n,ri)=>{const r=9.5+7*ri;for(let k=0;k<n;k++){const a=Math.PI-Math.PI*k/(n-1);LOGO.push([r*Math.cos(a),-r*Math.sin(a)+13,[[2,3],[0,2],[1,6]].some(([x,y])=>x===ri&&y===k)])}});
+function sample(str,font,w,h,step){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.font=font;g.textAlign='center';g.textBaseline='middle';g.fillText(str,w/2,h/2);const d=g.getImageData(0,0,w,h).data,p=[];for(let y=step/2;y<h;y+=step)for(let x=step/2;x<w;x+=step)if(d[(Math.floor(y)*w+Math.floor(x))*4+3]>128)p.push([x-w/2,y-h/2]);return p}
+
+/* ---- couvertures À la une : 1080x1920, motif dans le cercle central (rayon ~ 300) ---- */
+const COV={
+ missions(cx,cy){ // un parcours : grille de points, chemin doré
+  const s=64;const path=[[-2,1],[-1,1],[-1,0],[0,0],[1,0],[1,-1],[2,-1]];
+  for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const on=path.some(([a,b])=>a===i&&b===j);if(!on)dot(cx+i*s,cy+j*s,11,CREAM,.28)}
+  ctx.strokeStyle=GOLD;ctx.globalAlpha=.55;ctx.lineWidth=6;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();path.forEach(([a,b],k)=>k?ctx.lineTo(cx+a*s,cy+b*s):ctx.moveTo(cx+a*s,cy+b*s));ctx.stroke();ctx.globalAlpha=1;
+  path.forEach(([a,b],k)=>{const last=k===path.length-1;if(last)glow(cx+a*s,cy+b*s,110,.6);dot(cx+a*s,cy+b*s,last?20:14,last?GOLD:CREAM)})},
+ sommet(cx,cy){SEATS.forEach((st,i)=>{const x=cx+Math.cos(st.a)*st.rr*270,y=cy+90-Math.sin(st.a)*st.rr*270;if(i===140){glow(x,y,90,.6);dot(x,y,8,GOLD)}else dot(x,y,4.4,CREAM,.85)})},
+ equipe(cx,cy){const n=8;for(let k=0;k<n;k++){const a=-Math.PI/2+k*2*Math.PI/n;dot(cx+Math.cos(a)*150,cy+Math.sin(a)*150,26,CREAM)}glow(cx,cy,150,.55);dot(cx,cy,34,GOLD)},
+ agenda(cx,cy){const s=62;for(let j=0;j<4;j++)for(let i=0;i<5;i++){const x=cx+(i-2)*s,y=cy+(j-1.5)*s;if(i===3&&j===1){glow(x,y,100,.6);dot(x,y,19,GOLD)}else dot(x,y,13,CREAM,j===0&&i<2?.25:.85)}},
+ questions(cx,cy){sample('?','700 400px G',400,460,24).forEach(([x,y])=>dot(cx+x,cy+y,8.5,CREAM));const p=sample('?','700 400px G',400,460,24);const b=p.reduce((m,q)=>q[1]>m[1]?q:m);glow(cx+b[0],cy+b[1],80,.0)},
+ logo(cx,cy){LOGO.forEach(([x,y,lit])=>{if(lit)glow(cx+x*9,cy+y*9-10,90,.5);dot(cx+x*9,cy+y*9-10,22,lit?GOLD:CREAM)})},
+};
+function cover(k){size(1080,1920);ground();const cx=540,cy=960;
+ ctx.fillStyle=rg(cx,cy,560,[[0,'rgba(64,86,156,.34)'],[1,'rgba(0,0,0,0)']]);ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(cx,cy);ctx.scale(1.75,1.75);ctx.translate(-cx,-cy);COV[k](cx,cy);ctx.restore();grain(6)}
+
+/* ---- bannières ---- */
+function banner(w,h,safe){size(w,h);ground();
+ const sx=safe?safe[0]:0,sw=safe?safe[2]:w,sy=safe?safe[1]:0,sh=safe?safe[3]:h;
+ const cx=sx+sw*.74,cy=sy+sh*.98,SC=sh*1.25;
+ ctx.fillStyle=rg(cx,cy-sh*.3,sw*.5,[[0,'rgba(64,86,156,.35)'],[1,'rgba(0,0,0,0)']]);ctx.fillRect(0,0,W,H);
+ SEATS.forEach((s,i)=>{const x=cx+Math.cos(s.a)*s.rr*SC,y=cy-Math.sin(s.a)*s.rr*SC*.9,r=sh*.0105;if(i===140){glow(x,y,sh*.22,.6);dot(x,y,r*1.5,GOLD)}else dot(x,y,r,CREAM,.25+.55*(1-s.rr))});
+ const g=ctx.createLinearGradient(sx,0,sx+sw*.55,0);g.addColorStop(0,'rgba(9,12,21,.92)');g.addColorStop(1,'rgba(9,12,21,0)');ctx.fillStyle=g;ctx.fillRect(0,0,sx+sw*.55,H);
+ const lx=sx+sw*.06;
+ ctx.textAlign='left';ctx.fillStyle=CREAM;ctx.font=`italic ${Math.round(sh*.2)}px IS`;ctx.fillText('La politique,',lx,sy+sh*.47);ctx.fillStyle=GOLD;ctx.fillText('sans piston.',lx,sy+sh*.69);
+ ctx.fillStyle=CREAM;ctx.globalAlpha=.6;ctx.font=`500 ${Math.round(sh*.055)}px G`;ctx.fillText('16-25 ans · Transpartisan · mandatzero.fr',lx,sy+sh*.86);ctx.globalAlpha=1;
+ grain(6)}
+const JOBS={
+ 'alaune-missions':()=>cover('missions'),'alaune-sommet':()=>cover('sommet'),'alaune-equipe':()=>cover('equipe'),'alaune-agenda':()=>cover('agenda'),'alaune-questions':()=>cover('questions'),'alaune-mandat-zero':()=>cover('logo'),
+ 'banniere-linkedin':()=>banner(1584,396,[400,0,1184,396]),   // la photo de profil couvre le bas gauche
+ 'banniere-x':()=>banner(1500,500,[0,60,1500,380]),
+ 'banniere-youtube':()=>banner(2560,1440,[507,508,1546,423]),
+};
+window.go=k=>JOBS[k]();window.jobs=Object.keys(JOBS);
+Promise.all([fetch('lt.json').then(r=>r.json()).then(j=>LT=j),document.fonts.load('700 400px G'),document.fonts.load('500 20px G'),document.fonts.load('italic 80px IS')]).then(()=>window.ready=1);
+</script></body></html>
