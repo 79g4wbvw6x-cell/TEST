@@ -1,222 +1,280 @@
 <title>Mandat Zéro</title>
-<meta name="claude:search" content="Site de lancement de l'association Mandat Zéro, qui ouvre la politique aux 16-25 ans sans réseau. En descendant, un film se joue au défilement : 348 grains d'or forment l'hémicycle du Sénat, une place s'allume puis est prise par piston, une vague dorée la rend, puis une porte s'ouvre sur le vrai hémicycle et une médaille tourne en 3D. Page bleu nuit, or et papier crème, avec une démo d'application dans un téléphone.">
+<meta name="claude:search" content="Site de lancement de l'association Mandat Zéro, qui ouvre la politique aux 16-25 ans sans réseau. Mise en page éditoriale sur papier crème avec de vraies photos du Sénat et de la mairie de Perpignan, et des chapitres de film qui se jouent au défilement : l'hémicycle de 348 sièges se dessine siège par siège, une place est prise par piston puis rendue, un téléphone montre l'appli, une porte s'ouvre sur l'hémicycle et une médaille tourne.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#141B2D;--ink2:#1E2740;--ink3:#2A3452;--deep:#0B0F1A;--paper:#F7F3EA;--paper2:#EEE7D6;--gold:#B08A3E;--goldD:#86661F;--goldL:#D8BC7A;--stone:#6F6A5C;--mist:#B9BCC7;--line:#D9D0BC;--sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Instrument Serif",Georgia,serif;--gut:max(5vw,16px,env(safe-area-inset-left,0px))}
+:root{color-scheme:light;--ink:#141B2D;--ink2:#1E2740;--deep:#0B0F1A;--paper:#F7F3EA;--paper2:#EEE7D6;--gold:#B08A3E;--goldL:#D8BC7A;--stone:#6F6A5C;--mist:#9EA3B3;--line:#D9D0BC;--sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Instrument Serif",Georgia,serif;--gl:max(4vw,16px,env(safe-area-inset-left,0px));--gr:max(4vw,16px,env(safe-area-inset-right,0px))}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
-html{scroll-padding-top:72px}
-body{background:var(--deep);color:var(--paper);font:17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.005em}
+html{scroll-padding-top:64px}
+body{background:var(--paper);color:var(--ink);font:17px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
 a{color:inherit}
 img{display:block}
+.wrap{padding-left:var(--gl);padding-right:var(--gr)}
+.lab{font-size:13px;font-weight:500;color:var(--stone);display:flex;gap:10px;align-items:center}
+.lab::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.num{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 
 /* navigation */
-.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top,0px)) var(--gut) 14px;pointer-events:none;transition:color .4s}
-.nav>*{pointer-events:auto}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.02em;color:var(--paper)}
-.brand svg{width:34px;height:auto}
-.brand em{color:var(--goldL);font-size:21px}
-.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:rgba(20,27,45,.55);border:1px solid rgba(216,188,122,.45);color:var(--paper);text-decoration:none;font-weight:600;font-size:15px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.nav.light .brand{color:var(--ink)}.nav.light .pill{background:var(--ink);border-color:var(--ink)}.nav.light .brand em{color:var(--gold)}
-.pill:focus-visible,.brand:focus-visible{outline:2px solid var(--goldL);outline-offset:3px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:calc(60px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);padding-left:var(--gl);padding-right:var(--gr);color:var(--ink);transition:color .35s,background .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(247,243,234,.92);border-color:var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav.dark{color:var(--paper);background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg.sym{width:30px;height:auto}
+.brand svg.wm{height:19px;width:auto}
+.links{display:flex;gap:28px;font-size:14px;font-weight:500}
+.links a{text-decoration:none;opacity:.7}.links a:hover{opacity:1}
+.cta{justify-self:end;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;background:currentColor;text-decoration:none;font-size:14px;font-weight:600}
+.cta span{color:var(--paper)}
+.nav.dark .cta span{color:var(--ink)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
-/* films pilotés par le défilement */
-.film{position:relative}
+/* ouverture */
+.hero{padding-top:calc(60px + env(safe-area-inset-top,0px));min-height:100svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:20px}
+.hero .meta{grid-column:1/-1;display:flex;justify-content:space-between;padding:22px 0 0;border-top:1px solid var(--line);margin-top:20px}
+.hero h1{grid-column:1/9;align-self:end;font-weight:600;font-size:clamp(54px,10.4vw,176px);line-height:.88;letter-spacing:-.055em;padding-bottom:4vh}
+.hero h1 span{color:var(--gold)}
+.hero figure{grid-column:9/13;grid-row:2/3;align-self:stretch;position:relative;margin:26px 0 4vh;min-height:300px}
+.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero figcaption{position:absolute;left:0;bottom:-26px;font-size:12px;color:var(--stone)}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.facts div{padding:18px 18px 26px 0;display:flex;flex-direction:column;gap:2px}
+.facts div+div{padding-left:18px;border-left:1px solid var(--line)}
+.facts b{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,68px);line-height:1;letter-spacing:-.02em}
+.facts span{font-size:14px;color:var(--stone)}
+.cue{font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;justify-content:flex-end;align-self:end}
+.cue i{display:block;width:1px;height:38px;background:var(--ink);transform-origin:top;animation:cue 2s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* films */
+.film{position:relative;color:var(--paper)}
 .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#f1{height:640vh;background:var(--deep)}
-#f1 .stick{background:radial-gradient(90% 70% at 50% 38%,#202b49 0%,#141B2D 45%,#0B0F1A 100%)}
+#f1{height:620vh;background:var(--deep)}
+#f1 .stick{background:var(--deep)}
 #cv{position:absolute;inset:0;width:100%;height:100%}
-.cap{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(40px,9vh,96px);max-width:820px;opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.1,1);pointer-events:none}
+.cap{position:absolute;left:var(--gl);right:var(--gr);bottom:clamp(36px,8vh,88px);max-width:900px;opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.1,1);pointer-events:none}
 .cap.on{opacity:1;transform:none}
-.cap h1,.cap h2{font-weight:700;letter-spacing:-.045em;line-height:.98;font-size:clamp(44px,8.4vw,112px)}
-.cap h2{font-size:clamp(38px,6.6vw,92px)}
-.cap em{color:var(--goldL);font-size:1.08em}
-.cap p{margin-top:20px;font-size:clamp(17px,1.6vw,21px);color:var(--mist);max-width:560px;line-height:1.45}
-.cap.top{bottom:auto;top:clamp(96px,16vh,150px)}
-#f1 .cap.top{top:auto;bottom:clamp(40px,9vh,96px)}
-.hint{display:flex;align-items:center;gap:12px;margin-top:30px;color:var(--goldL);font-size:14px;font-weight:600;letter-spacing:.02em}
-.hint i{width:22px;height:36px;border:1.5px solid currentColor;border-radius:12px;position:relative}
-.hint i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:wheel 1.8s ease-in-out infinite}
-@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+.cap .lab{color:var(--mist);margin-bottom:18px}
+.cap h2{font-weight:600;letter-spacing:-.05em;line-height:.95;font-size:clamp(40px,7vw,104px)}
+.cap h2 span{display:block;color:var(--mist)}
+.cap p{margin-top:20px;font-size:clamp(16px,1.4vw,19px);color:var(--mist);max-width:520px}
+.count{position:absolute;right:var(--gr);top:calc(84px + env(safe-area-inset-top,0px));text-align:right;transition:opacity .5s}
+.count b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(64px,9vw,140px);line-height:.85;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.count span{font-size:13px;color:var(--mist)}
+.rule{position:absolute;left:var(--gl);right:var(--gr);top:calc(60px + env(safe-area-inset-top,0px));height:1px;background:rgba(247,243,234,.14)}
 .flood{position:absolute;inset:0;background:var(--paper);opacity:0;pointer-events:none}
 
-/* comment ça marche */
-#f2{height:420vh;background:var(--paper);color:var(--ink)}
-#f2 .stick{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:4vw;padding:0 var(--gut);max-width:1320px;margin:0 auto}
-.steps h2{font-size:clamp(38px,5vw,68px);line-height:1;letter-spacing:-.045em;font-weight:700;margin-bottom:clamp(22px,4vh,48px)}
-.steps h2 em{color:var(--gold)}
-.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;padding:clamp(14px,2.4vh,24px) 0;border-top:1px solid var(--line);opacity:.38;transition:opacity .5s}
+/* l'appli */
+#f2{height:420vh;color:var(--ink)}
+#f2 .stick{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;align-items:center;padding-top:60px}
+.steps{grid-column:1/7}
+.steps h2{font-size:clamp(36px,4.6vw,66px);line-height:.95;letter-spacing:-.05em;font-weight:600;margin:16px 0 clamp(20px,4vh,44px)}
+.steps h2 span{color:var(--stone)}
+.step{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 16px;padding:clamp(14px,2.2vh,22px) 0;border-top:1px solid var(--line);transition:opacity .45s;opacity:.32}
 .step.on{opacity:1}
-.step b{grid-row:span 2;font:italic 400 44px/1 var(--serif);color:var(--gold)}
-.step h3{font-size:clamp(21px,2.1vw,27px);letter-spacing:-.025em;font-weight:600;line-height:1.15}
-.step p{color:var(--stone);font-size:16px;line-height:1.45}
-.phone{justify-self:center;width:min(330px,74vw);aspect-ratio:9/19;border-radius:52px;background:#0c1020;padding:11px;box-shadow:0 60px 90px -30px rgba(20,27,45,.55),0 0 0 2px #2a3452 inset,0 0 0 1px #000}
-.scr{position:relative;height:100%;border-radius:42px;overflow:hidden;background:var(--paper)}
-.scr::before{content:"";position:absolute;top:10px;left:50%;width:96px;height:28px;margin-left:-48px;border-radius:20px;background:#0c1020;z-index:3}
-.view{position:absolute;inset:0;padding:58px 18px 18px;opacity:0;transform:translateY(18px) scale(.98);transition:opacity .55s,transform .7s cubic-bezier(.2,.7,.1,1)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step b{grid-row:span 2;font-family:var(--serif);font-weight:400;font-size:56px;line-height:.8}
+.step h3{font-size:clamp(20px,1.9vw,25px);letter-spacing:-.03em;font-weight:600;line-height:1.15}
+.step p{color:var(--stone);font-size:15.5px;line-height:1.45;margin-top:4px}
+.phone{grid-column:8/13;justify-self:center;width:min(320px,72vw);aspect-ratio:9/19;border-radius:50px;background:#0d111d;padding:10px;box-shadow:0 50px 80px -40px rgba(20,27,45,.7),inset 0 0 0 1.5px #2a3452}
+.scr{position:relative;height:100%;border-radius:40px;overflow:hidden;background:#FBF8F1}
+.scr::before{content:"";position:absolute;top:10px;left:50%;width:92px;height:27px;margin-left:-46px;border-radius:20px;background:#0d111d;z-index:3}
+.view{position:absolute;inset:0;padding:56px 16px 16px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .7s cubic-bezier(.2,.7,.1,1)}
 .view.on{opacity:1;transform:none}
-.vh{font-size:13px;color:var(--stone);font-weight:600}
-.vt{font-size:26px;font-weight:700;letter-spacing:-.035em;line-height:1.05;margin:4px 0 16px}
-.vt em{color:var(--gold)}
-.mi{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:13px;margin-bottom:9px;box-shadow:0 1px 0 var(--line)}
-.mi .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--paper2);display:grid;place-items:center}
-.mi .ic svg{width:20px;height:20px}
-.mi div{flex:1;font-size:14px;font-weight:600;line-height:1.25}
+.vh{font-size:12px;color:var(--stone);font-weight:500;display:flex;justify-content:space-between}
+.vt{font-size:25px;font-weight:600;letter-spacing:-.04em;line-height:1.05;margin:6px 0 14px}
+.mi{display:flex;align-items:center;gap:12px;padding:12px 2px;border-top:1px solid var(--line)}
+.mi .ic{flex:none;width:38px;height:38px;border-radius:11px;background:var(--paper2);display:grid;place-items:center}
+.mi .ic svg{width:19px;height:19px}
+.mi div{flex:1;font-size:14px;font-weight:600;line-height:1.2}
 .mi small{display:block;font-weight:500;color:var(--stone);font-size:12px;margin-top:2px}
-.mi .pt{flex:none;font-weight:700;color:var(--goldD);font-size:14px}
-.mi.hot{background:var(--ink);color:var(--paper);box-shadow:0 14px 30px -12px rgba(20,27,45,.6)}
-.mi.hot small{color:var(--mist)}.mi.hot .ic{background:var(--ink3)}.mi.hot .pt{color:var(--goldL)}
-.ring{position:relative;width:200px;height:200px;margin:8px auto 18px}
+.mi .pt{flex:none;font-family:var(--serif);font-size:22px;color:var(--gold)}
+.mi.hot{background:var(--ink);color:var(--paper);border-radius:16px;padding:12px;border:0;margin-bottom:4px}
+.mi.hot small{color:var(--mist)}.mi.hot .ic{background:#2A3452}.mi.hot .pt{color:var(--goldL)}
+.ring{position:relative;width:196px;height:196px;margin:10px auto 16px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.ring b{font-size:44px;letter-spacing:-.05em;line-height:1}
-.ring small{font-size:12px;color:var(--stone);font-weight:600;margin-top:4px}
-.lvl{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.lvl span{font-size:12px;font-weight:600;padding:7px 11px;border-radius:99px;background:var(--paper2);color:var(--stone);transition:background .4s,color .4s}
+.ring b{font-family:var(--serif);font-weight:400;font-size:58px;letter-spacing:-.02em;line-height:.9}
+.ring small{font-size:12px;color:var(--stone);font-weight:500;margin-top:6px}
+.lvl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.lvl span{font-size:10.5px;font-weight:600;padding:8px 0;text-align:center;background:var(--paper2);color:var(--stone);transition:background .4s,color .4s}
 .lvl span.on{background:var(--ink);color:var(--goldL)}
-.dr{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;margin-bottom:10px;background:#fff;transition:background .5s,color .5s}
-.dr svg{flex:none;width:34px;height:34px}
-.dr div{flex:1;font-size:14px;font-weight:600;line-height:1.25}
+.dr{display:flex;align-items:center;gap:12px;padding:13px 12px;margin-bottom:8px;border:1px solid var(--line);border-radius:14px;transition:background .5s,color .5s,border-color .5s}
+.dr svg{flex:none;width:30px;height:30px}
+.dr div{flex:1;font-size:14px;font-weight:600;line-height:1.2}
 .dr small{display:block;font-size:12px;font-weight:500;color:var(--stone)}
-.dr .st{font-size:12px;font-weight:700;color:var(--stone)}
+.dr .st{font-size:11px;font-weight:600;color:var(--stone)}
 .dr .st::after{content:"Fermée"}
-.dr.open{background:var(--ink);color:var(--paper)}
-.dr.open small{color:var(--mist)}.dr.open .st{color:var(--goldL)}
-.dr.open .st::after{content:"Ouverte"}
-.dr .lf{transition:transform .6s cubic-bezier(.3,.7,.1,1);transform-origin:9px 17px}
-.dr.open .lf{transform:scaleX(.35)}
+.dr.open{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dr.open small{color:var(--mist)}.dr.open .st{color:var(--goldL)}.dr.open .st::after{content:"Ouverte"}
+.dr .lf{transition:transform .6s cubic-bezier(.3,.7,.1,1);transform-origin:8px 15px}
+.dr.open .lf{transform:scaleX(.32)}
+
+/* photo terrain */
+.ground{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--deep);color:var(--paper)}
+.ground img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;will-change:transform}
+.ground::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,26,.55),rgba(11,15,26,0) 18%,rgba(11,15,26,.05) 40%,rgba(11,15,26,.85))}
+.ground .card{position:absolute;z-index:2;left:var(--gl);right:var(--gr);bottom:clamp(36px,8vh,90px);max-width:1000px}
+.ground h2{font-weight:600;font-size:clamp(36px,5.4vw,84px);line-height:.95;letter-spacing:-.05em}
+.ground h2 span{display:block;color:#cfd2db}
+.ground .tk{display:flex;gap:0;margin-top:26px;border-top:1px solid rgba(247,243,234,.35)}
+.ground .tk div{padding:14px 26px 0 0;font-size:14px;color:#cfd2db}
+.ground .tk div+div{padding-left:26px;border-left:1px solid rgba(247,243,234,.25)}
+.ground .tk b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;color:var(--paper);line-height:1}
+.ground .credit{position:absolute;z-index:2;right:var(--gr);bottom:14px;font-size:11px;color:rgba(247,243,234,.55)}
 
 /* le Sénat */
 #f3{height:560vh;background:var(--deep)}
-#f3 .stick{background:radial-gradient(70% 60% at 50% 50%,#1b2440,#0B0F1A 75%);perspective:1400px}
+#f3 .stick{background:var(--deep);perspective:1400px}
 .scene{position:absolute;left:50%;top:50%;width:0;height:0;will-change:transform}
-.door{position:absolute;left:0;top:0;height:min(64svh,118vw);aspect-ratio:.62;transform:translate(-50%,-50%);perspective:1100px}
+.door{position:absolute;left:0;top:0;height:min(62svh,118vw);aspect-ratio:.62;transform:translate(-50%,-50%);perspective:1100px}
 .win{position:absolute;inset:0;overflow:hidden;background:#000}
 .win picture,.win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .win img{will-change:transform}
-.seam{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:linear-gradient(#fff3cf,#D8BC7A);box-shadow:0 0 24px 6px rgba(216,188,122,.55);z-index:1}
-.leaf{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(180deg,#27324f,#181f34);border:1px solid #0b0f1a;will-change:transform;z-index:2}
-.leaf.l{left:0;transform-origin:0 50%}
-.leaf.r{right:0;transform-origin:100% 50%}
-.leaf::before,.leaf::after{content:"";position:absolute;left:14%;right:14%;border:2px solid rgba(216,188,122,.55);border-radius:3px;box-shadow:inset 0 0 0 6px rgba(0,0,0,.12),inset 0 0 0 8px rgba(216,188,122,.22)}
+.seam{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#FFF3CF;box-shadow:0 0 22px 5px rgba(216,188,122,.5);z-index:1}
+.leaf{position:absolute;top:0;bottom:0;width:50%;background:#1B2338;border:1px solid #0b0f1a;will-change:transform;z-index:2}
+.leaf.l{left:0;transform-origin:0 50%}.leaf.r{right:0;transform-origin:100% 50%}
+.leaf::before,.leaf::after{content:"";position:absolute;left:15%;right:15%;border:1px solid rgba(216,188,122,.6);box-shadow:inset 0 0 0 5px #1B2338,inset 0 0 0 6px rgba(216,188,122,.3)}
 .leaf::before{top:7%;height:44%}.leaf::after{top:56%;height:36%}
-.knob{position:absolute;top:52%;width:9px;height:42px;border-radius:5px;background:linear-gradient(90deg,#86661F,#FFF3CF 45%,#B08A3E);z-index:2}
-.leaf.l .knob{right:10%}.leaf.r .knob{left:10%}
-.frame{position:absolute;inset:-18px;border:3px solid var(--gold);outline:1px solid rgba(216,188,122,.35);outline-offset:8px;pointer-events:none;z-index:3}
-.frame::before{content:"";position:absolute;left:50%;top:-58px;width:68px;height:34px;margin-left:-34px;border-radius:68px 68px 0 0;border:2px solid var(--gold);border-bottom:0}
-.under{position:absolute;left:-10%;right:-10%;bottom:-44px;height:40px;background:radial-gradient(50% 100% at 50% 0,rgba(216,188,122,.5),transparent 70%)}
-.dark{position:absolute;inset:0;background:var(--deep);opacity:0;pointer-events:none}
-.medal{position:absolute;left:50%;top:42%;width:min(54vh,74vw);aspect-ratio:1;transform-style:preserve-3d;opacity:0;will-change:transform;translate:-50% -50%}
+.knob{position:absolute;top:52%;width:6px;height:38px;border-radius:3px;background:linear-gradient(90deg,#86661F,#FFF3CF 45%,#B08A3E);z-index:2}
+.leaf.l .knob{right:9%}.leaf.r .knob{left:9%}
+.frame{position:absolute;inset:-14px;border:1px solid var(--goldL);pointer-events:none;z-index:3}
+.frame::after{content:"";position:absolute;inset:-9px;border:1px solid rgba(216,188,122,.35)}
+.under{position:absolute;left:-10%;right:-10%;bottom:-36px;height:36px;background:radial-gradient(50% 100% at 50% 0,rgba(216,188,122,.45),transparent 70%)}
+.dim{position:absolute;inset:0;background:var(--deep);opacity:0;pointer-events:none}
+.medal{position:absolute;left:50%;top:42%;width:min(52vh,72vw);aspect-ratio:1;transform-style:preserve-3d;opacity:0;will-change:transform;translate:-50% -50%}
 .medal img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .medal img+img{transform:rotateY(180deg)}
 #f3 .cap{z-index:3}
-.shade{position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(transparent,rgba(11,15,26,.88));opacity:0;pointer-events:none}
+.shade{position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(transparent,rgba(11,15,26,.9));opacity:0;pointer-events:none}
 
-/* promesses */
-.band{padding-block:clamp(72px,12vw,160px);padding-left:var(--gut);padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.prom{background:var(--paper);color:var(--ink)}
-.prom .in{max-width:1240px;margin:0 auto}
-.prom h2{font-size:clamp(38px,5.6vw,76px);line-height:1;letter-spacing:-.045em;font-weight:700;max-width:900px}
-.prom h2 em{color:var(--gold)}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(40px,7vw,90px)}
-.trio div{border-top:2px solid var(--ink);padding-top:22px}
-.trio b{display:block;font-size:clamp(28px,2.8vw,36px);letter-spacing:-.035em;line-height:1.05}
-.trio b em{color:var(--gold)}
-.trio p{margin-top:12px;color:var(--stone);font-size:16.5px;max-width:34ch}
+/* principes */
+.rules{padding-block:clamp(80px,12vw,170px)}
+.rules h2{font-weight:600;font-size:clamp(40px,6.4vw,104px);line-height:.92;letter-spacing:-.055em;max-width:1100px;margin-top:18px}
+.rules h2 span{color:var(--stone)}
+.rows{margin-top:clamp(40px,7vw,96px);border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;padding:26px 0 30px;border-bottom:1px solid var(--line);align-items:baseline}
+.row .n{grid-column:1/2;font-family:var(--serif);font-size:30px;color:var(--gold)}
+.row h3{grid-column:2/7;font-weight:600;font-size:clamp(28px,3.4vw,48px);letter-spacing:-.045em;line-height:1}
+.row p{grid-column:8/13;color:var(--stone);font-size:17px;max-width:46ch}
 
 /* fin */
-.fin{background:var(--ink);text-align:center;position:relative;overflow:hidden}
-.fin .mini{width:min(520px,86vw);margin:0 auto 10px;display:block}
-.mini circle{fill:var(--paper);opacity:.16}
-.mini circle.g{fill:var(--goldL);opacity:1;animation:tw 3.4s ease-in-out infinite}
-.mini circle.me{fill:var(--goldL);opacity:1}
-.mini .ringme{fill:none;stroke:var(--goldL);stroke-width:2;opacity:.9;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
-@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
-@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
-.fin h2{font-size:clamp(48px,9vw,128px);line-height:.95;letter-spacing:-.05em;font-weight:700}
-.fin h2 em{color:var(--goldL)}
-.fin p{color:var(--mist);margin:22px auto 0;max-width:520px;font-size:18px}
-.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;margin-top:34px;border-radius:99px;background:var(--goldL);color:var(--ink);font-weight:700;font-size:17px}
-.fin .small{font-size:14px;color:#8d93a6;margin-top:14px}
-footer{background:var(--deep);color:#8d93a6;font-size:14px;padding:36px var(--gut) calc(36px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
-footer b{color:var(--paper);font-weight:600}
+.end{background:var(--ink);color:var(--paper);padding-top:clamp(80px,12vw,170px)}
+.end .top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;align-items:end;padding-bottom:clamp(60px,9vw,120px)}
+.end h2{grid-column:1/9;font-weight:600;font-size:clamp(52px,10vw,170px);line-height:.86;letter-spacing:-.06em}
+.end h2 span{color:var(--goldL)}
+.end .side{grid-column:9/13;font-size:16px;color:#c9ccd6}
+.end .side p+p{margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;margin-top:22px;background:var(--goldL);color:var(--ink);font-weight:600;font-size:16px}
+.end .note{font-size:13px;color:var(--mist)}
+.big{display:block;width:100%;height:auto;padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:22px 0;border-top:1px solid rgba(247,243,234,.16);font-size:12.5px;color:var(--mist)}
 
-@media (max-width:820px){
-  #f2 .stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:start;gap:14px;padding-top:calc(78px + env(safe-area-inset-top,0px));padding-bottom:22px}
-  .steps h2{font-size:30px;margin-bottom:10px}
-  .step{display:none;border:0;padding:0;opacity:1;grid-template-columns:40px minmax(0,1fr)}
+@media (max-width:860px){
+  .links{display:none}
+  .nav{grid-template-columns:1fr auto}
+  .hero{grid-template-rows:auto auto auto auto;min-height:0}
+  .hero h1{grid-column:1/-1;padding:7vh 0 26px;font-size:clamp(54px,15.5vw,110px)}
+  .hero figure{grid-column:1/-1;grid-row:auto;height:58vw;min-height:0;margin:0 0 40px}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(3){padding-left:0;border-left:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
+  .cue{display:none}
+  .hero .meta .lab+.lab{display:none}
+  #f2 .stick{grid-template-rows:auto minmax(0,1fr);align-content:start;row-gap:12px;padding-top:calc(72px + env(safe-area-inset-top,0px));padding-bottom:20px}
+  .steps,.phone{grid-column:1/-1}
+  .steps h2{font-size:30px;margin:6px 0 12px}
+  .steps .lab{display:none}
+  .step{display:none;border:0!important;padding:0;opacity:1;grid-template-columns:46px minmax(0,1fr)}
   .step.on{display:grid}
-  .step b{font-size:34px}.step h3{font-size:20px}.step p{font-size:15px}
-  .phone{height:100%;width:auto;max-width:80vw;align-self:start;border-radius:44px;padding:9px}
-  .scr{border-radius:36px}
-  .trio{grid-template-columns:minmax(0,1fr)}
-  .pill{padding:0 16px;font-size:14px}
+  .step b{font-size:44px}.step h3{font-size:19px}.step p{font-size:14.5px}
+  .phone{height:100%;width:auto;max-width:80vw;align-self:start;border-radius:42px;padding:8px}
+  .scr{border-radius:34px}
+  .row h3{grid-column:2/-1}.row p{grid-column:2/-1;margin-top:10px}
+  .row .n{font-size:24px}
+  .end h2,.end .side{grid-column:1/-1}.end .side{margin-top:30px}
 }
-@media (max-width:820px) and (max-height:760px){.view{padding-top:46px}.vt{font-size:21px;margin-bottom:10px}.ring{width:140px;height:140px}.ring b{font-size:32px}.mi{padding:9px;margin-bottom:7px}.mi .ic{width:32px;height:32px}.dr{padding:10px}.step p{display:none}}
-@media (prefers-reduced-motion:reduce){
-  .cap,.view,.step,.dr,.dr .lf{transition:none}
-  .hint i::after,.mini circle.g,.mini .ringme{animation:none}
-}
+@media (max-width:860px) and (max-height:760px){.view{padding-top:46px}.vt{font-size:21px;margin-bottom:8px}.ring{width:140px;height:140px}.ring b{font-size:42px}.mi{padding:8px 2px}.mi .ic{width:30px;height:30px}.dr{padding:9px}.step p{display:none}}
+@media (prefers-reduced-motion:reduce){.cap,.view,.step,.dr,.dr .lf{transition:none}.cue i{animation:none}}
 </style>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#f1" aria-label="Mandat Zéro, retour au début"><svg viewBox="-27 -27 54 29" aria-hidden="true" id="logo"></svg><span>Mandat <em>Zéro</em></span></a>
-  <a class="pill" href="#fin">Rejoindre</a>
+  <a class="brand" href="#top" aria-label="Mandat Zéro, retour en haut"><svg class="sym" viewBox="-27 -27 54 29" aria-hidden="true" id="sym"></svg><svg class="wm" viewBox="20 20 542 93" aria-hidden="true"><g transform="translate(16 108.36)" fill="currentColor"><path d="M8-71L8 0L21.10 0L21.10-48.50L38.80-0.10L51.50-0.10L69.10-48.50L69.10 0L82.30 0L82.30-71L64.60-71L45.10-16.10L25.70-71M90.30-36.90L103.50-36.10C104.80-41.90 108.40-44.90 114-44.90C120.90-44.90 124.30-41 124.40-33L109.50-30C97.10-27.50 89.50-24.20 89.50-13.90C89.50-4.50 97.90 1.20 108.50 1.20C117.70 1.20 123.70-2.80 126.10-8C127.10 0.20 135.60 0.10 139.70 0.10L142.70 0L142.70-9.40L140.70-9.40C138.70-9.40 137.40-10.20 137.40-13.30L137.40-31.40C137.40-46.30 129.30-54.20 114-54.20C101-54.20 92.40-47.80 90.30-36.90M102.80-14.30C102.80-20.40 107.90-21.10 114.60-22.40L124.60-24.20L124.60-23.60C124.60-13.10 119.20-7.90 112-7.90C105.80-7.90 102.80-10.70 102.80-14.30M147.70-53L147.70 0L160.70 0L160.70-30C160.70-38.80 164.70-43.70 171.80-43.70C178.60-43.70 180.90-38.80 180.90-30L180.90 0L193.80 0L193.80-34.10C193.80-46 187.40-54.20 175.70-54.20C168.60-54.20 162.60-51.40 159.70-44.40L159.40-53M250.30-71L237.30-71L237.30-45.90C234.30-51.10 228.30-54.20 221.50-54.20C207.70-54.20 199.10-43.50 199.10-26.50C199.10-9.50 207.70 1.20 221.50 1.20C228.70 1.20 234.80-2.10 237.70-7.50L238 0L250.30 0M212.40-26.50C212.40-37.30 217.40-44.10 225.30-44.10C233.10-44.10 238.20-37.30 238.20-26.50C238.20-16 233.20-9.20 225.30-9.20C217.50-9.20 212.40-16 212.40-26.50M257.80-36.90L271-36.10C272.30-41.90 275.90-44.90 281.50-44.90C288.40-44.90 291.80-41 291.90-33L277-30C264.60-27.50 257-24.20 257-13.90C257-4.50 265.40 1.20 276 1.20C285.20 1.20 291.20-2.80 293.60-8C294.60 0.20 303.10 0.10 307.20 0.10L310.20 0L310.20-9.40L308.20-9.40C306.20-9.40 304.90-10.20 304.90-13.30L304.90-31.40C304.90-46.30 296.80-54.20 281.50-54.20C268.50-54.20 259.90-47.80 257.80-36.90M270.30-14.30C270.30-20.40 275.40-21.10 282.10-22.40L292.10-24.20L292.10-23.60C292.10-13.10 286.70-7.90 279.50-7.90C273.30-7.90 270.30-10.70 270.30-14.30M317.20-65L317.20-53L308.90-53L308.90-43L317.20-43L317.20-16.30C317.20-5.50 323.10 0 334 0L344.20 0L344.20-10.10L336.20-10.10C332.20-10.10 330.20-12.20 330.20-16.30L330.20-43L344.20-43L344.20-53L330.20-53L330.20-65"/><path d="M402.27 0L365.33 0Q363.74 0 363.34-0.91Q362.94-1.82 363.97-3.31L413.78-76.72Q414.35-77.63 414.13-78.15Q413.90-78.66 412.99-78.66L402.73-78.66Q397.60-78.66 393.38-76.09Q389.16-73.53 385.17-65.78L382.21-60.08Q381.52-58.60 380.38-58.60Q379.70-58.60 379.30-59.11Q378.90-59.62 379.24-60.53L386.20-81.74Q386.65-82.99 387.17-83.68Q387.68-84.36 388.70-84.36Q389.62-84.36 390.19-83.79Q390.76-83.22 392.24-82.65Q393.72-82.08 397.25-82.08L422.45-82.08Q424.04-82.08 424.50-81.23Q424.96-80.37 423.93-78.77L374.11-5.36Q373.54-4.56 373.88-3.99Q374.23-3.42 375.14-3.42L387.68-3.42Q392.69-3.42 396.97-5.59Q401.24-7.75 404.44-14.59L409.11-24.51Q409.91-25.99 410.93-25.99Q411.50-25.99 411.90-25.48Q412.30-24.97 412.07-24.05L405.69-2.62Q405.01 0 402.27 0M430.31 1.03Q424.27 1.03 420.62-3.71Q416.98-8.44 416.98-17.10Q416.98-24.62 419.66-32.03Q422.33-39.44 426.67-45.49Q431-51.53 436.19-55.18Q441.37-58.82 446.27-58.82Q451.63-58.82 453.97-56.26Q456.31-53.69 456.31-49.36Q456.31-44.23 452.72-39.16Q449.12-34.09 442.68-30.10Q436.24-26.11 427.58-24.17Q425.07-23.60 424.96-21.32Q424.84-20.52 424.84-19.66Q424.84-18.81 424.84-18.01Q424.84-11.51 427.06-8.21Q429.29-4.90 433.16-4.90Q437.50-4.90 441.54-8.89Q445.59-12.88 448.33-20.18Q448.67-21.20 449.69-21.20Q450.38-21.20 450.55-20.63Q450.72-20.06 450.49-19.27Q446.84-9.23 441.66-4.10Q436.47 1.03 430.31 1.03M426.10-28.50Q425.87-27.70 426.38-27.19Q426.89-26.68 427.69-26.90Q434.76-28.84 439.55-32.77Q444.34-36.71 446.79-41.61Q449.24-46.51 449.24-51.19Q449.24-55.97 445.48-55.97Q442.17-55.97 438.29-52.10Q434.42-48.22 431.11-41.95Q427.81-35.68 426.10-28.50M461.09-74.90L440.23-66.69Q438.18-65.89 437.61-67.37Q437.15-68.51 439.09-69.88L456.99-82.08Q460.18-84.36 462.46-84.36Q464.74-84.36 465.82-83.22Q466.91-82.08 466.91-80.48Q466.91-78.77 465.71-77.52Q464.51-76.27 461.09-74.90M466.68 0L462.01 0Q460.41 0 460.75-1.48L471.58-46.97Q472.15-49.48 471.75-50.90Q471.35-52.33 469.64-52.33Q467.59-52.33 465.14-49.30Q462.69-46.28 459.61-37.85Q459.16-36.37 458.02-36.37Q456.31-36.37 457.10-38.42Q459.61-46.28 462.40-50.73Q465.20-55.18 468.05-57Q470.90-58.82 473.29-58.82Q477.05-58.82 478.65-56.03Q480.25-53.24 478.76-46.85L477.51-41.50Q477.40-40.70 477.85-40.58Q478.31-40.47 478.65-41.15Q482.98-51.07 486.52-54.95Q490.05-58.82 494.61-58.82Q497.69-58.82 499.23-57.17Q500.77-55.52 500.77-52.67Q500.77-49.82 499.40-48.11Q498.03-46.40 495.86-46.40Q494.04-46.40 493.24-47.31Q492.44-48.22 492.04-49.42Q491.65-50.62 491.19-51.53Q490.73-52.44 489.71-52.44Q488-52.44 485.26-48.11Q482.53-43.78 479.39-36.42Q476.26-29.07 473.35-19.95Q470.44-10.83 468.28-1.25Q467.93 0 466.68 0M511.60 1.03Q504.53 1.03 500.42-4.84Q496.32-10.72 496.32-20.75Q496.32-28.16 498.71-35Q501.11-41.84 505.04-47.20Q508.97-52.55 513.82-55.69Q518.66-58.82 523.57-58.82Q530.63-58.82 534.74-53.01Q538.84-47.20 538.84-37.05Q538.84-29.64 536.45-22.80Q534.05-15.96 530.12-10.60Q526.19-5.24 521.34-2.11Q516.50 1.03 511.60 1.03M511.37-1.71Q515.02-1.71 518.49-5.24Q521.97-8.78 524.82-14.59Q527.67-20.41 529.38-27.53Q531.09-34.66 531.09-41.84Q531.09-56.09 523.68-56.09Q520.15-56.09 516.61-52.61Q513.08-49.13 510.28-43.32Q507.49-37.51 505.78-30.38Q504.07-23.26 504.07-16.07Q504.07-1.71 511.37-1.71"/></g></svg></a>
+  <nav class="links"><a href="#f1">Le constat</a><a href="#f2">L'appli</a><a href="#f3">Le Sommet</a></nav>
+  <a class="cta" href="#fin"><span>Rejoindre →</span></a>
 </header>
 
-<section class="film" id="f1" aria-label="Le film">
+<section class="hero wrap" id="top">
+  <div class="meta"><span class="lab">Association loi 1901 · 16 à 25 ans</span><span class="lab" style="color:var(--stone)">Pyrénées-Orientales → toute la France</span></div>
+  <h1>Entre en politique sans <span>piston.</span></h1>
+  <figure><img src="img/senat-dome.webp" alt="Le dôme du Palais du Luxembourg, siège du Sénat, drapeau au sommet"><figcaption>Palais du Luxembourg, Paris. Photo Chabe01, CC0.</figcaption></figure>
+  <div class="facts">
+    <div><b>348</b><span>sièges au Sénat, un pour chacun de nos délégués</span></div>
+    <div><b>0 €</b><span>pour s'inscrire, aujourd'hui et toujours</span></div>
+    <div><b>0</b><span>contact nécessaire : la sélection se fait à l'aveugle</span></div>
+    <div class="cue">Le film commence <i></i></div>
+  </div>
+</section>
+
+<section class="film" id="f1" data-dark aria-label="Le constat">
   <div class="stick">
     <canvas id="cv" aria-hidden="true"></canvas>
-    <div class="cap top on" data-a="-1" data-b=".1">
-      <h1>Entre en politique<br><em>sans piston.</em></h1>
-      <p>L'appli gratuite qui ouvre les portes de la politique aux 16-25 ans qui ne connaissent personne.</p>
-      <div class="hint"><i></i>Descends, le film commence</div>
-    </div>
-    <div class="cap" data-a=".13" data-b=".3"><h2>Au Sénat, il y a<br><em>348 sièges.</em></h2></div>
-    <div class="cap" data-a=".34" data-b=".47"><h2>Celui-ci<br><em>était pour toi.</em></h2></div>
-    <div class="cap" data-a=".5" data-b=".61"><h2>Il est pris.<br><em>Par piston.</em></h2><p>Stages, postes, premiers rendez-vous : en politique, ils vont souvent à ceux qui connaissent déjà quelqu'un.</p></div>
-    <div class="cap" data-a=".64" data-b=".84"><h2>Mandat Zéro<br><em>te le rend.</em></h2><p>Des missions, des points, des niveaux. Et des portes qui s'ouvrent, sans connaître personne.</p></div>
+    <div class="rule"></div>
+    <div class="count" id="count"><b id="cn">000</b><span>sièges</span></div>
+    <div class="cap on" data-a="-1" data-b=".3"><div class="lab">Le constat</div><h2>Au Sénat, il y a<span>348 sièges.</span></h2></div>
+    <div class="cap" data-a=".34" data-b=".47"><div class="lab">Le constat</div><h2>Celui-ci<span>était pour toi.</span></h2></div>
+    <div class="cap" data-a=".5" data-b=".61"><div class="lab">Le constat</div><h2>Il est pris.<span>Par piston.</span></h2><p>Stages, postes, premiers rendez-vous : en politique, ils vont souvent à ceux qui connaissent déjà quelqu'un.</p></div>
+    <div class="cap" data-a=".64" data-b=".84"><div class="lab">La réponse</div><h2>Mandat Zéro<span>te le rend.</span></h2><p>Des missions, des points, des niveaux. Et des portes qui s'ouvrent, sans connaître personne.</p></div>
     <div class="flood" id="flood"></div>
   </div>
 </section>
 
-<section class="film" id="f2" aria-label="Comment ça marche">
-  <div class="stick">
+<section class="film" id="f2" aria-label="L'appli">
+  <div class="stick wrap">
     <div class="steps">
-      <h2>Trois gestes. <em>Zéro piston.</em></h2>
+      <div class="lab">L'appli</div>
+      <h2>Trois gestes.<br><span>Zéro piston.</span></h2>
       <div class="step on"><b>1</b><h3>Tu fais des missions</h3><p>Assister à un conseil municipal, interviewer un élu, comprendre une loi. Chaque mission rapporte des points.</p></div>
       <div class="step"><b>2</b><h3>Tu montes de niveau</h3><p>Curieux, Engagé, Acteur, Mandat Zéro. Ce que tu fais compte, pas qui tu connais.</p></div>
-      <div class="step"><b>3</b><h3>Les portes s'ouvrent</h3><p>Un café avec une élue, une immersion, un stage, un poste. Candidature à l'aveugle : ton nom reste caché.</p></div>
+      <div class="step"><b>3</b><h3>Les portes s'ouvrent</h3><p>Un café avec une élue, une immersion, un stage, un poste. Ton nom reste caché jusqu'au choix final.</p></div>
     </div>
     <div class="phone" aria-hidden="true"><div class="scr">
       <div class="view on">
-        <div class="vh">Bonjour Léa</div>
-        <div class="vt">Tes missions <em>du jour</em></div>
-        <div class="mi hot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#D8BC7A" stroke-width="2"><path d="M3 21h18M5 21V10m14 11V10M3 10l9-6 9 6M9 21v-6h6v6"/></svg></span><div>Assister au conseil municipal<small>Mairie · jeudi 18 h</small></div><span class="pt">+50</span></div>
-        <div class="mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#86661F" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg></span><div>Interviewer un élu<small>Grande mission</small></div><span class="pt">+150</span></div>
-        <div class="mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#86661F" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div>Quiz : comment naît une loi ?<small>Éclair · 3 min</small></div><span class="pt">+10</span></div>
-        <div class="mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#86661F" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div>Lire un compte rendu<small>Éclair · 5 min</small></div><span class="pt">+10</span></div>
+        <div class="vh"><span>Bonjour Léa</span><span>1 190 pts</span></div>
+        <div class="vt">Tes missions du jour</div>
+        <div class="mi hot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#D8BC7A" stroke-width="1.8"><path d="M3 21h18M5 21V10m14 11V10M3 10l9-6 9 6M9 21v-6h6v6"/></svg></span><div>Assister au conseil municipal<small>Mairie · jeudi 18 h</small></div><span class="pt">+50</span></div>
+        <div class="mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#86661F" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg></span><div>Interviewer un élu<small>Grande mission</small></div><span class="pt">+150</span></div>
+        <div class="mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#86661F" stroke-width="1.8"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div>Comment naît une loi ?<small>Éclair · 3 min</small></div><span class="pt">+10</span></div>
+        <div class="mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#86661F" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div>Lire un compte rendu<small>Éclair · 5 min</small></div><span class="pt">+10</span></div>
       </div>
       <div class="view">
-        <div class="vh">Ta progression</div>
-        <div class="vt" id="vt2">Plus que <em id="left">60</em> points</div>
-        <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" fill="none" stroke="#EEE7D6" stroke-width="14"/><circle id="arc" cx="100" cy="100" r="86" fill="none" stroke="#B08A3E" stroke-width="14" stroke-linecap="round" stroke-dasharray="540.4" stroke-dashoffset="60"/></svg><div><b id="pts">1 190</b><small id="lv">points · Engagée</small></div></div>
+        <div class="vh"><span>Ta progression</span><span>Niveau 2</span></div>
+        <div class="vt" id="vt2">Plus que 60 points</div>
+        <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="#EEE7D6" stroke-width="6"/><circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="#B08A3E" stroke-width="6" stroke-dasharray="552.9" stroke-dashoffset="60"/></svg><div><b id="pts">1 190</b><small id="lv">points</small></div></div>
         <div class="lvl"><span class="on">Curieuse</span><span class="on">Engagée</span><span id="lv3">Actrice</span><span>Mandat Zéro</span></div>
       </div>
       <div class="view">
-        <div class="vh">Niveau Actrice</div>
-        <div class="vt">Tes portes <em>s'ouvrent</em></div>
-        <div class="dr"><svg viewBox="0 0 34 34"><rect x="7" y="4" width="20" height="27" rx="2" fill="none" stroke="#B08A3E" stroke-width="2"/><rect class="lf" x="9" y="6" width="16" height="25" fill="#B08A3E"/></svg><div>Café avec une députée<small>30 minutes, en tête-à-tête</small></div><span class="st"></span></div>
-        <div class="dr"><svg viewBox="0 0 34 34"><rect x="7" y="4" width="20" height="27" rx="2" fill="none" stroke="#B08A3E" stroke-width="2"/><rect class="lf" x="9" y="6" width="16" height="25" fill="#B08A3E"/></svg><div>Immersion en mairie<small>Une journée avec le cabinet</small></div><span class="st"></span></div>
-        <div class="dr"><svg viewBox="0 0 34 34"><rect x="7" y="4" width="20" height="27" rx="2" fill="none" stroke="#B08A3E" stroke-width="2"/><rect class="lf" x="9" y="6" width="16" height="25" fill="#B08A3E"/></svg><div>Stage chez une sénatrice<small>Candidature à l'aveugle</small></div><span class="st"></span></div>
+        <div class="vh"><span>Niveau Actrice</span><span>3 portes</span></div>
+        <div class="vt">Tes portes s'ouvrent</div>
+        <div class="dr"><svg viewBox="0 0 30 30"><rect x="6" y="3" width="18" height="25" fill="none" stroke="#B08A3E" stroke-width="1.6"/><rect class="lf" x="8" y="5" width="14" height="23" fill="#B08A3E"/></svg><div>Café avec une députée<small>30 minutes, en tête-à-tête</small></div><span class="st"></span></div>
+        <div class="dr"><svg viewBox="0 0 30 30"><rect x="6" y="3" width="18" height="25" fill="none" stroke="#B08A3E" stroke-width="1.6"/><rect class="lf" x="8" y="5" width="14" height="23" fill="#B08A3E"/></svg><div>Immersion en mairie<small>Une journée avec le cabinet</small></div><span class="st"></span></div>
+        <div class="dr"><svg viewBox="0 0 30 30"><rect x="6" y="3" width="18" height="25" fill="none" stroke="#B08A3E" stroke-width="1.6"/><rect class="lf" x="8" y="5" width="14" height="23" fill="#B08A3E"/></svg><div>Stage chez une sénatrice<small>Candidature à l'aveugle</small></div><span class="st"></span></div>
       </div>
     </div></div>
   </div>
 </section>
 
-<section class="film" id="f3" aria-label="Le Sommet des 348">
+<section class="ground" data-dark aria-label="Sur le terrain">
+  <img id="gimg" src="img/mairie.webp" alt="L'hôtel de ville de Perpignan, ses arcades et ses drapeaux">
+  <div class="card">
+    <div class="lab" style="color:#cfd2db">Mission n° 1</div>
+    <h2 style="margin-top:16px">La politique commence<span>à deux rues de chez toi.</span></h2>
+    <div class="tk"><div><b>+50</b>points</div><div><b>18 h</b>jeudi</div><div><b>1 h 30</b>de séance</div></div>
+  </div>
+  <div class="credit">Hôtel de ville de Perpignan. Photo Pascale Marchesan, CC BY-SA 4.0</div>
+</section>
+
+<section class="film" id="f3" data-dark aria-label="Le Sommet des 348">
   <div class="stick">
     <div class="scene" id="scene">
       <div class="door" id="door">
@@ -228,38 +286,38 @@ footer b{color:var(--paper);font-weight:600}
         <div class="under" id="under"></div>
       </div>
     </div>
+    <div class="rule"></div>
     <div class="shade" id="shade"></div>
-    <div class="dark" id="dark"></div>
+    <div class="dim" id="dark"></div>
     <div class="medal" id="medal"><img src="img/medaille-avers.webp" alt="Médaille du Sommet des 348, face avec le logo Mandat Zéro"><img src="img/medaille-revers.webp" alt="Revers de la médaille : décernée aux 348 délégués du Sénat"></div>
-    <div class="cap top on" data-a="-1" data-b=".1"><h2>Et au bout<br><em>du chemin…</em></h2></div>
-    <div class="cap" data-a=".36" data-b=".6"><h2>348 jeunes au Sénat.<br><em>Un par siège.</em></h2><p>Chaque année, le Sommet des 348. Ils votent une loi que des parlementaires de plusieurs groupes déposent pour de vrai.</p></div>
-    <div class="cap" data-a=".72" data-b="2"><h2>Une médaille<br><em>qu'on ne pistonne pas.</em></h2></div>
+    <div class="cap on" data-a="-1" data-b=".12"><div class="lab">Le Sommet des 348</div><h2>Et au bout<span>du chemin, une porte.</span></h2></div>
+    <div class="cap" data-a=".36" data-b=".6"><div class="lab">Le Sommet des 348</div><h2>348 jeunes au Sénat.<span>Un par siège.</span></h2><p>Chaque année, ils votent une loi que des parlementaires de plusieurs groupes déposent ensuite pour de vrai.</p></div>
+    <div class="cap" data-a=".72" data-b="2"><div class="lab">Le Sommet des 348</div><h2>Une médaille<span>qu'on ne pistonne pas.</span></h2></div>
   </div>
 </section>
 
-<section class="band prom">
-  <div class="in">
-    <h2>Ici, on ne regarde pas <em>d'où tu viens.</em></h2>
-    <div class="trio">
-      <div><b>À <em>l'aveugle.</em></b><p>Nom, lycée, adresse : cachés. Les élus choisissent sur ce que tu as fait.</p></div>
-      <div><b>Gratuit, <em>toujours.</em></b><p>Pas de cotisation, pas d'abonnement. Il suffit d'avoir entre 16 et 25 ans.</p></div>
-      <div><b>Aucun <em>parti.</em></b><p>Transpartisan. Tous les élus peuvent ouvrir une porte, aucun ne peut l'acheter.</p></div>
+<section class="rules wrap" aria-label="Nos règles">
+  <div class="lab">Nos règles</div>
+  <h2>Ici, personne ne regarde <span>d'où tu viens.</span></h2>
+  <div class="rows">
+    <div class="row"><span class="n">i</span><h3>À l'aveugle</h3><p>Nom, lycée, adresse : cachés. Les élus choisissent sur ce que tu as fait, jamais sur qui tu connais.</p></div>
+    <div class="row"><span class="n">ii</span><h3>Gratuit, toujours</h3><p>Pas de cotisation, pas d'abonnement. Il suffit d'avoir entre 16 et 25 ans.</p></div>
+    <div class="row"><span class="n">iii</span><h3>Aucun parti</h3><p>Transpartisan. Tous les élus peuvent ouvrir une porte, aucun ne peut l'acheter.</p></div>
+  </div>
+</section>
+
+<section class="end wrap" id="fin" data-dark>
+  <div class="top">
+    <h2>Ta place<br><span>t'attend.</span></h2>
+    <div class="side">
+      <p>L'appli arrive bientôt sur iPhone et Android. Élus et partenaires : un dossier vous est réservé.</p>
+      <span class="btn">Lancement bientôt</span>
+      <p class="note">Site en maquette : les inscriptions ne sont pas encore ouvertes.</p>
     </div>
   </div>
+  <svg class="big" viewBox="20 20 542 93" aria-label="Mandat Zéro"><g transform="translate(16 108.36)"><path d="M8-71L8 0L21.10 0L21.10-48.50L38.80-0.10L51.50-0.10L69.10-48.50L69.10 0L82.30 0L82.30-71L64.60-71L45.10-16.10L25.70-71M90.30-36.90L103.50-36.10C104.80-41.90 108.40-44.90 114-44.90C120.90-44.90 124.30-41 124.40-33L109.50-30C97.10-27.50 89.50-24.20 89.50-13.90C89.50-4.50 97.90 1.20 108.50 1.20C117.70 1.20 123.70-2.80 126.10-8C127.10 0.20 135.60 0.10 139.70 0.10L142.70 0L142.70-9.40L140.70-9.40C138.70-9.40 137.40-10.20 137.40-13.30L137.40-31.40C137.40-46.30 129.30-54.20 114-54.20C101-54.20 92.40-47.80 90.30-36.90M102.80-14.30C102.80-20.40 107.90-21.10 114.60-22.40L124.60-24.20L124.60-23.60C124.60-13.10 119.20-7.90 112-7.90C105.80-7.90 102.80-10.70 102.80-14.30M147.70-53L147.70 0L160.70 0L160.70-30C160.70-38.80 164.70-43.70 171.80-43.70C178.60-43.70 180.90-38.80 180.90-30L180.90 0L193.80 0L193.80-34.10C193.80-46 187.40-54.20 175.70-54.20C168.60-54.20 162.60-51.40 159.70-44.40L159.40-53M250.30-71L237.30-71L237.30-45.90C234.30-51.10 228.30-54.20 221.50-54.20C207.70-54.20 199.10-43.50 199.10-26.50C199.10-9.50 207.70 1.20 221.50 1.20C228.70 1.20 234.80-2.10 237.70-7.50L238 0L250.30 0M212.40-26.50C212.40-37.30 217.40-44.10 225.30-44.10C233.10-44.10 238.20-37.30 238.20-26.50C238.20-16 233.20-9.20 225.30-9.20C217.50-9.20 212.40-16 212.40-26.50M257.80-36.90L271-36.10C272.30-41.90 275.90-44.90 281.50-44.90C288.40-44.90 291.80-41 291.90-33L277-30C264.60-27.50 257-24.20 257-13.90C257-4.50 265.40 1.20 276 1.20C285.20 1.20 291.20-2.80 293.60-8C294.60 0.20 303.10 0.10 307.20 0.10L310.20 0L310.20-9.40L308.20-9.40C306.20-9.40 304.90-10.20 304.90-13.30L304.90-31.40C304.90-46.30 296.80-54.20 281.50-54.20C268.50-54.20 259.90-47.80 257.80-36.90M270.30-14.30C270.30-20.40 275.40-21.10 282.10-22.40L292.10-24.20L292.10-23.60C292.10-13.10 286.70-7.90 279.50-7.90C273.30-7.90 270.30-10.70 270.30-14.30M317.20-65L317.20-53L308.90-53L308.90-43L317.20-43L317.20-16.30C317.20-5.50 323.10 0 334 0L344.20 0L344.20-10.10L336.20-10.10C332.20-10.10 330.20-12.20 330.20-16.30L330.20-43L344.20-43L344.20-53L330.20-53L330.20-65" fill="#F7F3EA"/><path d="M402.27 0L365.33 0Q363.74 0 363.34-0.91Q362.94-1.82 363.97-3.31L413.78-76.72Q414.35-77.63 414.13-78.15Q413.90-78.66 412.99-78.66L402.73-78.66Q397.60-78.66 393.38-76.09Q389.16-73.53 385.17-65.78L382.21-60.08Q381.52-58.60 380.38-58.60Q379.70-58.60 379.30-59.11Q378.90-59.62 379.24-60.53L386.20-81.74Q386.65-82.99 387.17-83.68Q387.68-84.36 388.70-84.36Q389.62-84.36 390.19-83.79Q390.76-83.22 392.24-82.65Q393.72-82.08 397.25-82.08L422.45-82.08Q424.04-82.08 424.50-81.23Q424.96-80.37 423.93-78.77L374.11-5.36Q373.54-4.56 373.88-3.99Q374.23-3.42 375.14-3.42L387.68-3.42Q392.69-3.42 396.97-5.59Q401.24-7.75 404.44-14.59L409.11-24.51Q409.91-25.99 410.93-25.99Q411.50-25.99 411.90-25.48Q412.30-24.97 412.07-24.05L405.69-2.62Q405.01 0 402.27 0M430.31 1.03Q424.27 1.03 420.62-3.71Q416.98-8.44 416.98-17.10Q416.98-24.62 419.66-32.03Q422.33-39.44 426.67-45.49Q431-51.53 436.19-55.18Q441.37-58.82 446.27-58.82Q451.63-58.82 453.97-56.26Q456.31-53.69 456.31-49.36Q456.31-44.23 452.72-39.16Q449.12-34.09 442.68-30.10Q436.24-26.11 427.58-24.17Q425.07-23.60 424.96-21.32Q424.84-20.52 424.84-19.66Q424.84-18.81 424.84-18.01Q424.84-11.51 427.06-8.21Q429.29-4.90 433.16-4.90Q437.50-4.90 441.54-8.89Q445.59-12.88 448.33-20.18Q448.67-21.20 449.69-21.20Q450.38-21.20 450.55-20.63Q450.72-20.06 450.49-19.27Q446.84-9.23 441.66-4.10Q436.47 1.03 430.31 1.03M426.10-28.50Q425.87-27.70 426.38-27.19Q426.89-26.68 427.69-26.90Q434.76-28.84 439.55-32.77Q444.34-36.71 446.79-41.61Q449.24-46.51 449.24-51.19Q449.24-55.97 445.48-55.97Q442.17-55.97 438.29-52.10Q434.42-48.22 431.11-41.95Q427.81-35.68 426.10-28.50M461.09-74.90L440.23-66.69Q438.18-65.89 437.61-67.37Q437.15-68.51 439.09-69.88L456.99-82.08Q460.18-84.36 462.46-84.36Q464.74-84.36 465.82-83.22Q466.91-82.08 466.91-80.48Q466.91-78.77 465.71-77.52Q464.51-76.27 461.09-74.90M466.68 0L462.01 0Q460.41 0 460.75-1.48L471.58-46.97Q472.15-49.48 471.75-50.90Q471.35-52.33 469.64-52.33Q467.59-52.33 465.14-49.30Q462.69-46.28 459.61-37.85Q459.16-36.37 458.02-36.37Q456.31-36.37 457.10-38.42Q459.61-46.28 462.40-50.73Q465.20-55.18 468.05-57Q470.90-58.82 473.29-58.82Q477.05-58.82 478.65-56.03Q480.25-53.24 478.76-46.85L477.51-41.50Q477.40-40.70 477.85-40.58Q478.31-40.47 478.65-41.15Q482.98-51.07 486.52-54.95Q490.05-58.82 494.61-58.82Q497.69-58.82 499.23-57.17Q500.77-55.52 500.77-52.67Q500.77-49.82 499.40-48.11Q498.03-46.40 495.86-46.40Q494.04-46.40 493.24-47.31Q492.44-48.22 492.04-49.42Q491.65-50.62 491.19-51.53Q490.73-52.44 489.71-52.44Q488-52.44 485.26-48.11Q482.53-43.78 479.39-36.42Q476.26-29.07 473.35-19.95Q470.44-10.83 468.28-1.25Q467.93 0 466.68 0M511.60 1.03Q504.53 1.03 500.42-4.84Q496.32-10.72 496.32-20.75Q496.32-28.16 498.71-35Q501.11-41.84 505.04-47.20Q508.97-52.55 513.82-55.69Q518.66-58.82 523.57-58.82Q530.63-58.82 534.74-53.01Q538.84-47.20 538.84-37.05Q538.84-29.64 536.45-22.80Q534.05-15.96 530.12-10.60Q526.19-5.24 521.34-2.11Q516.50 1.03 511.60 1.03M511.37-1.71Q515.02-1.71 518.49-5.24Q521.97-8.78 524.82-14.59Q527.67-20.41 529.38-27.53Q531.09-34.66 531.09-41.84Q531.09-56.09 523.68-56.09Q520.15-56.09 516.61-52.61Q513.08-49.13 510.28-43.32Q507.49-37.51 505.78-30.38Q504.07-23.26 504.07-16.07Q504.07-1.71 511.37-1.71" fill="#D8BC7A"/></g></svg>
+  <div class="legal"><span>Mandat Zéro · Association loi 1901 · RNA W662015270 · Pyrénées-Orientales</span><span>Hémicycle : Soleil1409, CC BY-SA 4.0 · Dôme : Chabe01, CC0 · Mairie : Pascale Marchesan, CC BY-SA 4.0</span></div>
 </section>
-
-<section class="band fin" id="fin">
-  <svg class="mini" viewBox="0 0 520 270" id="mini" aria-hidden="true"></svg>
-  <h2>Ta place<br><em>t'attend.</em></h2>
-  <p>L'appli arrive bientôt sur iPhone et Android. Élus et partenaires : un dossier vous est réservé.</p>
-  <span class="btn">Lancement bientôt</span>
-  <p class="small">Site en maquette : les inscriptions ne sont pas encore ouvertes.</p>
-</section>
-
-<footer>
-  <span><b>Mandat Zéro</b> · Association loi 1901 · RNA W662015270 · Pyrénées-Orientales</span>
-  <span>Photo de l'hémicycle : Soleil1409, CC BY-SA 4.0, Wikimedia Commons</span>
-</footer>
 
 <script>
 {
@@ -269,57 +327,60 @@ const seg = (p, a, b) => clamp((p - a) / (b - a));
 const io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const out3 = t => 1 - Math.pow(1 - t, 3);
 const lerp = (a, b, t) => a + (b - a) * t;
+const $ = id => document.getElementById(id);
 
-/* logo et mini hémicycle */
+/* symbole du logo */
 const LR = [5, 9, 13], LIT = [[2, 3], [0, 2], [1, 6]];
-document.getElementById('logo').innerHTML = LR.map((n, ri) => { const r = 9.5 + 7 * ri; return Array.from({ length: n }, (_, k) => { const a = Math.PI - Math.PI * k / (n - 1); const on = LIT.some(([x, y]) => x === ri && y === k); return `<circle cx="${(r * Math.cos(a)).toFixed(2)}" cy="${(-r * Math.sin(a)).toFixed(2)}" r="2.45" fill="${on ? '#D8BC7A' : 'currentColor'}"/>`; }).join(''); }).join('');
-const ROWS = [24, 28, 32, 36, 40, 44, 46, 48, 50], ME = 140;
-{ let c = '', i = 0; ROWS.forEach((n, ri) => { const r = 70 + 180 * ri / 8; for (let k = 0; k < n; k++) { const a = Math.PI - Math.PI * k / (n - 1); const x = (260 + r * Math.cos(a)).toFixed(1), y = (262 - r * Math.sin(a)).toFixed(1); if (i === ME) c += `<circle class="ringme" cx="${x}" cy="${y}" r="8"/><circle class="me" cx="${x}" cy="${y}" r="5"/>`; else c += `<circle class="${(i * 37) % 13 === 0 ? 'g' : ''}" style="animation-delay:${((i * .61) % 3.4).toFixed(2)}s" cx="${x}" cy="${y}" r="4.2"/>`; i++; } }); document.getElementById('mini').innerHTML = c; }
+$('sym').innerHTML = LR.map((n, ri) => { const r = 9.5 + 7 * ri; return Array.from({ length: n }, (_, k) => { const a = Math.PI - Math.PI * k / (n - 1); const on = LIT.some(([x, y]) => x === ri && y === k); return `<circle cx="${(r * Math.cos(a)).toFixed(2)}" cy="${(-r * Math.sin(a)).toFixed(2)}" r="2.45" fill="${on ? '#B08A3E' : 'currentColor'}"/>`; }).join(''); }).join('');
 
-/* progression de défilement, lissée */
-const secs = ['f1', 'f2', 'f3'].map(id => ({ el: document.getElementById(id), p: 0, t: 0 }));
+/* défilement lissé */
+const secs = ['f1', 'f2', 'f3'].map(id => ({ el: $(id), p: 0, t: 0 }));
 function targets() { for (const s of secs) { const r = s.el.getBoundingClientRect(); const span = s.el.offsetHeight - innerHeight; s.t = span > 0 ? clamp(-r.top / span) : 0; } }
 function caps(sec, p) { sec.el.querySelectorAll('.cap').forEach(c => c.classList.toggle('on', p >= +c.dataset.a && p < +c.dataset.b)); }
 
-/* film 1 : l'hémicycle en canvas */
-const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+/* film 1 : l'hémicycle se dessine */
+const ROWS = [24, 28, 32, 36, 40, 44, 46, 48, 50], ME = 140;
+const cv = $('cv'), ctx = cv.getContext('2d');
 let W = 0, H = 0, DPR = 1;
 function size() { DPR = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); }
 const cvRO = new ResizeObserver(size); cvRO.observe(cv);
 const seats = []; let rnd = 7; const R = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
-{ let i = 0; ROWS.forEach((n, ri) => { const r = 150 + 270 * ri / 8; for (let k = 0; k < n; k++) { const a = Math.PI - Math.PI * k / (n - 1); const th = R() * Math.PI * 2, ph = Math.acos(2 * R() - 1), rr = 260 + 620 * Math.cbrt(R()); seats.push({ i, x: r * Math.cos(a), y: ri * 16, z: r * Math.sin(a), dx: rr * Math.sin(ph) * Math.cos(th), dy: rr * Math.cos(ph) * .6 + 40, dz: rr * Math.sin(ph) * Math.sin(th) + 210, ph: R() * 6.28, sp: .4 + R() * .8, lit: (i * 37) % 11 === 0, del: ri / 8 * .055 + (k / (n - 1)) * .02 + R() * .02 }); i++; } }); }
+{ let i = 0; ROWS.forEach((n, ri) => { const r = 150 + 270 * ri / 8; for (let k = 0; k < n; k++) { const a = Math.PI - Math.PI * k / (n - 1); seats.push({ i, x: r * Math.cos(a), y: ri * 16, z: r * Math.sin(a), ph: R() * 6.28, lit: (i * 37) % 11 === 0, at: .015 + .2 * i / 347 }); i++; } }); }
 const me = seats[ME];
 for (const s of seats) s.dist = Math.hypot(s.x - me.x, s.z - me.z, s.y - me.y);
 const maxD = Math.max(...seats.map(s => s.dist));
 const glow = document.createElement('canvas'); glow.width = glow.height = 64;
-{ const g = glow.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,236,190,.95)'); gr.addColorStop(.25, 'rgba(216,188,122,.45)'); gr.addColorStop(1, 'rgba(216,188,122,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
+{ const g = glow.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,236,190,.95)'); gr.addColorStop(.25, 'rgba(216,188,122,.42)'); gr.addColorStop(1, 'rgba(216,188,122,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
 const mix = (a, b, t) => a.map((v, j) => Math.round(v + (b[j] - v) * t));
 const C = { paper: [247, 243, 234], gold: [216, 188, 122], hot: [255, 238, 196], slate: [58, 68, 98] };
-const flood = document.getElementById('flood'), nav = document.getElementById('nav');
-let tt = 0;
+const flood = $('flood'), cn = $('cn'), count = $('count');
+let tt = 0, lastN = -1;
 function drawFilm(p) {
   if (!W) return;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
-  const tilt = io(seg(p, .3, .46)), dv = io(seg(p, .84, 1));
+  const tilt = io(seg(p, .28, .44)), dv = io(seg(p, .84, 1));
   const pitch = lerp(Math.PI / 2, .52, tilt) - dv * .25;
-  const yaw = Math.sin(tt * .25) * .035 * (1 - dv) + lerp(0, -.22, io(seg(p, .32, .6))) * (1 - io(seg(p, .62, .84)));
-  const fitW = Math.min(W * .84, H * .98), D0 = 1500, f = fitW * D0 / 900;
+  const yaw = Math.sin(tt * .25) * .03 * tilt * (1 - dv) + lerp(0, -.22, io(seg(p, .32, .6))) * (1 - io(seg(p, .62, .84)));
+  const fitW = Math.min(W * .74, H * .98), D0 = 1500, f = fitW * D0 / 900;
   const MP = [me.x, me.y, me.z], T = [0, 40, 230].map((v, j) => lerp(v, MP[j], io(seg(p, .34, .5)) * .35 * (1 - seg(p, .62, .8)) + dv));
   const D = lerp(D0, D0 * .74, tilt) * Math.pow(.015, dv * dv);
-  const cx = W / 2, cy = H * (W < 700 ? .38 : .46);
+  const cx = W < 700 ? W / 2 : W * lerp(.56, .5, tilt), cy = H * (W < 700 ? .4 : .47);
   const cY = Math.cos(yaw), sY = Math.sin(yaw), cP = Math.cos(pitch), sP = Math.sin(pitch);
   const ripple = seg(p, .63, .82), rr = out3(ripple) * (maxD + 300);
   const focus = seg(p, .34, .4) * (1 - seg(p, .63, .7));
-  const pts = [];
+  const pts = []; let n = 0;
   for (const s of seats) {
-    const fo = io(seg(p, .055 + s.del, .19 + s.del)), dr = 1 - fo, w = tt * s.sp + s.ph;
-    let X = lerp(s.dx + Math.sin(w) * 24 * dr, s.x, fo) - T[0], Y = lerp(s.dy + Math.cos(w * .8) * 18 * dr, s.y, fo) - T[1], Z = lerp(s.dz + Math.sin(w * .6) * 24 * dr, s.z, fo) - T[2];
+    const fo = seg(p, s.at, s.at + .018);
+    if (fo <= 0) continue;
+    n++;
+    const pop = out3(fo);
+    const X = s.x - T[0], Y = s.y - T[1] + (1 - pop) * 26, Z = s.z - T[2];
     const x1 = X * cY - Z * sY, z1 = X * sY + Z * cY;
     const d = z1 * cP - Y * sP + D, u = Y * cP + z1 * sP;
     if (d < 6) continue;
     const k = f / d, isMe = s.i === ME;
-    let col = mix(C.gold, C.paper, fo), a = lerp(.3 + .7 * Math.abs(Math.sin(w * 1.7)), .9, fo), sz = lerp(4.5, 8.4, fo), g = dr * .5 * Math.abs(Math.sin(w));
-    if (!isMe) a *= 1 - focus * .66;
+    let col = mix(C.hot, C.paper, pop), a = .2 + .7 * pop, sz = 8.4 * (.4 + .6 * pop), g = (1 - pop) * .9;
+    if (!isMe) a *= 1 - focus * .7;
     if (isMe) {
       const sel = seg(p, .34, .4), taken = seg(p, .5, .55), back = seg(p, .63, .69);
       col = mix(mix(mix(col, C.gold, sel), C.slate, taken), C.hot, back);
@@ -332,19 +393,21 @@ function drawFilm(p) {
     }
     pts.push({ X: cx + x1 * k, Y: cy - u * k, r: isMe ? Math.min(sz * k * .5, Math.min(W, H) * .035) : sz * k * .5, col, a, g, d, me: isMe });
   }
+  if (n !== lastN) { lastN = n; cn.textContent = String(n).padStart(3, '0'); }
+  count.style.opacity = (1 - seg(p, .27, .32)).toFixed(3);
   pts.sort((a, b) => b.d - a.d);
   for (const q of pts) { if (q.r < .3) continue; ctx.globalAlpha = clamp(q.a); ctx.fillStyle = `rgb(${q.col})`; ctx.beginPath(); ctx.arc(q.X, q.Y, q.r, 0, 6.2832); ctx.fill(); }
   ctx.globalCompositeOperation = 'lighter';
   for (const q of pts) { if (q.g <= .02) continue; const gs = q.r * (q.me ? 7 + dv * 60 : 5); ctx.globalAlpha = clamp(q.g); ctx.drawImage(glow, q.X - gs, q.Y - gs, gs * 2, gs * 2); }
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
   const ring = seg(p, .34, .4) * (1 - seg(p, .5, .55)), mq = pts.find(q => q.me);
-  if (mq && ring > 0) { const ph = (tt * .7) % 1; ctx.strokeStyle = '#D8BC7A'; ctx.lineWidth = 1.6; ctx.globalAlpha = ring * (1 - ph); ctx.beginPath(); ctx.arc(mq.X, mq.Y, mq.r * (1.8 + ph * 3), 0, 6.2832); ctx.stroke(); ctx.globalAlpha = ring; ctx.beginPath(); ctx.arc(mq.X, mq.Y, mq.r * 1.8, 0, 6.2832); ctx.stroke(); ctx.globalAlpha = 1; }
+  if (mq && ring > 0) { const ph = (tt * .7) % 1; ctx.strokeStyle = '#D8BC7A'; ctx.lineWidth = 1.4; ctx.globalAlpha = ring * (1 - ph); ctx.beginPath(); ctx.arc(mq.X, mq.Y, mq.r * (1.8 + ph * 3), 0, 6.2832); ctx.stroke(); ctx.globalAlpha = ring; ctx.beginPath(); ctx.arc(mq.X, mq.Y, mq.r * 1.8, 0, 6.2832); ctx.stroke(); ctx.globalAlpha = 1; }
   flood.style.opacity = io(seg(p, .9, .99)).toFixed(3);
 }
 
 /* film 2 : le téléphone */
 const steps = [...document.querySelectorAll('#f2 .step')], views = [...document.querySelectorAll('#f2 .view')], drs = [...document.querySelectorAll('#f2 .dr')];
-const arc = document.getElementById('arc'), ptsEl = document.getElementById('pts'), left = document.getElementById('left'), lv = document.getElementById('lv'), lv3 = document.getElementById('lv3'), vt2 = document.getElementById('vt2');
+const arc = $('arc'), ptsEl = $('pts'), lv = $('lv'), lv3 = $('lv3'), vt2 = $('vt2');
 let lastStep = -1, lastV = -1;
 function drawPhone(p) {
   const st = p < .34 ? 0 : p < .67 ? 1 : 2;
@@ -353,15 +416,18 @@ function drawPhone(p) {
   if (v !== lastV) {
     lastV = v; ptsEl.textContent = v.toLocaleString('fr-FR');
     const done = v >= 1250;
-    arc.setAttribute('stroke-dashoffset', (540.4 * (1 - v / 1250)).toFixed(1));
-    if (done) vt2.innerHTML = 'Niveau <em>Actrice</em> !'; else vt2.innerHTML = `Plus que <em>${1250 - v}</em> points`;
-    lv.textContent = done ? 'points · Actrice' : 'points · Engagée'; lv3.classList.toggle('on', done);
+    arc.setAttribute('stroke-dashoffset', (552.9 * (1 - v / 1250)).toFixed(1));
+    vt2.textContent = done ? 'Niveau Actrice atteint' : `Plus que ${1250 - v} points`;
+    lv.textContent = done ? 'points · Actrice' : 'points'; lv3.classList.toggle('on', done);
   }
   drs.forEach((d, j) => d.classList.toggle('open', p > .72 + j * .07));
 }
 
+/* photo terrain : léger parallaxe */
+const ground = document.querySelector('.ground'), gimg = $('gimg');
+function drawGround() { const r = ground.getBoundingClientRect(); const q = clamp((innerHeight - r.top) / (innerHeight + r.height)); gimg.style.transform = `translate3d(0,${((q - .5) * -14).toFixed(2)}%,0) scale(${(1.06 - q * .06).toFixed(4)})`; }
+
 /* film 3 : la porte et la médaille */
-const $ = id => document.getElementById(id);
 const scene = $('scene'), lL = $('lL'), lR = $('lR'), seam = $('seam'), under = $('under'), photo = $('photo'), dark = $('dark'), medal = $('medal'), shade = $('shade');
 function drawDoor(p) {
   const o = io(seg(p, .08, .3));
@@ -373,25 +439,34 @@ function drawDoor(p) {
   scene.style.transform = `scale(${Z.toFixed(4)})`;
   photo.style.transform = `scale(${(1.3 / Math.pow(Z, .3)).toFixed(4)})`;
   shade.style.opacity = (seg(p, .34, .42) * (1 - seg(p, .62, .7))).toFixed(3);
-  dark.style.opacity = (io(seg(p, .6, .72)) * .88).toFixed(3);
+  dark.style.opacity = (io(seg(p, .6, .72)) * .9).toFixed(3);
   const m = seg(p, .62, 1);
   medal.style.opacity = io(seg(p, .62, .7)).toFixed(3);
   medal.style.transform = `translateZ(${lerp(-1100, 0, out3(seg(p, .62, .8))).toFixed(1)}px) rotateY(${lerp(-200, 360, out3(m)).toFixed(2)}deg) rotateX(${(Math.sin(tt * .8) * 5).toFixed(2)}deg)`;
 }
 
+/* navigation : claire sur papier, inversée sur les chapitres sombres */
+const nav = $('nav'), darks = [...document.querySelectorAll('[data-dark]')];
+function navState() {
+  const y = 30; let dark = false;
+  for (const d of darks) { const r = d.getBoundingClientRect(); if (r.top < y && r.bottom > y) dark = true; }
+  if (dark && secs[0].p > .96) { const r = secs[0].el.getBoundingClientRect(); if (r.top < y && r.bottom > y) dark = false; }
+  nav.classList.toggle('dark', dark); nav.classList.toggle('solid', !dark && scrollY > 40);
+}
+
 let prev = performance.now();
+const vis = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 function frame(now) {
   const dt = Math.min(.05, (now - prev) / 1000); prev = now; tt += dt;
   targets();
   const k = RM ? 1 : 1 - Math.exp(-dt * 6);
   for (const s of secs) s.p += (s.t - s.p) * k;
   caps(secs[0], secs[0].p); caps(secs[2], secs[2].p);
-  const vis = s => { const r = s.el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
-  if (vis(secs[0])) drawFilm(secs[0].p);
-  if (vis(secs[1])) drawPhone(secs[1].p);
-  if (vis(secs[2])) drawDoor(secs[2].p);
-  const r2 = secs[1].el.getBoundingClientRect(), pr = document.querySelector('.prom').getBoundingClientRect();
-  nav.classList.toggle('light', (secs[0].p > .95 && r2.top > 0) || (r2.top < 40 && r2.bottom > 40) || (pr.top < 40 && pr.bottom > 40));
+  if (vis(secs[0].el)) drawFilm(secs[0].p);
+  if (vis(secs[1].el)) drawPhone(secs[1].p);
+  if (vis(ground)) drawGround();
+  if (vis(secs[2].el)) drawDoor(secs[2].p);
+  navState();
   requestAnimationFrame(frame);
 }
 size(); requestAnimationFrame(frame);
