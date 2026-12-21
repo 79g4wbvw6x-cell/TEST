@@ -3,11 +3,11 @@
 //   LIEN="https://mandatzero.fr/partenaires" EMAIL="contact@mandatzero.fr" SITE="mandatzero.fr" IMPRIMEUR="Exaprint, Montpellier" node build.js
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs');
 const { execFileSync } = require('child_process');
-const LIEN = process.env.LIEN || '', EMAIL = process.env.EMAIL || '[adresse e-mail]', SITE = process.env.SITE || '[site internet]', IMPRIMEUR = process.env.IMPRIMEUR || '[imprimeur]';
+const LIEN = process.env.LIEN || 'https://mandatzero.fr', EMAIL = process.env.EMAIL || 'contact@mandatzero.fr', SITE = process.env.SITE || 'mandatzero.fr', IMPRIMEUR = process.env.IMPRIMEUR || '[imprimeur]';
 let qr = '<div class="qr-vide">QR code<br>partenaires</div>';
 if (LIEN) {
   const tmp = path.join(__dirname, '.qr.svg');
-  execFileSync('python3', ['-c', `import segno; segno.make(${JSON.stringify(LIEN)}, error='m').save(${JSON.stringify(tmp)}, dark='#141B2D', light=None, border=0, xmldecl=False)`]);
+  execFileSync('python3', ['-c', `import segno; segno.make(${JSON.stringify(LIEN)}, error='m').save(${JSON.stringify(tmp)}, dark='#141B2D', light=None, border=0, xmldecl=False, omitsize=True)`]);
   qr = `<div class="qr">${fs.readFileSync(tmp, 'utf8')}</div>`; fs.unlinkSync(tmp);
 }
 const html = fs.readFileSync(path.join(__dirname, 'flyer.html'), 'utf8').replace('{{QR}}', qr).replace('{{EMAIL}}', EMAIL).replace('{{SITE}}', SITE).replace('{{IMPRIMEUR}}', IMPRIMEUR);

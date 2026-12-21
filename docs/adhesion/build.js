@@ -1,7 +1,7 @@
 // Bulletin d'adhésion, charte du bénévole, autorisation parentale (A4, 4 pages).
 // Usage : SAISON="2026-2027" EMAIL=… SITE=… REFERENT=… node build.js
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs');
-const v = { SAISON: process.env.SAISON || '2026-2027', EMAIL: process.env.EMAIL || '[adresse e-mail]', SITE: process.env.SITE || '[site internet]', REFERENT: process.env.REFERENT || '[nom et téléphone du référent]' };
+const v = { SAISON: process.env.SAISON || '2026-2027', EMAIL: process.env.EMAIL || 'contact@mandatzero.fr', SITE: process.env.SITE || 'mandatzero.fr', REFERENT: process.env.REFERENT || '[nom et téléphone du référent]' };
 let s = fs.readFileSync(path.join(__dirname, 'adhesion.html'), 'utf8');
 for (const [k, x] of Object.entries(v)) s = s.split(`{{${k}}}`).join(x);
 const tmp = path.join(__dirname, '.adhesion.html'); fs.writeFileSync(tmp, s);

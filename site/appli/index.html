@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../fonts/fonts.css">
 <script>if(window.parent===window)location.replace("../#essai");else document.documentElement.classList.add("embed")</script>
 <title>Appli Mandat Zéro</title>
-<meta name="claude:search" content="Prototype jouable de l'application Mandat Zéro, pour les 16-25 ans qui veulent entrer en politique sans piston. On s'inscrit avec son prénom, son âge et son département, on fait de vraies missions (quiz sur la loi, conseil municipal, interview d'un élu), on gagne des points, on monte de niveau, on débloque des portes et on candidate à l'aveugle, puis on voit sa place au Sommet des 348 au Sénat. Ressemble à une vraie appli iPhone, papier crème, bleu nuit et or.">
+<meta name="claude:search" content="Prototype jouable de l'application Mandat Zéro, pour les 16-25 ans qui veulent entrer en politique sans piston. On choisit un pseudo, son âge et son département, on suit les Codes, on réserve des missions de terrain, on montre son QR code au référent, on gagne des points, on monte de niveau, on débloque des portes et on candidate à l'aveugle, puis on voit sa place au Sommet des 348 au Sénat. Ressemble à une vraie appli iPhone, papier crème, bleu nuit et or.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root{color-scheme:light;--ink:#141B2D;--ink2:#1E2740;--ink3:#2A3452;--deep:#0B0F1A;--paper:#F7F3EA;--card:#FFFDF8;--paper2:#EEE7D6;--gold:#B08A3E;--goldD:#86661F;--goldL:#D8BC7A;--stone:#6F6A5C;--mist:#9EA3B3;--line:#E4DCC9;--sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Instrument Serif",Georgia,serif}
@@ -89,7 +89,7 @@ button{background:none;border:0;cursor:pointer}
 .dark .sec span{color:var(--mist)}
 
 .week{border-radius:24px;overflow:hidden;position:relative;height:190px;background:var(--ink2) center/cover;color:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;padding:18px;text-align:left;width:100%}
-.week::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,rgba(11,15,26,.88))}
+.week::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,15,26,.5),transparent 45%,rgba(11,15,26,.88))}
 .week>*{position:relative}
 .week .tag{position:absolute;top:16px;left:16px;font-size:11.5px;font-weight:600;background:var(--goldL);color:var(--ink);padding:5px 9px;border-radius:99px}
 .week .pts{position:absolute;top:10px;right:16px;font-family:var(--serif);font-size:36px;color:var(--goldL)}
@@ -113,10 +113,9 @@ button{background:none;border:0;cursor:pointer}
 .lead{color:var(--stone);font-size:14.5px;margin-bottom:18px}
 .dark .lead{color:var(--mist)}
 .door{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:22px;padding:14px;margin-bottom:10px;width:100%;text-align:left;box-shadow:0 1px 0 var(--line)}
-.door .pic{width:54px;height:70px;border-radius:27px 27px 6px 6px;background:var(--paper2);position:relative;overflow:hidden}
-.door .pic::after{content:"";position:absolute;inset:8px 8px 0;border-radius:20px 20px 0 0;background:var(--ink3)}
+.door .pic{width:54px;height:54px;border-radius:17px;background:var(--paper2);display:grid;place-items:center}
+.door .pic svg{width:38px}
 .door.open .pic{background:var(--ink)}
-.door.open .pic::after{background:linear-gradient(90deg,var(--ink2) 50%,var(--goldL) 50%)}
 .door b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
 .door small{display:block;font-size:12.5px;color:var(--stone);margin-top:2px}
 .door .st{font-size:11.5px;font-weight:600;padding:6px 10px;border-radius:99px;background:var(--paper2);color:var(--stone);white-space:nowrap}
@@ -215,13 +214,8 @@ textarea:focus,input[type=text]:focus{border-color:var(--gold)}
 .burst p{color:var(--mist);font-size:15px;margin-top:10px;max-width:300px}
 .burst .btn{position:absolute;left:24px;right:24px;bottom:calc(28px + env(safe-area-inset-bottom,0px));width:auto}
 .burst svg.hm{width:290px;margin-top:6px}
-.bigdoor{width:150px;height:210px;position:relative;perspective:600px;margin-bottom:10px}
-.bigdoor .fr{position:absolute;inset:0;border:2px solid var(--goldL);border-radius:75px 75px 4px 4px;overflow:hidden;background:radial-gradient(circle at 50% 70%,#FFF3CF,#D8BC7A 60%,#B08A3E)}
-.bigdoor .lf{position:absolute;top:0;bottom:0;width:50%;background:var(--ink2);border:1px solid #0b0f1a;transition:transform 1.3s cubic-bezier(.6,0,.15,1) .35s}
-.bigdoor .lf.l{left:0;transform-origin:0 50%;border-radius:75px 0 0 0}
-.bigdoor .lf.r{right:0;transform-origin:100% 50%;border-radius:0 75px 0 0}
-.burst.on .bigdoor .lf.l{transform:rotateY(80deg)}
-.burst.on .bigdoor .lf.r{transform:rotateY(-80deg)}
+.lvhemi{width:320px;max-width:86vw}
+.lvhemi circle{opacity:0;animation:pop .5s cubic-bezier(.2,.8,.2,1.2) forwards}
 .unl{margin-top:16px;display:flex;flex-direction:column;gap:6px}
 .unl span{font-size:13.5px;font-weight:600;background:rgba(216,188,122,.14);color:var(--goldL);padding:8px 12px;border-radius:12px}
 
@@ -230,7 +224,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--gold)}
 .onb .lg{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.02em}
 .onb .lg svg{width:32px}
 .onb .lg em{font-family:var(--serif);font-weight:400;color:var(--goldL);font-size:19px}
-.onb .stage{flex:1;display:flex;flex-direction:column;justify-content:center}
+.onb .stage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
 .onb h1{font-size:40px;letter-spacing:-.055em;line-height:.98;font-weight:600}
 .onb h1 span{color:var(--mist)}
 .onb p{color:var(--mist);margin-top:14px;font-size:15.5px}
@@ -254,19 +248,66 @@ textarea:focus,input[type=text]:focus{border-color:var(--gold)}
 .toast.on{transform:none;opacity:1}
 .demo{font-size:11.5px;color:var(--stone);text-align:center;margin-top:18px}
 .dark .demo{color:var(--mist)}
-@media (prefers-reduced-motion:reduce){.sheet,.burst,.bigdoor .lf,.intro-hemi circle,.press,.toast{transition:none;animation:none}.intro-hemi circle{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet,.burst,.intro-hemi circle,.press,.toast{transition:none;animation:none}.intro-hemi circle{opacity:1}}
+
+/* version 2 */
+.chk{grid-column:1/-1;border-top:1px solid rgba(247,243,234,.12);padding-top:14px;display:grid;gap:9px}
+.chk div{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mist)}
+.chk div i{width:9px;height:9px;border-radius:50%;background:rgba(247,243,234,.2);flex:none}
+.chk div.ok{color:var(--paper)}.chk div.ok i{background:var(--goldL)}
+.fil{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 12px;padding:2px 20px;scrollbar-width:none}
+.fil::-webkit-scrollbar{display:none}
+.fil button{flex:none;min-height:40px;padding:0 15px;border-radius:99px;background:var(--card);font-size:14px;font-weight:600;color:var(--stone);box-shadow:0 1px 0 var(--line)}
+.fil button.on{background:var(--ink);color:var(--paper)}
+.cur{background:var(--card);border-radius:22px;padding:16px;display:flex;align-items:center;gap:14px;width:100%;text-align:left;box-shadow:0 1px 0 var(--line);margin-bottom:10px}
+.cur .q{margin:0;flex:none;width:50px;height:50px;border-radius:15px;background:var(--ink);padding:6px}
+.cur .q svg{width:100%;height:100%;display:block}
+.cur b{display:block;font-size:16px;letter-spacing:-.015em;line-height:1.2}
+.cur small{font-size:13.5px;color:var(--stone)}
+.ghost.sm{margin-top:0}
+.slots{display:grid;gap:8px;margin-top:10px}
+.slot{min-height:54px;border-radius:16px;background:var(--card);box-shadow:0 1px 0 var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-weight:600;font-size:15.5px;text-align:left}
+.slot small{font-weight:500;color:var(--stone);font-size:13px}
+.slot.on{background:var(--ink);color:var(--paper)}.slot.on small{color:var(--goldL)}
+.pass{background:var(--deep);color:var(--paper);min-height:100%;margin:0 -20px;padding:calc(var(--top) + 4px) 24px 130px;text-align:center}
+.pass .top{display:flex;justify-content:flex-end}
+.pass .x{width:40px;height:40px;border-radius:50%;background:rgba(247,243,234,.12);font-size:21px;line-height:1}
+.pass h2{font-size:29px;letter-spacing:-.045em;line-height:1.05;font-weight:600;margin-top:4px}
+.pass>p{color:var(--mist);font-size:15px;margin-top:8px}
+.pass .qr{width:252px;height:252px;margin:24px auto 16px;background:var(--paper);border-radius:30px;padding:10px;position:relative}
+.pass .qr svg{width:100%;height:100%;display:block}
+.pass .life{width:180px;height:4px;border-radius:2px;background:rgba(247,243,234,.14);margin:0 auto;overflow:hidden}
+.pass .life i{display:block;height:100%;background:var(--goldL);transform-origin:0 50%}
+.pass .six{font-family:var(--serif);font-size:46px;letter-spacing:.09em;color:var(--goldL);line-height:1;margin-top:20px}
+.sheet.nuit{background:var(--deep)}.sheet .foot.dk{background:linear-gradient(rgba(11,15,26,0),var(--deep) 30%)}
+.foot.dk .btn{background:rgba(247,243,234,.1);color:var(--paper)}
+.track{list-style:none;margin:16px 0}
+.track li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding-bottom:20px;position:relative;color:var(--stone);font-size:14.5px}
+.track li b{display:block;font-size:16px;color:var(--stone);font-weight:600;line-height:1.25}
+.track li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--line);margin:4px 0 0 5px;z-index:1}
+.track li:not(:last-child)::after{content:"";position:absolute;left:10.2px;top:16px;bottom:-4px;width:1.6px;background:var(--line)}
+.track li.ok::before{background:var(--gold)}.track li.ok b{color:var(--ink)}
+.rk{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;padding:12px 0;border-top:1px solid rgba(247,243,234,.1);font-size:15px;align-items:baseline}
+.rk span:first-child{font-family:var(--serif);font-size:22px;color:var(--mist);line-height:1}
+.rk.me{color:var(--goldL);font-weight:600}.rk.me span:first-child{color:var(--goldL)}
+.less h2{font-size:29px;letter-spacing:-.045em;line-height:1.06;font-weight:600;margin:22px 0 14px}
+.less ul{list-style:none}.less li{padding:13px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.srch{position:relative;margin-top:18px}
+.onb .srch input[type=text]{margin:0}
+.quote{font-family:var(--serif);font-size:24px;line-height:1.2;color:var(--paper);margin-top:18px;max-width:310px}
+@media (max-width:760px){html.embed .sbar{display:flex!important}html.embed #app{--top:54px!important}}
 </style>
 
 <div class="desk">
   <div class="intro">
     <div class="k">Prototype jouable</div>
     <h1>L'appli Mandat Zéro.<br><span>Dans ta main.</span></h1>
-    <p>Ce n'est pas une image : chaque bouton marche. Inscris-toi et fais ta première mission.</p>
+    <p>Chaque bouton marche. Inscris-toi et fais ta première mission.</p>
     <ol>
-      <li><b>1</b>Entre ton prénom, ton âge, ton département</li>
-      <li><b>2</b>Fais le quiz ou une mission de terrain</li>
-      <li><b>3</b>Monte de niveau et ouvre ta première porte</li>
-      <li><b>4</b>Candidate à l'aveugle, puis découvre ton siège</li>
+      <li><b>1</b>Choisis un pseudo, ton âge, ton département</li>
+      <li><b>2</b>Réserve une mission de terrain</li>
+      <li><b>3</b>Montre ton code au référent sur place</li>
+      <li><b>4</b>Monte de niveau et candidate à l'aveugle</li>
     </ol>
   </div>
   <div class="device"><div class="screen" id="screen"><div id="app"></div></div></div>
@@ -275,240 +316,303 @@ textarea:focus,input[type=text]:focus{border-color:var(--gold)}
     <b>Démo</b><p>Rien n'est envoyé à personne. Ta progression reste sur cet appareil. Les missions, les élus et les portes sont des exemples.</p>
   </div>
 </div>
-
+<script src="commun.js"></script>
 <script>
 {
-const $ = s => document.querySelector(s);
-const app = $('#app');
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const { DEPS, FAM, M, LEVELS, DOORS, esc, nb, sym, hemi, qr, send, store, code6 } = MZ;
+if (/[?&]cadre/.test(location.search)) document.documentElement.classList.add('embed');
+const $ = s => document.querySelector(s), app = $('#app');
 
-/* données */
-const DEPS = [
-  ['66', 'Pyrénées-Orientales', 'Perpignan', 2, 'des Pyrénées-Orientales'], ['11', 'Aude', 'Carcassonne', 2, "de l'Aude"], ['34', 'Hérault', 'Montpellier', 4, "de l'Hérault"],
-  ['31', 'Haute-Garonne', 'Toulouse', 5, 'de la Haute-Garonne'], ['13', 'Bouches-du-Rhône', 'Marseille', 8, 'des Bouches-du-Rhône'], ['33', 'Gironde', 'Bordeaux', 6, 'de la Gironde'],
-  ['75', 'Paris', 'Paris', 12, 'de Paris'], ['59', 'Nord', 'Lille', 11, 'du Nord'], ['48', 'Lozère', 'Mende', 1, 'de la Lozère']
-];
-const LEVELS = [['Curieux·se', 0], ['Engagé·e', 500], ['Acteur·rice', 1250], ['Mandat Zéro', 2500]];
-const IC = {
-  hall: '<path d="M3 21h18M5 21V10m14 11V10M3 10l9-6 9 6M9 21v-6h6v6"/>',
-  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
-  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
-  doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',
-  people: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4"/>'
-};
-const MISSIONS = d => [
-  { id: 'conseil', ic: 'hall', type: 'Terrain', pts: 50, t: 'Assister au conseil municipal', w: `Mairie de ${d[2]} · jeudi 18 h`, dur: '1 h 30', img: 'mairie',
-    how: ['Vérifie la date du prochain conseil sur le site de la mairie.', 'Assieds-toi dans l\'espace public : la séance est ouverte à tous.', 'Note un sujet débattu et qui a voté quoi.'], proof: true },
-  { id: 'quiz', ic: 'bolt', type: 'Éclair', pts: 10, t: 'Comment naît une loi ?', w: 'Quiz · 3 questions', dur: '3 min', quiz: true },
-  { id: 'cr', ic: 'doc', type: 'Éclair', pts: 10, t: 'Lire un compte rendu de séance', w: 'En ligne · Sénat', dur: '5 min',
-    how: ['Ouvre le compte rendu de la dernière séance publique du Sénat.', 'Choisis un débat qui t\'intéresse.', 'Résume-le en une phrase.'], proof: true },
-  { id: 'perm', ic: 'people', type: 'Terrain', pts: 50, t: 'Passer à une permanence d\'élu', w: `${d[2]} · samedi matin`, dur: '45 min',
-    how: ['Repère la permanence d\'un élu de ton département.', 'Présente-toi et pose une question sur un sujet local.', 'Note sa réponse.'], proof: true },
-  { id: 'itw', ic: 'mic', type: 'Grande mission', pts: 150, t: 'Interviewer un élu', w: `${d[1]} · sur rendez-vous`, dur: '1 h', img: 'senat',
-    how: ['Prépare cinq questions avec la fiche de l\'appli.', 'Demande un rendez-vous de 20 minutes, Mandat Zéro t\'appuie.', 'Publie l\'interview dans l\'appli, relue par un référent.'], proof: true }
-];
 const QUIZ = [
   { q: 'Combien y a-t-il de sénateurs ?', a: ['348', '577', '925'], ok: 0, x: '348 sénateurs, et 577 députés à l\'Assemblée nationale.' },
   { q: 'Qui peut proposer une loi ?', a: ['Seulement le Président', 'Le gouvernement et les parlementaires', 'Seulement les maires'], ok: 1, x: 'Le gouvernement dépose des projets de loi, les parlementaires des propositions de loi.' },
   { q: 'Où siège le Sénat ?', a: ['Au Palais Bourbon', 'À l\'Élysée', 'Au Palais du Luxembourg'], ok: 2, x: 'Le Palais Bourbon, c\'est l\'Assemblée nationale.' }
 ];
-const DOORS = d => [
-  { id: 'cafe', lv: 1, t: 'Café avec un élu', w: `Un élu ${d[4]} · 30 min` },
-  { id: 'mairie', lv: 2, t: 'Une journée en mairie', w: `Cabinet du maire · ${d[2]}` },
-  { id: 'equipe', lv: 2, t: 'Une journée avec une équipe parlementaire', w: 'Assemblée ou Sénat' },
-  { id: 'stage', lv: 3, t: 'Stage de deux mois au Sénat', w: 'Auprès d\'une sénatrice ou d\'un sénateur' },
-  { id: 'poste', lv: 3, t: 'Poste de collaborateur junior', w: 'Candidature à l\'aveugle' }
+const CODES = [
+  ['Qui fait quoi', ['La commune : écoles primaires, urbanisme, équipements de proximité.', 'Le Département : action sociale et collèges. La Région : lycées, trains régionaux, développement économique.', 'Le Parlement vote la loi et contrôle le gouvernement, qui conduit la politique de la Nation.']],
+  ['Les métiers, au-delà des élus', ['Collaborateur d\'élu : agenda, notes, courriers, terrain.', 'Administrateur d\'assemblée : un métier de concours, neutre par obligation.', 'Agent territorial, directeur de cabinet, chargé de mission : la politique fait vivre des dizaines de métiers.']],
+  ['Écrire à un élu', ['Un objet clair, dix lignes, une seule demande.', 'Dis qui tu es, ce que tu demandes, et combien de temps ça lui prendra.', 'Pas de réponse au bout de dix jours ? Une relance courte et polie est normale.']],
+  ['Le premier jour dans un cabinet', ['Arrive dix minutes avant, avec un carnet.', 'Note les prénoms et les fonctions. Demande avant de photographier ou de publier.', 'Ne reste pas sans rien faire : « Je peux vous aider sur quelque chose ? »']],
+  ['Neutralité et discrétion', ['Ce que tu entends dans un bureau y reste.', 'Rien sur les réseaux sans accord.', 'Tu peux avoir des opinions. Dans une mission Mandat Zéro, tu ne les imposes à personne.']],
+  ['Vingt minutes avec un élu', ['Prépare trois questions qu\'on ne trouve pas sur internet.', 'Écoute, relance, prends des notes.', 'Remercie par un message le lendemain, avec une chose que tu as retenue.']]
 ];
+const IC = {
+  mairie: '<path d="M3 21h18M5 21V10m14 11V10M3 10l9-6 9 6M9 21v-6h6v6"/>', ligne: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', rue: '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  asso: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4"/>', ecole: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/>', inst: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>'
+};
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="#86661F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 
 /* état */
-let S = load() || fresh();
-function fresh() { return { onb: 0, name: '', age: '', dep: '', pts: 460, done: {}, sent: {}, tab: 'home' }; }
-function load() { try { return JSON.parse(localStorage.getItem('mz-demo') || 'null'); } catch (e) { return null; } }
-function save() { try { localStorage.setItem('mz-demo', JSON.stringify(S)); } catch (e) {} }
-const dep = () => DEPS.find(x => x[0] === S.dep) || DEPS[0];
-const lvl = p => { let i = 0; LEVELS.forEach((l, j) => { if (p >= l[1]) i = j; }); return i; };
+const mem = store('mz-demo-2');
+const fresh = () => ({ v: 2, onb: 0, name: '', age: '', dep: '', net: null, bonus: 410, done: { stand: { note: 'Forum des associations' } }, run: {}, doors: {}, pub: [], fam: 'all', tab: 'home', jump: 0 });
+const good = s => s && s.v === 2 ? s : null;
+let S = good(mem.load()) || fresh();
+const save = () => mem.save(S);
+const dep = () => DEPS.find(x => x[0] === S.dep) || DEPS.find(x => x[0] === '66');
+const all = () => S.pub.concat(M);
+const mis = id => all().find(m => m.id === id);
+const doneOf = ty => Object.keys(S.done).filter(id => { const m = mis(id); return m && m.ty === ty; }).length;
+const pts = () => S.bonus + Object.keys(S.done).reduce((a, id) => a + (S.done[id].pts ?? (mis(id) ? mis(id).pts : 0)), 0);
+const won = lv => DOORS.some(d => d.lv === lv && S.doors[d.id] && S.doors[d.id].st === 4);
+/* conditions des niveaux : livret, page 8 */
+const NEED = [null,
+  () => [[`500 points`, pts() >= 500], ['2 missions Terrain validées', doneOf('T') >= 2]],
+  () => [['1 250 points', pts() >= 1250], ['1 Grande mission', doneOf('G') >= 1 || S.jump >= 2], ['1 café réalisé, avec compte rendu', won(1) || S.jump >= 2]],
+  () => [['2 500 points', pts() >= 2500], ['1 immersion terminée', won(2) || S.jump >= 3], ['1 recommandation écrite', won(2) || S.jump >= 3]]
+];
+const lvl = () => { let i = 0; while (i < 3 && NEED[i + 1]().every(x => x[1])) i++; return i; };
+const minor = () => +S.age < 18;
 
-/* hémicycle */
-const ROWS = [24, 28, 32, 36, 40, 44, 46, 48, 50];
-function seatsOf(d) { const start = (parseInt(d[0], 10) * 37) % 300 + 10; return Array.from({ length: d[3] }, (_, i) => (start + i * 9) % 348); }
-function hemi(opts) {
-  const { mine = -1, lit = [], base = '#F7F3EA', op = .2, anim = false } = opts; let c = '', i = 0;
-  ROWS.forEach((n, ri) => { const r = 70 + 175 * ri / 8; for (let k = 0; k < n; k++) { const a = Math.PI - Math.PI * k / (n - 1); const x = (260 + r * Math.cos(a)).toFixed(1), y = (258 - r * Math.sin(a)).toFixed(1); const isMine = i === mine, L = lit.includes(i);
-    const st = anim ? ` style="animation-delay:${(i * 4)}ms"` : '';
-    if (isMine) c += `<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="#D8BC7A" stroke-width="1.6"${st}/>`;
-    c += `<circle cx="${x}" cy="${y}" r="${isMine ? 5.2 : 4.2}" fill="${isMine || L ? '#D8BC7A' : base}" opacity="${isMine || L ? 1 : op}"${st}/>`; i++; } });
-  return `<svg viewBox="0 0 520 268" aria-hidden="true">${c}</svg>`;
-}
-const LR = [5, 9, 13], LIT = [[2, 3], [0, 2], [1, 6]];
-const sym = (col, gold) => `<svg viewBox="-27 -27 54 29" aria-hidden="true">${LR.map((n, ri) => { const r = 9.5 + 7 * ri; return Array.from({ length: n }, (_, k) => { const a = Math.PI - Math.PI * k / (n - 1); const on = LIT.some(([x, y]) => x === ri && y === k); return `<circle cx="${(r * Math.cos(a)).toFixed(2)}" cy="${(-r * Math.sin(a)).toFixed(2)}" r="2.45" fill="${on ? gold : col}"/>`; }).join(''); }).join('')}</svg>`;
-const icon = (k, c = '#86661F') => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+const seatsOf = d => { let h = 0; for (const c of d[0]) h = h * 31 + c.charCodeAt(0); const start = h % 300; return Array.from({ length: d[3] }, (_, i) => (start + i * 9) % 348); };
+const ST = { res: ['Réservée', 'Montre ton code à l\'arrivée'], ok: ['Tu es sur place', 'Le référent confirmera la fin'], fin: ['Terminée', 'Raconte pour recevoir tes points'] };
 
-/* rendu */
 function render() {
-  const isDark = S.onb < 9 || S.tab === 'sommet';
-  app.className = isDark ? 'dark' : '';
+  app.className = S.onb < 9 || S.tab === 'sommet' ? 'dark' : '';
   if (S.onb < 9) return renderOnb();
-  const d = dep(), L = lvl(S.pts), next = LEVELS[L + 1];
-  let body = '';
+  const d = dep(), L = lvl(), P = pts(), next = LEVELS[L + 1]; let body = '';
   if (S.tab === 'home') {
-    const ms = MISSIONS(d), todo = ms.filter(m => !S.done[m.id]), week = todo.find(m => m.img) || ms[0];
-    const prev = LEVELS[L][1], span = next ? next[1] - prev : 1, frac = next ? (S.pts - prev) / span : 1;
-    const nextDoor = DOORS(d).find(x => x.lv > L);
-    body = `<div class="hello"><div><small>${esc(d[2])} · ${esc(d[1])}</small><b>Salut ${esc(S.name)}</b></div><div class="avatar">${esc(S.name.slice(0, 1).toUpperCase())}</div></div>
-    <div class="prog"><div class="ring"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="49" fill="none" stroke="rgba(247,243,234,.12)" stroke-width="6"/><circle cx="55" cy="55" r="49" fill="none" stroke="#D8BC7A" stroke-width="6" stroke-linecap="round" stroke-dasharray="307.9" stroke-dashoffset="${(307.9 * (1 - frac)).toFixed(1)}"/></svg><div><b>${S.pts.toLocaleString('fr-FR')}</b><small>points</small></div></div>
-      <div><div class="lv">Niveau ${L + 1} · ${LEVELS[L][0]}</div><h3>${next ? `Plus que ${(next[1] - S.pts).toLocaleString('fr-FR')} points` : 'Niveau maximum'}</h3><p>${nextDoor ? `Prochaine porte : <b>${esc(nextDoor.t)}</b>` : 'Toutes les portes sont ouvertes.'}</p></div></div>
-    <div class="sec"><h4>Mission de la semaine</h4><span>${esc(d[2])}</span></div>
-    <button class="week press" data-m="${week.id}" style="background-image:url(img/${week.img || 'mairie'}.webp)"><span class="tag">${week.type}</span><span class="pts">+${week.pts}</span><h5>${esc(week.t)}</h5><p>${esc(week.w)}</p></button>
-    <div class="sec"><h4>Toutes les missions</h4><span>${Object.keys(S.done).length} faite${Object.keys(S.done).length > 1 ? 's' : ''}</span></div>
-    <div class="list">${ms.map(m => `<button class="it press${S.done[m.id] ? ' done' : ''}" data-m="${m.id}"><span class="ic">${icon(m.ic)}</span><span class="tx"><b>${esc(m.t)}</b><small>${m.type} · ${esc(m.dur)}</small></span><span class="pt">${S.done[m.id] ? 'Faite' : '+' + m.pts}</span></button>`).join('')}</div>
-    <p class="demo">Démo : 460 points de départ offerts. Missions et lieux donnés en exemple.</p>`;
+    const prev = LEVELS[L][1], frac = next ? Math.max(0, Math.min(1, (P - prev) / (next[1] - prev))) : 1;
+    const ok = m => m.age <= +S.age, open = all().filter(m => ok(m) && !S.done[m.id] && !S.run[m.id]);
+    const week = S.pub.find(m => open.includes(m)) || open.find(m => m.id === 'conseil') || open.find(m => m.ty !== 'E') || open[0];
+    const cur = Object.keys(S.run).map(mis).filter(Boolean);
+    const list = all().filter(m => ok(m) && !S.run[m.id] && (S.fam === 'all' || m.fam === S.fam)).sort((a, b) => !!S.done[a.id] - !!S.done[b.id]);
+    body = `<div class="hello"><div><small>${esc(d[1])}</small><b>Salut ${esc(S.name)}</b></div><div class="avatar">${esc(S.name[0].toUpperCase())}</div></div>
+    <div class="prog"><div class="ring"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="49" fill="none" stroke="rgba(247,243,234,.12)" stroke-width="6"/><circle cx="55" cy="55" r="49" fill="none" stroke="#D8BC7A" stroke-width="6" stroke-linecap="round" stroke-dasharray="307.9" stroke-dashoffset="${(307.9 * (1 - frac)).toFixed(1)}"/></svg><div><b>${nb(P)}</b><small>points</small></div></div>
+      <div><div class="lv">Niveau ${L + 1}</div><h3>${LEVELS[L][0]}</h3><p>${next ? `Pour devenir <b>${next[0]}</b> :` : 'Toutes les portes te sont ouvertes.'}</p></div>
+      ${next ? `<div class="chk">${NEED[L + 1]().map(x => `<div class="${x[1] ? 'ok' : ''}"><i></i>${x[0]}</div>`).join('')}</div>` : ''}</div>
+    ${cur.length ? `<div class="sec"><h4>En cours</h4></div>${cur.map(m => { const r = S.run[m.id]; return `<button class="cur press" data-m="${m.id}"><span class="q">${qr('MZ', '#D8BC7A')}</span><span><b>${esc(m.t)}</b><small>${ST[r.st][0]} · ${ST[r.st][1]}</small></span></button>`; }).join('')}` : ''}
+    ${week ? `<div class="sec"><h4>${S.pub.includes(week) ? 'Vient d\'être publiée' : 'Mission de la semaine'}</h4></div>
+    <button class="week press" data-m="${week.id}" style="background-image:url(img/${week.fam === 'inst' ? 'senat' : 'mairie'}.webp)"><span class="tag">${week.type}</span><span class="pts">+${week.pts}</span><h5>${esc(week.t)}</h5><p>${esc(week.avec)} · ${esc(week.dur)}</p></button>` : ''}
+    <div class="sec"><h4>Près de chez toi</h4><span>${list.length} missions</span></div>
+    <div class="fil">${[['all', 'Toutes']].concat(Object.entries(FAM)).map(([k, t]) => `<button class="${S.fam === k ? 'on' : ''}" data-fam="${k}">${t}</button>`).join('')}</div>
+    <div class="list">${list.map(m => `<button class="it press${S.done[m.id] ? ' done' : ''}" data-m="${m.id}"><span class="ic">${icon(m.fam)}</span><span class="tx"><b>${esc(m.t)}</b><small>${m.type} · ${esc(m.dur)}</small></span><span class="pt">${S.done[m.id] ? 'Faite' : '+' + m.pts}</span></button>`).join('')}</div>
+    <p class="demo">Démo : 460 points et une mission Terrain te sont offerts pour commencer.</p>`;
   } else if (S.tab === 'doors') {
-    body = `<div class="h1">Tes portes</div><p class="lead">Chaque niveau en ouvre de nouvelles. Tu candidates à l'aveugle : ton nom reste caché.</p>
-    ${DOORS(d).map(x => { const open = L >= x.lv, sent = S.sent[x.id]; return `<button class="door press${open ? ' open' : ''}${sent ? ' sent' : ''}" data-d="${x.id}"><span class="pic"></span><span><b>${esc(x.t)}</b><small>${esc(x.w)}</small></span><span class="st">${sent ? 'Envoyée' : open ? 'Ouverte' : LEVELS[x.lv][0]}</span></button>`; }).join('')}
-    <p class="demo">Portes et élus donnés en exemple.</p>`;
+    const SL = ['', 'Envoyée', 'Lue à l\'aveugle', 'Finaliste', 'Obtenue', 'Réponse reçue'];
+    body = `<div class="h1">Tes portes</div><p class="lead">De nouvelles chaque lundi. Une seule question, aucun CV, et ton nom reste caché.</p>
+    ${DOORS.map(x => { const op = L >= x.lv, st = S.doors[x.id]; return `<button class="door press${op ? ' open' : ''}${st ? ' sent' : ''}" data-d="${x.id}"><span class="pic">${sym(op ? 'rgba(247,243,234,.35)' : '#CFC5AE', op ? '#D8BC7A' : '#CFC5AE', 3)}</span><span><b>${esc(x.t)}</b><small>${esc(x.w)}</small></span><span class="st">${st ? SL[st.st] : op ? 'Ouverte' : LEVELS[x.lv][0]}</span></button>`; }).join('')}
+    <p class="demo">Portes données en exemple.</p>`;
   } else if (S.tab === 'sommet') {
-    const seats = seatsOf(d), mine = seats[0], need = LEVELS[3][1], f = Math.min(1, S.pts / need);
-    body = `<div class="sm"><div class="h1">Le Sommet<br>des 348</div><p class="lead">Une journée au Sénat. Chaque département envoie autant de délégués qu'il a de sénateurs.</p>
+    const seats = seatsOf(d), mine = seats[0], need = 2500, f = Math.min(1, P / need);
+    const mates = [['Léa_mc', 2140], ['Sacha', 1680], ['Nour', 1310], ['Tom', 920], ['Inès', 610], ['Malo', 340]].concat([[S.name, P, 1]]).sort((a, b) => b[1] - a[1]), at = mates.findIndex(x => x[2]);
+    const from = Math.max(0, Math.min(at - 2, mates.length - 4));
+    body = `<div class="sm"><div class="h1">Le Sommet<br>des 348</div><p class="lead">Notre objectif : une journée au Sénat, avec un jeune par siège de sénateur.</p>
     <div class="hemi">${hemi({ mine, lit: seats })}</div>
-    <div class="seat"><div><small>Délégués ${esc(d[4])}</small><b>${d[3]}</b></div><div><small>Ta place</small><b class="t">Siège n° ${mine + 1}</b></div></div>
-    <div class="prog2"><b>${S.pts >= need ? 'Tu es éligible au Sommet' : 'Débloqué au niveau Mandat Zéro'}</b><div class="bar"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="small">${S.pts.toLocaleString('fr-FR')} / ${need.toLocaleString('fr-FR')} points</div></div>
-    <p class="demo">Démo : numéro de siège attribué pour l'exemple.</p></div>`;
+    <div class="seat"><div><small>${esc(d[1])}</small><b>${d[3]}</b><small>${d[3] > 1 ? 'places de délégués' : 'place de délégué'}</small></div><div><small>${L === 3 ? 'Tu peux être délégué·e' : 'Débloqué au niveau'}</small><b class="t">${L === 3 ? 'Niveau atteint' : 'Mandat Zéro'}</b></div></div>
+    <div class="prog2"><b>${L === 3 ? 'Tu fais partie de la Promotion' : `Encore ${nb(Math.max(0, need - P))} points`}</b><div class="bar"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="small">${nb(P)} sur ${nb(need)}</div></div>
+    <div class="sec"><h4>Ton département</h4><span>Exemple</span></div>
+    ${mates.slice(from, from + 4).map((x, i) => `<div class="rk${x[2] ? ' me' : ''}"><span>${from + i + 1}</span><span>${esc(x[0])}</span><span>${nb(x[1])}</span></div>`).join('')}
+    <p class="demo">Le classement repart à zéro à chaque rentrée. Ton niveau, lui, reste acquis.</p></div>`;
   } else {
-    body = `<div class="hello"><div><small>${esc(S.age)} ans · ${esc(d[1])}</small><b>${esc(S.name)}</b></div><div class="avatar">${esc(S.name.slice(0, 1).toUpperCase())}</div></div>
-    <div class="stats"><div><b>${S.pts.toLocaleString('fr-FR')}</b><small>points</small></div><div><b>${Object.keys(S.done).length}</b><small>missions</small></div><div><b>${Object.keys(S.sent).length}</b><small>candidatures</small></div></div>
-    <div class="sec"><h4>Tes niveaux</h4><span>${L + 1} sur 4</span></div>
-    <div class="lvls">${LEVELS.map((l, j) => `<div class="${j <= L ? 'on' : ''}">${sym(j <= L ? '#F7F3EA' : '#C9BFA8', '#D8BC7A')}${l[0]}</div>`).join('')}</div>
-    <button class="ghost press" data-act="reset">Recommencer la démo</button>
-    <p class="demo">Ta progression reste sur cet appareil.</p>`;
+    const ids = Object.keys(S.done);
+    body = `<div class="hello"><div><small>${esc(S.age)} ans · ${esc(d[1])}</small><b>${esc(S.name)}</b></div><div class="avatar">${esc(S.name[0].toUpperCase())}</div></div>
+    <div class="stats"><div><b>${nb(P)}</b><small>points</small></div><div><b>${ids.length}</b><small>mission${ids.length > 1 ? 's' : ''}</small></div><div><b>${Object.values(S.doors).filter(x => x.st === 4).length}</b><small>porte${Object.values(S.doors).filter(x => x.st === 4).length > 1 ? 's' : ''}</small></div></div>
+    <div class="sec"><h4>Tes niveaux</h4></div>
+    <div class="lvls">${LEVELS.map((l, j) => `<div class="${j <= L ? 'on' : ''}">${sym(j <= L ? 'rgba(247,243,234,.4)' : '#D5CBB5', j <= L ? '#D8BC7A' : '#D5CBB5', j)}${l[0]}</div>`).join('')}</div>
+    <div class="sec"><h4>Ton carnet d'engagement</h4></div>
+    <div class="list">${ids.slice().reverse().map(id => { const m = mis(id); return m ? `<div class="it"><span class="ic">${icon(m.fam)}</span><span class="tx"><b>${esc(m.t)}</b><small>${m.ty === 'E' ? 'Fait en ligne' : m.mode === 'qr' ? 'Attesté sur place' : 'Travail relu'}</small></span><span class="pt">+${S.done[id].pts ?? m.pts}</span></div>` : ''; }).join('')}</div>
+    <div class="sec"><h4>Les Codes</h4><span>6 leçons</span></div>
+    <div class="list">${CODES.map((c, i) => `<button class="it press" data-code="${i}"><span class="ic num" style="font-size:22px;color:var(--goldD)">${i + 1}</span><span class="tx"><b>${c[0]}</b></span></button>`).join('')}</div>
+    ${L < 3 ? '<button class="ghost press" data-act="jump">Démo : passer au niveau suivant</button>' : ''}
+    <button class="ghost press" data-act="reset" style="margin-top:10px">Recommencer la démo</button>`;
   }
   const tabs = [['home', 'Missions', '<path d="M4 11 12 4l8 7v9H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect class="acc" x="10" y="14" width="4" height="6" fill="currentColor"/>'],
     ['doors', 'Portes', '<path d="M6 21V8a6 6 0 0 1 12 0v13z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle class="acc" cx="14.5" cy="14" r="1.4" fill="currentColor"/>'],
     ['sommet', 'Sommet', '<path d="M3 18a9 9 0 0 1 18 0" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0" fill="none" stroke="currentColor" stroke-width="1.8"/><circle class="acc" cx="12" cy="9" r="1.6" fill="currentColor"/>'],
     ['me', 'Profil', '<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8"/>']];
-  app.innerHTML = `<div class="sbar"><span>9:41</span><span><i></i></span></div><main class="page" id="page">${body}</main>
-  <nav class="tabs">${tabs.map(t => `<button class="tab${S.tab === t[0] ? ' on' : ''}" data-tab="${t[0]}" aria-label="${t[1]}"><svg viewBox="0 0 24 24">${t[2]}</svg>${t[1]}</button>`).join('')}</nav>
-  <section class="sheet" id="sheet" aria-modal="true"></section><div class="burst" id="burst"></div><div class="toast" id="toast"></div>`;
+  const pg0 = $('#page'), keep = pg0 && pg0.dataset.t === S.tab ? pg0.scrollTop : 0, fil0 = $('.fil'), fx = fil0 ? fil0.scrollLeft : 0;
+  app.innerHTML = `<div class="sbar"><span>9:41</span><span><i></i></span></div><main class="page" id="page" data-t="${S.tab}">${body}</main>
+  <nav class="tabs">${tabs.map(t => `<button class="tab${S.tab === t[0] ? ' on' : ''}" data-tab="${t[0]}"${S.tab === t[0] ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${t[2]}</svg>${t[1]}</button>`).join('')}</nav>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true"></section><div class="burst" id="burst"></div><div class="toast" id="toast" role="status"></div>`;
+  $('#page').scrollTop = keep; if ($('.fil')) $('.fil').scrollLeft = fx;
 }
 
 function renderOnb() {
-  const step = S.onb, bars = n => `<div class="steps3">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`;
-  let h = '';
-  if (step === 0) h = `<div class="stage"><div class="intro-hemi">${hemi({ mine: 140, op: .35, anim: true })}</div><h1>Entre en politique<br><span>sans piston.</span></h1><p>348 sièges au Sénat. Des élus qui ouvrent leur porte. Et toi, sans connaître personne.</p></div><button class="btn press" data-act="next">Commencer</button>`;
-  if (step === 1) h = `${bars(1)}<div class="stage"><div class="k">1 sur 3</div><h1>Comment tu<br><span>t'appelles ?</span></h1><input type="text" id="f-name" autocomplete="given-name" placeholder="Ton prénom" maxlength="20" value="${esc(S.name)}"><p>Les élus ne verront jamais ton nom avant le choix final.</p></div><button class="btn press" data-act="name">Continuer</button>`;
-  if (step === 2) h = `${bars(2)}<div class="stage"><div class="k">2 sur 3</div><h1>Tu as<br><span>quel âge ?</span></h1><div class="chips">${Array.from({ length: 10 }, (_, i) => 16 + i).map(a => `<button class="chip press${String(a) === S.age ? ' on' : ''}" data-age="${a}">${a}</button>`).join('')}</div><p>Mandat Zéro est ouvert de 16 à 25 ans. Avant 18 ans, une autorisation parentale sera demandée.</p></div><button class="btn press" data-act="age" ${S.age ? '' : 'disabled'}>Continuer</button>`;
-  if (step === 3) h = `${bars(3)}<div class="stage" style="justify-content:flex-start;padding-top:6vh"><div class="k">3 sur 3</div><h1>Ton<br><span>département ?</span></h1><div class="deps">${DEPS.map(x => `<button class="chip press${x[0] === S.dep ? ' on' : ''}" data-dep="${x[0]}">${x[1]}<small>${x[0]}</small></button>`).join('')}</div></div><button class="btn press" data-act="dep" ${S.dep ? '' : 'disabled'}>Entrer</button>`;
+  const n = S.onb, bars = k => `<div class="steps3">${[1, 2, 3, 4].map(i => `<i class="${i <= k ? 'on' : ''}"></i>`).join('')}</div>`; let h = '';
+  if (n === 0) h = `<div class="stage"><div class="intro-hemi">${hemi({ mine: 140, op: .35, anim: true })}</div><h1>Entre en politique<br><span>sans piston.</span></h1><p>Des missions près de chez toi. Des élus qui ouvrent leur porte. Et toi, sans connaître personne.</p></div><button class="btn press" data-act="next">Commencer</button>`;
+  if (n === 1) h = `${bars(1)}<div class="stage"><h1>Choisis<br><span>un pseudo.</span></h1><input type="text" id="f-name" aria-label="Ton pseudo" autocomplete="off" placeholder="Ton pseudo" maxlength="16" value="${esc(S.name)}"><p>Les autres ne voient jamais ton vrai nom. Un élu ne le découvre que si tu es finaliste.</p></div><button class="btn press" data-act="name">Continuer</button>`;
+  if (n === 2) h = `${bars(2)}<div class="stage"><h1>Tu as<br><span>quel âge ?</span></h1><div class="chips">${Array.from({ length: 10 }, (_, i) => 16 + i).map(a => `<button class="chip press${String(a) === S.age ? ' on' : ''}" data-age="${a}">${a}</button>`).join('')}</div><p>${S.age && minor() ? 'Un parent recevra un lien pour donner son accord, une seule fois.' : 'Mandat Zéro est ouvert de 16 à 25 ans.'}</p></div><button class="btn press" data-act="age" ${S.age ? '' : 'disabled'}>Continuer</button>`;
+  if (n === 3) h = `${bars(3)}<div class="stage" style="justify-content:flex-start;padding-top:5vh"><h1>Ton<br><span>département ?</span></h1><div class="srch"><input type="text" id="f-dep" aria-label="Chercher ton département" placeholder="Nom ou numéro" autocomplete="off"></div><div class="deps" id="deps"></div></div><button class="btn press" data-act="dep" id="b-dep" ${S.dep ? '' : 'disabled'}>Continuer</button>`;
+  if (n === 4) h = `${bars(4)}<div class="stage"><h1>Tu connais quelqu'un<br><span>en politique ?</span></h1><div class="slots" style="margin-top:26px">${[['non', 'Non, personne'], ['oui', 'Oui, un contact']].map(([k, t]) => `<button class="chip press${S.net === k ? ' on' : ''}" style="min-height:58px;text-align:left" data-net="${k}">${t}</button>`).join('')}</div><p>${S.net === 'oui' ? 'Pas de souci, tu participes comme tout le monde.' : 'À mérite égal, la place va à celui qui n\'a personne. C\'est la priorité Zéro.'}</p></div><button class="btn press" data-act="enter" ${S.net ? '' : 'disabled'}>Entrer</button>`;
   app.innerHTML = `<div class="sbar"><span>9:41</span><span><i></i></span></div><div class="onb"><div class="lg">${sym('#F7F3EA', '#D8BC7A')}<span>Mandat <em>Zéro</em></span></div>${h}</div>`;
-  const inp = $('#f-name'); if (inp) { inp.addEventListener('input', () => { S.name = inp.value.trim(); }); }
+  const i = $('#f-name'); if (i) { i.addEventListener('input', () => { S.name = i.value.trim(); }); }
+  const f = $('#f-dep'); if (f) { const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const draw = () => { const v = norm(f.value), r = v ? DEPS.filter(x => norm(x[1]).includes(v) || x[0].toLowerCase().startsWith(v) || norm(x[2]).startsWith(v)) : DEPS; $('#deps').innerHTML = r.map(x => `<button class="chip press${x[0] === S.dep ? ' on' : ''}" data-dep="${x[0]}">${esc(x[1])}<small>${x[0] === 'FE' ? '' : x[0]}</small></button>`).join('') || '<p>Aucun département trouvé.</p>'; };
+    f.addEventListener('input', draw); draw(); const on = $('#deps .on'); if (on && !f.value) on.scrollIntoView({ block: 'center' }); }
 }
 
 /* feuilles */
-function openSheet(html) { const sh = $('#sheet'); sh.innerHTML = html; requestAnimationFrame(() => requestAnimationFrame(() => sh.classList.add('on'))); }
-function closeSheet() { const sh = $('#sheet'); if (sh) sh.classList.remove('on'); }
-function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2400); }
+let tick = null, showing = null;
+function openSheet(html) { $('#toast').classList.remove('on'); clearInterval(tick); showing = null; const sh = $('#sheet'); sh.innerHTML = html; sh.classList.toggle('nuit', html.includes('class="pass"')); if (!sh.classList.contains('on')) requestAnimationFrame(() => requestAnimationFrame(() => sh.classList.add('on'))); }
+function closeSheet() { clearInterval(tick); if (showing) send('qr', null); showing = null; const sh = $('#sheet'); if (sh) sh.classList.remove('on'); }
+function toast(t) { const el = $('#toast'); if (!el) return; el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 3200); }
+const head = (img, tag, t) => `<div class="shd" style="background-image:url(img/${img}.webp)"><button class="x" data-act="close" aria-label="Fermer">×</button><div class="tag">${tag}</div><h2>${esc(t)}</h2></div>`;
+const need = (sel, btn, n) => setTimeout(() => { const a = $(sel), b = $(btn); if (a && b) a.addEventListener('input', () => { b.disabled = a.value.trim().length < n; }); }, 30);
+const who = () => ({ name: S.name, age: S.age, dep: S.dep });
+const SLOTS = () => { const f = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); }; const cap = s => s[0].toUpperCase() + s.slice(1); return [[cap(f(3)), '9 h', '4 places'], [cap(f(5)), '14 h', '2 places'], [cap(f(10)), '9 h', '6 places']]; };
 
 function missionSheet(id) {
-  const d = dep(), m = MISSIONS(d).find(x => x.id === id); if (!m) return;
-  if (S.done[id]) return toast('Mission déjà validée. Bien joué.');
-  if (m.quiz) return quizSheet(m, 0, 0);
-  openSheet(`<div class="bd"><div class="shd" style="background-image:url(img/${m.img || 'senat'}.webp)"><button class="x" data-act="close" aria-label="Fermer">×</button><div class="tag">${m.type}</div><h2>${esc(m.t)}</h2></div>
-    <div class="meta"><div><small>Où</small><b>${esc(m.w.split(' · ')[0])}</b></div><div><small>Durée</small><b>${esc(m.dur)}</b></div><div><small>Gain</small><b class="g">+${m.pts}</b></div></div>
-    <p class="p">Comment faire :</p><ol class="how">${m.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
-    <label class="f" for="f-proof">Ce que tu as retenu, en une phrase</label><textarea id="f-proof" rows="3" placeholder="Ex. : le conseil a voté la rénovation du gymnase, 24 voix contre 9."></textarea>
-    <label class="file press" style="margin-top:10px"><input type="file" accept="image/*" id="f-photo"><svg viewBox="0 0 24 24" fill="none" stroke="#86661F" stroke-width="1.8"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span id="f-photo-l">Ajouter une photo (facultatif)</span></label>
-    <p class="p s" style="margin-top:14px">Un référent valide ta mission. Dans cette démo, elle est validée tout de suite.</p></div>
-    <div class="foot"><button class="btn press" data-act="validate" data-id="${m.id}" id="b-val" disabled>Valider ma mission</button></div>`);
-  setTimeout(() => {
-    const ta = $('#f-proof'), b = $('#b-val'), ph = $('#f-photo');
-    ta.addEventListener('input', () => { b.disabled = ta.value.trim().length < 8; });
-    ph.addEventListener('change', () => { if (ph.files[0]) $('#f-photo-l').textContent = 'Photo ajoutée : ' + ph.files[0].name.slice(0, 26); });
-  }, 30);
+  const m = mis(id), r = S.run[id]; if (!m) return;
+  if (S.done[id]) return toast('Déjà validée. Elle est dans ton carnet.');
+  if (m.mode === 'quiz') return quizSheet(m, 0, 0);
+  if (r && r.st === 'res') return passSheet(m);
+  if (r && r.st === 'ok') return waitSheet(m);
+  if (r && r.st === 'fin') return tellSheet(m);
+  const meta = `<div class="meta"><div><small>Avec</small><b>${esc(m.avec)}</b></div><div><small>Durée</small><b>${esc(m.dur)}</b></div><div><small>Gain</small><b class="g">+${m.pts}</b></div></div>`;
+  const top = `<div class="bd">${head(m.fam === 'inst' ? 'senat' : 'mairie', m.type, m.t)}${meta}<p class="p">${esc(m.d)}</p>`;
+  if (m.mode === 'qr') {
+    const sl = m.slot ? [m.slot] : SLOTS();
+    openSheet(`${top}${minor() ? '<p class="p s">Ouverte aux 16-17 ans. Il y a toujours au moins deux adultes, ou un lieu public.</p>' : ''}<label class="f">Choisis un créneau</label><div class="slots" id="slots">${sl.map((x, i) => `<button class="slot press${i ? '' : ' on'}" data-slot="${i}"><span>${esc(x[0])}, ${esc(x[1])}</span><small>${esc(x[2])}</small></button>`).join('')}</div></div>
+    <div class="foot"><button class="btn press" data-act="reserve" data-id="${id}">Réserver ma place</button></div>`);
+  } else {
+    const dep_ = m.mode === 'depot', short = m.ty === 'E';
+    openSheet(`${top}<label class="f" for="f-proof">${dep_ ? 'Résume ton travail en quelques lignes' : short ? 'Ta réponse, en une ou deux phrases' : 'Trois choses précises que tu as retenues'}</label><textarea id="f-proof" rows="4" placeholder="${short ? 'Ce que tu en retiens' : 'Ex. : le gymnase sera rénové, 24 voix contre 9.'}"></textarea>
+    ${short ? '' : `<label class="file press" style="margin-top:10px"><input type="file" id="f-photo"><svg viewBox="0 0 24 24" fill="none" stroke="#86661F" stroke-width="1.8"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span id="f-photo-l">${dep_ ? 'Ajouter un document ou une vidéo' : 'Ajouter une photo (facultatif)'}</span></label>`}
+    <p class="p s" style="margin-top:14px">${short ? 'Les missions Éclair comptent jusqu\'à 100 points par semaine.' : 'Ton travail est relu sans ton nom. Dans cette démo, il est validé tout de suite.'}</p></div>
+    <div class="foot"><button class="btn press" data-act="validate" data-id="${id}" id="b-val" disabled>Envoyer</button></div>`);
+    need('#f-proof', '#b-val', 8);
+    setTimeout(() => { const ph = $('#f-photo'); if (ph) ph.addEventListener('change', () => { if (ph.files[0]) $('#f-photo-l').textContent = 'Ajouté : ' + ph.files[0].name.slice(0, 26); }); }, 30);
+  }
+}
+
+/* le code de présence change toutes les 30 secondes */
+function passSheet(m) {
+  const r = S.run[m.id], real = /(^|\.)mandatzero\.fr$/.test(location.hostname);
+  openSheet(`<div class="bd"><div class="pass"><div class="top"><button class="x" data-act="close" aria-label="Fermer">×</button></div><h2>Montre ce code<br>au référent.</h2><p>${esc(m.t)}</p><div class="qr" id="qr"></div><div class="life"><i id="life"></i></div><div class="six" id="six"></div><p style="color:var(--mist);font-size:15px;margin-top:10px">Il change toutes les 30 secondes.<br>Sans réseau, donne-lui les six chiffres.</p></div></div>
+  <div class="foot dk"><button class="btn press" data-act="sim-scan" data-id="${m.id}">Démo : le référent scanne</button></div>`);
+  let last = -1; showing = m.id;
+  const go = () => { const t = Date.now() / 3e4, s = Math.floor(t), el = $('#life'); if (!el) return clearInterval(tick); el.style.transform = `scaleX(${1 - (t - s)})`; if (s === last) return; last = s;
+    const c = code6(S.name + m.id + s), txt = real ? `${location.origin}${location.pathname.replace(/[^/]*$/, '')}partenaire.html#c=${c}&p=${encodeURIComponent(S.name)}&a=${S.age}&m=${m.id}` : `MANDAT ZERO ${c}`;
+    $('#qr').innerHTML = qr(txt); $('#six').textContent = c.slice(0, 3) + ' ' + c.slice(3); send('qr', { ...who(), m: m.id, t: m.t, c, txt, slot: r.slot }); };
+  go(); tick = setInterval(go, 200);
+}
+function waitSheet(m) {
+  openSheet(`<div class="bd">${head('mairie', 'Présence confirmée', m.t)}<ol class="track" style="margin-top:24px"><li class="ok"><div><b>Place réservée</b>${esc(S.run[m.id].slot || '')}</div></li><li class="ok"><div><b>Arrivée confirmée</b>par le référent</div></li><li><div><b>Fin de mission</b>Le référent la confirme en un geste.</div></li><li><div><b>Ton retour, puis tes points</b>+${m.pts} dans ton carnet.</div></li></ol></div>
+  <div class="foot"><button class="btn press" data-act="sim-fin" data-id="${m.id}">Démo : la mission est finie</button></div>`);
+}
+function tellSheet(m) {
+  const r = S.run[m.id];
+  openSheet(`<div class="bd">${head('mairie', 'Mission terminée', m.t)}${r.mot ? `<div class="anon" style="margin-top:18px"><div style="color:var(--mist);font-size:14px">Un mot du référent</div><div class="quote" style="margin-top:6px">${esc(r.mot)}</div></div>` : ''}
+  <label class="f" for="f-tell">Qu'as-tu fait, et qu'as-tu appris ?</label><textarea id="f-tell" rows="4" placeholder="Deux ou trois phrases, pour ton carnet."></textarea></div>
+  <div class="foot"><button class="btn press" data-act="tell" data-id="${m.id}" id="b-tell" disabled>Recevoir mes ${m.pts} points</button></div>`);
+  need('#f-tell', '#b-tell', 8);
 }
 
 function quizSheet(m, i, score) {
   const q = QUIZ[i];
-  const html = `<div class="bd" style="padding-top:calc(var(--top) + 6px)"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:600;color:var(--stone)">${esc(m.t)}</span><button class="x" data-act="close" aria-label="Fermer" style="width:36px;height:36px;border-radius:50%;background:var(--paper2);font-size:20px">×</button></div>
+  openSheet(`<div class="bd" style="padding-top:calc(var(--top) + 6px)"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;font-weight:600;color:var(--stone)">${esc(m.t)}</span><button data-act="close" aria-label="Fermer" style="width:40px;height:40px;border-radius:50%;background:var(--paper2);font-size:20px">×</button></div>
     <div class="dots">${QUIZ.map((_, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join('')}</div>
-    <div class="q"><div class="n">Question ${i + 1} sur ${QUIZ.length}</div><h3>${esc(q.q)}</h3>${q.a.map((a, j) => `<button class="ans press" data-qa="${j}">${esc(a)}</button>`).join('')}<p class="qx" id="qx"></p></div></div>
-    <div class="foot"><button class="btn press" id="b-q" disabled>${i < QUIZ.length - 1 ? 'Question suivante' : 'Terminer'}</button></div>`;
-  const sh = $('#sheet');
-  if (sh.classList.contains('on')) sh.innerHTML = html; else openSheet(html);
-  setTimeout(() => {
-    let answered = false;
-    sh.querySelectorAll('[data-qa]').forEach(b => b.addEventListener('click', () => {
-      if (answered) return; answered = true;
-      const j = +b.dataset.qa, ok = j === q.ok; if (ok) score++;
-      sh.querySelectorAll('[data-qa]').forEach((x, k) => { if (k === q.ok) x.classList.add('ok'); else if (k === j) x.classList.add('ko'); });
-      $('#qx').textContent = (ok ? 'Exact. ' : 'Pas tout à fait. ') + q.x;
-      const nb = $('#b-q'); nb.disabled = false;
-      nb.onclick = () => { if (i < QUIZ.length - 1) quizSheet(m, i + 1, score); else { closeSheet(); setTimeout(() => complete(m, score), 300); } };
-    }));
-  }, 30);
+    <div class="q"><h3>${esc(q.q)}</h3>${q.a.map((a, j) => `<button class="ans press" data-qa="${j}">${esc(a)}</button>`).join('')}<p class="qx" id="qx"></p></div></div>
+    <div class="foot"><button class="btn press" id="b-q" disabled>${i < QUIZ.length - 1 ? 'Question suivante' : 'Terminer'}</button></div>`);
+  let answered = false; const sh = $('#sheet');
+  sh.querySelectorAll('[data-qa]').forEach(b => b.addEventListener('click', () => {
+    if (answered) return; answered = true;
+    const j = +b.dataset.qa, ok = j === q.ok; if (ok) score++;
+    sh.querySelectorAll('[data-qa]').forEach((x, k) => { if (k === q.ok) x.classList.add('ok'); else if (k === j) x.classList.add('ko'); });
+    $('#qx').textContent = (ok ? 'Exact. ' : 'Pas tout à fait. ') + q.x;
+    const n = $('#b-q'); n.disabled = false;
+    n.onclick = () => { if (i < QUIZ.length - 1) quizSheet(m, i + 1, score); else { closeSheet(); setTimeout(() => complete(m, Math.round(m.pts * score / QUIZ.length) || 2, `${score} sur ${QUIZ.length} !`), 300); } };
+  }));
+}
+function codeSheet(i) {
+  const c = CODES[i];
+  openSheet(`<div class="bd less" style="padding-top:calc(var(--top) + 6px)"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;font-weight:600;color:var(--stone)">Les Codes</span><button data-act="close" aria-label="Fermer" style="width:40px;height:40px;border-radius:50%;background:var(--paper2);font-size:20px">×</button></div><div class="dots">${CODES.map((_, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join('')}</div><h2>${c[0]}</h2><ul>${c[1].map(x => `<li>${x}</li>`).join('')}</ul></div>
+  <div class="foot"><button class="btn press" ${i < CODES.length - 1 ? `data-code="${i + 1}">Leçon suivante` : 'data-act="close">Terminer'}</button></div>`);
 }
 
 function doorSheet(id) {
-  const d = dep(), x = DOORS(d).find(z => z.id === id), L = lvl(S.pts); if (!x) return;
-  if (L < x.lv) { const need = LEVELS[x.lv][1] - S.pts; return toast(`Cette porte s'ouvre au niveau ${LEVELS[x.lv][0]} : encore ${need.toLocaleString('fr-FR')} points.`); }
-  if (S.sent[id]) return toast('Candidature envoyée. Réponse sous quinze jours.');
-  const code = (S.name.length * 131 + parseInt(d[0], 10) * 17).toString(16).toUpperCase().slice(-3);
-  openSheet(`<div class="bd"><div class="shd" style="background-image:url(img/senat.webp)"><button class="x" data-act="close" aria-label="Fermer">×</button><div class="tag">Porte ouverte</div><h2>${esc(x.t)}</h2></div>
-    <p class="p" style="margin-top:18px">Voici ce que verra l'élu. Ni ton nom, ni ton lycée, ni ton adresse.</p>
-    <div class="anon"><div class="row"><div><div style="font-size:12px;color:var(--mist)">Candidature</div><div class="id">n° ${code}</div></div>${sym('rgba(247,243,234,.4)', '#D8BC7A').replace('<svg', '<svg width="52"')}</div>
-      <dl><dt>Prénom</dt><dd><span class="mask" style="width:90px"></span></dd><dt>Lycée</dt><dd><span class="mask" style="width:130px"></span></dd><dt>Âge</dt><dd>${esc(S.age)} ans</dd><dt>Niveau</dt><dd>${LEVELS[L][0]}</dd><dt>Points</dt><dd>${S.pts.toLocaleString('fr-FR')}</dd><dt>Missions</dt><dd>${Object.keys(S.done).length} validée${Object.keys(S.done).length > 1 ? 's' : ''}</dd></dl></div>
-    <label class="f" for="f-why">Pourquoi cette porte ?</label><textarea id="f-why" rows="4" placeholder="Deux ou trois phrases. Pas besoin d'être parfait."></textarea></div>
-    <div class="foot"><button class="btn press" data-act="apply" data-id="${x.id}" id="b-ap" disabled>Candidater à l'aveugle</button></div>`);
-  setTimeout(() => { const ta = $('#f-why'), b = $('#b-ap'); ta.addEventListener('input', () => { b.disabled = ta.value.trim().length < 12; }); }, 30);
+  const x = DOORS.find(z => z.id === id), L = lvl(), st = S.doors[id]; if (!x) return;
+  if (L < x.lv) return toast(`Cette porte s'ouvre au niveau ${LEVELS[x.lv][0]}.`);
+  if (st) return doorTrack(x, st);
+  const code = code6(S.name + S.dep).slice(0, 3), n = Object.keys(S.done).length, mask = w => `<span class="mask" style="width:${w}px"></span>`;
+  openSheet(`<div class="bd">${head('senat', x.k, x.t)}<p class="p" style="margin-top:18px">Voici tout ce que verront les lecteurs.</p>
+    <div class="anon"><div class="row"><div><div style="font-size:13.5px;color:var(--mist)">Candidature</div><div class="id">n° ${code}</div></div>${sym('rgba(247,243,234,.4)', '#D8BC7A').replace('<svg', '<svg width="52"')}</div>
+      <dl><dt>Nom</dt><dd>${mask(110)}</dd><dt>Âge</dt><dd>${mask(44)}</dd><dt>École</dt><dd>${mask(130)}</dd><dt>Ville</dt><dd>${mask(84)}</dd><dt>Niveau</dt><dd>${LEVELS[L][0]}</dd><dt>Carnet</dt><dd>${n} mission${n > 1 ? 's' : ''} attestée${n > 1 ? 's' : ''}</dd></dl></div>
+    <label class="f" for="f-why" style="font-size:16px;color:var(--ink)">${esc(x.q)}</label><textarea id="f-why" rows="5" placeholder="Dix lignes maximum."></textarea></div>
+    <div class="foot"><button class="btn press" data-act="apply" data-id="${id}" id="b-ap" disabled>Candidater à l'aveugle</button></div>`);
+  need('#f-why', '#b-ap', 12);
+}
+function doorTrack(x, d) {
+  const s = d.st, li = (k, t, p) => `<li class="${s >= k ? 'ok' : ''}"><div><b>${t}</b>${p}</div></li>`;
+  openSheet(`<div class="bd">${head('senat', x.k, x.t)}<ol class="track" style="margin-top:24px">${li(1, 'Candidature envoyée', 'Sans ton nom')}${li(2, 'Lue à l\'aveugle', s >= 2 ? `Deux lecteurs. Ta note : ${d.note} sur 20` : 'Deux lecteurs, pendant le week-end')}${li(3, 'Parmi les trois finalistes', 'Vingt minutes d\'échange en visio')}${s === 5 ? `<li class="ok"><div><b>Pas cette fois</b>${esc(d.mot || 'L\'élu a choisi une autre candidature.')}</div></li>` : li(4, s === 4 ? 'La place est à toi' : 'L\'élu choisit', s === 4 ? esc(d.mot || 'Le rendez-vous est dans ton agenda.') : 'Et il répond à chacun, sous quinze jours')}</ol></div>
+  <div class="foot">${s < 4 ? `<button class="btn press" data-act="sim-door" data-id="${x.id}">Démo : avancer dans le temps</button>` : '<button class="btn press" data-act="close">Fermer</button>'}</div>`);
 }
 
 /* points gagnés, niveau débloqué */
-function complete(m, score) {
-  const gain = m.quiz ? Math.round(m.pts * (score / QUIZ.length)) || 2 : m.pts;
-  const before = S.pts, L0 = lvl(before);
-  S.done[m.id] = true; S.pts += gain; save();
-  const L1 = lvl(S.pts), bu = $('#burst');
-  const d = dep(), unl = DOORS(d).filter(x => x.lv === L1);
-  bu.innerHTML = `<div class="big" id="bn">+0</div><div class="tot" id="bt">${before.toLocaleString('fr-FR')} points</div><h2>${m.quiz ? `${score} sur ${QUIZ.length} !` : 'Mission validée.'}</h2><p>${esc(m.t)}</p><button class="btn gold press" data-act="burst-ok">Continuer</button>`;
-  bu.classList.add('on');
-  const t0 = performance.now();
-  const tick = now => { const k = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - k, 3); const el = $('#bn'), tl = $('#bt'); if (!el) return; el.textContent = '+' + Math.round(gain * e); tl.textContent = Math.round(before + gain * e).toLocaleString('fr-FR') + ' points'; if (k < 1) requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
-  burstNext = L1 > L0 ? () => levelUp(L1, unl) : null;
-}
 let burstNext = null;
-function levelUp(L, unl) {
-  const bu = $('#burst'); bu.classList.remove('on');
-  setTimeout(() => {
-    bu.innerHTML = `<div class="bigdoor"><div class="fr"></div><div class="lf l"></div><div class="lf r"></div></div><div style="font-size:13px;color:var(--goldL);font-weight:600">Niveau ${L + 1} débloqué</div><h2>${LEVELS[L][0]}</h2><p>De nouvelles portes viennent de s'ouvrir pour toi.</p><div class="unl">${unl.map(x => `<span>${esc(x.t)}</span>`).join('')}</div><button class="btn gold press" data-act="see-doors">Voir mes portes</button>`;
-    bu.classList.add('on');
-  }, 380);
+function burst(html) { const b = $('#burst'); b.innerHTML = html; b.classList.add('on'); }
+function complete(m, gain, title) {
+  const before = pts(), L0 = lvl();
+  S.done[m.id] = { pts: gain }; delete S.run[m.id]; save();
+  const L1 = lvl();
+  burst(`<div class="big" id="bn">+0</div><div class="tot" id="bt">${nb(before)} points</div><h2>${title}</h2><p>${esc(m.t)}</p><button class="btn gold press" data-act="burst-ok">Continuer</button>`);
+  const t0 = performance.now(), go = now => { const k = Math.max(0, Math.min(1, (now - t0) / 1100)), e = 1 - Math.pow(1 - k, 3), a = $('#bn'), b = $('#bt'); if (!a) return; a.textContent = '+' + Math.round(gain * e); b.textContent = nb(Math.round(before + gain * e)) + ' points'; if (k < 1) requestAnimationFrame(go); };
+  requestAnimationFrame(go);
+  burstNext = L1 > L0 ? () => levelUp(L1) : null;
 }
+function levelUp(L) {
+  $('#burst').classList.remove('on');
+  setTimeout(() => burst(`<div class="lvhemi">${hemi({ mine: 140, lit: Array.from({ length: [0, 87, 174, 348][L] }, (_, i) => i), op: .22, anim: true })}</div><h2>${LEVELS[L][0]}</h2><p>${L === 3 ? 'Tu entres dans la Promotion. Le Sommet des 348 t\'est ouvert.' : 'De nouvelles portes s\'ouvrent pour toi.'}</p><div class="unl">${DOORS.filter(x => x.lv === L).map(x => `<span>${esc(x.t)}</span>`).join('')}</div><button class="btn gold press" data-act="see-doors">Voir mes portes</button>`), 380);
+}
+function setDoor(id, v) {
+  const L0 = lvl(); S.doors[id] = { ...(S.doors[id] || {}), ...v }; save();
+  const x = DOORS.find(z => z.id === id), up = lvl() > L0; if (!x) return;
+  if (v.st === 4) { closeSheet(); burst(`<div class="lvhemi">${hemi({ mine: 140, op: .22, anim: true })}</div><h2>La place est à toi.</h2><p>${esc(x.t)}</p>${v.mot ? `<div class="quote">« ${esc(v.mot)} »</div>` : ''}<button class="btn gold press" data-act="burst-ok">Continuer</button>`); burstNext = up ? () => levelUp(lvl()) : null; }
+  else { render(); if (v.st === 3) toast('Tu es finaliste. L\'élu va échanger avec toi.'); if (v.st === 5) toast('L\'élu t\'a répondu.'); }
+}
+const setRun = (id, v) => { S.run[id] = { ...(S.run[id] || {}), ...v }; save(); };
+function present(id, by) { if (!S.run[id] || S.run[id].st !== 'res') return; closeSheet(); setRun(id, { st: 'ok' }); setTimeout(() => { render(); toast(`Présence confirmée${by ? ' par ' + by : ''}.`); }, 420); }
+function fini(id, mot) { if (!S.run[id]) return; closeSheet(); setRun(id, { st: 'fin', mot }); setTimeout(() => { render(); tellSheet(mis(id)); }, 420); }
+
+/* messages venus de l'espace partenaire (démo) */
+MZ.on((t, d) => {
+  if (S.onb < 9) return;
+  if (t === 'hello') { for (const id in S.run) if (S.run[id].st === 'res') send('resa', { ...who(), m: id, t: mis(id).t, slot: S.run[id].slot }); if (showing) { const m = mis(showing); passSheet(m); } }
+  if (t === 'present') present(d.m, d.by);
+  if (t === 'fin') fini(d.m, d.mot);
+  if (t === 'mission' && !mis(d.id)) { S.pub.unshift(d); save(); if (!$('#sheet.on') && !$('#burst.on')) { S.tab = 'home'; render(); $('#page').scrollTop = 0; } toast('Nouvelle mission près de chez toi.'); }
+  if (t === 'choix' && S.doors[d.porte] && S.doors[d.porte].st < 4) setDoor(d.porte, { st: d.ok ? 4 : 5, mot: d.mot, note: S.doors[d.porte].note || 16 });
+  if (t === 'finaliste' && S.doors[d.porte] && S.doors[d.porte].st < 3) setDoor(d.porte, { st: 3, note: d.note });
+});
 
 /* actions */
+let slot = 0;
 app.addEventListener('click', e => {
-  const t = e.target.closest('button,[data-act]'); if (!t) return;
-  const a = t.dataset.act;
-  if (t.dataset.tab) { S.tab = t.dataset.tab; save(); render(); const pg = $('#page'); if (pg) pg.scrollTop = 0; return; }
-  if (t.dataset.m) return missionSheet(t.dataset.m);
+  const t = e.target.closest('button,[data-act]'); if (!t) return; const a = t.dataset.act, id = t.dataset.id;
+  if (t.dataset.tab) { S.tab = t.dataset.tab; save(); render(); $('#page').scrollTop = 0; return; }
+  if (t.dataset.m) { slot = 0; return missionSheet(t.dataset.m); }
   if (t.dataset.d) return doorSheet(t.dataset.d);
-  if (t.dataset.age) { S.age = t.dataset.age; renderOnb(); return; }
-  if (t.dataset.dep) { S.dep = t.dataset.dep; renderOnb(); return; }
-  if (a === 'next') { S.onb = 1; renderOnb(); setTimeout(() => { const i = $('#f-name'); if (i) i.focus(); }, 50); }
-  if (a === 'name') { const v = ($('#f-name').value || '').trim(); if (v.length < 2) { $('#f-name').focus(); return; } S.name = v; S.onb = 2; renderOnb(); }
+  if (t.dataset.code) return codeSheet(+t.dataset.code);
+  if (t.dataset.fam) { S.fam = t.dataset.fam; save(); return render(); }
+  if (t.dataset.slot) { slot = +t.dataset.slot; $('#slots').querySelectorAll('.slot').forEach((x, i) => x.classList.toggle('on', i === slot)); return; }
+  if (t.dataset.age) { S.age = t.dataset.age; return renderOnb(); }
+  if (t.dataset.dep) { S.dep = t.dataset.dep; document.querySelectorAll('[data-dep]').forEach(x => x.classList.toggle('on', x === t)); $('#b-dep').disabled = false; return; }
+  if (t.dataset.net) { S.net = t.dataset.net; return renderOnb(); }
+  if (a === 'next') { S.onb = 1; renderOnb(); setTimeout(() => { const i = $('#f-name'); if (i && parent === window) i.focus(); }, 50); }
+  if (a === 'name') { const v = $('#f-name').value.trim(); if (v.length < 2) return $('#f-name').focus(); S.name = v; S.onb = 2; renderOnb(); }
   if (a === 'age') { S.onb = 3; renderOnb(); }
-  if (a === 'dep') { S.onb = 9; S.tab = 'home'; save(); render(); }
-  if (a === 'close') closeSheet();
-  if (a === 'validate') { const m = MISSIONS(dep()).find(x => x.id === t.dataset.id); closeSheet(); setTimeout(() => complete(m, 0), 320); }
-  if (a === 'apply') { S.sent[t.dataset.id] = true; save(); closeSheet(); setTimeout(() => { render(); toast('Candidature anonyme envoyée (démo). Réponse sous quinze jours.'); }, 350); }
-  if (a === 'burst-ok') { const n = burstNext; burstNext = null; if (n) n(); else { $('#burst').classList.remove('on'); setTimeout(render, 300); } }
-  if (a === 'see-doors') { S.tab = 'doors'; save(); render(); }
+  if (a === 'dep') { S.onb = 4; renderOnb(); }
+  if (a === 'enter') { S.onb = 9; S.tab = 'home'; save(); render(); send('entre', who()); }
+  if (a === 'close') { closeSheet(); }
+  if (a === 'reserve') { const m = mis(id), s = (m.slot ? [m.slot] : SLOTS())[slot], txt = `${s[0]}, ${s[1]}`; setRun(id, { st: 'res', slot: txt }); send('resa', { ...who(), m: id, t: m.t, slot: txt }); closeSheet(); setTimeout(() => { render(); $('#page').scrollTop = 0; toast('Place réservée. Ton code est prêt.'); }, 420); }
+  if (a === 'sim-scan') present(id);
+  if (a === 'sim-fin') fini(id, 'Merci, tu nous as vraiment aidés.');
+  if (a === 'validate') { const m = mis(id); closeSheet(); setTimeout(() => complete(m, m.pts, 'Mission validée.'), 320); }
+  if (a === 'tell') { const m = mis(id); closeSheet(); send('retour', { ...who(), m: id }); setTimeout(() => complete(m, m.pts, 'Mission validée.'), 320); }
+  if (a === 'apply') { const txt = $('#f-why').value.trim(); S.doors[id] = { st: 1 }; save(); send('candid', { ...who(), porte: id, txt, lv: LEVELS[lvl()][0], n: Object.keys(S.done).length, no: code6(S.name + S.dep).slice(0, 3), zero: S.net === 'non' }); closeSheet(); setTimeout(() => { render(); toast('Candidature envoyée, sans ton nom.'); }, 420); }
+  if (a === 'sim-door') { const d = S.doors[id], n = d.st + 1; setDoor(id, n === 2 ? { st: 2, note: 16 } : n === 4 ? { st: 4, mot: 'Votre question m\'a fait réfléchir.' } : { st: n }); if (n < 4) doorTrack(DOORS.find(z => z.id === id), S.doors[id]); }
+  if (a === 'burst-ok') { const n = burstNext; burstNext = null; if (n) n(); else { render(); } }
+  if (a === 'see-doors') { S.tab = 'doors'; save(); render(); $('#page').scrollTop = 0; }
+  if (a === 'jump') { const L = lvl() + 1; S.jump = L; const miss = LEVELS[L][1] - pts(); if (miss > 0) S.bonus += miss; if (L === 1) M.filter(m => m.ty === 'T' && !S.done[m.id]).slice(0, Math.max(0, 2 - doneOf('T'))).forEach(m => { S.bonus -= Math.min(50, S.bonus); S.done[m.id] = {}; }); save(); levelUp(L); }
   if (a === 'reset') { S = fresh(); save(); render(); }
 });
-app.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'f-name') { e.preventDefault(); const b = app.querySelector('[data-act="name"]'); if (b) b.click(); } });
+app.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'f-name') { e.preventDefault(); app.querySelector('[data-act="name"]').click(); } if (e.key === 'Escape') closeSheet(); });
 
 window.claude?.hot?.snapshot?.(() => S);
-const start = d => { if (d && d.tab) S = d; render(); };
+const start = d => { if (good(d)) S = d; render(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);
 }
+
 </script>
 
-<style>html.embed .sbar{display:flex!important}html.embed #app{--top:54px!important}</style>
 </html>

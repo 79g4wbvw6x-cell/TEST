@@ -6,11 +6,11 @@
 //   Mandat-Zero-livret-A4-a-imprimer-soi-meme.pdf (feuilles A4 déjà imposées : recto verso, plier, agrafer)
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs');
 const { execFileSync } = require('child_process');
-const LIEN = process.env.LIEN || '', EMAIL = process.env.EMAIL || '[adresse e-mail]', SITE = process.env.SITE || '[site internet]', IMPRIMEUR = process.env.IMPRIMEUR || '[imprimeur]';
+const LIEN = process.env.LIEN || 'https://mandatzero.fr', EMAIL = process.env.EMAIL || 'contact@mandatzero.fr', SITE = process.env.SITE || 'mandatzero.fr', IMPRIMEUR = process.env.IMPRIMEUR || '[imprimeur]';
 let qr = '<div class="qr">QR code d\'inscription</div>';
 if (LIEN) {
   const f = path.join(__dirname, '.qr.svg');
-  execFileSync('python3', ['-c', `import segno; segno.make(${JSON.stringify(LIEN)}, error='m').save(${JSON.stringify(f)}, dark='#141B2D', light=None, border=0, xmldecl=False)`]);
+  execFileSync('python3', ['-c', `import segno; segno.make(${JSON.stringify(LIEN)}, error='m').save(${JSON.stringify(f)}, dark='#141B2D', light=None, border=0, xmldecl=False, omitsize=True)`]);
   qr = `<div class="qrbox">${fs.readFileSync(f, 'utf8')}</div>`;
 }
 const src = fs.readFileSync(path.join(__dirname, 'livret.html'), 'utf8').replace('{{QR}}', qr).replace('{{EMAIL}}', EMAIL).replace('{{SITE}}', SITE).replace('{{IMPRIMEUR}}', IMPRIMEUR);
@@ -37,5 +37,5 @@ const tmp = path.join(__dirname, '.livret.html'); fs.writeFileSync(tmp, src);
   await b.close();
   execFileSync('gs', ['-q', '-dSAFER', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pdfwrite', '-dPDFSETTINGS=/prepress', '-sColorConversionStrategy=CMYK', '-dProcessColorModel=/DeviceCMYK', '-dAutoRotatePages=/None', '-sOutputFile=' + rgb.replace('RVB', 'CMJN'), rgb]);
   execFileSync('python3', [path.join(__dirname, 'imposer.py'), a5, path.join(__dirname, 'Mandat-Zero-livret-A4-a-imprimer-soi-meme.pdf')], { stdio: 'inherit' });
-  fs.unlinkSync(a5); fs.unlinkSync(tmp);
+  fs.unlinkSync(a5); fs.unlinkSync(tmp); fs.rmSync(path.join(__dirname, '.qr.svg'), { force: true });
 })();

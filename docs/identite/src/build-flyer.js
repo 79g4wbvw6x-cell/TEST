@@ -1,7 +1,7 @@
 // Flyer A5 recto verso pour l'impression : 148 × 210 mm + 3 mm de fond perdu, sans traits de coupe.
 // Usage : node build-flyer.js            → ../flyer/Mandat-Zero-flyer-A5-impression-RVB.pdf (+ aperçus PNG)
 // Le lien d'inscription se règle ci-dessous : tant qu'il est vide, un emplacement réservé remplace le QR code.
-const LIEN = process.env.LIEN || '';
+const LIEN = process.env.LIEN || 'https://mandatzero.fr';
 const IMPRIMEUR = process.env.IMPRIMEUR || '[imprimeur]';
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
@@ -23,7 +23,7 @@ function chamber({ color, gold, op = 1, goldSet = [] }) {
 
 let qr = '<div class="qr-vide"><span>QR code<br>d\'inscription</span></div>';
 if (LIEN) {
-  execFileSync('python3', ['-c', `import segno; segno.make(${JSON.stringify(LIEN)}, error='m').save(${JSON.stringify(path.join(__dirname, '.qr.svg'))}, dark='#141B2D', light=None, border=0, xmldecl=False)`]);
+  execFileSync('python3', ['-c', `import segno; segno.make(${JSON.stringify(LIEN)}, error='m').save(${JSON.stringify(path.join(__dirname, '.qr.svg'))}, dark='#141B2D', light=None, border=0, xmldecl=False, omitsize=True)`]);
   qr = `<div class="qr">${fs.readFileSync(path.join(__dirname, '.qr.svg'), 'utf8')}</div>`;
 }
 

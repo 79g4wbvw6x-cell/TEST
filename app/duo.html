@@ -1,0 +1,51 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Démo Mandat Zéro</title>
+<meta name="claude:search" content="Démonstration de Mandat Zéro à deux téléphones : à gauche l'appli du jeune, à droite l'espace de l'élu. Les deux se répondent en direct : réservation, scan du QR code, fin de mission, candidature à l'aveugle, choix du finaliste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--deep:#0A0D16;--paper:#F4EFE4;--goldL:#D8BC7A;--mist:#8E93A3;--serif:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(80% 70% at 50% 110%,#1b2544,var(--deep) 70%);color:var(--paper);font:16px/1.45 Geist,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.w{height:100%;display:grid;grid-template-columns:auto minmax(250px,360px) auto;justify-content:center;align-items:center;gap:clamp(24px,4vw,72px);padding:20px}
+.ph{height:min(832px,calc(100vh - 76px));aspect-ratio:390/832;position:relative}
+.ph .sc{position:absolute;top:0;left:0;width:390px;height:832px;transform-origin:0 0;border-radius:54px;background:#05070d;padding:9px;box-shadow:0 0 0 1.5px #2a3452,0 50px 100px -40px #000}
+.ph iframe{width:100%;height:100%;border:0;border-radius:46px;clip-path:inset(0 round 46px);display:block;background:#F7F3EA}
+.ph .sc::after{content:"";position:absolute;top:20px;left:50%;width:108px;height:31px;margin-left:-54px;border-radius:18px;background:#05070d}
+.col{text-align:center}.col h2{font:400 25px/1 var(--serif);margin-bottom:14px;color:var(--goldL)}
+.mid h1{font-size:clamp(30px,2.9vw,46px);line-height:1;letter-spacing:-.05em;font-weight:600}
+.mid h1 span{color:var(--mist)}
+ol{list-style:none;margin-top:28px;counter-reset:n}
+li{display:grid;grid-template-columns:34px minmax(0,1fr);padding:14px 0;color:var(--mist);transition:color .4s;border-top:1px solid rgba(244,239,228,.1);counter-increment:n;font-size:16px}
+li::before{content:counter(n);font:400 25px/1 var(--serif);color:rgba(244,239,228,.3);transition:color .4s}
+li.now{color:var(--paper);font-weight:500}li.now::before,li.ok::before{color:var(--goldL)}
+li b{display:block;font-weight:600;color:inherit}
+.sw{display:none}
+@media (max-width:1080px){.w{grid-template-columns:auto auto}.mid{display:none}}
+@media (max-width:760px){.w{display:block;padding:0}.col h2{display:none}.ph{height:calc(100% - 58px);width:100%;aspect-ratio:auto;position:absolute;top:0;left:0;visibility:hidden}.ph .sc{width:100%;height:100%;padding:0;border-radius:0;transform:none!important;box-shadow:none}.ph .sc::after{display:none}.ph iframe{border-radius:0;clip-path:none}.v0 .a .ph,.v1 .b .ph{visibility:visible}
+.sw{position:fixed;bottom:0;left:0;right:0;height:58px;display:grid;grid-template-columns:1fr 1fr;background:var(--deep)}.sw button{border:0;background:none;color:var(--mist);font:600 16px Geist,sans-serif}.v0 .sw button:first-child,.v1 .sw button:last-child{color:var(--goldL)}}
+</style>
+<body class="v0">
+<div class="w">
+  <div class="col a"><h2>Le jeune</h2><div class="ph"><div class="sc"><iframe id="fa" src="index.html?cadre" title="Appli du jeune"></iframe></div></div></div>
+  <div class="mid"><h1>Deux téléphones.<br><span>Une vraie mission.</span></h1>
+    <ol id="st"><li><div><b>Le jeune entre</b>Pseudo, âge, département.</div></li><li><div><b>Il réserve</b>Une mission à la mairie, puis il ouvre son code.</div></li><li><div><b>L'élue scanne</b>Et confirme sa présence.</div></li><li><div><b>Elle confirme la fin</b>Il raconte, ses points arrivent.</div></li><li><div><b>Il candidate au café</b>Dans Portes, sans son nom.</div></li><li><div><b>Elle choisit</b>Sur ses réponses, pas sur son nom.</div></li></ol></div>
+  <div class="col b"><h2>L'élue</h2><div class="ph"><div class="sc"><iframe id="fb" src="partenaire.html?cadre" title="Espace partenaire"></iframe></div></div></div>
+</div>
+<div class="sw"><button data-v="0">Le jeune</button><button data-v="1">L'élue</button></div>
+<script>
+{
+  const a = document.getElementById('fa'), b = document.getElementById('fb'), li = [...document.querySelectorAll('#st li')]; let n = 0;
+  const show = () => li.forEach((x, i) => { x.className = i < n ? 'ok' : i === n ? 'now' : ''; });
+  const STEP = { entre: 1, resa: 2, present: 3, retour: 4, candid: 5, choix: 6 };
+  addEventListener('message', e => {
+    const m = e.data; if (!m || m.mz !== 1) return;
+    const to = e.source === a.contentWindow ? b : e.source === b.contentWindow ? a : null; if (!to) return;
+    to.contentWindow.postMessage(m, '*'); if (STEP[m.type]) { n = Math.max(n, STEP[m.type]); show(); }
+  });
+  const fit = () => document.querySelectorAll('.ph').forEach(p => { p.firstElementChild.style.transform = innerWidth > 760 ? `scale(${p.clientHeight / 832})` : ''; });
+  addEventListener('resize', fit); fit(); show();
+  document.querySelectorAll('[data-v]').forEach(x => x.onclick = () => { document.body.className = 'v' + x.dataset.v; });
+}
+</script>
