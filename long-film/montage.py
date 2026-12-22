@@ -29,6 +29,7 @@ M1=calque(mandat);M2=calque(lambda d:d.text((x0+wa+g,918),'Zéro',font=fi,fill=2
 IV=np.array([228,239,244],'f4')/255;OR=np.array([122,188,216],'f4')/255
 ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(1,max(0,(x-a)/(b-a))))
 BAS=np.clip((np.arange(1080)-822)/60,0,1).astype('f4')[:,None,None]
+BAS2=np.clip((np.arange(1080)-945)/40,0,1).astype('f4')[:,None,None]
 _c={}
 def lis(s,i,n):
     i=min(max(i,0),n-1);k=(s,i)
@@ -36,6 +37,9 @@ def lis(s,i,n):
         if len(_c)>4:_c.pop(next(iter(_c)))
         p=f'{S}p/{s}/{i:05d}.jpg';im=cv2.imread(p)
         if im is None:raise SystemExit('manque '+p)
+        if s=='hemi' and 684<i<767:   # redresse en douceur l'inclinaison de la caméra avant la verticale
+            w=ss(684,766.5,i);r=np.radians(-1.47*w);c_,s_=np.cos(r),np.sin(r)
+            im=cv2.warpAffine(im,np.array([[c_,-s_,960-c_*960+s_*540],[s_,c_,540-s_*960-c_*540+2.9*w]]),(1920,1080),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
         _c[k]=im.astype('f4')/255
     return _c[k]
 def pose(x,m,c,k):return x+(c-x)*(m*k)[...,None]
@@ -51,6 +55,7 @@ def image(t):
             if j==3:x=x+np.array([.55,.80,1],'f4')*.35*np.sin(np.pi*k)
     x=x*ss(0,1.4,t)
     if t>97:x=x*(1-ss(97.5,100.5,t)*BAS)   # sol parfaitement noir sous le logo
+    if t>94.8:x=x*(1-ss(94.8,96.2,t)*BAS2)
     for a,b,m,o in CT:
         if a-.1<t<b+.1:k=ss(a,a+.7,t)*(1-ss(b-.6,b,t));x=x*(1-.72*o*k)[...,None];x=pose(x,m,IV,k)
     x=pose(x,M1,IV,ss(106.2,107.2,t));x=pose(x,M2,OR,ss(106.7,107.9,t));x=pose(x,M3,IV*.9,ss(108.6,109.8,t))
@@ -58,6 +63,8 @@ def image(t):
 if len(sys.argv)>3:
     for k,t in enumerate(map(float,sys.argv[3].split(','))):cv2.imwrite(f'{S}f/v{k:02d}.jpg',cv2.resize(image(t),(960,540),interpolation=cv2.INTER_AREA))
     sys.exit()
-p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1920x1080','-r','24','-i','-','-i',D+'film.wav','-t',str(FIN),'-vf','noise=alls=3:allf=t','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-movflags','+faststart',sys.argv[2]],stdin=subprocess.PIPE)
-for i in range(int(FIN*FPS)):p.stdin.write(image(i/FPS).tobytes())
+# montage par morceaux en parallèle : MORCEAU=k/n python3 montage.py film morceau.mp4 (le son est ajouté à la fin par film.sh)
+k,n=map(int,os.environ.get('MORCEAU','0/1').split('/'));T=int(FIN*FPS);a,b=T*k//n,T*(k+1)//n
+p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1920x1080','-r','24','-i','-','-vf',f'noise=alls=2:allf=t:all_seed={k+1}','-c:v','libx264','-threads','2','-preset','medium','-crf','19','-pix_fmt','yuv420p',sys.argv[2]],stdin=subprocess.PIPE)
+for i in range(a,b):p.stdin.write(image(i/FPS).tobytes())
 p.stdin.close();sys.exit(p.wait())
