@@ -2,7 +2,7 @@
 import numpy as np,sys
 from scipy.io import wavfile
 from scipy.signal import butter,sosfilt,resample_poly,fftconvolve
-D='/tmp/claude-0/s/902918356511/scratchpad/son/';SR=48000;DUR=114.5;np.random.seed(3)
+D='/tmp/claude-0/s/902918356511/scratchpad/son/';SR=48000;DUR=121.5;FP=113.4;np.random.seed(3)
 F,M,H=15.2,32.4,65.6;JAM=M+19.4;E0=M+24.5;S=H+19;NOM=106.2
 lis=lambda n:wavfile.read(D+n+'.wav')[1].astype('f4')/32768
 N=int(DUR*SR);mus=np.zeros((N,2),'f4');fx=np.zeros((N,2),'f4')
@@ -49,6 +49,10 @@ pose(fx,vit(cl,.62),H+39.6,.34,0,.002,1.5)
 # grave sourd sous les grands moments
 tt=np.arange(int(2.2*SR))/SR;gr=(np.sin(2*np.pi*(41*tt+2*(1-np.exp(-tt/.05))))*np.exp(-tt*2.2))[:,None].repeat(2,1).astype('f4')
 for t0,v in((JAM,.42),(S,.40)):pose(fx,gr,t0,v,0,.004,.3)
+# le souffle : dans le silence avant de s'asseoir, les criquets de la chambre reviennent, de très loin ; puis encore devant la place vide
+for t0,t1,v in((S-4.6,S+.05,1.5),(FP-2.6,DUR-.2,1.7)):
+    q_=lisse(seg(G,30,30+t1-t0),2400);u=np.arange(len(q_))/SR;q_=q_*(np.minimum(ss(0,2.2,u),1-ss(t1-t0-(.12 if t0<100 else 2),t1-t0,u)))[:,None];pose(fx,q_.astype('f4'),t0,4.2*v*.5,0,.05,.05)
+pose(fx,vit(cl,.80),FP+.5,.55,.1,.002,1.4);pose(fx,seg(BI,.3,3.2),FP+3.4,.16,-.25,.6,.6)
 # petite salle pour lier les bruitages à la musique
 t=np.arange(int(1.6*SR))/SR;ir=np.random.randn(len(t),2).astype('f4')*np.exp(-t/.33)[:,None];ir=filt(filt(ir,4200,'low'),200,'high');ir/=np.sqrt((ir**2).sum(0));w=np.stack([fftconvolve(fx[:,c],ir[:,c])[:N] for c in(0,1)],1);tm=np.arange(N)/SR
 fx=fx+w*(.22*ss(M-1,M,tm))[:,None]

@@ -44,12 +44,14 @@ def scene_chambre():
     m=bmesh.new();bmesh.ops.create_grid(m,x_segments=70,y_segments=80,size=1)
     for v in m.verts:
         x,y=v.co.x*1.27,v.co.y*1.45;e=max(0,abs(x)-1.02);z=.16+.10*noise.noise(Vector((x*1.5,y*1.1,3)))+.045*noise.noise(Vector((x*4,y*3,9)))+.03*math.sin(x*3+y*5+2*noise.noise(Vector((x,y,1))))-e*e*9-max(0,-y-1.3)**2*5
+        z=z-.16+e*e*9+max(0,-y-1.3)**2*5;z=.17+math.log(1+math.exp((z+.06)*22))/22-max(0,abs(x)-1.0)**2*9-max(0,-y-1.3)**2*5     # plis toujours au-dessus du matelas
+        k=math.exp(-(((x-.35)/.34)**2+((y+.3)/.44)**2)**2);z=z*(1-k)+.248*k       # creux net sous le téléphone
         v.co=(x,y,z)
     me=bpy.data.meshes.new('couette');m.to_mesh(me);o=add(me,COUV,(-1.9,-.05,.78));o.modifiers.new('s','SOLIDIFY').thickness=.09
     for x,r in((-2.38,.12),(-1.42,-.1)):
         o=box((.86,.62,.26),(x,2.1,1.0),OREI,.12,(.35,0,r));o.modifiers['b'].segments=6
     # téléphone posé sur la couette
-    TEL=(-1.55,-.35,1.045);tel=box((.36,.74,.035),TEL,NOIR,.016,(.05,-.04,-.35));ECR=mat('ecran','#BFD4FF',.3,em=3);ec=box((.33,.70,.004),(TEL[0],TEL[1],TEL[2]+.02),ECR,0,(.05,-.04,-.35))
+    TEL=(-1.55,-.35,1.045);tel=box((.27,.56,.03),TEL,NOIR,.014,(0,0,-.35));ECR=mat('ecran','#BFD4FF',.3,em=3);ec=box((.25,.53,.004),(TEL[0],TEL[1],TEL[2]+.0145),ECR,0,(0,0,-.35))
     # bureau, livres, lampe, chaussures, sac
     box((1.5,2.3,.09),(2.75,.9,1.25),BOIS,.03)
     for x in(2.1,3.4):
@@ -58,11 +60,11 @@ def scene_chambre():
     for h,l,c_,r in((.12,.85,'#C9983C',.1),(.09,.8,'#2F6F73',-.12),(.13,.72,'#B9472F',.2),(.07,.66,'#EFE7D6',0)):box((.58,l,h),(2.7,1.45,z+h/2),mat('l'+c_,c_,.6),.012,(0,0,r));z+=h
     cyl(.17,.04,(2.9,.45,1.31),LAITM);cyl(.016,.62,(2.9,.45,1.62),LAIT,0);cyl(.2,.22,(2.86,.42,1.98),mat('abat','#22304F',.4),.01,(.15,.2,0),.09)
     o=box((.62,.4,.8),(1.55,2.55,.42),mat('sac','#2F6F73',.85,sheen=.3),.15,(-.12,0,.2));box((.44,.12,.34),(1.52,2.3,.3),mat('sac2','#28595D',.85),.06,(-.12,0,.2))
-    MUG=mat('mug','#F1E8D6',.35,coat=.4);cyl(.10,.2,(2.28,.25,1.40),MUG,.02);text('0',.15,(2.262,.145,1.40),ORB,(pi/2,0,-.15),.004,'serif')
+    MUG=mat('mug','#F1E8D6',.35,coat=.4);cyl(.10,.2,(2.28,.25,1.40),MUG,.02);text('0',.15,(2.262,.145,1.40),ORB,(pi/2,0,-.15),.002,'serif').data.bevel_depth=0
     # tapis
     cyl(1.35,.03,(.75,-.2,.015),mat('tapis','#D9CBA9',.95,sheen=.4,bump=.5,bs=60),.01)
     # clins d'œil : sous l'hémicycle de l'affiche, un « Zéro » et la place dorée ; un mug « 0 » sur le bureau
-    ORA=mat('affor','#C98A1E',.35,1);text('Zéro',.30,(-3.455,.9,1.90),ORA,(pi/2,0,pi/2),.004,'serif')
+    ORA=mat('affor','#C98A1E',.35,1);text('Zéro',.30,(-3.455,.9,1.90),ORA,(pi/2,0,pi/2),.002,'serif').data.bevel_depth=0
     aa=pi-pi*2/8*3;cyl(.034,.05,(-3.455,.9+16.5*.0165*math.cos(pi/2-(aa-pi/2)*0-pi/8*1),2.2+16.5*.0165*math.sin(pi/2-pi/8)),ORA,0,(0,pi/2,0),seg=24)
     # dehors : dégradé du ciel, Canigou enneigé, collines boisées, village éclairé, étoiles, lune
     ciel()
@@ -137,7 +139,7 @@ def scene_france():
     for i in range(34):
         a=i*2.4;r=.035*i**.62;PL.append(ball(.024,(pa.x+r*math.cos(a),pa.y+r*math.sin(a),.34),LU))
     lp=light('POINT',(pa.x,pa.y,.9),1,'#FFB65A',.2)
-    light('AREA',(-9,7,11),900,'#8FB0FF',9,(0,0,0));light('AREA',(8,-9,5),160,'#FFD9A0',5,(0,0,0))
+    light('AREA',(-9,7,11),900,'#8FB0FF',9,(0,0,0)).visible_glossy=False;light('AREA',(8,-9,5),160,'#FFD9A0',5,(0,0,0))
     H=Heros(.07,14);SK=ciel();O_=[o.location.copy() for o in SK];KS=.07/.115;C1,G1,B1=(Vector(RC[k]) for k in('cam','vise','bille'))
     def pos(t):
         u=ss(3.5,15.2,t);w=Vector((-1.05,.25));p=pe.lerp(pa,u)+w*math.sin(pi*u)*1.0;return Vector((p.x,p.y,mix(.55,.62,u)+1.15*math.sin(pi*u)))
@@ -162,25 +164,40 @@ def scene_france():
         cam(c_,g,fo,H.o.location,2.8 if t<15.0 else 0)
     return f
 # ===================== 3. LA MACHINE À PISTON (34 s)
-def engr(R,n,M,loc,h=.28,ph=0):
-    p=[]
+def engr(R,n,M,loc,h=.26):       # couronne dentée ajourée, bras et moyeu
+    o_,i_=[],[]
     for i in range(n):
-        for a,r in((-.28,R*.87),(-.17,R),(.17,R),(.28,R*.87)):b=2*pi*(i+a)/n;p.append((r*math.cos(b),r*math.sin(b)))
-    e=bpy.data.objects.new('axe',None);S.collection.objects.link(e);e.location=loc;e.rotation_euler=(pi/2,0,0);o=prism(p,h,M,(0,0,0),.025);o.parent=e
-    for i in range(5):b=2*pi*i/5;cyl(R*.17,h+.05,(R*.5*math.cos(b),R*.5*math.sin(b),h/2),NUIT,.02,par=o)
-    cyl(R*.2,h+.22,(0,0,h/2),LAIT,.04,par=o);return o
+        for a,r in((-.27,R*.0+R-.13),(-.15,R),(.15,R),(.27,R-.13)):b=2*pi*(i+a)/n;o_.append((r*math.cos(b),r*math.sin(b)));i_.append(((R-.34)*math.cos(b),(R-.34)*math.sin(b)))
+    m=bmesh.new();A_=[m.verts.new((x,y,0)) for x,y in o_];B_=[m.verts.new((x,y,0)) for x,y in i_];N_=len(A_);F_=[m.faces.new((A_[k],A_[(k+1)%N_],B_[(k+1)%N_],B_[k])) for k in range(N_)]
+    q=bmesh.ops.extrude_face_region(m,geom=F_);bmesh.ops.translate(m,vec=(0,0,h),verts=[v for v in q['geom'] if isinstance(v,bmesh.types.BMVert)]);bmesh.ops.recalc_face_normals(m,faces=m.faces);me=bpy.data.meshes.new('roue');m.to_mesh(me)
+    e=bpy.data.objects.new('axe',None);S.collection.objects.link(e);e.location=loc;e.rotation_euler=(pi/2,0,0);o=bev(add(me,M),.022,2);o.parent=e
+    nb=5 if R>1 else 4
+    for k in range(nb):b=2*pi*k/nb;l=R-.3;box((l,.17 if R>1 else .13,h*.55),(l/2*math.cos(b),l/2*math.sin(b),h/2),M,.03,(0,0,b),o)
+    cyl(.24 if R>1 else .17,h+.12,(0,0,h/2),M,.04,par=o);cyl(.11,h+.24,(0,0,h/2),NUIT,.03,par=o);return o
 def scene_machine():
     world('#101A38',.22);random.seed(8)
-    PIER=mat('pierre','#D9CDB4',.7,bump=.12,bs=9,var=.12);BLEU=mat('panneau','#2A3E72',.68,bump=.05,bs=20);SOMB=mat('fond','#0F1730',.8);MARC=mat('marche','#EFE7D6',.5,bump=.05,bs=12);BB=mat('bille','#E9E0CE',.4,coat=.3)
+    PIER=mat('pierre','#DDD2BB',.62,bump=.03,bs=14,var=.07);BLEU=mat('panneau','#2A3E72',.68,bump=.05,bs=20);SOMB=mat('fond','#0F1730',.8);CREUX=mat('creux','#1D2C55',.75);DORU=mat('dorure','#DDA84C',.36,.75);CUIR=mat('cuir','#3A2318',.7);LAG=mat('laitong','#D8A24A',.38,1);LAGM=mat('laitong2','#B98436',.42,1);MARC=mat('marche','#EFE7D6',.5,bump=.05,bs=12);BB=mat('bille','#E9E0CE',.4,coat=.3)
     box((22,2.9,.6),(-5.05,-.05,-.3),PIER,.06);box((22,2.5,7),(-5.05,0,-4.1),BLEU,.05);box((1.86,2.5,.9),(7.0,.35,-7.0),BLEU,0)
     box((24,.5,16),(-5.05,1.75,3.4),BLEU,0);box((60,.5,40),(0,5,5),SOMB,0)
-    # panneaux du fond et rivets
-    for i in range(7):
-        x=-14+i*3;box((2.75,.1,2.6),(x,1.47,5.6),BLEU,.05);box((2.75,.1,3.2),(x,1.47,2.2),BLEU,.05)
-        for a in(-1.2,1.2):
-            for z in(4.5,6.7,.8,3.6):ball(.05,(x+a,1.4,z),LAIT)
+    # boiseries : cadre en relief et panneau bombé
+    for i in range(8):
+        x=-14+i*2.72
+        for z,h in((2.05,3.3),(5.55,3.0),(9.2,3.6)):box((2.46,.12,h),(x,1.48,z),BLEU,.05);box((2.1,.14,h-.36),(x,1.42,z),CREUX,.04);box((1.86,.16,h-.6),(x,1.36,z),BLEU,.09)
     # estrade : un grand bloc de pierre, porte lumineuse en arc
-    X0=7.05;box((16,4,12),(X0+8,.65,0),PIER,.08);box((16.2,4.2,.22),(X0+8,.6,5.92),LAITM,.05)
+    X0=7.05;box((16,4,12),(X0+8,.65,0),PIER,.08);box((16.1,4.06,.07),(X0+8.03,.62,5.985),LAITM,.02)
+    # façade classique : soubassement, pilastres, panneaux moulurés, frise et corniche
+    yf=-1.35;fa=lambda x0,x1,z0,z1,d,b=.03,M=PIER:box((x1-x0,d+.2,z1-z0),((x0+x1)/2,yf-d/2+.1,(z0+z1)/2),M,b)
+    for z0,z1,d in((5.70,5.95,.34),(5.52,5.70,.22),(5.40,5.52,.12),(4.02,4.16,.16),(3.90,4.02,.08),(-1.1,-.75,.26),(-1.3,-1.1,.18),(-6,-1.3,.12)):fa(X0+.02,X0+16,z0,z1,d)
+    for i in range(5):
+        x=X0+.18+i*3.5
+        fa(x,x+.86,-.75,3.9,.12);fa(x-.07,x+.93,3.62,3.9,.2);fa(x-.07,x+.93,-.75,-.5,.2)
+        for q in range(4):fa(x+.14+q*.165,x+.22+q*.165,-.35,3.45,.155,.03)
+        a,b=x+1.24,x+3.12
+        for e_,d in((0,.09),(.2,.05)):
+            z0,z1=-.35+e_,3.45-e_;w=.09;fa(a+e_,b-e_,z0,z0+w,d,.025);fa(a+e_,b-e_,z1-w,z1,d,.025);fa(a+e_,a+e_+w,z0,z1,d,.025);fa(b-e_-w,b-e_,z0,z1,d,.025)
+    # le mur continue derrière la porte
+    box((16,.4,9),(X0+8,2.55,10.4),BLEU,0)
+    for x in(8.6,10.35,16.65,18.4):box((1.4,.12,5.2),(x,2.33,9.0),BLEU,.05);box((1.14,.14,4.9),(x,2.28,9.0),CREUX,.04);box((.94,.16,4.66),(x,2.22,9.0),BLEU,.08)
     PORTE=mat('porte','#FFD48A',.5,em=6);xp=13.5
     T=PORTE.node_tree;tc=T.nodes.new('ShaderNodeTexCoord');im_=T.nodes.new('ShaderNodeTexImage');im_.image=bpy.data.images.load(D+'portail.exr');im_.image.colorspace_settings.name='Linear Rec.709';im_.extension='EXTEND';im_.interpolation='Cubic';eP=T.nodes.new('ShaderNodeEmission');mP=T.nodes.new('ShaderNodeMixShader');T.links.new(tc.outputs['Window'],im_.inputs[0]);T.links.new(im_.outputs[0],eP.inputs[0]);oP=next(n for n in T.nodes if n.type=='OUTPUT_MATERIAL');T.links.new(T.nodes['Principled BSDF'].outputs[0],mP.inputs[1]);T.links.new(eP.outputs[0],mP.inputs[2]);T.links.new(mP.outputs[0],oP.inputs[0]);mP.inputs[0].default_value=0
     pr=[(1.35*math.cos(a),1.9+1.35*math.sin(a)) for a in[pi*i/30 for i in range(31)]]+[(-1.35,0),(1.35,0)];prism(pr,.05,PORTE,(xp,2.0,6.03),0,(pi/2,0,0))
@@ -188,18 +205,29 @@ def scene_machine():
         for i in range(17):a=pi*i/16;box((.34,h,.36),(xp+r*math.cos(a),1.95,6.03+1.9+r*math.sin(a)),IVO,.03,(0,-a,0))
         for s in(-1,1):box((.4,.4,1.95),(xp+s*r,1.95,7.0),IVO,.03)
     lpo=light('AREA',(xp-.2,1.6,7.6),260,'#FFCB7D',1.8,(9,-1,6))
-    text('LA POLITIQUE',.8,(11.6,-1.4,4.7),LAIT,ext=.05)
+    to=text('LA POLITIQUE',1.12,(11.75,yf-.03,4.80),DORU,ext=.03,font='serif-r');to.data.space_character=1.12
     # piston : corps, tige, plateau, cadran, enseigne
     XP=6.05;cyl(1.02,3.4,(XP,-.45,-2.3),LAIT,.08);
     for z in(-.75,-2.2,-3.8):cyl(1.12,.22,(XP,-.45,z),LAITM,.05)
     tige=cyl(.26,8,(XP,-.45,-4.2),ACIER,.03);plat=cyl(.93,.22,(XP,-.45,-.11),LAIT,.07);pl2=cyl(.6,.3,(XP,-.45,-.3),LAITM,.05)
-    box((3.6,.14,1.0),(2.6,1.42,4.55),LAITM,.08);text('PISTON',.82,(2.6,1.33,4.53),NUIT,ext=.035)
+    box((3.9,.14,1.12),(1.55,1.26,7.0),LAGM,.06);box((3.62,.05,.86),(1.55,1.18,7.0),NUIT,.03);to=text('PISTON',.74,(1.55,1.15,6.98),DORU,ext=.02);to.data.space_character=1.1
     # voyant
     VO=mat('voyant','#FF3B22',.3,em=1);cyl(.055,1.9,(4.75,.95,.95),LAIT,.01);ball(.24,(4.75,.95,2.0),VO);cyl(.27,.1,(4.75,.95,1.78),LAITM,.02);lv=light('POINT',(4.75,.6,2.0),10,'#FF3B22',.24)
     # engrenages et tuyaux
-    G=[(engr(1.35,16,LAIT,(-2.3,1.4,4.6)),1,16),(engr(.85,10,LAITM,(-.2,1.4,3.9)),-1.6,10),(engr(.6,8,LAIT,(-3.9,1.4,3.35)),-2,8),(engr(1.0,12,ACIER,(-6.2,1.4,4.9)),.8,12)]
-    for z,r in((6.95,.13),(7.35,.09)):cyl(r,24,(-5,1.25,z),LAIT,0,(0,pi/2,0))
-    for x in(-11,-4.6,.6):cyl(.13,1.4,(x,1.25,7.6),LAIT,0);cyl(.2,.16,(x,1.25,6.95),LAITM,.03,(0,pi/2,0))
+    TH0=[-.42,.62];G1=Vector((-4.3,1.12,4.7));mm=.075;D_=lambda a,b:mm*(a+b)-.075;v_=lambda th,d:Vector((d*math.cos(th),0,d*math.sin(th)));G2=G1+v_(TH0[0],D_(22,13));G3=G2+v_(TH0[1],D_(13,10))
+    G=[(engr(mm*22,22,LAG,G1),22),(engr(mm*13,13,LAGM,G2),13),(engr(mm*10,10,LAG,G3),10)]
+    def tourne(a):
+        f=[a];n=[22,13,10]
+        for k in(0,1):f.append(TH0[k]+pi-(n[k]/n[k+1])*(f[k]-TH0[k])-pi/n[k+1])
+        for (o,_),q in zip(G,f):o.rotation_euler=(0,0,q)
+        for p_ in PO:p_.rotation_euler=(0,0,f[2])
+    # la courroie relie la dernière roue au piston
+    PO=[];zc=G3.z;x1,x2=G3.x,5.75
+    for x in(x1,x2):e=bpy.data.objects.new('axe',None);S.collection.objects.link(e);e.location=(x,1.2,zc);e.rotation_euler=(pi/2,0,0);o=cyl(.36,.2,(0,0,-.02),LAGM,.03,par=e);PO.append(o);cyl(.09,.5,(0,0,0),NUIT,.02,par=o)
+    for k in range(4):b=pi/2*k;cyl(.05,.24,(.2*math.cos(b),.2*math.sin(b),0),NUIT,.01,par=PO[1])
+    for z in(-.375,.375):box((x2-x1,.11,.035),((x1+x2)/2,1.2,zc+z),CUIR,.01)
+    for x,s_ in((x1,-1),(x2,1)):
+        q=[(math.sin(a)*rr*s_,math.cos(a)*rr) for rr,rg in((.392,range(0,25)),(.358,range(24,-1,-1))) for a in[pi*k/24 for k in rg]];prism(q,.11,CUIR,(x,1.255,zc),0,(pi/2,0,0))
     # rails
     for y in(-.95,.05):cyl(.05,19,(-4.5,y,.09),LAIT,0,(0,pi/2,0))
     # goulotte de rejet devant le plateau
@@ -260,7 +288,7 @@ def scene_machine():
         vert=max([ss(t0-.35,t0-.1,t)*(1-ss(t0+1.4,t0+1.8,t)) for t0,k,_ in CY if k=='o']+[0]);rouge=ss(10.9,11.2,t)*(1-ss(13,13.4,t));bl=(.5+.5*math.sin(t*22))*ss(JAM,JAM+.2,t)*(1-ss(JAM+1.8,JAM+2.4,t));fi=ss(25,26,t);r=rouge+bl
         col=(1,.05,.02,1) if r>max(vert,fi) else (1,.6,.18,1) if fi>vert else (.12,1,.3,1) if vert>.02 else (1,.6,.3,1);k=max(vert,r,fi*.8);em(VO,.05+16*k,col);lv.data.energy=60*k;lv.data.color=col[:3]
         a=t*.9 if t<JAM else JAM*.9+.45*(1-math.exp(-(t-JAM)*2.2))+.05*math.sin((t-JAM)*24)*math.exp(-(t-JAM)*2)
-        for o,s,n in G:o.rotation_euler=(0,0,a*s)
+        tourne(-a*.75)
         nu=ss(JAM+.1,JAM+1.6,t)*(1-ss(24.2,27,t));cle.data.energy=1500*(1-.82*nu);rim.data.energy=500*(1-.4*nu);fil.data.energy=260*(1-.5*nu);fin.data.energy=1300*ss(24.5,28,t);lpo.data.energy=260+500*ss(26,30,t)
         for i,o in enumerate(MA):o.location.y=mix(2.9,.15,ss(24.5+i*.17,25.3+i*.17,t))
         c_=path([(0,-3.2,-17.5,4.6),(3.5,2.6,-18.5,4.4),(8,3.8,-18.5,4.6),(11.2,3.6,-10.5,2.7),(14.5,1.8,-11,2.6),(16.8,3.2,-17.5,4.2),(18.6,4.6,-9.0,2.0),(21.5,5.2,-6.4,1.3),(23.6,5.0,-7.6,1.7),(26,3.2,-19,5.4),(30,5.0,-19,6.0),(34,11.2,-9.5,8.0)],t);v_=ss(29.6,33.15,t)
@@ -357,4 +385,17 @@ def scene_hemi():
         u=ss(26,31.6,t);g_=path([(0,0,3.0,1.9),(5,2.6,3.4,1.6),(9.5,.6,1.5,1.4),(13.5,1.8,1.9,1.1),(17,3.1,2.9,1.6),(20,2.9,3.4,1.7),(25,0,4.2,2.0),(29,0,3.0,.8),(32,0,1.91,0),(44,0,1.91,0)],t)
         le=path([(0,26.),(5,34.),(9,28.),(17,34.),(25,25.),(32,36.),(44,36.)],t);foc=p if 6<t<24 else (sp if t<=6 else g_);cam(c_,g_,le,foc,3.0 if t<24 else 0)
         if t>=31.95:CAM.rotation_euler=(0,0,0)
+    return f
+
+# ===================== 5. LA PLACE D'APRÈS (8 s)
+def scene_place():
+    f0=scene_hemi();FA=bpy.data.meshes['fauteuil']
+    for o in list(S.collection.objects):
+        if o!=CAM:bpy.data.objects.remove(o)
+    world('#0B1020',.10);SO=mat('sol5','#2B375C',.38,coat=.2,var=.15,bs=1.1);cyl(40,.2,(0,0,-.1),SO,0,seg=128);add(FA,None,(0,0,0),(0,0,-.30))
+    sp=light('SPOT',(-1.6,-2.2,8.5),0,'#FFD9A0',.35,(0,.1,.4),spot_size=.44,spot_blend=.65);rim=light('AREA',(4,5,4.5),0,'#8FB0FF',3,(0,0,.8));rim.visible_glossy=False;H=Heros(.24,26)
+    def f(t):
+        k=ss(.5,.85,t);sp.data.energy=6500*k*(1+.25*math.exp(-max(0,t-.7)*3));rim.data.energy=130*k
+        p=path([(3.3,-7.2,-2.6,.24),(5.0,-3.0,-1.75,.24),(6.1,-1.75,-1.35,.24),(8,-1.62,-1.3,.24)],t);H.a(p,1);H.o.hide_render=t<3.3;H.l.hide_render=t<3.3
+        cam(path([(0,.5,-9.2,2.0),(8,.25,-7.9,1.75)],t),(-.35,0,.62),44,(0,-.3,.7),3.2)
     return f

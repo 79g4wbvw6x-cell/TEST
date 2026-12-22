@@ -2,7 +2,7 @@
 import sys,os,subprocess,cv2,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 S='/tmp/claude-0/s/902918356511/scratchpad/';D=os.path.dirname(os.path.abspath(__file__))+'/'
-AC=[('chambre',0,384),('france',15.2,432),('machine',32.4,816),('hemi',65.6,984)];FPS=24;FIN=114.5
+AC=[('chambre',0,384),('france',15.2,432),('machine',32.4,816),('hemi',65.6,984)];FPS=24;FP=113.4;FIN=121.5      # FP : dernier plan, la place d'après
 if sys.argv[1]=='post':
     import post;s,a,b=sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);q=post.Suite(f'{S}r/{s}');os.makedirs(f'{S}p/{s}',exist_ok=True)
     for i in range(a,b):
@@ -14,7 +14,7 @@ TX=[(1.0,4.3,'Tu as 17 ans.'),(5.2,9.4,'Tu as des idées pour changer les choses
 (17.4,21.4,'Partout en France, d’autres sont comme toi.'),(26.6,31.4,'Alors tu tentes ta chance.'),
 (33.4,37.0,'Mais pour entrer, il faut un piston.'),(38.6,42.2,'Ceux qui en ont un passent devant.'),(44.0,48.0,'Toi, on te renvoie.'),
 (53.4,56.6,'Et si on bloquait la machine ?'),(59.4,64.4,'Les mêmes marches, pour tout le monde.'),
-(68.4,73.4,'Il reste une place.'),(86.6,91.0,'C’est la tienne.')]
+(68.4,73.4,'Il reste une place.'),(86.6,91.0,'C’est la tienne.'),(115.2,119.9,'La prochaine est pour toi.')]
 R='/home/user/TEST/my-video/public/teaser/'
 f1=ImageFont.truetype(S+'serif-r.ttf',86);fs=ImageFont.truetype(S+'geist6.ttf',212);fi=ImageFont.truetype(S+'serif.ttf',244);f2=ImageFont.truetype(S+'serif-r.ttf',60)
 def calque(fn):
@@ -103,20 +103,21 @@ def image(t,TXT=True):
         y=lis(s,i,n)
         if s=='hemi' and i>768:y=y*(1-ss(768,786,i))+fin(max(i,769))*ss(768,786,i) if i<790 else fin(i)
         x=y                          # coupe franche : les deux scènes partagent le même cadre au raccord
+    if fr>=round(FP*FPS):x=lis('place',fr-round(FP*FPS),196)
     x=x*ss(0,1.4,t)
-    if t>97:x=x*(1-ss(97.5,100.5,t)*BAS)   # sol parfaitement noir sous le logo
-    if t>94.8:x=x*(1-ss(94.8,96.2,t)*BAS2)
-    x=reduit(x,t)
+    if 97<t<FP:x=x*(1-ss(97.5,100.5,t)*BAS)   # sol parfaitement noir sous le logo
+    if 94.8<t<FP:x=x*(1-ss(94.8,96.2,t)*BAS2)
+    if t<FP:x=reduit(x,t)
     if not TXT:return x
     for a,b,m,o in CT:
         if a-.1<t<b+.1:k=ss(a,a+.7,t)*(1-ss(b-.6,b,t));x=x*(1-.72*o*k)[...,None];x=pose(x,m,IV,k)
-    x=pose(x,M1,IV,ss(106.2,107.2,t));x=pose(x,M2,OR,ss(106.7,107.9,t));x=pose(x,M3,IV*.9,ss(108.6,109.8,t))
+    if t<FP:nu=1-ss(112.3,FP-.15,t);x=pose(x,M1,IV,ss(106.2,107.2,t));x=pose(x,M2,OR,ss(106.7,107.9,t));x=pose(x,M3,IV*.9,ss(108.4,109.6,t));x=x*nu
     return (np.clip(x*(1-ss(FIN-1.3,FIN-.2,t)),0,1)*255+.5).astype('u1')
 VERT=bool(os.environ.get('VERTICAL'))
 if VERT:
     # centre horizontal du cadrage (0..1) et largeur visible, suivis à la main pour chaque acte
-    CX=[(0,.40),(3,.40),(5,.40),(7,.42),(9.2,.62),(10.6,.60),(12.4,.50),(15.2,.50),(16.5,.52),(19,.53),(23,.50),(27,.50),(31,.50),(32.4,.52),(34.5,.55),(36,.64),(38.5,.60),(40.3,.64),(42.2,.62),(43.5,.66),(45.5,.45),(47.6,.45),(48.9,.66),(50.5,.62),(52,.58),(55,.52),(56.6,.45),(59,.48),(60.8,.62),(62,.62),(64,.70),(65.6,.55),(68,.56),(71,.60),(73.5,.60),(75.8,.45),(79,.47),(81,.60),(82.5,.66),(84.2,.57),(86,.55),(90,.52),(94,.50),(FIN,.50)]
-    LX=[(0,900),(12,860),(15.2,900),(16.4,1180),(26,1180),(30,900),(32.4,1080),(34.5,1240),(41,1240),(43,900),(44,860),(48,900),(49.5,980),(52,860),(56,900),(57.5,1120),(62,1060),(64,860),(66,1000),(76,900),(86,1000),(90,1100),(94,1500),(97.4,1640),(103.6,1640),(106.6,1180),(FIN,1180)]
+    CX=[(0,.40),(3,.40),(5,.40),(7,.42),(9.2,.62),(10.6,.60),(12.4,.50),(15.2,.50),(16.5,.52),(19,.53),(23,.50),(27,.50),(31,.50),(32.4,.52),(34.5,.55),(36,.64),(38.5,.60),(40.3,.64),(42.2,.62),(43.5,.66),(45.5,.45),(47.6,.45),(48.9,.66),(50.5,.62),(52,.58),(55,.52),(56.6,.45),(59,.48),(60.8,.62),(62,.62),(64,.70),(65.6,.55),(68,.56),(71,.60),(73.5,.60),(75.8,.45),(79,.47),(81,.60),(82.5,.66),(84.2,.57),(86,.55),(90,.52),(94,.50),(113.3,.50),(113.4,.455),(FIN,.455)]
+    LX=[(0,900),(12,860),(15.2,900),(16.4,1180),(26,1180),(30,900),(32.4,1080),(34.5,1240),(41,1240),(43,900),(44,860),(48,900),(49.5,980),(52,860),(56,900),(57.5,1120),(62,1060),(64,860),(66,1000),(76,900),(86,1000),(90,1100),(94,1500),(97.4,1640),(103.6,1640),(106.6,1180),(113.3,1180),(113.4,1020),(FIN,1000)]
     def interp(K,t):
         i=max(0,min(len(K)-2,next((j for j in range(len(K)-1) if t<K[j+1][0]),len(K)-2)));a,b=K[i],K[i+1];return a[1]+(b[1]-a[1])*ss(0,1,(t-a[0])/(b[0]-a[0]))
     lisse=lambda K,t:sum(interp(K,min(FIN,max(0,t+d)))*w for d,w in((-.7,.12),(-.35,.22),(0,.32),(.35,.22),(.7,.12)))
@@ -134,14 +135,15 @@ if VERT:
     FO=np.array([28,16,12],'f4')/255
     image0=image
     def vimage(t):
-        x=image0(t,False);w=lisse(LX,t);cx=np.clip(lisse(CX,t)*1920,w/2,1920-w/2);sc=1080/w;h=1080*sc;cy=760 if t<94 else 760+(780-760)*ss(94,97,t)
+        dp=t>=FP-.02;li=interp if dp else lambda K,u:lisse(K,min(u,112.5) if u>108 else u)
+        x=image0(t,False);w=li(LX,t);cx=np.clip(li(CX,t)*1920,w/2,1920-w/2);sc=1080/w;h=1080*sc;cy=760 if t<94 else 760+(780-760)*ss(94,97,t)
         im=cv2.warpAffine(x.astype('f4'),np.array([[sc,0,540-cx*sc],[0,sc,cy-540*sc]]),(1080,1920),flags=cv2.INTER_AREA if sc<1 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
-        Y=np.arange(1920,dtype='f4');fd=min(190,h*.17);al=np.clip((Y-(cy-h/2))/fd,0,1)*np.clip(((cy+h/2)-Y)/fd,0,1);al=al*al*(3-2*al);al=al+(((Y>cy-h/2)&(Y<cy+h/2))*1.-al)*ss(95,98,t)
+        Y=np.arange(1920,dtype='f4');fd=min(190,h*.17);al=np.clip((Y-(cy-h/2))/fd,0,1)*np.clip(((cy+h/2)-Y)/fd,0,1);al=al*al*(3-2*al);al=al+(((Y>cy-h/2)&(Y<cy+h/2))*1.-al)*(0 if dp else ss(95,98,t))
         fo=FO*(1-ss(95,98,t))*ss(0,1.4,t);am=cv2.GaussianBlur(cv2.resize(im,(135,240),interpolation=cv2.INTER_AREA),(0,0),26);am=cv2.resize(am,(1080,1920),interpolation=cv2.INTER_CUBIC)*.17*(1-ss(95,98,t))
         im=im*al[:,None,None]+(fo+am)*(1-al)[:,None,None]
         for a,b,m in VT:
             if a-.1<t<b+.1:im=pose(im,m,IV,ss(a,a+.7,t)*(1-ss(b-.6,b,t)))
-        im=pose(im,V1,IV,ss(106.2,107.2,t));im=pose(im,V2,OR,ss(106.7,107.9,t));im=pose(im,V3,IV*.9,ss(108.4,109.6,t))
+        if not dp:nu=1-ss(112.3,FP-.15,t);im=pose(im,V1,IV*nu,ss(106.2,107.2,t));im=pose(im,V2,OR*nu,ss(106.7,107.9,t));im=pose(im,V3,IV*.9*nu,ss(108.4,109.6,t));im=im*(nu if t>112 else 1)
         return (np.clip(im*(1-ss(FIN-1.3,FIN-.2,t)),0,1)*255+.5).astype('u1')
     image=vimage
 if len(sys.argv)>3:
