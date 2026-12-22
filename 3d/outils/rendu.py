@@ -121,4 +121,13 @@ elif sc=='plaque':
     load('12-plaque',(0,-1,0),(90,0,0),(INK,PAP),(4.05,));area((-300,-420,420),120,2.6e6,(0,0,0));cam((0,0,18),14,6,1000,130)
 elif sc=='film':
     studio();load('13-film-sculpte',mats=(PAP,));cam((0,0,88),28,20,1100,150)
+if sc.startswith('gradins'):
+    import json as J
+    studio();q=J.load(open(os.path.dirname(os.path.abspath(__file__))+'/../gradins.json'));peint='peint' in sc;b=2.45*3.15+4+34
+    load('14-logo-gradins',(0,0,b),(90,0,0),(PAP,INK) if peint else (PAP,),(22.5,) if peint else ())
+    if peint:
+        CO=['#E4572E','#2E86AB','#F2B632','#3A9D6E','#E27BB1','#6C4AB6','#F28C28']
+        for k,(x,y,h,l,rg) in enumerate(q['p']):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=72,radius=q['r']-1.25,depth=.3,location=(x,-h-.1,y+b),rotation=(math.pi/2,0,0));bpy.context.object.data.materials.append(mat('c%d'%k,'#D9A93A' if l else CO[(k*3+rg)%7],.6))
+    cam((0,-8,58),{'gradins-peint':-24,'gradins':-48,'gradins-face':0}[sc],{'gradins-face':3}.get(sc,14),1100,205)
 bpy.ops.render.render(write_still=True)

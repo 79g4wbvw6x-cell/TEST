@@ -1,5 +1,5 @@
 <title>Objets Mandat Zéro</title>
-<meta name="claude:search" content="Visite en 3D de treize objets à imprimer autour du logo Mandat Zéro : un fauteuil porte-téléphone, une plaque de rue « Place libre », un mot qui change selon l'angle, un hémicycle en huit porte-clés, un projecteur pour téléphone, une lanterne aux 348 points de lumière, une image cachée, un éventail et un vase. On choisit un objet, on le fait tourner du doigt et un curseur montre son secret.">
+<meta name="claude:search" content="Visite en 3D de quatorze objets à imprimer autour du logo Mandat Zéro : le logo en gradins à peindre, un fauteuil porte-téléphone, une plaque de rue « Place libre », un mot qui change selon l'angle, un hémicycle en huit porte-clés, un projecteur pour téléphone, une lanterne aux 348 points de lumière, une image cachée, un éventail et un vase. On choisit un objet, on le fait tourner du doigt et un curseur montre son secret.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -30,7 +30,7 @@ input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#C79
 @media(min-width:760px){.bas{grid-template-columns:1.1fr 1fr;align-items:end}}
 </style>
 <main>
-<nav id="nav" aria-label="Les treize objets"></nav>
+<nav id="nav" aria-label="Les quatorze objets"></nav>
 <div id="scene"><div id="att">Chargement des objets…</div></div>
 <div class="bas"><div><h1 id="t"></h1><p id="d"></p></div>
 <div><label for="c"><span id="g"></span><span id="h"></span></label><input type="range" id="c" min="0" max="1000" value="0"><p class="fait" id="f"></p></div></div>
@@ -40,6 +40,7 @@ input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#C79
 {
 const $=i=>document.getElementById(i),PI=Math.PI,calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const OBJ=[
+{n:'Le logo en gradins',k:13,d:"De face, c'est le logo exact. De côté, les sièges montent rang par rang, et trois places se lèvent au milieu des autres. Chaque siège a un dessus plat : une couleur chacun.",g:'Blanc, de face',h:'Peint, de côté',f:"<b>17,6 cm de large, 13 cm de haut, 1 pièce, 89 g.</b> Une seule couleur, sans supports. Il tient debout, ou s'accroche à une vis."},
 {n:'Ton siège',k:10,d:"Un vrai fauteuil d'hémicycle, à ta place. Ton téléphone s'assoit dedans, le câble passe par en dessous. Le logo est devant et derrière, prêt à peindre.",g:'Le siège',h:'Occupé, puis de dos',f:"<b>12 cm de large, 13 cm de haut, 1 pièce, 117 g.</b> Une seule couleur, sans supports. Le blanc est idéal pour les Posca."},
 {n:'Place libre',k:11,d:"Une plaque de rue à accrocher chez soi, au local ou sur une porte. Il y a une place libre, et elle est pour la personne qui la regarde.",g:'Sortie de la machine',h:'Peinte au Posca',f:"<b>19 × 14 cm, 1 pièce, 57 g.</b> Une seule couleur, sans supports. Deux trous de vis, ou de l'adhésif double face. Les reliefs guident le feutre."},
 {n:'Le film sculpté',k:12,d:"L'animation devenue objet : les 27 points partent d'un M, passent par un Z puis un zéro, et finissent en logo. Leurs trajets sont les fils.",g:'De côté',h:"D'en haut, le logo",f:"<b>19 cm de haut, 1 pièce, environ 200 g avec les supports.</b> Une seule couleur. C'est la pièce la plus difficile : 31 heures, à garder pour la fin."},
@@ -55,7 +56,7 @@ const OBJ=[
 {n:'Le pot à stylos',k:4,d:"De côté, trois rangs de tubes. D'en haut, le logo exact : 27 sièges, dont trois en or.",g:'De côté',h:"D'en haut",f:"<b>14 cm de large, 1 pot et 3 bagues, 103 g.</b> Sans supports. Chaque tube accepte un stylo de 9 mm au plus. C'est le plus long à imprimer."}];
 let i=0,v=0,but=0,rx=0,ry=0,rxT=0,ryT=0,pret=0;
 $('nav').innerHTML=OBJ.map((o,k)=>`<button id="o${k}" aria-pressed="false">${o.n}</button>`).join('');
-const DEB=[0,.12,.6,0,.05,0,0,0,0,0,0,0,0],FIN=[1,.62,.6,1,1,1,1,1,1,1,1,1,1];
+const DEB=[0,.12,.6,0,.05,0,0,0,0,0,0,0,0,0],FIN=[1,.62,.6,1,1,1,1,1,1,1,1,1,1,1];
 function va(k,anim){const o=OBJ[k];i=o.k;$('t').textContent=o.n;$('d').textContent=o.d;$('g').textContent=o.g;$('h').textContent=o.h;$('f').innerHTML=o.f;
 document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',j==k));document.body.classList.toggle('nuit',!!o.nuit);
 v=DEB[i];but=v;rxT=ryT=rx=ry=0;$('c').value=v*1000;$('c').setAttribute('aria-label',o.g+' à '+o.h);if(anim)$('o'+k).scrollIntoView({block:'nearest',inline:'center',behavior:calme?'auto':'smooth'});if(pret){montre();demo()}}
@@ -71,7 +72,7 @@ const con=new THREE.DirectionalLight(0xdfe8ff,.28);con.position.set(300,-120,120
 const ombre=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),new THREE.ShadowMaterial({opacity:.2}));ombre.receiveShadow=true;S.add(ombre);
 const L=h=>new THREE.Color(h).convertSRGBToLinear(),ENC=L('#1d2b50'),PAP=L('#F7F2E8'),OR=L('#C9983C'),NOIR=L('#2a3145'),CLAIR=L('#5f73a8');
 const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.55});
-const G={},grp=Array.from({length:13},()=>{const g=new THREE.Group();S.add(g);return g});
+const G={},grp=Array.from({length:14},()=>{const g=new THREE.Group();S.add(g);return g});
 const dec=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let k=0;k<u.length;k++)u[k]=b.charCodeAt(k);return new T(u.buffer)};
 function piece(q,cols,cuts=[]){ // normales lissées sous 35°, couleur selon la hauteur
  const V=dec(q[0],Int16Array),I=dec(q[1],Uint16Array),n=I.length/3,P=new Float32Array(n*9),N=new Float32Array(n*9),K=new Float32Array(n*9),F=new Float32Array(n*3),W=new Float32Array(n),par=Array.from({length:V.length/3},()=>[]);
@@ -82,7 +83,7 @@ function piece(q,cols,cuts=[]){ // normales lissées sous 35°, couleur selon la
  const g=new THREE.BufferGeometry();[['position',P],['normal',N],['color',K]].forEach(([a,b])=>g.setAttribute(a,new THREE.BufferAttribute(b,3)));const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;return m}
 const pose=(k,m,x=0,y=0,z=0,rz=0)=>{m.position.set(x,y,z);m.rotation.z=rz;grp[k].add(m);return m};
 const lisse=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
-let tel11,pl12,BL=[],dome,lum,gl=[],plaq,ph,P2=[],soc,face,dos,nfc,halo,cone,proj;
+let gr14=[],tel11,pl12,BL=[],dome,lum,gl=[],plaq,ph,P2=[],soc,face,dos,nfc,halo,cone,proj;
 function construis(q){
  const d=20*2**.5+5;
  pose(0,piece(q['1-mot-socle'],[PAP]));pose(0,piece(q['1-mot-piston-mandat'],[ENC]),0,d/2+1,34.8);pose(0,piece(q['1-mot-zero'],[OR]),0,-d/2-.4,4.8);
@@ -116,6 +117,7 @@ function construis(q){
  pose(9,piece(q['10-vase'],[ENC]));
  pose(10,piece(q['11-siege'],[PAP]));{const m=tel11=new THREE.Mesh(new THREE.BoxGeometry(72,8,150),new THREE.MeshStandardMaterial({color:L('#20263a'),roughness:.3}));m.castShadow=true;m.rotation.x=-PI/12;grp[10].add(m)}
  pl12=[piece(q['12-plaque'],[PAP]),piece(q['12-plaque'],[ENC,PAP],[4.05])];pl12.forEach(m=>{m.rotation.x=PI/2;m.position.set(0,0,52);grp[11].add(m)});pl12[1].material=mat.clone();pl12[1].material.transparent=true;pl12[1].material.polygonOffset=true;pl12[1].material.polygonOffsetFactor=-2;pl12[1].material.polygonOffsetUnits=-2;
+ {const b=45.7,g=q.gradins,co=['#E4572E','#2E86AB','#F2B632','#3A9D6E','#E27BB1','#6C4AB6','#F28C28'],a=piece(q['14-logo-gradins'],[PAP]),t=piece(q['14-logo-gradins'],[PAP,PAP,ENC],[22,22.6]);[a,t].forEach(m=>{m.rotation.x=PI/2;m.position.z=b;grp[13].add(m)});t.material=mat.clone();Object.assign(t.material,{transparent:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});gr14.push(t);g.p.forEach(([x,y,h,l,r],k)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(g.r-1.2,40),new THREE.MeshStandardMaterial({color:L(l?'#D9A93A':co[(k*3+r)%7]),roughness:.6,transparent:true,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6}));m.renderOrder=3;m.rotation.x=PI/2;m.position.set(x,-h-.3,y+b);grp[13].add(m);gr14.push(m)})}
  pose(12,piece(q['13-film-sculpte'],[PAP,ENC],[186.3]));
 }
 // caméra : azimut, élévation, cible, largeur et hauteur à cadrer
@@ -134,6 +136,7 @@ function vue(){const t=v;
  if(i==10){const a=lisse(.05,.45,t),b=lisse(.55,1,t),h=(1-a)*60+b*90;tel11.visible=t>.05&&b<.98;const c=75+h;tel11.position.set(0,-15.5+Math.sin(PI/12)*c,34+Math.cos(PI/12)*c);return[mix(-28,-155,b),16,[0,-20,66+(1-b)*a*18],mix(150,150,t),mix(150,205,a*(1-b))]}
  if(i==11){pl12[1].material.opacity=lisse(.1,.9,t);pl12[1].visible=t>.02;return[mix(-26,-6,t),8,[0,0,72],206,156]}
  if(i==12)return[mix(-30,0,lisse(0,.9,t)),mix(12,89.5,lisse(.1,1,t)),[0,0,mix(96,190,lisse(.45,1,t))],mix(130,112,t),mix(215,108,lisse(.5,1,t))]
+ if(i==13){gr14.forEach((m,k)=>{if(!k){m.material.opacity=lisse(.5,.95,t);m.visible=t>.5}else{const e=lisse(.05+k*.025,.17+k*.025,t);m.visible=e>.01;m.scale.set(e,e,1)}});return[mix(0,-38,lisse(.1,1,t)),mix(4,16,t),[0,-8,64],194,150]}
  if(i==9)return[t*120-30,14,[0,0,82],130,196];
  return[mix(-28,0,t),mix(24,89.5,t),[0,0,mix(28,0,t)],mix(170,160,t),mix(128,108,t)]}
 const fini=[0,0,1,0,0];

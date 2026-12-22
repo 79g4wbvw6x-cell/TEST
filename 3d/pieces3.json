@@ -1,4 +1,15 @@
 {
+ "14-logo-gradins": {
+  "color": "papier",
+  "size": [
+   176.0,
+   130.9,
+   27.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 248.5
+ },
  "11-siege": {
   "color": "papier",
   "size": [

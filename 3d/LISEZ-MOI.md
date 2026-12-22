@@ -38,12 +38,14 @@ Une seule couleur de fil, de préférence du blanc mat.
 |---|---|---|---|---|
 | 11. Ton siège (porte-téléphone) | `11-siege` | 118 g | 7 h 50 | non ; le logiciel signale un petit surplomb, cocher « supports sur le plateau seulement » en cas de doute |
 | 12. Place libre (plaque de rue) | `12-plaque` | 57 g | 5 h 20 | non |
+| 14. Le logo en gradins | `14-logo-gradins` | 89 g | 7 h 15 | non |
 | 13. Le film sculpté | `13-film-sculpte` | environ 200 g | 31 h | oui, organiques ; pièce difficile, à garder pour la fin |
 
 Réglages simulés : couches de 0,2 mm, 2 parois, remplissage 10 %.
 
 Peindre : poncer très légèrement, dépoussiérer, commencer par le fond, laisser sécher, finir par les reliefs avec une pointe moyenne. Un vernis mat en bombe protège la peinture (dehors, avec un masque).
 Siège : le téléphone se pose debout, jusqu'à 86 mm de large avec sa coque. Le câble monte par le trou de l'assise et sort derrière.
+Logo en gradins : colorier le dessus plat de chaque siège et les lettres. Il tient debout, ou s'accroche par le trou du dos à une vis à tête de 8 mm au plus.
 Plaque : deux vis de 4 mm, ou de l'adhésif double face.
 
 ## Changer de fil pendant l'impression (facultatif)

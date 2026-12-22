@@ -101,7 +101,31 @@ def film():
     for (x,y,l,_) in logo(K,-19): s+=cyl(DOT*K,2.2,x,y,H_+2)
     s-=ext(marque(7),2,3.7).translate((0,-37.6,0))
     save('13-film-sculpte',s,'papier')
+# 14. LE LOGO EN GRADINS : de face le logo exact, de côté un hémicycle qui monte ; trois places se lèvent
+def bouton(r,h,x,y): # dessus plat à colorier, bord adouci
+    return cyl(r,h-1.2,x,y)+M.cylinder(1.2,r,r-1.2,72).translate((x,y,h-1.2))
+def gradins():
+    s=3.15;r=DOT*s;W=176;B=34;e=5;pts=[]
+    rang=lambda x,y:int(np.argmin([abs(math.hypot(x,y)/s-q) for q in(9.5,16.5,23.5)]))
+    P=[(x,y,l) for x,y,l,*_ in logo(s,0)]
+    fond=C()
+    for x,y,l in P: fond+=C.circle(r+3.4,72).translate((x,y))
+    fond=fond.offset(5,JoinType.Round,2,S).offset(-5,JoinType.Round,2,S)      # comble entre les sièges, garde le bord festonné
+    fond=(fond+C.square((2*23.5*s+2*r+6.8,r+6)).translate((-23.5*s-r-3.4,-r-6))).offset(3,JoinType.Round,2,S).offset(-3,JoinType.Round,2,S)
+    m=ext(fond,e)
+    for x,y,l in P:
+        h=21.5 if l else (10,13.5,17)[rang(x,y)]
+        m+=bouton(r,h,x,y);pts.append([round(x,2),round(y,2),h,int(l),rang(x,y)])
+    y0=-r-4-B
+    m+=ext(rrect(W,B,5).translate((0,y0+B/2)),22)                             # socle : 22 mm de profondeur, tient debout
+    w=marque(17,.35);bb=w.bounds();k=(W-16)/(bb[2]-bb[0]);w=w.scale((k,k)) if k<1 else w;bb=w.bounds()
+    m+=ext(w,5,21.98).translate((0,y0+B/2-(bb[1]+bb[3])/2,0))
+    # au dos : une encoche en trou de serrure pour l'accrocher à une vis
+    a,b=23.5*s-3,23.5*s+3.5                                                   # cachée dans l'épaisseur du siège du haut
+    m-=cyl(4.2,8,0,a,-1)+M.hull(cyl(2.1,4,0,a,-1)+cyl(2.1,4,0,b,-1))+M.hull(cyl(4.2,3.6,0,a,2)+cyl(4.2,3.6,0,b,2)+cyl(2.1,5.7,0,a,2)+cyl(2.1,5.7,0,b,2))
+    save('14-logo-gradins',m,'papier');json.dump(dict(r=r,p=pts),open(OUT+'../gradins.json','w'))
+    print('  boite',[round(v,1) for v in m.bounding_box()],'morceaux',len(m.decompose()))
 if __name__=='__main__':
-    siege();plaque();film()
+    gradins();siege();plaque();film()
     json.dump(PARTS,open(OUT+'../pieces3.json','w'),indent=1,ensure_ascii=False)
     for k,v in PARTS.items(): print(k,v)
