@@ -1,0 +1,189 @@
+{
+ "1-mot-socle": {
+  "color": "papier",
+  "size": [
+   185.9,
+   70.6,
+   36.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 263.4
+ },
+ "1-mot-piston-mandat": {
+  "color": "encre",
+  "size": [
+   177.9,
+   31.3,
+   29.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 31.8
+ },
+ "1-mot-zero": {
+  "color": "or",
+  "size": [
+   118.9,
+   31.3,
+   33.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 27.5
+ },
+ "2-piece-1": {
+  "color": "encre",
+  "size": [
+   34.9,
+   61.9,
+   6.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 4.8
+ },
+ "2-piece-2": {
+  "color": "encre",
+  "size": [
+   34.9,
+   61.9,
+   6.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 4.9
+ },
+ "2-piece-3": {
+  "color": "encre",
+  "size": [
+   34.9,
+   61.9,
+   6.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 4.8
+ },
+ "2-piece-4": {
+  "color": "encre",
+  "size": [
+   34.9,
+   61.9,
+   6.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 4.8
+ },
+ "2-piece-5": {
+  "color": "encre",
+  "size": [
+   34.9,
+   61.9,
+   6.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 4.8
+ },
+ "2-piece-6": {
+  "color": "encre",
+  "size": [
+   34.9,
+   61.9,
+   6.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 4.8
+ },
+ "2-piece-7": {
+  "color": "encre",
+  "size": [
+   34.9,
+   61.9,
+   6.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 4.8
+ },
+ "2-piece-8": {
+  "color": "encre",
+  "size": [
+   34.9,
+   61.9,
+   6.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 4.8
+ },
+ "2-socle": {
+  "color": "encre",
+  "size": [
+   192.0,
+   109.0,
+   8.6
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 63.8
+ },
+ "3-projecteur": {
+  "color": "encre",
+  "size": [
+   92.0,
+   92.0,
+   80.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 57.4
+ },
+ "4-badge-face": {
+  "color": "encre",
+  "size": [
+   40.0,
+   46.8,
+   3.4
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 2.3
+ },
+ "4-badge-dos": {
+  "color": "papier",
+  "size": [
+   40.0,
+   46.8,
+   2.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 2.1
+ },
+ "5-pot": {
+  "color": "papier",
+  "size": [
+   142.7,
+   81.1,
+   68.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 95.6
+ },
+ "5-bagues": {
+  "color": "or",
+  "size": [
+   59.9,
+   15.9,
+   5.0
+  ],
+  "etanche": true,
+  "morceaux": 3,
+  "cm3": 1.1
+ }
+}

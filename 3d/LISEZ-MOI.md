@@ -1,0 +1,36 @@
+# Objets 3D Mandat Zéro
+
+Les fichiers à imprimer sont dans `stl/`, déjà posés dans le bon sens, en millimètres. Plateau de 20 × 20 cm minimum.
+Réglages : PLA, couches de 0,2 mm, buse de 0,4 mm, 3 parois, remplissage 12 %.
+Les temps viennent d'une simulation avec des vitesses prudentes (PrusaSlicer). Une imprimante récente va plus vite.
+
+| Objet | Fichiers | Fil | Temps | Supports |
+|---|---|---|---|---|
+| 1. Le mot qui change | `1-mot-socle` (blanc), `1-mot-piston-mandat` (bleu), `1-mot-zero` (or) | 160 g | 14 h 45 | oui, sur les deux rangs de lettres |
+| 2. L'hémicycle à huit | `2-piece-1` à `2-piece-8`, `2-socle` | 72 g | 7 h 50 | non |
+| 3. Le projecteur | `3-projecteur` (noir) | 57 g | 4 h 05 | non |
+| 4. Le badge | `4-badge-face`, `4-badge-dos` | 5 g | 35 min | non |
+| 5. Le pot à stylos | `5-pot`, `5-bagues` (les 3 bagues, or) | 103 g | 17 h | non |
+
+## Avoir plusieurs couleurs avec une imprimante simple
+
+Dans le logiciel d'impression, ajoute un « changement de filament » à ces hauteurs.
+
+- Pièces de l'hémicycle : bleu, blanc à 0,6 mm, bleu à 1 mm, blanc à 3 mm, or à 4,6 mm. Les deux premiers changements colorent la lettre au dos ; on peut s'en passer.
+- Socle de l'hémicycle : bleu, blanc à 6,4 mm, or à 7,6 mm.
+- Face du badge : bleu, blanc à 1,6 mm, or à 2,4 mm.
+
+## Montage
+
+1. **Mot** : coller les deux rangs de lettres dans leurs creux. Se placer à gauche pour PISTON ZÉRO, à droite pour MANDAT ZÉRO, à environ 45°.
+2. **Hémicycle** : les pièces se posent dans l'ordre 1 à 8, de gauche à droite. Le trou sous chaque pièce sert à la pousser du doigt. Retournées et remises en arc, elles écrivent ENSEMBLE.
+3. **Projecteur** : petit côté sur le flash, grand côté vers le plafond, dans le noir. L'image est aussi large que la distance.
+4. **Badge** : pastille NFC NTAG213 de 25 mm dans le creux du dos, puis coller la face. Programmer l'adresse avec une appli gratuite d'écriture NFC, avant de coller. Ne pas utiliser de pastille métallique.
+5. **Pot** : enfiler les bagues sur le 4e tube du grand rang, le 7e du rang du milieu et le 3e du petit rang, en comptant depuis la gauche.
+
+## À savoir
+
+Rien n'a encore été imprimé : les modèles sont vérifiés par calcul seulement. Commencer par le badge et une seule pièce de l'hémicycle.
+La netteté du projecteur dépend du flash du téléphone. Petites pièces : pas pour les jeunes enfants.
+
+Modifier : `python3 3d/outils/modeles.py` refait les STL, `blender -b -P 3d/outils/rendu.py -- huit image.png 1400 1050 110` refait une image.

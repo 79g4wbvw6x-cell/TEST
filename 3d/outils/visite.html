@@ -1,0 +1,122 @@
+<title>Objets Mandat Zéro</title>
+<meta name="claude:search" content="Visite en 3D de cinq objets à imprimer autour du logo Mandat Zéro : un mot qui change selon l'angle, un hémicycle en huit porte-clés, un projecteur pour téléphone, un badge à puce et un pot à stylos. On choisit un objet, on le fait tourner du doigt et un curseur montre son secret.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#E9E1D0;--ink:#141B2D;--soft:#555D70;--or:#8A6824;--pill:#141B2D;--pt:#F4EFE4}
+body.nuit{--bg:#0A0D16;--ink:#F4EFE4;--soft:#A9AEBC;--or:#D8BC7A;--pill:#F4EFE4;--pt:#141B2D}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Geist,system-ui,sans-serif;transition:background .5s,color .5s;overflow-x:clip}
+main{min-height:100svh;display:grid;grid-template-rows:auto minmax(300px,1fr) auto;padding:14px max(4vw,16px,env(safe-area-inset-right,0px)) 26px max(4vw,16px,env(safe-area-inset-left,0px));max-width:1240px;margin:auto}
+nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:4px 16px}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;font:500 15px Geist,system-ui,sans-serif;color:var(--ink);background:none;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--pill);color:var(--pt);border-color:transparent}
+button:focus-visible,input:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+#scene{position:relative;touch-action:pan-y;cursor:grab}#scene:active{cursor:grabbing}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#att{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
+.bas{display:grid;gap:18px 56px}
+h1{font:400 clamp(34px,5vw,52px)/1.05 'Instrument Serif',Georgia,serif;margin:0 0 10px;text-wrap:balance}
+p{margin:0;max-width:56ch}.fait{color:var(--soft);font-size:15.5px}
+.fait b{color:var(--ink);font-weight:600}
+label{display:flex;justify-content:space-between;gap:12px;font-weight:500;margin-bottom:4px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:color-mix(in srgb,var(--ink) 25%,transparent)}
+input::-moz-range-track{height:4px;border-radius:4px;background:color-mix(in srgb,var(--ink) 25%,transparent)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13px;border-radius:50%;background:#C79A45;border:3px solid var(--bg);box-shadow:0 0 0 1px #C79A45}
+input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#C79A45;border:3px solid var(--bg)}
+@media(min-width:760px){.bas{grid-template-columns:1.1fr 1fr;align-items:end}}
+</style>
+<main>
+<nav id="nav" aria-label="Les cinq objets"></nav>
+<div id="scene"><div id="att">Chargement des objets…</div></div>
+<div class="bas"><div><h1 id="t"></h1><p id="d"></p></div>
+<div><label for="c"><span id="g"></span><span id="h"></span></label><input type="range" id="c" min="0" max="1000" value="0"><p class="fait" id="f"></p></div></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),PI=Math.PI,calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const OBJ=[
+{n:'Le mot qui change',d:"Vu de gauche, on lit « Piston zéro ». Fais un pas de côté : « Mandat zéro ». C'est le même objet, seul le regard change.",g:'Piston',h:'Mandat',f:"<b>18 cm de large, 3 pièces, 160 g.</b> Une couleur par pièce. Les lettres demandent des supports. Pour un bureau d'élu ou la table de la réunion."},
+{n:"L'hémicycle à huit",d:"Huit porte-clés, un par membre. Réunis, ils forment les 348 sièges du Sénat. S'il manque quelqu'un, ça se voit. Au dos, une lettre chacun : ensemble, ils écrivent « Ensemble ».",g:'Chacun sa part',h:'Réunis, puis retournés',f:"<b>19 cm, 8 pièces et un socle, 72 g.</b> Trois couleurs avec une imprimante simple : il suffit de changer de fil en cours de route, aux hauteurs indiquées dans la notice."},
+{n:'Le projecteur',d:"Pose-le sur le flash de ton téléphone, éteins la lumière : le logo apparaît au plafond. À deux mètres, il fait deux mètres de large.",g:'Plafond proche',h:'Plafond haut',f:"<b>9 cm de large, 1 pièce, 57 g.</b> En noir, pour bloquer la lumière. Plus la source est petite, plus c'est net : le rendu dépend du téléphone, à essayer. Distances raccourcies ici."},
+{n:'Le badge qui ouvre',d:"Une puce NFC se cache entre les deux faces. On approche son téléphone, et le site s'ouvre. Sans QR code, sans appli.",g:'Ouvert',h:'Fermé',f:"<b>4 cm, 2 pièces à coller, 5 g.</b> Il faut une pastille NFC de 25 mm, à programmer avec l'adresse du site une fois le domaine acheté."},
+{n:'Le pot à stylos',d:"De côté, trois rangs de tubes. D'en haut, le logo exact : 27 sièges, dont trois en or.",g:'De côté',h:"D'en haut",f:"<b>14 cm de large, 1 pot et 3 bagues, 103 g.</b> Sans supports. Chaque tube accepte un stylo de 9 mm au plus. C'est le plus long à imprimer."}];
+let i=0,v=0,but=0,rx=0,ry=0,rxT=0,ryT=0,pret=0;
+$('nav').innerHTML=OBJ.map((o,k)=>`<button id="o${k}" aria-pressed="false">${o.n}</button>`).join('');
+const DEB=[0,.12,.6,0,.05],FIN=[1,.62,.6,1,1];
+function va(k,anim){i=k;const o=OBJ[k];$('t').textContent=o.n;$('d').textContent=o.d;$('g').textContent=o.g;$('h').textContent=o.h;$('f').innerHTML=o.f;
+document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',j==k));document.body.classList.toggle('nuit',k==2);
+v=DEB[k];but=v;rxT=ryT=rx=ry=0;$('c').value=v*1000;$('c').setAttribute('aria-label',o.g+' à '+o.h);if(anim)$('o'+k).scrollIntoView({block:'nearest',inline:'center',behavior:calme?'auto':'smooth'});if(pret){montre();demo()}}
+OBJ.forEach((o,k)=>$('o'+k).onclick=()=>va(k,1));
+$('c').oninput=e=>{but=e.target.value/1000;dt0=0;veille()};
+let dt0=0;function demo(){if(calme){but=FIN[i];v=but;$('c').value=but*1000}else dt0=performance.now()+700;veille()}
+va(0);
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;$('scene').prepend(R.domElement);R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label',"Vue 3D de l'objet choisi");
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(10,1,50,20000);cam.up.set(0,0,1);
+const hemi=new THREE.HemisphereLight(0xffffff,0xcbbfa6,.62);S.add(hemi);
+const sol=new THREE.DirectionalLight(0xfff4e2,.85);sol.position.set(-170,-230,360);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-170,right:170,top:170,bottom:-170,near:50,far:900});sol.shadow.bias=-.0006;sol.shadow.normalBias=.5;S.add(sol);
+const con=new THREE.DirectionalLight(0xdfe8ff,.28);con.position.set(300,-120,120);S.add(con);
+const ombre=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),new THREE.ShadowMaterial({opacity:.2}));ombre.receiveShadow=true;S.add(ombre);
+const L=h=>new THREE.Color(h).convertSRGBToLinear(),ENC=L('#1d2b50'),PAP=L('#F7F2E8'),OR=L('#C9983C'),NOIR=L('#2a3145');
+const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.55});
+const G={},grp=OBJ.map(()=>{const g=new THREE.Group();S.add(g);return g});
+const dec=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let k=0;k<u.length;k++)u[k]=b.charCodeAt(k);return new T(u.buffer)};
+function piece(q,cols,cuts=[]){ // normales lissées sous 35°, couleur selon la hauteur
+ const V=dec(q[0],Int16Array),I=dec(q[1],Uint16Array),n=I.length/3,P=new Float32Array(n*9),N=new Float32Array(n*9),K=new Float32Array(n*9),F=new Float32Array(n*3),W=new Float32Array(n),par=Array.from({length:V.length/3},()=>[]);
+ for(let f=0;f<n;f++){const a=[0,1,2].map(j=>I[f*3+j]);a.forEach((x,j)=>{for(let c=0;c<3;c++)P[f*9+j*3+c]=V[x*3+c]/150;par[x].push(f)});
+  const p=P.subarray(f*9,f*9+9),ux=p[3]-p[0],uy=p[4]-p[1],uz=p[5]-p[2],wx=p[6]-p[0],wy=p[7]-p[1],wz=p[8]-p[2];let x=uy*wz-uz*wy,y=uz*wx-ux*wz,z=ux*wy-uy*wx,l=Math.hypot(x,y,z)||1;F[f*3]=x/l;F[f*3+1]=y/l;F[f*3+2]=z/l;W[f]=l;
+  const h=(p[2]+p[5]+p[8])/3,c=cols[cuts.filter(t=>h>t).length];for(let j=0;j<3;j++){K[f*9+j*3]=c.r;K[f*9+j*3+1]=c.g;K[f*9+j*3+2]=c.b}}
+ for(let f=0;f<n;f++)for(let j=0;j<3;j++){let x=0,y=0,z=0;for(const o of par[I[f*3+j]])if(F[f*3]*F[o*3]+F[f*3+1]*F[o*3+1]+F[f*3+2]*F[o*3+2]>.82){x+=F[o*3]*W[o];y+=F[o*3+1]*W[o];z+=F[o*3+2]*W[o]}const l=Math.hypot(x,y,z)||1;N[f*9+j*3]=x/l;N[f*9+j*3+1]=y/l;N[f*9+j*3+2]=z/l}
+ const g=new THREE.BufferGeometry();[['position',P],['normal',N],['color',K]].forEach(([a,b])=>g.setAttribute(a,new THREE.BufferAttribute(b,3)));const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;return m}
+const pose=(k,m,x=0,y=0,z=0,rz=0)=>{m.position.set(x,y,z);m.rotation.z=rz;grp[k].add(m);return m};
+const lisse=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+let P2=[],soc,face,dos,nfc,halo,cone,proj;
+function construis(q){
+ const d=20*2**.5+5;
+ pose(0,piece(q['1-mot-socle'],[PAP]));pose(0,piece(q['1-mot-piston-mandat'],[ENC]),0,d/2+1,34.8);pose(0,piece(q['1-mot-zero'],[OR]),0,-d/2-.4,4.8);
+ soc=pose(1,piece(q['2-socle'],[ENC,PAP,OR],[6.45,7.65]),0,-42,0);
+ for(let k=0;k<8;k++){const p=new THREE.Group(),m=piece(q['2-piece-'+(k+1)],[ENC,PAP,ENC,PAP,OR],[.55,.65,3.02,4.7]);p.add(m);grp[1].add(p);P2.push(p)}
+ proj=pose(2,piece(q['3-projecteur'],[NOIR]));proj.rotation.x=PI;proj.position.z=80;
+ const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');x.globalCompositeOperation='lighter';
+ [5,9,13].forEach((n,r)=>{for(let k=0;k<n;k++){const a=PI-PI*k/(n-1),R0=(9.5+7*r)*19,X=512+R0*Math.cos(a),Y=735-R0*Math.sin(a),lit=(r==2&&k==3)||(!r&&k==2)||(r==1&&k==6),q=lit?66:56,g=x.createRadialGradient(X,Y,q*.45,X,Y,q*1.2);g.addColorStop(0,lit?'#ffdf97':'#fff4dc');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(X-90,Y-90,180,180)}});
+ halo=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));grp[2].add(halo);
+ const cg=new THREE.CylinderGeometry(1,.36,1,72,1,true);cg.rotateX(PI/2);const ca=[];for(let k=0;k<cg.attributes.position.count;k++){const t=cg.attributes.position.getZ(k)>0?0:.2;ca.push(t,t*.93,t*.75)}cg.setAttribute('color',new THREE.Float32BufferAttribute(ca,3));
+ cone=new THREE.Mesh(cg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));grp[2].add(cone);
+ const tel=new THREE.Mesh(new THREE.BoxGeometry(74,150,8),new THREE.MeshStandardMaterial({color:L('#59617a'),roughness:.4}));tel.position.set(0,-45,-4);grp[2].add(tel);
+ dos=pose(3,piece(q['4-badge-dos'],[PAP]));face=pose(3,piece(q['4-badge-face'],[ENC,PAP,OR],[1.62,2.45]));
+ nfc=new THREE.Group();const pl=new THREE.Mesh(new THREE.CylinderGeometry(12.5,12.5,.3,80),new THREE.MeshStandardMaterial({color:L('#dfe4ea')}));pl.rotation.x=PI/2;nfc.add(pl);for(let k=0;k<6;k++){const t=new THREE.Mesh(new THREE.TorusGeometry(11.4-k*.75,.16,6,90),new THREE.MeshStandardMaterial({color:L('#B87333'),roughness:.4}));t.position.z=.2;nfc.add(t)}grp[3].add(nfc);
+ pose(4,piece(q['5-pot'],[ENC]),0,-28,0);
+ const s=2.62;[[2,3,13],[0,2,5],[1,6,9]].forEach(([r,k,n])=>{const a=PI-PI*k/(n-1),R0=(9.5+7*r)*s,b=2.45*s,sh=new THREE.Shape();sh.absarc(0,0,b+1.55,0,2*PI);const h=new THREE.Path();h.absarc(0,0,b-1.25,0,2*PI);sh.holes.push(h);const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:5,bevelEnabled:false,curveSegments:48}),new THREE.MeshStandardMaterial({color:OR,roughness:.4}));m.castShadow=true;pose(4,m,R0*Math.cos(a),R0*Math.sin(a)-28,[28,48,68][r]-3.6)});
+}
+// caméra : azimut, élévation, cible, largeur et hauteur à cadrer
+function vue(){const t=v;
+ if(i==0)return[mix(-45,45,t),8,[0,0,33],mix(200,172,Math.abs(t*2-1)),98];
+ if(i==1){const e=1-lisse(.05,.55,t),r=lisse(.68,1,t);
+  P2.forEach((p,k)=>{const a=PI-(k+.5)*PI/8,aR=PI-(7-k+.5)*PI/8,m=p.children[0],mid=61,up=r?Math.sin(r*PI)*46:0;
+   const ang=mix(a,aR,r),dec=e*(24+(k%2)*8);p.position.set((mid+dec)*Math.cos(ang),(mid+dec)*Math.sin(ang)-42,mix(3,6,r)+up+e*8);p.rotation.set(0,0,ang-PI/2);m.position.set(0,0,0);m.rotation.y=r*PI;m.position.set(0,-mid,0)});
+  soc.position.z=-r*60;soc.visible=r<.55;return[0,mix(50,62,r),[0,-2+e*8,0],mix(208,300,e),mix(150,210,e)]}
+ if(i==2){const D=mix(150,300,t),w=80*(80+D)/80*1.12;halo.scale.set(w*1.15,-w*1.15,1);halo.position.z=80+D;halo.rotation.set(0,0,0);cone.scale.set(w*.5,w*.5,D);cone.position.z=80+D/2;halo.material.side=THREE.DoubleSide;return[0,-32,[0,0,130+t*75],mix(330,500,t),mix(390,560,t)]}
+ if(i==3){const e=1-t;face.position.set(-24*e,0,2+e*6+Math.sin(t*PI)*14);dos.position.set(24*e,0,0);nfc.position.set(24*e,0,1.2);return[0,mix(52,60,t),[0,2,0],mix(100,58,t),mix(62,58,t)]}
+ return[mix(-28,0,t),mix(24,89.5,t),[0,0,mix(28,0,t)],mix(170,160,t),mix(128,108,t)]}
+const fini=[0,0,1,0,0];
+function rend(){const b=$('scene'),w=b.clientWidth,h=b.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h,false);cam.aspect=w/h;
+ let[az,el,T,lw,lh]=vue();az+=rx;el=Math.max(i==2?-60:-5,Math.min(89.5,el+ry));const f=Math.tan(cam.fov*PI/360),d=Math.max(lh*1.12/2/f,lw*1.08/2/f/cam.aspect);
+ const A=az*PI/180,E=el*PI/180;cam.position.set(T[0]+Math.sin(A)*Math.cos(E)*d,T[1]-Math.cos(A)*Math.cos(E)*d,T[2]+Math.sin(E)*d);cam.near=Math.max(20,d-700);cam.far=d+2500;cam.up.set(0,el>85?1:0,el>85?0:1);cam.lookAt(...T);cam.updateProjectionMatrix();
+ sol.position.z=i==4?800:360;hemi.intensity=i==2?.32:.62;sol.intensity=i==2?.3:.85;con.intensity=i==2?.5:.28;ombre.visible=i!=2;R.render(S,cam)}
+function montre(){grp.forEach((g,k)=>g.visible=k==i)}
+let act=0;function veille(){if(!act){act=1;requestAnimationFrame(boucle)}}
+function boucle(n){
+ let bouge=0;if(dt0){const t=(n-dt0)/2600;if(t>=0){v=but=mix(DEB[i],FIN[i],lisse(0,1,t));$('c').value=v*1000;if(t>=1)dt0=0}bouge=1}
+ const p=[v,rx,ry];v+=(but-v)*.22;rx+=(rxT-rx)*.2;ry+=(ryT-ry)*.2;if(Math.abs(but-v)>.0004||Math.abs(rxT-rx)>.02||Math.abs(ryT-ry)>.02)bouge=1;else{v=but;rx=rxT;ry=ryT}
+ if(pret)rend();if(bouge)requestAnimationFrame(boucle);else act=0}
+let pt;const sc=$('scene');sc.onpointerdown=e=>{pt=[e.clientX,e.clientY,rxT,ryT];sc.setPointerCapture(e.pointerId);dt0=0};
+sc.onpointermove=e=>{if(!pt)return;rxT=pt[2]-(e.clientX-pt[0])*.4;ryT=pt[3]+(e.clientY-pt[1])*.3;veille()};
+sc.onpointerup=sc.onpointercancel=()=>pt=0;
+const ro=new ResizeObserver(()=>veille());ro.observe(sc);
+fetch('geo.json').then(r=>r.json()).then(q=>{construis(q);pret=1;$('att').remove();montre();demo()}).catch(e=>{$('att').textContent="Les objets n'ont pas pu se charger. Recharge la page.";console.error(e)});
+}
+</script>

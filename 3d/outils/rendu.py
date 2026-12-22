@@ -1,0 +1,80 @@
+"""blender -b -P 3d/outils/rendu.py -- scene sortie.png largeur hauteur samples"""
+import bpy,sys,math,os
+from mathutils import Vector,Euler
+a=sys.argv[sys.argv.index('--')+1:];sc,out,W,HH,SM=a[0],a[1],int(a[2]),int(a[3]),int(a[4])
+STL=os.path.dirname(os.path.abspath(__file__))+'/../stl/'
+bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene
+S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.samples=SM;S.cycles.use_denoising=False;S.cycles.sample_clamp_indirect=2
+S.render.resolution_x=W;S.render.resolution_y=HH;S.render.filepath=out;S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast'
+def lin(h): return tuple(((int(h[i:i+2],16)/255+.055)/1.055)**2.4 for i in(1,3,5))+(1,)
+def mat(n,h,rough=.45,metal=0):
+    m=bpy.data.materials.new(n);m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=lin(h);b.inputs['Roughness'].default_value=rough;b.inputs['Metallic'].default_value=metal;return m
+INK=mat('encre','#1B2744',.42);PAP=mat('papier','#F4EFE4',.5);OR=mat('or','#C79A45',.33,.55);SOL=mat('sol',{'proj':'#CFC8BA'}.get(sc,'#E9E2D3'),.8)
+def load(n,pos=(0,0,0),rot=(0,0,0),mats=(INK,),cuts=()):
+    bpy.ops.import_mesh.stl(filepath=STL+n+'.stl');o=bpy.context.object
+    for m in mats:o.data.materials.append(m)
+    for p in o.data.polygons:
+        z=p.center.z;p.material_index=sum(z>c for c in cuts)
+    bpy.ops.object.shade_smooth();o.data.use_auto_smooth=True;o.data.auto_smooth_angle=math.radians(32)
+    b=o.modifiers.new('b','BEVEL');b.width=.35 if n[0] in'15' else .18;b.segments=2;b.limit_method='ANGLE';b.angle_limit=math.radians(50)
+    o.location=pos;o.rotation_euler=[math.radians(x) for x in rot];return o
+def cam(target,az,el,dist,lens):
+    c=bpy.data.cameras.new('c');c.lens=lens;c.clip_end=99999;o=bpy.data.objects.new('c',c);S.collection.objects.link(o)
+    A,E=math.radians(az),math.radians(el);t=Vector(target);o.location=t+Vector((math.sin(A)*math.cos(E),-math.cos(A)*math.cos(E),math.sin(E)))*dist
+    o.rotation_euler=(t-o.location).to_track_quat('-Z','Y').to_euler();S.camera=o
+def area(loc,size,power,target=(0,0,0),col=(1,1,1)):
+    l=bpy.data.lights.new('l','AREA');l.size=size;l.energy=power;l.color=col;o=bpy.data.objects.new('l',l);S.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(target)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
+def world(v,h='#ffffff'):
+    w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;b=w.node_tree.nodes['Background'];b.inputs[0].default_value=lin(h);b.inputs[1].default_value=v
+def floor():
+    bpy.ops.mesh.primitive_plane_add(size=20000);bpy.context.object.data.materials.append(SOL)
+def studio(k=1):
+    floor();world(.8,'#F1EBDF');area((-260,-200,420),160,k*2.3e6);area((380,-60,260),300,k*7e5,col=(1,.95,.86))
+if sc.startswith('mot'):
+    studio();d=20*2**.5+5
+    load('1-mot-socle',mats=(PAP,));load('1-mot-piston-mandat',(0,d/2+1,34.8),mats=(INK,));load('1-mot-zero',(0,-d/2-.4,4.8),mats=(OR,))
+    az={'mot-g':-45,'mot-m':0,'mot-d':45}[sc];cam((0,0,35),az,7,1500,235)
+elif sc in('huit','ensemble'):
+    if sc=='huit':
+        studio();load('2-socle',mats=(INK,PAP,OR),cuts=(6.45,7.65))
+        for k in range(8):
+            r=90-22.5*(k+.5)
+            if k==5: 
+                load(f'2-piece-{k+1}',(92,-108,0),(0,0,18),(INK,PAP,INK,PAP,OR),(.55,.65,3.02,4.7));continue
+            load(f'2-piece-{k+1}',(0,0,3),(0,0,r),(INK,PAP,INK,PAP,OR),(.55,.65,3.02,4.7))
+        cam((12,-2,0),10,50,1000,135)
+    else:
+        studio()
+        for k in range(8):
+            # retournée : la pièce k passe à droite -> gauche
+            o=load(f'2-piece-{k+1}',(0,0,6),(0,0,0),(INK,PAP,INK,PAP,OR),(.55,.65,3.02,4.7))
+            r=-(90-22.5*(k+.5));o.rotation_euler=(Euler((0,0,math.radians(r))).to_matrix()@Euler((0,math.pi,0)).to_matrix()).to_euler()
+        cam((0,52,0),0,66,1000,165)
+elif sc=='proj':
+    world(.012,'#8090c0');SOL2=mat('mur','#E4DFD6',.9)
+    bpy.ops.mesh.primitive_plane_add(size=20000);bpy.context.object.data.materials.append(mat('table','#4a3b30',.5))
+    bpy.ops.mesh.primitive_plane_add(size=20000,location=(0,1500,0),rotation=(math.pi/2,0,0));bpy.context.object.data.materials.append(SOL2)
+    # téléphone debout contre le mur opposé : projecteur couché vers le mur
+    h=560;o=load('3-projecteur',(0,80,h),(90,180,0),(INK,));o.rotation_euler=(math.radians(90),math.radians(180),0)
+    b=bpy.data.materials.new('e');b.use_nodes=True;n=b.node_tree.nodes;n.clear();e=n.new('ShaderNodeEmission');u=n.new('ShaderNodeOutputMaterial');b.node_tree.links.new(e.outputs[0],u.inputs[0]);e.inputs[1].default_value=float(2.6e5);e.inputs[0].default_value=(1,.97,.9,1)
+    bpy.ops.mesh.primitive_circle_add(radius=2,fill_type='NGON',location=(0,.5,h),rotation=(-math.pi/2,0,0));bpy.context.object.data.materials.append(b)
+    bpy.ops.mesh.primitive_cube_add(size=1,location=(0,-5,h-40));p=bpy.context.object;p.scale=(74,8,150);p.data.materials.append(mat('tel','#22242a',.3))
+    cam((0,1500,900),0,0,3000,44);area((900,-1500,1500),500,1.2e7,(0,0,200),(.6,.7,1))
+elif sc=='badge':
+    studio(.35)
+    load('4-badge-face',(-27,4,0),(0,0,8),(INK,PAP,OR),(1.62,2.45));load('4-badge-dos',(27,-2,0),(0,0,-10),(PAP,))
+    import math as m
+    bpy.ops.mesh.primitive_cylinder_add(radius=12.5,depth=.3,vertices=96,location=(27,-2,1.2));bpy.context.object.data.materials.append(mat('nfc','#dfe3e8',.3))
+    for i in range(6):
+        bpy.ops.mesh.primitive_torus_add(major_radius=11.4-i*.75,minor_radius=.16,location=(27,-2,1.38),major_segments=96);bpy.context.object.data.materials.append(mat('cu','#B87333',.3,.9))
+    cam((0,2,0),0,58,600,190)
+elif sc.startswith('pot'):
+    studio();load('5-pot',(0,-31,0),mats=(INK,))
+    s=2.62
+    for ri,k,n in((2,3,13),(0,2,5),(1,6,9)):
+        r=9.5+7*ri;t=math.pi-math.pi*k/(n-1);z=[28,48,68][ri];R=2.45*s+1.55
+        bpy.ops.mesh.primitive_cylinder_add(radius=R,depth=5,vertices=96,location=(r*math.cos(t)*s,r*math.sin(t)*s-31,z-1));o=bpy.context.object;o.data.materials.append(OR)
+        bpy.ops.mesh.primitive_cylinder_add(radius=2.45*s-1.25,depth=30,vertices=96,location=(r*math.cos(t)*s,r*math.sin(t)*s-31,z));c=bpy.context.object;c.hide_render=True;q=o.modifiers.new('x','BOOLEAN');q.object=c;q.operation='DIFFERENCE'
+    if sc=='pot': cam((0,0,28),28,30,1100,190)
+    else: cam((0,2,30),0,89.9,1500,250)
+bpy.ops.render.render(write_still=True)
