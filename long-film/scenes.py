@@ -1,3 +1,19 @@
+# ---- raccords : la fin d'une scène et le début de la suivante partagent exactement le même cadre
+RC=dict(cam=(.24,4.78,2.55),vise=(.72,14.8,10.1),bille=(.62,11.3,7.7),foc=26.62)      # fin de la chambre (t=15.2) = début de la France
+def ciel():
+    L_=[]
+    CI=mat('ciel','#16264F',1,em=1);T=CI.node_tree;tc=T.nodes.new('ShaderNodeTexCoord');sp_=T.nodes.new('ShaderNodeSeparateXYZ');rp=T.nodes.new('ShaderNodeValToRGB');T.links.new(tc.outputs['Generated'],sp_.inputs[0]);T.links.new(sp_.outputs[1],rp.inputs[0]);E_=rp.color_ramp.elements
+    E_[0].position=.0;E_[0].color=lin('#5B6FB4');E_[1].position=.3846;E_[1].color=lin('#0B1230')
+    for p_,h_ in((.0615,'#3E5199'),(.1308,'#22336F'),(.2308,'#131E48')):e_=E_.new(p_);e_.color=lin(h_)
+    I=T.nodes['Principled BSDF'].inputs;I['Base Color'].default_value=(0,0,0,1);I['Specular IOR Level'].default_value=0;T.links.new(rp.outputs[0],I['Emission Color']);I['Emission Strength'].default_value=.55
+    m=bmesh.new();bmesh.ops.create_grid(m,x_segments=1,y_segments=1,size=1);me=bpy.data.meshes.new('ciel');m.to_mesh(me);o=add(me,CI,(0,260,305),(pi/2,0,0));o.scale=(420,325,1);L_.append(o);o.visible_diffuse=False;o.visible_glossy=False
+    ET=mat('etoile','#DDE6FF',.5,em=9);random.seed(2)
+    for i in range(330):
+        a,e=random.uniform(-.9,.9),random.uniform(.16,.8);L_.append(ball(random.choice((.06,.07,.09,.12,.19)),(200*math.sin(a)*math.cos(e),200*math.cos(a)*math.cos(e),200*math.sin(e)),ET))
+    for i in range(260):
+        a,e=random.uniform(-1.3,1.3),random.uniform(.8,1.3);L_.append(ball(random.choice((.06,.07,.09,.12,.19)),(200*math.sin(a)*math.cos(e),200*math.cos(a)*math.cos(e),200*math.sin(e)),ET))
+    L_.append(ball(4.6,(-34,150,66),mat('lune','#FFF3DC',.5,em=5)))
+    return L_
 # ===================== 1. LA CHAMBRE (16 s)
 def scene_chambre():
     world('#16264F',.55);random.seed(2)
@@ -49,11 +65,7 @@ def scene_chambre():
     ORA=mat('affor','#C98A1E',.35,1);text('Zéro',.30,(-3.455,.9,1.90),ORA,(pi/2,0,pi/2),.004,'serif')
     aa=pi-pi*2/8*3;cyl(.034,.05,(-3.455,.9+16.5*.0165*math.cos(pi/2-(aa-pi/2)*0-pi/8*1),2.2+16.5*.0165*math.sin(pi/2-pi/8)),ORA,0,(0,pi/2,0),seg=24)
     # dehors : dégradé du ciel, Canigou enneigé, collines boisées, village éclairé, étoiles, lune
-    CI=mat('ciel','#16264F',1,em=1);T=CI.node_tree;tc=T.nodes.new('ShaderNodeTexCoord');sp_=T.nodes.new('ShaderNodeSeparateXYZ');rp=T.nodes.new('ShaderNodeValToRGB');T.links.new(tc.outputs['Generated'],sp_.inputs[0]);T.links.new(sp_.outputs[1],rp.inputs[0]);E_=rp.color_ramp.elements
-    E_[0].position=.0;E_[0].color=lin('#5B6FB4');E_[1].position=1;E_[1].color=lin('#0B1230')
-    for p_,h_ in((.16,'#3E5199'),(.34,'#22336F'),(.6,'#131E48')):e_=E_.new(p_);e_.color=lin(h_)
-    I=T.nodes['Principled BSDF'].inputs;I['Base Color'].default_value=(0,0,0,1);I['Specular IOR Level'].default_value=0;T.links.new(rp.outputs[0],I['Emission Color']);I['Emission Strength'].default_value=.55
-    m=bmesh.new();bmesh.ops.create_grid(m,x_segments=1,y_segments=1,size=1);me=bpy.data.meshes.new('ciel');m.to_mesh(me);o=add(me,CI,(0,260,105),(pi/2,0,0));o.scale=(330,125,1);o.visible_diffuse=False;o.visible_glossy=False
+    ciel()
     def relief(n,Y,w,d,base,fz,M,seg=160):
         m=bmesh.new();bmesh.ops.create_grid(m,x_segments=seg,y_segments=36,size=1)
         for v in m.verts:x,y=v.co.x*w,v.co.y*d;v.co=(x,y,base+(1-abs(y/d)**1.6)*fz(x,y))
@@ -101,19 +113,15 @@ def scene_chambre():
     RE=mat('reverb','#FFCE85',.4,em=16)
     for x,y in((-5.4,12.9),(-1.3,13.1),(2.0,12.9),(5.6,13.2),(-3.4,16.2),(.6,16.2),(7.4,16.4)):cyl(.03,1.7,(x,y,-2.35),FER,0,seg=8);ball(.10,(x,y,-1.45),RE);light('POINT',(x,y-.15,-1.5),42,'#FFB45E',.12)
     light('SUN',(0,0,50),1.1,'#9DB6FF',to=(22,30,-24),angle=.03)
-    ET=mat('etoile','#DDE6FF',.5,em=9);random.seed(2)
-    for i in range(330):
-        a,e=random.uniform(-.9,.9),random.uniform(.16,.8);ball(random.choice((.06,.07,.09,.12,.19)),(200*math.sin(a)*math.cos(e),200*math.cos(a)*math.cos(e),200*math.sin(e)),ET)
-    ball(4.6,(-34,150,66),mat('lune','#FFF3DC',.5,em=5))
     light('AREA',(2.2,9,7.5),1900,'#8FB0FF',2.2,(-1.2,0,.6));light('AREA',(.5,-5.5,4.4),95,'#7E98DA',5,(0,1,1));light('SUN',(0,0,50),1.5,'#8FB0FF',to=(8,40,0),angle=.05)
     le=light('AREA',(TEL[0],TEL[1],TEL[2]+.06),1,'#BFD4FF',.4);le.rotation_euler=(pi,0,0)
     H=Heros(.115,20)
-    P=[(3.2,*TEL),(5,-1.5,-.35,1.75),(6.6,-1.1,-.5,1.9),(8,-.2,-.6,1.55),(9.6,.75,.2,1.35),(11.2,.35,1.6,2.0),(12.6,.12,3.0,2.15),(14.2,.3,7,3.1),(16,.8,16,7)]
+    P=[(3.2,*TEL),(5,-1.5,-.35,1.75),(6.6,-1.1,-.5,1.9),(8,-.2,-.6,1.55),(9.6,.75,.2,1.35),(11.2,.35,1.6,2.0),(12.6,.12,3.0,2.15),(14.2,.3,7,3.1),(15.2,*RC['bille'])]
     def f(t):
         e=ss(2.2,3.0,t)*(1-.75*ss(3.6,5,t));em(ECR,.4+6*e);le.data.energy=1+16*e
-        a=ss(3.0,4.0,t);H.a(path(P,t)+Vector((0,0,.03*math.sin(t*2.6)*ss(4,5,t))),a);H.o.hide_render=t<3.02;H.o.scale=(a,)*3 if a>0 else (.001,)*3
-        c_=path([(0,2.35,-3.9,2.7),(4,1.75,-3.55,2.45),(8,1.35,-3.1,2.15),(10.8,.9,-1.6,2.0),(13,.35,1.3,2.15),(14.8,.3,4.2,2.5),(16,.35,7.5,3.3)],t);g=path([(0,-1.0,.7,1.15),(4,-1.2,.2,1.35),(8,-.25,.6,1.5),(10.8,.3,2.6,1.95),(13,.3,8,2.6),(16,.8,17,6.6)],t)
-        cam(c_,g,path([(0,27.),(9,29.),(16,26.)],t),H.o.location if t>4 else TEL,2.4 if t<9 else 4)
+        a=ss(3.0,4.0,t);H.a(path(P,t)+Vector((0,0,.03*math.sin(t*2.6)*ss(4,5,t)*(1-ss(13,15,t)))),a);H.o.hide_render=t<3.02;H.o.scale=(a,)*3 if a>0 else (.001,)*3
+        c_=path([(0,2.35,-3.9,2.7),(4,1.75,-3.55,2.45),(8,1.35,-3.1,2.15),(10.8,.9,-1.6,2.0),(13,.35,1.3,2.15),(15.2,*RC['cam'])],t);g=path([(0,-1.0,.7,1.15),(4,-1.2,.2,1.35),(8,-.25,.6,1.5),(10.8,.3,2.6,1.95),(13,.3,8,2.6),(15.2,.72,14.8,5.88)],t);g=g+Vector((0,0,(RC['vise'][2]-5.88)*ss(12.6,15.2,t)))
+        cam(c_,g,mix(path([(0,27.),(9,29.),(16,26.)],t),RC['foc'],ss(14,15.2,t)),H.o.location if t>4 else TEL,2.4 if t<9 else 4)
     return f
 # ===================== 2. LA FRANCE (18 s)
 def scene_france():
@@ -130,7 +138,7 @@ def scene_france():
         a=i*2.4;r=.035*i**.62;PL.append(ball(.024,(pa.x+r*math.cos(a),pa.y+r*math.sin(a),.34),LU))
     lp=light('POINT',(pa.x,pa.y,.9),1,'#FFB65A',.2)
     light('AREA',(-9,7,11),900,'#8FB0FF',9,(0,0,0));light('AREA',(8,-9,5),160,'#FFD9A0',5,(0,0,0))
-    H=Heros(.07,14)
+    H=Heros(.07,14);SK=ciel();O_=[o.location.copy() for o in SK];KS=.07/.115;C1,G1,B1=(Vector(RC[k]) for k in('cam','vise','bille'))
     def pos(t):
         u=ss(3.5,15.2,t);w=Vector((-1.05,.25));p=pe.lerp(pa,u)+w*math.sin(pi*u)*1.0;return Vector((p.x,p.y,mix(.55,.62,u)+1.15*math.sin(pi*u)))
     cu=bpy.data.curves.new('tr','CURVE');cu.dimensions='3D';sp=cu.splines.new('POLY');n=160;sp.points.add(n);TR=mat('trace','#FFC36B',.5,em=7)
@@ -138,13 +146,20 @@ def scene_france():
     cu.bevel_depth=.011;cu.materials.append(TR);tro=bpy.data.objects.new('tr',cu);S.collection.objects.link(tro);cu.bevel_factor_mapping_end='SPLINE'
     TL=[sum((pos(3.5+11.7*(k+1)/n)-pos(3.5+11.7*k/n)).length for k in range(i)) for i in range(n+1)]
     def f(t):
-        p=pos(t);H.a(p,.4+.6*ss(0,1.5,t));u=clamp((t-3.5)/11.7)*n;i=min(int(u),n-1);L=mix(TL[i],TL[i+1],u-i)/TL[-1];cu.bevel_factor_end=max(L,.0001);tro.hide_render=L<.002
+        p=pos(t);H.a(p,1);u=clamp((t-3.5)/11.7)*n;i=min(int(u),n-1);L=mix(TL[i],TL[i+1],u-i)/TL[-1];cu.bevel_factor_end=max(L,.0001);tro.hide_render=L<.002
         for o,x,y in DEP:d=(x-p.x)**2+(y-p.y)**2;o.location.z=-.02+.16*math.exp(-d/.55)*ss(1,3.4,t)
         for j,(o,pt,t0) in enumerate(B):
             a=ss(t0,t0+.5,t);d=(pt[0]-p.x)**2+(pt[1]-p.y)**2;s=max(a*(1+.6*math.sin(pi*clamp((t-t0)/.9))),.001);o.scale=(s,)*3;o.location.z=.33+.16*math.exp(-d/.55)*ss(1,3.4,t)
         for j,m in enumerate(PM):em(m,6+2*math.sin(t*1.7+j*1.9))
         k=ss(8,14,t);em(LU,4+26*k);lp.data.energy=4+55*k
-        c_=path([(0,1.7,-8.6,2.0),(4,.8,-9.0,4.2),(9,-1.4,-8.4,9.6),(13.4,-.8,-3.6,5.6),(18,.05,.9,1.7)],t);g=vmix(vmix((pe.x,pe.y,.4),(0,-1.1,.2),ss(0,8,t)),(pa.x,pa.y,.35),ss(8.5,14.5,t));cam(c_,g,path([(0,34.),(9,33.),(18,38.)],t),p,2.8)
+        c_=path([(0,1.7,-8.6,2.0),(4,.8,-9.0,4.2),(9,-1.4,-8.4,9.6),(13.4,-.8,-3.6,5.6),(18,.05,.9,1.7)],t);g=vmix(vmix((pe.x,pe.y,.4),(0,-1.1,.2),ss(0,8,t)),(pa.x,pa.y,.35),ss(8.5,14.5,t))
+        fo=path([(0,34.),(9,33.),(18,38.)],t);e=ss(0,3.1,t);dep=Vector((1.7,-8.6,2.0))
+        if t<3.1:                      # la caméra redescend du ciel en suivant la bille
+            b_=dep+(B1-C1)*KS;q_=b_.lerp(p,ss(0,2.9,t));q_.z+=.5*math.sin(pi*ss(0,2.9,t));H.a(q_,1);c_=dep.lerp(c_,ss(1.2,3.1,t));d1=(G1-C1).normalized();d2=(vmix(q_,g,ss(1.6,3.1,t))-c_).normalized();g=c_+d1.lerp(d2,ss(.15,2.3,t))*5;fo=mix(RC['foc'],fo,e)
+        for o,q_ in zip(SK,O_):o.location=q_-C1+c_;o.hide_render=t>3.3
+        if t>15.0:                     # on plonge dans la bille
+            v=ss(15.0,17.1,t);w=c_-p;n_=w.normalized();c_=p+n_*(w.length*(1-v)**1.6+.098*(1-(1-v)**1.6));g=vmix(g,p,ss(15,16.2,t))
+        cam(c_,g,fo,H.o.location,2.8 if t<15.0 else 0)
     return f
 # ===================== 3. LA MACHINE À PISTON (34 s)
 def engr(R,n,M,loc,h=.28,ph=0):
@@ -167,6 +182,7 @@ def scene_machine():
     # estrade : un grand bloc de pierre, porte lumineuse en arc
     X0=7.05;box((16,4,12),(X0+8,.65,0),PIER,.08);box((16.2,4.2,.22),(X0+8,.6,5.92),LAITM,.05)
     PORTE=mat('porte','#FFD48A',.5,em=6);xp=13.5
+    T=PORTE.node_tree;tc=T.nodes.new('ShaderNodeTexCoord');im_=T.nodes.new('ShaderNodeTexImage');im_.image=bpy.data.images.load(D+'portail.exr');im_.image.colorspace_settings.name='Linear Rec.709';im_.extension='EXTEND';im_.interpolation='Cubic';eP=T.nodes.new('ShaderNodeEmission');mP=T.nodes.new('ShaderNodeMixShader');T.links.new(tc.outputs['Window'],im_.inputs[0]);T.links.new(im_.outputs[0],eP.inputs[0]);oP=next(n for n in T.nodes if n.type=='OUTPUT_MATERIAL');T.links.new(T.nodes['Principled BSDF'].outputs[0],mP.inputs[1]);T.links.new(eP.outputs[0],mP.inputs[2]);T.links.new(mP.outputs[0],oP.inputs[0]);mP.inputs[0].default_value=0
     pr=[(1.35*math.cos(a),1.9+1.35*math.sin(a)) for a in[pi*i/30 for i in range(31)]]+[(-1.35,0),(1.35,0)];prism(pr,.05,PORTE,(xp,2.0,6.03),0,(pi/2,0,0))
     for r,h in((1.62,.35),):
         for i in range(17):a=pi*i/16;box((.34,h,.36),(xp+r*math.cos(a),1.95,6.03+1.9+r*math.sin(a)),IVO,.03,(0,-a,0))
@@ -247,9 +263,12 @@ def scene_machine():
         for o,s,n in G:o.rotation_euler=(0,0,a*s)
         nu=ss(JAM+.1,JAM+1.6,t)*(1-ss(24.2,27,t));cle.data.energy=1500*(1-.82*nu);rim.data.energy=500*(1-.4*nu);fil.data.energy=260*(1-.5*nu);fin.data.energy=1300*ss(24.5,28,t);lpo.data.energy=260+500*ss(26,30,t)
         for i,o in enumerate(MA):o.location.y=mix(2.9,.15,ss(24.5+i*.17,25.3+i*.17,t))
-        c_=path([(0,-3.2,-17.5,4.6),(3.5,2.6,-18.5,4.4),(8,3.8,-18.5,4.6),(11.2,3.6,-10.5,2.7),(14.5,1.8,-11,2.6),(16.8,3.2,-17.5,4.2),(18.6,4.6,-9.0,2.0),(21.5,5.2,-6.4,1.3),(23.6,5.0,-7.6,1.7),(26,3.2,-19,5.4),(30,5.0,-19,6.0),(34,11.2,-9.5,8.0)],t)
+        c_=path([(0,-3.2,-17.5,4.6),(3.5,2.6,-18.5,4.4),(8,3.8,-18.5,4.6),(11.2,3.6,-10.5,2.7),(14.5,1.8,-11,2.6),(16.8,3.2,-17.5,4.2),(18.6,4.6,-9.0,2.0),(21.5,5.2,-6.4,1.3),(23.6,5.0,-7.6,1.7),(26,3.2,-19,5.4),(30,5.0,-19,6.0),(34,11.2,-9.5,8.0)],t);v_=ss(29.6,33.15,t)
         g=path([(0,-2.5,0,1.8),(3.5,4.4,0,3.4),(8,5.0,0,3.6),(11.2,5.0,0,1.3),(14.5,3.2,0,1.2),(16.8,4.8,0,3.0),(18.6,5.6,0,1.1),(21.5,5.7,-.4,.8),(23.6,5.4,0,1.2),(26,3.0,0,3.2),(30,5.4,0,4.4),(34,13.3,2,7.5)],t)
-        cam(c_,g,32,H.o.location if 9.5<t<24 else g,5 if not 17.5<t<24 else 3.2)
+        c_=vmix(c_,(xp,.42,7.72),v_);g=vmix(g,(xp,4,7.72),ss(29.6,32.2,t));mP.inputs[0].default_value=ss(31.3,32.75,t);em(PORTE,6*(1-.6*ss(31.3,32.6,t)));IP=PORTE.node_tree.nodes['Principled BSDF'].inputs;kP=1-ss(29.6,31,t);IP['Base Color'].default_value=tuple(v*kP for v in lin('#FFD48A')[:3])+(1,);IP['Specular IOR Level'].default_value=.5*kP
+        if t<2.2:
+            h_=H.o.location;n_=(c_-h_).normalized();L_=(c_-h_).length;v=ss(0,2.1,t);c_=h_+n_*(R*1.4+(L_-R*1.4)*v**1.3);g=vmix(h_,g,ss(.7,2.1,t));H.o.scale=(1,1,1)
+        cam(c_,g,32,H.o.location if 9.5<t<24 else g,0 if t<2.2 or t>31 else 5 if not 17.5<t<24 else 3.2)
     return f
 # ===================== 4. L'HÉMICYCLE (44 s) puis LE LOGO
 RN=[(5,9.5),(9,16.5),(13,23.5)];K=.3

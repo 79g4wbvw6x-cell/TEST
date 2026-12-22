@@ -1,4 +1,4 @@
-"""Bande-son : musiques de Scott Buckley (CC BY 4.0, à créditer) + vrais bruitages. python3 son.py film.wav A|B|C"""
+"""Bande-son : musiques de Scott Buckley (CC BY 4.0, à créditer) + vrais bruitages. python3 son.py film.wav"""
 import numpy as np,sys
 from scipy.io import wavfile
 from scipy.signal import butter,sosfilt,resample_poly,fftconvolve
@@ -16,22 +16,17 @@ norm=lambda x:x/np.abs(x).max()
 vit=lambda x,r:np.stack([np.interp(np.arange(0,len(x)-1,r),np.arange(len(x)),x[:,c]) for c in(0,1)],1).astype('f4')
 filt=lambda x,f,b:sosfilt(butter(2,f,b,fs=SR,output='sos'),x,axis=0).astype('f4')
 # ------------------------------------------------ musique
-# morceau principal, instant de sa montée (calé sur « tu t'assois »), morceau de la machine et son départ
-CH=dict(A=('wild',79.5,'ops',102),B=('amber',110,'lane',0),C=('upr',126,'ops',172))[sys.argv[2] if len(sys.argv)>2 else 'A']
-A=lis(CH[0]);R=lis(CH[2]);rms=lambda x:np.sqrt((x**2).mean())
-def montee(x,t):                       # affine la montée au 1/50 s près
-    h=SR//50;q=seg(x,t-3.5,t+3.5);e=np.array([(q[i:i+h]**2).mean() for i in range(0,len(q)-h,h)]);k=25
-    g=[np.log(e[i:i+k].mean()+1e-9)-np.log(e[i-k:i].mean()+1e-9) for i in range(k,len(e)-k)];return t-3.5+(int(np.argmax(g))+k)/50
-CLI=montee(A,CH[1]);print(CH,'montée %.2f'%CLI)
-def auto(x,t0,K):                      # niveau dessiné à la main : [(temps film, gain)]
-    t=t0+np.arange(len(x))/SR;return x*np.interp(t,[k[0] for k in K],[k[1] for k in K])[:,None].astype('f4')
-a=seg(A,0,M+1.1-1.4);a/=rms(seg(a,2,14));pose(mus,auto(a,1.4,[(0,.040),(13,.044),(F+3,.062),(28,.082),(M,.070)]),1.4,1,0,.05,1.7)
-r=seg(R,CH[3],CH[3]+JAM-M);r/=rms(r);pose(mus,auto(r,M,[(M,.050),(M+9,.062),(JAM,.085)]),M+.05,1,0,.02,.03)
-b=seg(A,CLI-(S-E0),CLI-(S-E0)+DUR-E0);b1=rms(seg(b,0,S-E0-1));b2=rms(seg(b,S-E0+.5,S-E0+12))
-pose(mus,auto(b,E0,[(E0,.075/b1),(H-1,.078/b1),(H+3,.046/b1),(S-1.2,.050/b1),(S-.05,min(.06/b1,.125/b2)),(S+.05,.125/b2),(100,.125/b2),(NOM,.120/b2),(DUR,.12/b2)]),E0,1,0,.9,.05)
+# un seul morceau, « Uprising » : son silence puis sa reprise tombent sur « tu t'assois ». Aucun changement de musique.
+# vers la fin, on saute 12 mesures sur un temps (même harmonie) pour que le vrai accord final arrive avec le nom.
+A=lis('upr');rms=lambda x:np.sqrt((x**2).mean());DEC=126.68-S;SA,JU=132.97,48.0;cf=int(.06*SR)
+a=seg(A,DEC,SA+.06).copy();b=seg(A,SA+JU,204.5).copy();w=np.linspace(0,1,cf,dtype='f4')[:,None];a[-cf:]=a[-cf:]*np.sqrt(1-w)+b[:cf]*np.sqrt(w);m=np.concatenate([a,b[cf:]])[:N];m=np.concatenate([m,np.zeros((N-len(m),2),'f4')])
+def lisse(x,f):return filt(filt(x,f,'low'),f,'low')
+t=np.arange(N)/SR;K=[(0,0),(2.5,.6),(9.6,.72),(13,1.05),(F+4,1.12),(M,1.2),(JAM-.3,1.3),(JAM+.5,.42),(JAM+3,.5),(E0+1,1.12),(H,1.05),(H+4,.72),(S-6,.8),(S-1,.9),(S,1.0),(100,1.02),(104,1.22),(DUR,1.22)]
+k=ss(9.8,12.8,t)*(1-ss(JAM,JAM+.5,t)*(1-ss(E0-1.5,E0+1,t)))      # 0 = étouffé (dans la chambre, et quand la machine cale), 1 = grand ouvert
+mus=(lisse(m,480)*1.25*(1-k)[:,None]+m*k[:,None])*np.interp(t,[q[0] for q in K],[q[1] for q in K])[:,None];mus=mus.astype('f4')
 # ------------------------------------------------ bruitages réels
 G=lis('grillons');P=lis('piston');BL=lis('blocage');PI=norm(lis('pierre'));LU=norm(lis('lumiere'));BI=norm(lis('bille'));RO=lis('rouages');RE=norm(lis('refus'))
-pk=[np.abs(G[i*SR:i*SR+int(17.5*SR)]).max() for i in range(0,97)];g=seg(G,int(np.argmin(pk)),int(np.argmin(pk))+17.5);t=np.arange(len(g))/SR;g=g*((.55+.75*ss(9.5,12.6,t))*(1-ss(15,17.4,t)))[:,None].astype('f4');pose(fx,g,0,4.2,0,1.5,.3)
+pk=[np.abs(G[i*SR:i*SR+int(21*SR)]).max() for i in range(0,93)];g=seg(G,int(np.argmin(pk)),int(np.argmin(pk))+21);t=np.arange(len(g))/SR;o=ss(10,12.4,t)[:,None];g=(lisse(g,2600)*.8*(1-o)+g*2.1*o)*(1-ss(15.6,20.5,t))[:,None];pose(fx,g.astype('f4'),0,4.2,0,1.5,.3)   # derrière la vitre, puis dehors
 def pic(x,a,b):y=seg(x,a,b);k=int(np.abs(y).max(1).argmax());return a+k/SR
 for t0,(a,b) in((3.0,(3.6,4.4)),(7.2,(7.6,8.4)),(16.2,(11.5,12.6))):
     d=pic(P,a,b);x=norm(seg(P,d-.12,d+1.5));pose(fx,x,M+t0+.38,1.0,.25,.005,.5);pose(fx,vit(x,.62),M+t0+.40,.55,.25,.005,.6)
