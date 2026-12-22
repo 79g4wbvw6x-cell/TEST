@@ -28,6 +28,7 @@ def mandat(d):
 M1=calque(mandat);M2=calque(lambda d:d.text((x0+wa+g,918),'Zéro',font=fi,fill=255,anchor='ls'));M3=calque(lambda d:d.text((960,1004),'Zéro piston. Une vraie chance.',font=f2,fill=255,anchor='mm'))
 IV=np.array([228,239,244],'f4')/255;OR=np.array([122,188,216],'f4')/255
 ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(1,max(0,(x-a)/(b-a))))
+BAS=np.clip((np.arange(1080)-822)/60,0,1).astype('f4')[:,None,None]
 _c={}
 def lis(s,i,n):
     i=min(max(i,0),n-1);k=(s,i)
@@ -49,6 +50,7 @@ def image(t):
             k=ss(0,XF,t-t0);x=(x**2.2*(1-k)+y**2.2*k)**(1/2.2)
             if j==3:x=x+np.array([.55,.80,1],'f4')*.35*np.sin(np.pi*k)
     x=x*ss(0,1.4,t)
+    if t>97:x=x*(1-ss(97.5,100.5,t)*BAS)   # sol parfaitement noir sous le logo
     for a,b,m,o in CT:
         if a-.1<t<b+.1:k=ss(a,a+.7,t)*(1-ss(b-.6,b,t));x=x*(1-.72*o*k)[...,None];x=pose(x,m,IV,k)
     x=pose(x,M1,IV,ss(106.2,107.2,t));x=pose(x,M2,OR,ss(106.7,107.9,t));x=pose(x,M3,IV*.9,ss(108.6,109.8,t))
