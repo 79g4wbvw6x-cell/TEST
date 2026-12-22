@@ -1,0 +1,101 @@
+{
+ "6-bloc-MZ0": {
+  "color": "papier",
+  "size": [
+   60.0,
+   58.1,
+   60.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 42.9
+ },
+ "7-lanterne": {
+  "color": "papier",
+  "size": [
+   104.0,
+   104.0,
+   112.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 55.3
+ },
+ "7-lanterne-socle": {
+  "color": "encre",
+  "size": [
+   114.0,
+   114.0,
+   6.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 48.2
+ },
+ "8-image-cachee": {
+  "color": "papier",
+  "size": [
+   140.4,
+   47.9,
+   95.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 42.8
+ },
+ "9-eventail-lame-A": {
+  "color": "encre",
+  "size": [
+   56.6,
+   107.5,
+   3.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 4.5
+ },
+ "9-eventail-lame-B": {
+  "color": "encre",
+  "size": [
+   56.6,
+   107.5,
+   3.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 4.5
+ },
+ "9-eventail-axe": {
+  "color": "encre",
+  "size": [
+   13.0,
+   13.0,
+   16.6
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 0.6
+ },
+ "9-eventail-capuchon": {
+  "color": "encre",
+  "size": [
+   13.0,
+   13.0,
+   2.6
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 0.3
+ },
+ "10-vase": {
+  "color": "encre",
+  "size": [
+   97.0,
+   97.5,
+   170.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 80.3
+ }
+}

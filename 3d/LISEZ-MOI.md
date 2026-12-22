@@ -4,6 +4,24 @@ Les fichiers à imprimer sont dans `stl/`, déjà posés dans le bon sens, en mi
 Réglages : PLA, couches de 0,2 mm, buse de 0,4 mm, 3 parois, remplissage 12 %.
 Les temps viennent d'une simulation avec des vitesses prudentes (PrusaSlicer). Une imprimante récente va plus vite.
 
+## Série unicolore, faite pour ton imprimante
+
+| Objet | Fichiers | Fil | Temps | Supports |
+|---|---|---|---|---|
+| 6. Le bloc M-Z | `6-bloc-MZ0` | 53 g | 4 h | oui |
+| 7. La lanterne | `7-lanterne` (blanc), `7-lanterne-socle` | 92 g | 12 h | non |
+| 8. L'image cachée | `8-image-cachee` (blanc obligatoire) | 49 g | 6 h 30 | non |
+| 9. L'éventail | `9-eventail-lame-A` × 4, `9-eventail-lame-B` × 4, `9-eventail-axe`, `9-eventail-capuchon` | 44 g | 5 h 45 | non |
+| 10. Le vase | `10-vase` | 95 g | 7 h | non |
+
+- **Lanterne** : bougie LED seulement. Une vraie flamme ferait fondre le plastique et peut prendre feu.
+- **Image cachée** : imprimer debout, comme le fichier est posé, remplissage 100 %, lentement (40 mm/s). Le côté lisse vers toi, une lampe LED derrière. Photo : Soleil1409, CC BY-SA 4.0, à citer si vous la montrez ; le fichier dérivé garde la même licence.
+- **Éventail** : enfiler les lames sur l'axe, tétons vers le haut, en alternant A, B, A, B. Chaque téton entre dans la rainure de la lame du dessus. Finir par le capuchon avec une goutte de colle, sans serrer.
+
+## Première série
+
+Les objets 1, 3 et 5 se font aussi avec une couleur par impression. L'hémicycle et le badge demandent des changements de fil ; en une seule couleur, ils restent lisibles en relief.
+
 | Objet | Fichiers | Fil | Temps | Supports |
 |---|---|---|---|---|
 | 1. Le mot qui change | `1-mot-socle` (blanc), `1-mot-piston-mandat` (bleu), `1-mot-zero` (or) | 160 g | 14 h 45 | oui, sur les deux rangs de lettres |
@@ -12,7 +30,7 @@ Les temps viennent d'une simulation avec des vitesses prudentes (PrusaSlicer). U
 | 4. Le badge | `4-badge-face`, `4-badge-dos` | 5 g | 35 min | non |
 | 5. Le pot à stylos | `5-pot`, `5-bagues` (les 3 bagues, or) | 103 g | 17 h | non |
 
-## Avoir plusieurs couleurs avec une imprimante simple
+## Changer de fil pendant l'impression (facultatif)
 
 Dans le logiciel d'impression, ajoute un « changement de filament » à ces hauteurs.
 
@@ -30,7 +48,7 @@ Dans le logiciel d'impression, ajoute un « changement de filament » à ces hau
 
 ## À savoir
 
-Rien n'a encore été imprimé : les modèles sont vérifiés par calcul seulement. Commencer par le badge et une seule pièce de l'hémicycle.
+Rien n'a encore été imprimé : les modèles sont vérifiés par calcul seulement. Commencer par deux lames de l'éventail (une A, une B), le badge ou une pièce de l'hémicycle.
 La netteté du projecteur dépend du flash du téléphone. Petites pièces : pas pour les jeunes enfants.
 
-Modifier : `python3 3d/outils/modeles.py` refait les STL, `blender -b -P 3d/outils/rendu.py -- huit image.png 1400 1050 110` refait une image.
+Modifier : `python3 3d/outils/modeles.py` et `modeles2.py` refont les STL, `blender -b -P 3d/outils/rendu.py -- huit image.png 1400 1050 110` refait une image.

@@ -1,0 +1,30 @@
+<title>Le film sans image</title>
+<meta name="claude:search" content="Un film qui n'existe que tant qu'il bouge. Chaque image est du bruit pur : mets en pause ou fais une capture d'écran et tout disparaît. Le mouvement seul fait apparaître l'hémicycle, les mots et le logo Mandat Zéro. Plein écran, bleu nuit et ivoire, un gros bouton pause.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#0E1424;overflow:hidden}
+body{color:#F4EFE4;font:500 16px/1.4 Geist,system-ui,sans-serif;position:relative;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
+#bas{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));text-align:center}
+#msg{background:#0E1424;border-radius:99px;padding:8px 18px;margin:0;font-size:16px;text-wrap:balance}
+#bt{font:600 17px Geist,system-ui,sans-serif;min-height:56px;padding:0 30px;border:0;border-radius:99px;background:#D8BC7A;color:#141B2D;cursor:pointer;box-shadow:0 0 0 6px #0E1424}
+#bt:focus-visible{outline:3px solid #F4EFE4;outline-offset:6px}
+</style>
+<canvas id="c" role="img" aria-label="Du bruit animé dans lequel le mouvement fait apparaître, l'un après l'autre : 348 places, un hémicycle, Sans piston, Bouge, puis le logo Mandat Zéro."></canvas>
+<div id="bas"><p id="msg" aria-live="polite">Regarde bien, puis arrête le film</p><button id="bt" type="button">Mettre en pause</button></div>
+<script src="film.js"></script>
+<script>
+{
+const c=document.getElementById('c'),x=c.getContext('2d'),bt=document.getElementById('bt'),msg=document.getElementById('msg');
+let F,im,joue=!matchMedia('(prefers-reduced-motion:reduce)').matches,t=0,der=0,cel=4,fois=0;
+const dit=()=>{bt.textContent=joue?'Mettre en pause':'Relancer';msg.textContent=joue?(fois?"Essaie aussi une capture d'écran":'Regarde bien, puis arrête le film'):"À l'arrêt, plus d'image. Relance."};
+function taille(){const w=innerWidth,h=innerHeight;cel=w<700?3:4;c.width=Math.ceil(w/cel);c.height=Math.ceil(h/cel);F=MZFilm(c.width,c.height,(a,b)=>{const k=document.createElement('canvas');k.width=a;k.height=b;return k});im=x.createImageData(c.width,c.height);peint()}
+function peint(){F.image(t,new Uint32Array(im.data.buffer));x.putImageData(im,0,0)}
+function boucle(n){if(joue&&n-der>=1000/31){der=n;t=(t+1)%F.duree;peint()}requestAnimationFrame(boucle)}
+const bascule=()=>{joue=!joue;if(!joue)fois++;dit()};
+bt.onclick=e=>{e.stopPropagation();bascule()};c.onclick=bascule;addEventListener('keydown',e=>{if(e.code=='Space'&&e.target!=bt){e.preventDefault();bascule()}});
+addEventListener('resize',taille);dit();taille();(document.fonts?document.fonts.load('900 100px Geist').catch(()=>0):Promise.resolve()).then(()=>{F.police();peint()});requestAnimationFrame(boucle);
+}
+</script>

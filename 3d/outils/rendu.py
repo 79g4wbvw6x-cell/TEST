@@ -77,4 +77,37 @@ elif sc.startswith('pot'):
         bpy.ops.mesh.primitive_cylinder_add(radius=2.45*s-1.25,depth=30,vertices=96,location=(r*math.cos(t)*s,r*math.sin(t)*s-31,z));c=bpy.context.object;c.hide_render=True;q=o.modifiers.new('x','BOOLEAN');q.object=c;q.operation='DIFFERENCE'
     if sc=='pot': cam((0,0,28),28,30,1100,190)
     else: cam((0,2,30),0,89.9,1500,250)
+if sc.startswith('bloc'):
+    studio();load('6-bloc-MZ0',mats=(PAP if 0 else INK,));cam((0,0,29),{'bloc-m':0,'bloc-z':90,'bloc':42}[sc],{'bloc':28}.get(sc,7),700,175)
+elif sc=='lanterne':
+    world(.02,'#7f93c8');bpy.ops.mesh.primitive_plane_add(size=9000);bpy.context.object.data.materials.append(mat('s','#b9ad98',.8))
+    bpy.ops.mesh.primitive_plane_add(size=9000,location=(0,260,0),rotation=(math.pi/2,0,0));bpy.context.object.data.materials.append(mat('m','#cfc6b6',.9))
+    load('7-lanterne-socle',mats=(INK,));g=mat('pla','#F7F2E8',.6);load('7-lanterne',(0,0,3),mats=(g,))
+    l=bpy.data.lights.new('b','POINT');l.energy=3.2e6;l.shadow_soft_size=1.3;l.color=(1,.72,.4);o=bpy.data.objects.new('b',l);S.collection.objects.link(o);o.location=(0,0,38)
+    cam((0,0,95),-14,13,1100,62)
+elif sc in('cachee','cachee-off'):
+    I=bpy.data.images.load(os.path.dirname(os.path.abspath(__file__))+'/cachee.png');w,h=I.size;P=list(I.pixels)[::4]
+    load('8-image-cachee',mats=(PAP,));on=sc=='cachee';IM=mat('im','#F4EFE4',.5);vs=[];cs=[]
+    for q in range(h):
+        for u in range(w):
+            a=(u/(w-1)-.5)*1.25;vs.append((120.06*math.sin(a),120-120.06*math.cos(a),q/(h-1)*95));k=math.exp(-1.25*P[q*w+u]*2.6);cs.append((k,k*.85,k*.6,1))
+    me=bpy.data.meshes.new('i');me.from_pydata(vs,[],[(q*w+u,q*w+u+1,q*w+w+u+1,q*w+w+u) for q in range(h-1) for u in range(w-1)]);at=me.color_attributes.new('t','FLOAT_COLOR','POINT')
+    for i_,c_ in enumerate(cs): at.data[i_].color=c_
+    ob=bpy.data.objects.new('i',me);S.collection.objects.link(ob);me.materials.append(IM);ob.hide_render=not on
+    n=IM.node_tree;c=n.nodes.new('ShaderNodeVertexColor');c.layer_name='t';b=n.nodes['Principled BSDF']
+    n.links.new(c.outputs[0],b.inputs['Emission Color'] if 'Emission Color' in b.inputs else b.inputs['Emission']);b.inputs['Emission Strength'].default_value=2.2 if on else 0
+    if on: floor();world(.05,'#8090c0');area((-200,-300,300),200,3e5,col=(.6,.7,1));area((0,90,70),60,2.5e5,(0,300,0),(1,.75,.45))
+    else: studio()
+    cam((0,0,48),-10,8,900,190)
+elif sc in('eventail','eventail-ferme'):
+    studio();ST=(180-34)/7
+    for k in range(8):
+        e=1 if sc=='eventail' else 0
+        load('9-eventail-lame-'+'AB'[k%2],(0,0,1.6+k*1.62),(0,0,(-73+k*ST)*e),(INK,))
+    load('9-eventail-axe',(0,0,0),mats=(INK,));load('9-eventail-capuchon',(0,0,17.3),(180,0,0),(INK,))
+    cam((0,42,0) ,0,58,1000,150)
+elif sc=='vase':
+    studio();load('10-vase',mats=(INK,))
+    import random;random.seed(4)
+    cam((0,0,84),0,14,1400,175)
 bpy.ops.render.render(write_still=True)

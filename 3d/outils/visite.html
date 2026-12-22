@@ -1,5 +1,5 @@
 <title>Objets Mandat Zéro</title>
-<meta name="claude:search" content="Visite en 3D de cinq objets à imprimer autour du logo Mandat Zéro : un mot qui change selon l'angle, un hémicycle en huit porte-clés, un projecteur pour téléphone, un badge à puce et un pot à stylos. On choisit un objet, on le fait tourner du doigt et un curseur montre son secret.">
+<meta name="claude:search" content="Visite en 3D de dix objets à imprimer autour du logo Mandat Zéro : un mot qui change selon l'angle, un hémicycle en huit porte-clés, un projecteur pour téléphone, une lanterne aux 348 points de lumière, une image cachée, un éventail et un vase. On choisit un objet, on le fait tourner du doigt et un curseur montre son secret.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +14,7 @@ nav::-webkit-scrollbar{display:none}
 nav button{flex:none;font:500 15px Geist,system-ui,sans-serif;color:var(--ink);background:none;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer}
 nav button[aria-pressed=true]{background:var(--pill);color:var(--pt);border-color:transparent}
 button:focus-visible,input:focus-visible{outline:2px solid var(--or);outline-offset:3px}
-#scene{position:relative;touch-action:pan-y;cursor:grab}#scene:active{cursor:grabbing}
+#scene{position:relative;margin-inline:calc(50% - 50vw);touch-action:pan-y;cursor:grab}#scene:active{cursor:grabbing}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #att{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
 .bas{display:grid;gap:18px 56px}
@@ -30,7 +30,7 @@ input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#C79
 @media(min-width:760px){.bas{grid-template-columns:1.1fr 1fr;align-items:end}}
 </style>
 <main>
-<nav id="nav" aria-label="Les cinq objets"></nav>
+<nav id="nav" aria-label="Les dix objets"></nav>
 <div id="scene"><div id="att">Chargement des objets…</div></div>
 <div class="bas"><div><h1 id="t"></h1><p id="d"></p></div>
 <div><label for="c"><span id="g"></span><span id="h"></span></label><input type="range" id="c" min="0" max="1000" value="0"><p class="fait" id="f"></p></div></div>
@@ -40,17 +40,22 @@ input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#C79
 {
 const $=i=>document.getElementById(i),PI=Math.PI,calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const OBJ=[
-{n:'Le mot qui change',d:"Vu de gauche, on lit « Piston zéro ». Fais un pas de côté : « Mandat zéro ». C'est le même objet, seul le regard change.",g:'Piston',h:'Mandat',f:"<b>18 cm de large, 3 pièces, 160 g.</b> Une couleur par pièce. Les lettres demandent des supports. Pour un bureau d'élu ou la table de la réunion."},
-{n:"L'hémicycle à huit",d:"Huit porte-clés, un par membre. Réunis, ils forment les 348 sièges du Sénat. S'il manque quelqu'un, ça se voit. Au dos, une lettre chacun : ensemble, ils écrivent « Ensemble ».",g:'Chacun sa part',h:'Réunis, puis retournés',f:"<b>19 cm, 8 pièces et un socle, 72 g.</b> Trois couleurs avec une imprimante simple : il suffit de changer de fil en cours de route, aux hauteurs indiquées dans la notice."},
-{n:'Le projecteur',d:"Pose-le sur le flash de ton téléphone, éteins la lumière : le logo apparaît au plafond. À deux mètres, il fait deux mètres de large.",g:'Plafond proche',h:'Plafond haut',f:"<b>9 cm de large, 1 pièce, 57 g.</b> En noir, pour bloquer la lumière. Plus la source est petite, plus c'est net : le rendu dépend du téléphone, à essayer. Distances raccourcies ici."},
-{n:'Le badge qui ouvre',d:"Une puce NFC se cache entre les deux faces. On approche son téléphone, et le site s'ouvre. Sans QR code, sans appli.",g:'Ouvert',h:'Fermé',f:"<b>4 cm, 2 pièces à coller, 5 g.</b> Il faut une pastille NFC de 25 mm, à programmer avec l'adresse du site une fois le domaine acheté."},
-{n:'Le pot à stylos',d:"De côté, trois rangs de tubes. D'en haut, le logo exact : 27 sièges, dont trois en or.",g:'De côté',h:"D'en haut",f:"<b>14 cm de large, 1 pot et 3 bagues, 103 g.</b> Sans supports. Chaque tube accepte un stylo de 9 mm au plus. C'est le plus long à imprimer."}];
+{n:'La lanterne',k:6,nuit:1,d:"Un dôme percé de 348 trous, un par siège du Sénat. Une bougie LED dedans, et toute la pièce se couvre de points de lumière.",g:'Éteinte',h:'Allumée',f:"<b>11 cm de haut, 2 pièces, 92 g.</b> Une seule couleur, sans supports. Bougie LED seulement : une vraie flamme ferait fondre le plastique."},
+{n:"L'image cachée",k:7,nuit:1,d:"Une plaque blanche, on dirait qu'elle est vide. Une lampe derrière, et l'hémicycle du Sénat apparaît, dessiné par l'épaisseur du plastique.",g:'Lampe éteinte',h:'Lampe allumée',f:"<b>14 × 9,5 cm, 1 pièce, 49 g.</b> Une seule couleur, obligatoirement du blanc. À imprimer debout. Photo : Soleil1409, CC BY-SA 4.0."},
+{n:"L'éventail",k:8,d:"Fermé, il tient dans la poche. Tu tires sur une lame, elle entraîne les sept autres : un hémicycle s'ouvre dans ta main.",g:'Fermé',h:'Ouvert',f:"<b>19 cm ouvert, 8 lames, un axe et un capuchon, 44 g.</b> Une seule couleur, sans supports. Une goutte de colle dans le capuchon."},
+{n:'Le bloc M-Z',k:5,d:"De face, c'est un M. De côté, c'est un Z. Un seul bloc, les deux initiales, et une sculpture entre les deux.",g:'M',h:'Z',f:"<b>6 cm, 1 pièce, 53 g.</b> Une seule couleur, avec supports."},
+{n:'Le vase',k:9,d:"Cinq vagues en bas, neuf au milieu, treize en haut : le nombre de sièges de chaque rang du logo. Elles se transforment en montant.",g:'',h:'Tourne',f:"<b>17 cm de haut, 1 pièce, 95 g.</b> Une seule couleur, sans supports. Fleurs séchées : l'étanchéité n'est pas garantie."},
+{n:'Le mot qui change',k:0,d:"Vu de gauche, on lit « Piston zéro ». Fais un pas de côté : « Mandat zéro ». C'est le même objet, seul le regard change.",g:'Piston',h:'Mandat',f:"<b>18 cm de large, 3 pièces, 160 g.</b> Une couleur par pièce. Les lettres demandent des supports. Pour un bureau d'élu ou la table de la réunion."},
+{n:"L'hémicycle à huit",k:1,d:"Huit porte-clés, un par membre. Réunis, ils forment les 348 sièges du Sénat. S'il manque quelqu'un, ça se voit. Au dos, une lettre chacun : ensemble, ils écrivent « Ensemble ».",g:'Chacun sa part',h:'Réunis, puis retournés',f:"<b>19 cm, 8 pièces et un socle, 72 g.</b> Trois couleurs avec une imprimante simple : il suffit de changer de fil en cours de route, aux hauteurs indiquées dans la notice."},
+{n:'Le projecteur',k:2,nuit:1,d:"Pose-le sur le flash de ton téléphone, éteins la lumière : le logo apparaît au plafond. À deux mètres, il fait deux mètres de large.",g:'Plafond proche',h:'Plafond haut',f:"<b>9 cm de large, 1 pièce, 57 g.</b> En noir, pour bloquer la lumière. Plus la source est petite, plus c'est net : le rendu dépend du téléphone, à essayer. Distances raccourcies ici."},
+{n:'Le badge qui ouvre',k:3,d:"Une puce NFC se cache entre les deux faces. On approche son téléphone, et le site s'ouvre. Sans QR code, sans appli.",g:'Ouvert',h:'Fermé',f:"<b>4 cm, 2 pièces à coller, 5 g.</b> Il faut une pastille NFC de 25 mm, à programmer avec l'adresse du site une fois le domaine acheté."},
+{n:'Le pot à stylos',k:4,d:"De côté, trois rangs de tubes. D'en haut, le logo exact : 27 sièges, dont trois en or.",g:'De côté',h:"D'en haut",f:"<b>14 cm de large, 1 pot et 3 bagues, 103 g.</b> Sans supports. Chaque tube accepte un stylo de 9 mm au plus. C'est le plus long à imprimer."}];
 let i=0,v=0,but=0,rx=0,ry=0,rxT=0,ryT=0,pret=0;
 $('nav').innerHTML=OBJ.map((o,k)=>`<button id="o${k}" aria-pressed="false">${o.n}</button>`).join('');
-const DEB=[0,.12,.6,0,.05],FIN=[1,.62,.6,1,1];
-function va(k,anim){i=k;const o=OBJ[k];$('t').textContent=o.n;$('d').textContent=o.d;$('g').textContent=o.g;$('h').textContent=o.h;$('f').innerHTML=o.f;
-document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',j==k));document.body.classList.toggle('nuit',k==2);
-v=DEB[k];but=v;rxT=ryT=rx=ry=0;$('c').value=v*1000;$('c').setAttribute('aria-label',o.g+' à '+o.h);if(anim)$('o'+k).scrollIntoView({block:'nearest',inline:'center',behavior:calme?'auto':'smooth'});if(pret){montre();demo()}}
+const DEB=[0,.12,.6,0,.05,0,0,0,0,0],FIN=[1,.62,.6,1,1,1,1,1,1,1];
+function va(k,anim){const o=OBJ[k];i=o.k;$('t').textContent=o.n;$('d').textContent=o.d;$('g').textContent=o.g;$('h').textContent=o.h;$('f').innerHTML=o.f;
+document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',j==k));document.body.classList.toggle('nuit',!!o.nuit);
+v=DEB[i];but=v;rxT=ryT=rx=ry=0;$('c').value=v*1000;$('c').setAttribute('aria-label',o.g+' à '+o.h);if(anim)$('o'+k).scrollIntoView({block:'nearest',inline:'center',behavior:calme?'auto':'smooth'});if(pret){montre();demo()}}
 OBJ.forEach((o,k)=>$('o'+k).onclick=()=>va(k,1));
 $('c').oninput=e=>{but=e.target.value/1000;dt0=0;veille()};
 let dt0=0;function demo(){if(calme){but=FIN[i];v=but;$('c').value=but*1000}else dt0=performance.now()+700;veille()}
@@ -61,9 +66,9 @@ const hemi=new THREE.HemisphereLight(0xffffff,0xcbbfa6,.62);S.add(hemi);
 const sol=new THREE.DirectionalLight(0xfff4e2,.85);sol.position.set(-170,-230,360);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-170,right:170,top:170,bottom:-170,near:50,far:900});sol.shadow.bias=-.0006;sol.shadow.normalBias=.5;S.add(sol);
 const con=new THREE.DirectionalLight(0xdfe8ff,.28);con.position.set(300,-120,120);S.add(con);
 const ombre=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),new THREE.ShadowMaterial({opacity:.2}));ombre.receiveShadow=true;S.add(ombre);
-const L=h=>new THREE.Color(h).convertSRGBToLinear(),ENC=L('#1d2b50'),PAP=L('#F7F2E8'),OR=L('#C9983C'),NOIR=L('#2a3145');
+const L=h=>new THREE.Color(h).convertSRGBToLinear(),ENC=L('#1d2b50'),PAP=L('#F7F2E8'),OR=L('#C9983C'),NOIR=L('#2a3145'),CLAIR=L('#5f73a8');
 const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.55});
-const G={},grp=OBJ.map(()=>{const g=new THREE.Group();S.add(g);return g});
+const G={},grp=Array.from({length:10},()=>{const g=new THREE.Group();S.add(g);return g});
 const dec=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let k=0;k<u.length;k++)u[k]=b.charCodeAt(k);return new T(u.buffer)};
 function piece(q,cols,cuts=[]){ // normales lissées sous 35°, couleur selon la hauteur
  const V=dec(q[0],Int16Array),I=dec(q[1],Uint16Array),n=I.length/3,P=new Float32Array(n*9),N=new Float32Array(n*9),K=new Float32Array(n*9),F=new Float32Array(n*3),W=new Float32Array(n),par=Array.from({length:V.length/3},()=>[]);
@@ -74,7 +79,7 @@ function piece(q,cols,cuts=[]){ // normales lissées sous 35°, couleur selon la
  const g=new THREE.BufferGeometry();[['position',P],['normal',N],['color',K]].forEach(([a,b])=>g.setAttribute(a,new THREE.BufferAttribute(b,3)));const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;return m}
 const pose=(k,m,x=0,y=0,z=0,rz=0)=>{m.position.set(x,y,z);m.rotation.z=rz;grp[k].add(m);return m};
 const lisse=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
-let P2=[],soc,face,dos,nfc,halo,cone,proj;
+let BL=[],dome,lum,gl=[],plaq,ph,P2=[],soc,face,dos,nfc,halo,cone,proj;
 function construis(q){
  const d=20*2**.5+5;
  pose(0,piece(q['1-mot-socle'],[PAP]));pose(0,piece(q['1-mot-piston-mandat'],[ENC]),0,d/2+1,34.8);pose(0,piece(q['1-mot-zero'],[OR]),0,-d/2-.4,4.8);
@@ -91,6 +96,21 @@ function construis(q){
  nfc=new THREE.Group();const pl=new THREE.Mesh(new THREE.CylinderGeometry(12.5,12.5,.3,80),new THREE.MeshStandardMaterial({color:L('#dfe4ea')}));pl.rotation.x=PI/2;nfc.add(pl);for(let k=0;k<6;k++){const t=new THREE.Mesh(new THREE.TorusGeometry(11.4-k*.75,.16,6,90),new THREE.MeshStandardMaterial({color:L('#B87333'),roughness:.4}));t.position.z=.2;nfc.add(t)}grp[3].add(nfc);
  pose(4,piece(q['5-pot'],[ENC]),0,-28,0);
  const s=2.62;[[2,3,13],[0,2,5],[1,6,9]].forEach(([r,k,n])=>{const a=PI-PI*k/(n-1),R0=(9.5+7*r)*s,b=2.45*s,sh=new THREE.Shape();sh.absarc(0,0,b+1.55,0,2*PI);const h=new THREE.Path();h.absarc(0,0,b-1.25,0,2*PI);sh.holes.push(h);const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:5,bevelEnabled:false,curveSegments:48}),new THREE.MeshStandardMaterial({color:OR,roughness:.4}));m.castShadow=true;pose(4,m,R0*Math.cos(a),R0*Math.sin(a)-28,[28,48,68][r]-3.6)});
+ pose(5,piece(q['6-bloc-MZ0'],[ENC]));
+ pose(6,piece(q['7-lanterne-socle'],[NOIR]));dome=pose(6,piece(q['7-lanterne'],[PAP]),0,0,3);dome.material=mat.clone();
+ {const s=[0,0,38],pos=[],uv=[],ix=[],col=[],mur=230;q.trous.forEach(([x,y,z,rd])=>{const d=[x,y,z+3-s[2]],l=Math.hypot(...d);const cands=[];if(d[2]<0)cands.push([(.3-s[2])/d[2],2]);if(d[1]>0)cands.push([(mur-.3)/d[1],1]);if(!cands.length)return;cands.sort((a,b)=>a[0]-b[0]);const[T,ax]=cands[0];if(T*l>1100)return;
+  const u=Math.abs(d[2])<.9*l?[-d[1],d[0],0]:[1,0,0],ul=Math.hypot(...u);u.forEach((_,j)=>u[j]/=ul);const w=[d[1]*u[2]-d[2]*u[1],d[2]*u[0]-d[0]*u[2],d[0]*u[1]-d[1]*u[0]].map(a=>a/l);const b=pos.length/3,q2=rd*1.5;
+  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,c])=>{const e=[0,1,2].map(j=>d[j]+(u[j]*a+w[j]*c)*q2),t=ax==2?(.3-s[2])/Math.min(e[2],-.01):(mur-.3)/Math.max(e[1],.01);const tt=Math.min(t,T*2.2);pos.push(s[0]+e[0]*tt,s[1]+e[1]*tt,s[2]+e[2]*tt);uv.push((a+1)/2,(c+1)/2);const f=Math.min(1,Math.pow(210/(T*l),1.1));col.push(f,f*.76,f*.44)});ix.push(b,b+1,b+2,b,b+2,b+3)});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(ix);
+  const cv=document.createElement('canvas');cv.width=cv.height=64;const c2=cv.getContext('2d'),gr=c2.createRadialGradient(32,32,14,32,32,31);gr.addColorStop(0,'#fff');gr.addColorStop(1,'#000');c2.fillStyle=gr;c2.fillRect(0,0,64,64);
+  gl=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));grp[6].add(gl);
+  lum=new THREE.Mesh(new THREE.CylinderGeometry(16,42,86,48,1,true),new THREE.MeshBasicMaterial({color:0,side:THREE.DoubleSide}));lum.rotation.x=PI/2;lum.position.z=50;grp[6].add(lum);const flo=new THREE.Mesh(new THREE.CylinderGeometry(16,16,1,40),lum.material);flo.rotation.x=PI/2;flo.position.z=93;grp[6].add(flo)}
+ {const g=new THREE.PlaneGeometry(1,1,60,1),P=g.attributes.position;for(let k=0;k<P.count;k++){const a=P.getX(k)*1.25,z=(P.getY(k)+.5)*95;P.setXYZ(k,120*Math.sin(a),120-120*Math.cos(a)-30,z)}g.computeVertexNormals();
+  ph=new THREE.MeshBasicMaterial({color:L('#ffe2b4'),map:new THREE.TextureLoader().load('cachee.jpg',()=>veille()),transparent:true,opacity:0});plaq=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:L('#e9e4da'),roughness:.7,side:THREE.DoubleSide}));grp[7].add(plaq);const m=new THREE.Mesh(g,ph);m.position.y=-.4;grp[7].add(m);
+  const f=new THREE.Mesh(new THREE.RingGeometry(107,129,60,1,-PI/2-.58,1.16),plaq.material);f.position.set(0,90,1.5);grp[7].add(f)}
+ for(let k=0;k<8;k++)BL.push(pose(8,piece(q['9-eventail-lame-'+'AB'[k%2]],[ENC,CLAIR,ENC],[.78,.82]),0,-45,1.6+k*1.62));
+ pose(8,piece(q['9-eventail-axe'],[ENC]),0,-45,0);const cp=pose(8,piece(q['9-eventail-capuchon'],[OR]),0,-45,17.3);cp.rotation.x=PI;
+ pose(9,piece(q['10-vase'],[ENC]));
 }
 // caméra : azimut, élévation, cible, largeur et hauteur à cadrer
 function vue(){const t=v;
@@ -101,12 +121,17 @@ function vue(){const t=v;
   soc.position.z=-r*60;soc.visible=r<.55;return[0,mix(50,62,r),[0,-2+e*8,0],mix(208,300,e),mix(150,210,e)]}
  if(i==2){const D=mix(150,300,t),w=80*(80+D)/80*1.12;halo.scale.set(w*1.15,-w*1.15,1);halo.position.z=80+D;halo.rotation.set(0,0,0);cone.scale.set(w*.5,w*.5,D);cone.position.z=80+D/2;halo.material.side=THREE.DoubleSide;return[0,-32,[0,0,130+t*75],mix(330,500,t),mix(390,560,t)]}
  if(i==3){const e=1-t;face.position.set(-24*e,0,2+e*6+Math.sin(t*PI)*14);dos.position.set(24*e,0,0);nfc.position.set(24*e,0,1.2);return[0,mix(52,60,t),[0,2,0],mix(100,58,t),mix(62,58,t)]}
+ if(i==5)return[mix(0,90,t),mix(5,5,t)+Math.sin(t*PI)*22,[0,0,29],100,86];
+ if(i==6){const a=lisse(.1,.9,t);gl.material.opacity=a;lum.material.color.setRGB(a,a*.72,a*.34);dome.material.emissive.setRGB(a*.42,a*.2,a*.07);return[-12,15,[0,40,92],mix(210,330,t),mix(190,330,t)]}
+ if(i==7){ph.opacity=lisse(.05,.95,t);return[mix(-24,-7,t),8,[0,-10,47],172,120]}
+ if(i==8){BL.forEach((b,k)=>b.rotation.z=(-73+k*146/7)*PI/180*t);return[0,mix(48,62,t),[0,mix(5,4,t),0],mix(120,212,t),mix(130,128,t)]}
+ if(i==9)return[t*120-30,14,[0,0,82],130,196];
  return[mix(-28,0,t),mix(24,89.5,t),[0,0,mix(28,0,t)],mix(170,160,t),mix(128,108,t)]}
 const fini=[0,0,1,0,0];
 function rend(){const b=$('scene'),w=b.clientWidth,h=b.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h,false);cam.aspect=w/h;
  let[az,el,T,lw,lh]=vue();az+=rx;el=Math.max(i==2?-60:-5,Math.min(89.5,el+ry));const f=Math.tan(cam.fov*PI/360),d=Math.max(lh*1.12/2/f,lw*1.08/2/f/cam.aspect);
  const A=az*PI/180,E=el*PI/180;cam.position.set(T[0]+Math.sin(A)*Math.cos(E)*d,T[1]-Math.cos(A)*Math.cos(E)*d,T[2]+Math.sin(E)*d);cam.near=Math.max(20,d-700);cam.far=d+2500;cam.up.set(0,el>85?1:0,el>85?0:1);cam.lookAt(...T);cam.updateProjectionMatrix();
- sol.position.z=i==4?800:360;hemi.intensity=i==2?.32:.62;sol.intensity=i==2?.3:.85;con.intensity=i==2?.5:.28;ombre.visible=i!=2;R.render(S,cam)}
+ sol.position.z=i==4?800:360;const no=i==2||i==6||i==7;hemi.intensity=i==6?mix(.34,.1,v):i==7?mix(.55,.12,v):no?.32:.62;sol.intensity=i==6?mix(.35,.05,v):i==7?mix(.6,.06,v):no?.3:.85;con.intensity=i==6?mix(.4,.12,v):i==7?mix(.3,.1,v):no?.5:.28;ombre.visible=!no;R.setClearColor(0x0A0D16,no?1:0);R.render(S,cam)}
 function montre(){grp.forEach((g,k)=>g.visible=k==i)}
 let act=0;function veille(){if(!act){act=1;requestAnimationFrame(boucle)}}
 function boucle(n){
