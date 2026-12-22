@@ -1,0 +1,30 @@
+<title>La dernière place</title>
+<meta name="claude:search" content="Lecteur du long film Mandat Zéro. Une bille de lumière quitte une chambre, traverse la France, bloque une machine à piston et prend la dernière place libre d'un hémicycle, qui devient un logo vu du ciel. Page sombre, vidéo en grand, avec les chapitres pour sauter d'une scène à l'autre.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#080A12;color:#F4EFE4;font:17px/1.5 Geist,system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding-block:20px 40px;padding-left:max(2vw,16px,env(safe-area-inset-left,0px));padding-right:max(2vw,16px,env(safe-area-inset-right,0px))}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px}
+h1{font:400 clamp(36px,5vw,56px)/1.05 'Instrument Serif',Georgia,serif;margin:26px 0 8px}
+p{margin:0;max-width:62ch;color:#B9BDC9}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+button{font:500 16px Geist,system-ui,sans-serif;color:#F4EFE4;background:#1A2138;border:0;border-radius:99px;min-height:46px;padding:0 20px;cursor:pointer}
+button[aria-current=true]{background:#D8BC7A;color:#141B2D}
+button:focus-visible{outline:2px solid #F4EFE4;outline-offset:3px}
+</style>
+<main>
+<video id="v" controls playsinline preload="metadata" src="la-derniere-place.mp4"></video>
+<h1>La dernière place</h1>
+<p>Une petite bille de lumière quitte sa chambre et part chercher sa place. Mets le son.</p>
+<nav id="n" aria-label="Scènes"></nav>
+</main>
+<script>
+{
+const v=document.getElementById('v'),n=document.getElementById('n'),C=[['La chambre',0],['La France',15.6],['La machine à piston',32.8],["L'escalier",56.6],["L'hémicycle",66],['Le logo',95]];
+n.innerHTML=C.map((c,i)=>`<button id="s${i}" type="button">${c[0]}</button>`).join('');
+const b=[...n.children];b.forEach((x,i)=>x.onclick=()=>{v.currentTime=C[i][1];v.play().catch(()=>{})});
+v.ontimeupdate=()=>{const k=C.filter(c=>v.currentTime>=c[1]-.05).length-1;b.forEach((x,i)=>x.setAttribute('aria-current',i==k))};v.ontimeupdate();
+}
+</script>
