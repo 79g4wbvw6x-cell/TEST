@@ -16,16 +16,16 @@ TX=[(1.0,4.3,'Tu as 17 ans.'),(5.2,9.4,'Tu as des idées pour changer les choses
 (53.4,56.6,'Et si on bloquait la machine ?'),(59.4,64.4,'Les mêmes marches, pour tout le monde.'),
 (68.4,73.4,'Il reste une place.'),(86.6,91.0,'C’est la tienne.')]
 R='/home/user/TEST/my-video/public/teaser/'
-f1=ImageFont.truetype(S+'serif-r.ttf',70);fs=ImageFont.truetype(S+'geist6.ttf',112);fi=ImageFont.truetype(S+'serif.ttf',128);f2=ImageFont.truetype(S+'serif-r.ttf',50)
+f1=ImageFont.truetype(S+'serif-r.ttf',86);fs=ImageFont.truetype(S+'geist6.ttf',112);fi=ImageFont.truetype(S+'serif.ttf',128);f2=ImageFont.truetype(S+'serif-r.ttf',60)
 def calque(fn):
     im=Image.new('L',(1920,1080),0);fn(ImageDraw.Draw(im));return np.asarray(im).astype('f4')/255
 def ombre(a):return np.clip(cv2.GaussianBlur(a,(0,0),16)*1.5+cv2.GaussianBlur(a,(0,0),3)*.5,0,1)
-CT=[(a,b,calque(lambda d:d.text((960,985),t,font=f1,fill=255,anchor='mm'))) for a,b,t in TX];CT=[(a,b,m,ombre(m)) for a,b,m in CT]
+CT=[(a,b,calque(lambda d:d.text((960,975),t,font=f1,fill=255,anchor='mm'))) for a,b,t in TX];CT=[(a,b,m,ombre(m)) for a,b,m in CT]
 wa=fs.getlength('Mandat')-6*5;wb=fi.getlength('Zéro');g=30;x0=960-(wa+g+wb)/2
 def mandat(d):
     x=x0
     for c in 'Mandat':d.text((x,918),c,font=fs,fill=255,anchor='ls');x+=fs.getlength(c)-5
-M1=calque(mandat);M2=calque(lambda d:d.text((x0+wa+g,918),'Zéro',font=fi,fill=255,anchor='ls'));M3=calque(lambda d:d.text((960,1000),'Zéro piston. Une vraie chance.',font=f2,fill=255,anchor='mm'))
+M1=calque(mandat);M2=calque(lambda d:d.text((x0+wa+g,918),'Zéro',font=fi,fill=255,anchor='ls'));M3=calque(lambda d:d.text((960,1004),'Zéro piston. Une vraie chance.',font=f2,fill=255,anchor='mm'))
 IV=np.array([228,239,244],'f4')/255;OR=np.array([122,188,216],'f4')/255
 ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(1,max(0,(x-a)/(b-a))))
 _c={}
