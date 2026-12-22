@@ -30,6 +30,22 @@ Les objets 1, 3 et 5 se font aussi avec une couleur par impression. L'hémicycle
 | 4. Le badge | `4-badge-face`, `4-badge-dos` | 5 g | 35 min | non |
 | 5. Le pot à stylos | `5-pot`, `5-bagues` (les 3 bagues, or) | 103 g | 17 h | non |
 
+## Troisième série : à peindre au Posca et à offrir
+
+Une seule couleur de fil, de préférence du blanc mat.
+
+| Objet | Fichier | Fil | Temps | Supports |
+|---|---|---|---|---|
+| 11. Ton siège (porte-téléphone) | `11-siege` | 118 g | 7 h 50 | non ; le logiciel signale un petit surplomb, cocher « supports sur le plateau seulement » en cas de doute |
+| 12. Place libre (plaque de rue) | `12-plaque` | 57 g | 5 h 20 | non |
+| 13. Le film sculpté | `13-film-sculpte` | environ 200 g | 31 h | oui, organiques ; pièce difficile, à garder pour la fin |
+
+Réglages simulés : couches de 0,2 mm, 2 parois, remplissage 10 %.
+
+Peindre : poncer très légèrement, dépoussiérer, commencer par le fond, laisser sécher, finir par les reliefs avec une pointe moyenne. Un vernis mat en bombe protège la peinture (dehors, avec un masque).
+Siège : le téléphone se pose debout, jusqu'à 86 mm de large avec sa coque. Le câble monte par le trou de l'assise et sort derrière.
+Plaque : deux vis de 4 mm, ou de l'adhésif double face.
+
 ## Changer de fil pendant l'impression (facultatif)
 
 Dans le logiciel d'impression, ajoute un « changement de filament » à ces hauteurs.
@@ -51,4 +67,4 @@ Dans le logiciel d'impression, ajoute un « changement de filament » à ces hau
 Rien n'a encore été imprimé : les modèles sont vérifiés par calcul seulement. Commencer par deux lames de l'éventail (une A, une B), le badge ou une pièce de l'hémicycle.
 La netteté du projecteur dépend du flash du téléphone. Petites pièces : pas pour les jeunes enfants.
 
-Modifier : `python3 3d/outils/modeles.py` et `modeles2.py` refont les STL, `blender -b -P 3d/outils/rendu.py -- huit image.png 1400 1050 110` refait une image.
+Modifier : `python3 3d/outils/modeles.py` `modeles2.py` et `modeles3.py` refont les STL, `blender -b -P 3d/outils/rendu.py -- huit image.png 1400 1050 110` refait une image.

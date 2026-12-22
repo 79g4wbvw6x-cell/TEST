@@ -2,7 +2,7 @@
 
 Musiques (licence CC BY 4.0, mention obligatoire) :
 
-- Teaser vertical : « Exit the Premises », Kevin MacLeod (incompetech.com), CC BY 4.0. Tempo ralenti (128 → 120 BPM), fondu de fin.
+- Teaser vertical et Film sculpté : « Exit the Premises », Kevin MacLeod (incompetech.com), CC BY 4.0. Tempo ralenti (128 → 120 BPM), fondu de fin.
 - Présentation partenaires : « Inspired », Kevin MacLeod (incompetech.com), CC BY 4.0. Tempo accéléré de 2 %, fondus.
 
 Photos (Wikimedia Commons), retouchées en bichromie :

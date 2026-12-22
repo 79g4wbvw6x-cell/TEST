@@ -1,0 +1,35 @@
+{
+ "11-siege": {
+  "color": "papier",
+  "size": [
+   117.2,
+   93.4,
+   129.5
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 460.3
+ },
+ "12-plaque": {
+  "color": "papier",
+  "size": [
+   190.0,
+   143.0,
+   6.0
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 99.5
+ },
+ "13-film-sculpte": {
+  "color": "papier",
+  "size": [
+   96.0,
+   84.0,
+   188.2
+  ],
+  "etanche": true,
+  "morceaux": 1,
+  "cm3": 140.8
+ }
+}

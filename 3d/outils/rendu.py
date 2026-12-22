@@ -110,4 +110,15 @@ elif sc=='vase':
     studio();load('10-vase',mats=(INK,))
     import random;random.seed(4)
     cam((0,0,84),0,14,1400,175)
+if sc.startswith('siege'):
+    studio();load('11-siege',mats=(PAP,))
+    if sc=='siege-tel':
+        t=math.radians(15);bpy.ops.mesh.primitive_cube_add(size=1,location=(0,0,0));q=bpy.context.object;q.scale=(72,8,150);bpy.ops.object.transform_apply(scale=True);b=q.modifiers.new('b','BEVEL');b.width=3.5;b.segments=4;q.rotation_euler=(-t,0,0);q.location=(0,-14.5+math.sin(t)*75-1,34+math.cos(t)*75);q.data.materials.append(mat('tel','#15171d',.12))
+        cam((0,-20,86),24,14,1100,150)
+    else: cam((0,-18,66),{'siege':-26,'siege-dos':152,'siege-face':0}[sc],16,1000,170)
+elif sc=='plaque':
+    world(.8,'#F1EBDF');bpy.ops.mesh.primitive_plane_add(size=9000,location=(0,0,0),rotation=(math.pi/2,0,0));bpy.context.object.data.materials.append(mat('mur','#C9A77C',.9))
+    load('12-plaque',(0,-1,0),(90,0,0),(INK,PAP),(4.05,));area((-300,-420,420),120,2.6e6,(0,0,0));cam((0,0,18),14,6,1000,130)
+elif sc=='film':
+    studio();load('13-film-sculpte',mats=(PAP,));cam((0,0,88),28,20,1100,150)
 bpy.ops.render.render(write_still=True)
