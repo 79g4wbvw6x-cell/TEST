@@ -20,6 +20,9 @@ filt=lambda x,f,b:sosfilt(butter(2,f,b,fs=SR,output='sos'),x,axis=0).astype('f4'
 # vers la fin, on saute 12 mesures sur un temps (même harmonie) pour que le vrai accord final arrive avec le nom.
 A=lis('upr');rms=lambda x:np.sqrt((x**2).mean());DEC=126.68-S;SA,JU=132.97,48.0;cf=int(.06*SR)
 a=seg(A,DEC,SA+.06).copy();b=seg(A,SA+JU,204.5).copy();w=np.linspace(0,1,cf,dtype='f4')[:,None];a[-cf:]=a[-cf:]*np.sqrt(1-w)+b[:cf]*np.sqrt(w);m=np.concatenate([a,b[cf:]])[:N];m=np.concatenate([m,np.zeros((N-len(m),2),'f4')])
+# le dernier accord résonne comme dans une grande salle, jusqu'au bout du générique
+i0=int(103.5*SR);q=np.random.RandomState(9);tr=np.arange(int(8*SR))/SR;ir=q.randn(len(tr),2)*(np.exp(-tr/1.9)*np.clip(tr/.03,0,1))[:,None];ir=filt(filt(ir,3200,'low'),120,'high');ir/=np.sqrt((ir**2).sum(0));z=m[i0:]*np.linspace(0,1,N-i0,dtype='f4')[:,None]**.35
+m[i0:]+=np.stack([fftconvolve(z[:,c],ir[:,c])[:N-i0] for c in(0,1)],1).astype('f4')*.8
 def lisse(x,f):return filt(filt(x,f,'low'),f,'low')
 t=np.arange(N)/SR;K=[(0,0),(2.5,.6),(9.6,.72),(13,1.05),(F+4,1.12),(M,1.2),(JAM-.3,1.3),(JAM+.5,.42),(JAM+3,.5),(E0+1,1.12),(H,1.05),(H+4,.72),(S-6,.8),(S-1,.9),(S,1.0),(100,1.02),(104,1.22),(DUR,1.22)]
 k=ss(9.8,12.8,t)*(1-ss(JAM,JAM+.5,t)*(1-ss(E0-1.5,E0+1,t)))      # 0 = étouffé (dans la chambre, et quand la machine cale), 1 = grand ouvert
