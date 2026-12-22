@@ -1,6 +1,6 @@
 """blender -b -P decor.py -- scene largeur samples dossier t1,t2,... | debut:fin(images)[:pas]   (24 images/s)"""
 import bpy,bmesh,sys,math,os,json,random
-from mathutils import Vector,Euler,noise
+from mathutils import Vector,Euler,Matrix,noise
 A=sys.argv[sys.argv.index('--')+1:];SC,W,SM,OUT,TT=A[0],int(A[1]),int(A[2]),A[3],A[4]
 D=os.path.dirname(os.path.abspath(__file__))+'/';FN='/tmp/claude-0/s/902918356511/scratchpad/'
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;pi=math.pi

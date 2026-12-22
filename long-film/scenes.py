@@ -42,25 +42,69 @@ def scene_chambre():
     for h,l,c_,r in((.12,.85,'#C9983C',.1),(.09,.8,'#2F6F73',-.12),(.13,.72,'#B9472F',.2),(.07,.66,'#EFE7D6',0)):box((.58,l,h),(2.7,1.45,z+h/2),mat('l'+c_,c_,.6),.012,(0,0,r));z+=h
     cyl(.17,.04,(2.9,.45,1.31),LAITM);cyl(.016,.62,(2.9,.45,1.62),LAIT,0);cyl(.2,.22,(2.86,.42,1.98),mat('abat','#22304F',.4),.01,(.15,.2,0),.09)
     o=box((.62,.4,.8),(1.55,2.55,.42),mat('sac','#2F6F73',.85,sheen=.3),.15,(-.12,0,.2));box((.44,.12,.34),(1.52,2.3,.3),mat('sac2','#28595D',.85),.06,(-.12,0,.2))
+    MUG=mat('mug','#F1E8D6',.35,coat=.4);cyl(.10,.2,(2.28,.25,1.40),MUG,.02);text('0',.15,(2.262,.145,1.40),ORB,(pi/2,0,-.15),.004,'serif')
     # tapis
     cyl(1.35,.03,(.75,-.2,.015),mat('tapis','#D9CBA9',.95,sheen=.4,bump=.5,bs=60),.01)
-    # dehors : collines, village, étoiles, lune
-    CO=[mat('col%d'%i,h,.95) for i,h in enumerate(('#22345E','#33497D','#4A63A0'))]
-    for i in range(3):
-        m=bmesh.new();bmesh.ops.create_grid(m,x_segments=90,y_segments=24,size=1);Y=30+i*28;w=40+i*28
-        for v in m.verts:x,y=v.co.x*w,v.co.y*13;v.co=(x,y,(-4+i*2.5)+(3.2+i*4)*(1-(y/13)**2)*(.55+.5*noise.noise(Vector((x*.05+i*7,y*.04,i)))))
-        me=bpy.data.meshes.new('h');m.to_mesh(me);add(me,CO[i],(0,Y,0))
-    CR=mat('crepi','#5A6485',.9);TU=mat('tuile','#7A3B2C',.9);FE=mat('fen','#FFC36B',.5,em=9)
-    for i in range(26):
-        x,y=random.uniform(-9,11),random.uniform(13,24);h=random.uniform(1.2,2.2);w=random.uniform(1.3,2);z=-3+.12*(y-13);r=random.uniform(-.3,.3);box((w,w,h),(x,y,z+h/2),CR,0,(0,0,r))
-        prism([(-w*.6,0),(w*.6,0),(0,w*.45)],w*1.15,TU,(x-math.sin(-r)*w*.57,y+math.cos(r)*w*.57,z+h),0,(pi/2,0,r))
-        for u in(-.28,.28):
-            if random.random()<.55:box((.22,.05,.32),(x+u*w*math.cos(r)+math.sin(r)*w*.5,y+u*w*math.sin(r)-math.cos(r)*w*.505,z+h*.55),FE,0,(0,0,r))
-    box((1.1,1.1,4.2),(2.4,19,-.3),CR,0);cyl(.95,1.8,(2.4,19,2.7),TU,0,(0,0,pi/4),0,4)
-    ET=mat('etoile','#DDE6FF',.5,em=14)
-    for i in range(170):
-        a,e=random.uniform(-.9,.9),random.uniform(.1,.75);ball(random.choice((.10,.14,.2)),(160*math.sin(a)*math.cos(e),160*math.cos(a)*math.cos(e),160*math.sin(e)),ET)
-    ball(5,(-34,150,66),mat('lune','#FFF3DC',.5,em=5))
+    # clins d'œil : sous l'hémicycle de l'affiche, un « Zéro » et la place dorée ; un mug « 0 » sur le bureau
+    ORA=mat('affor','#C98A1E',.35,1);text('Zéro',.30,(-3.455,.9,1.90),ORA,(pi/2,0,pi/2),.004,'serif')
+    aa=pi-pi*2/8*3;cyl(.034,.05,(-3.455,.9+16.5*.0165*math.cos(pi/2-(aa-pi/2)*0-pi/8*1),2.2+16.5*.0165*math.sin(pi/2-pi/8)),ORA,0,(0,pi/2,0),seg=24)
+    # dehors : dégradé du ciel, Canigou enneigé, collines boisées, village éclairé, étoiles, lune
+    CI=mat('ciel','#16264F',1,em=1);T=CI.node_tree;tc=T.nodes.new('ShaderNodeTexCoord');sp_=T.nodes.new('ShaderNodeSeparateXYZ');rp=T.nodes.new('ShaderNodeValToRGB');T.links.new(tc.outputs['Generated'],sp_.inputs[0]);T.links.new(sp_.outputs[1],rp.inputs[0]);E_=rp.color_ramp.elements
+    E_[0].position=.0;E_[0].color=lin('#5B6FB4');E_[1].position=1;E_[1].color=lin('#0B1230')
+    for p_,h_ in((.16,'#3E5199'),(.34,'#22336F'),(.6,'#131E48')):e_=E_.new(p_);e_.color=lin(h_)
+    I=T.nodes['Principled BSDF'].inputs;I['Base Color'].default_value=(0,0,0,1);I['Specular IOR Level'].default_value=0;T.links.new(rp.outputs[0],I['Emission Color']);I['Emission Strength'].default_value=.55
+    m=bmesh.new();bmesh.ops.create_grid(m,x_segments=1,y_segments=1,size=1);me=bpy.data.meshes.new('ciel');m.to_mesh(me);o=add(me,CI,(0,260,105),(pi/2,0,0));o.scale=(330,125,1);o.visible_diffuse=False;o.visible_glossy=False
+    def relief(n,Y,w,d,base,fz,M,seg=160):
+        m=bmesh.new();bmesh.ops.create_grid(m,x_segments=seg,y_segments=36,size=1)
+        for v in m.verts:x,y=v.co.x*w,v.co.y*d;v.co=(x,y,base+(1-abs(y/d)**1.6)*fz(x,y))
+        me=bpy.data.meshes.new(n);m.to_mesh(me);return add(me,M,(0,Y,0))
+    fb=lambda x,y,f,o_:sum(noise.noise(Vector((x*f*2**k,y*f*2**k,o_+k)))/2**k for k in range(5))
+    # la montagne : roche bleutée, neige au sommet
+    MO=mat('roche','#4E62A0',.95);T=MO.node_tree;g_=T.nodes.new('ShaderNodeNewGeometry');sp_=T.nodes.new('ShaderNodeSeparateXYZ');nz=T.nodes.new('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=.16;nz.inputs['Detail'].default_value=6;ad=T.nodes.new('ShaderNodeMath');ad.operation='MULTIPLY_ADD';ad.inputs[1].default_value=26;rp=T.nodes.new('ShaderNodeValToRGB');dv=T.nodes.new('ShaderNodeMath');dv.operation='DIVIDE';dv.inputs[1].default_value=60
+    T.links.new(g_.outputs['Position'],sp_.inputs[0]);T.links.new(g_.outputs['Position'],nz.inputs['Vector']);T.links.new(nz.outputs[0],ad.inputs[0]);T.links.new(sp_.outputs[2],ad.inputs[2]);T.links.new(ad.outputs[0],dv.inputs[0]);T.links.new(dv.outputs[0],rp.inputs[0]);rp.color_ramp.elements[0].position=.52;rp.color_ramp.elements[0].color=lin('#3C4E8C');rp.color_ramp.elements[1].position=.66;rp.color_ramp.elements[1].color=lin('#E4EAFF');T.links.new(rp.outputs[0],T.nodes['Principled BSDF'].inputs['Base Color'])
+    relief('canigou',150,170,46,-6,lambda x,y:max(2,33*math.exp(-abs((x-16)/34)**1.35)+17*math.exp(-abs((x+48)/36)**1.5)+13*math.exp(-abs((x-86)/40)**1.5)+9*fb(x,y,.035,2)+4),MO,260)
+    CO=[mat('col%d'%i,h,.95,var=.45,bs=k) for i,(h,k) in enumerate((('#1F3A3C',.9),('#2A4560',.5),('#3A5284',.3)))]
+    relief('c2',92,110,20,-5,lambda x,y:9+7*fb(x,y,.03,8),CO[2]);relief('c1',58,72,15,-4.5,lambda x,y:5.4+4.6*fb(x,y,.05,5),CO[1]);relief('c0',34,46,11,-4,lambda x,y:2.6+2.2*fb(x,y,.09,1),CO[0])
+    box((60,26,.2),(0,16,-3.3),mat('sol2','#2B3352',.95,var=.4,bs=1.2),0)
+    # maisons : murs chauds, toits à débord, volets, cheminées, fenêtres à croisillons
+    MU=[mat('mu%d'%i,h,.92,bump=.12,bs=9,var=.22) for i,h in enumerate(('#C9A27E','#D8BE9A','#B98468','#CFC4B4'))];TU=[mat('tu%d'%i,h,.85,var=.4,bs=7,bump=.3) for i,h in enumerate(('#A9523A','#94462F','#B7664A'))];FE=[mat('fen%d'%i,h,.5,em=e) for i,(h,e) in enumerate((('#FFC36B',7),('#FFA94A',4.5),('#FFDCA0',8)))];ET_=mat('eteint','#1B2546',.25,coat=.6);VO_=[mat('vol%d'%i,h,.7) for i,h in enumerate(('#3F6F78','#6B7F5A','#8A4A3A'))];CAD=mat('cadre','#E6DCC8',.7);FER=mat('fer','#1B2036',.5,.6)
+    def maison(x,y,w,d,h,r):
+        z=-3.2;R_=Matrix.Rotation(r,4,'Z');g=lambda a,b,c:tuple(R_@Vector((a,b,c))+Vector((x,y,z)));M=random.choice(MU);T_=random.choice(TU);V=random.choice(VO_);p=w*random.uniform(.24,.32)
+        box((w,d,h),g(0,0,h/2),M,.03,(0,0,r));prism([(-w/2,0),(w/2,0),(0,p)],d,M,g(0,d/2,h),0,(pi/2,0,r))
+        a=math.atan2(p,w/2);l=math.hypot(p,w/2)+.22
+        for s_ in(-1,1):box((l,d+.36,.09),g(s_*(w/4+.07),0,h+p/2-.02),T_,.02,(0,s_*a,r))
+        box((.26,.3,.7),g(w*.24*random.choice((-1,1)),random.uniform(-.2,.3)*d,h+p*.75),M,.02,(0,0,r));n=max(1,int(h/1.05))
+        for e in range(n):
+            for u in((-.27,.27) if w<1.9 else(-.32,0,.32)):
+                zf=.62+e*1.02
+                if e==0 and u==0:box((.42,.06,.82),g(0,-d/2-.01,.41),V,.02,(0,0,r));continue
+                box((.42,.05,.58),g(u*w,-d/2-.005,zf),CAD,.01,(0,0,r));box((.34,.05,.5),g(u*w,-d/2-.02,zf),random.choice(FE) if random.random()<.74 else ET_,0,(0,0,r));box((.03,.05,.5),g(u*w,-d/2-.035,zf),CAD,0,(0,0,r));box((.34,.05,.03),g(u*w,-d/2-.035,zf+.05),CAD,0,(0,0,r))
+                for q in(-1,1):box((.17,.04,.56),g(u*w+q*.30,-d/2-.03,zf),V,.008,(0,0,r))
+    random.seed(11);PL=[]
+    for rg,(y0,nb,x0,x1) in enumerate(((11.5,7,-8,9),(14.6,8,-10,11),(17.8,9,-12,13),(21.2,10,-14,15),(24.6,10,-16,17))):
+        for i in range(nb):
+            x=x0+(x1-x0)*(i+.5)/nb+random.uniform(-.35,.35);y=y0+random.uniform(-.6,.6)
+            if rg==2 and abs(x-3.2)<1.5:continue
+            maison(x,y,random.uniform(1.5,2.15),random.uniform(1.5,2.0),random.choice((1.15,1.9,2.2,2.5))*(.62 if rg==0 else 1),random.uniform(-.16,.16));PL.append((x,y))
+    # clocher catalan : tour carrée, baies éclairées, campanile en fer
+    X,Y=3.2,17.8;box((1.5,1.5,5.4),(X,Y,-.5),MU[1],.03);box((1.7,1.7,.14),(X,Y,2.2),CAD,.03);box((1.66,1.66,.12),(X,Y,.5),CAD,.02)
+    for q in(-.34,.34):box((.34,.06,.95),(X+q,Y-.75,1.4),FE[1],.0);cyl(.17,.06,(X+q,Y-.75,1.87),FE[1],0,(pi/2,0,0))
+    cyl(.36,.05,(X,Y-.77,-.1),mat('cadran','#FFF1CF',.5,em=2.2),0,(pi/2,0,0));box((.03,.03,.24),(X,Y-.81,.0),FER,0);box((.17,.03,.03),(X+.07,Y-.81,-.1),FER,0)
+    for q in range(8):a_=q*pi/4;path_=[(.62,2.3),(.6,2.75),(.42,3.15),(.12,3.4)];[cyl(.022,math.hypot(b[0]-a[0],b[1]-a[1])+.02,(X+math.cos(a_)*(a[0]+b[0])/2,Y+math.sin(a_)*(a[0]+b[0])/2,(a[1]+b[1])/2),FER,0,(0,math.atan2(b[0]-a[0],b[1]-a[1]),a_),seg=8) for a,b in zip(path_,path_[1:])]
+    cyl(.02,.9,(X,Y,3.75),FER,0,seg=8);ball(.13,(X,Y,2.75),LAITM)
+    # cyprès, pins et réverbères
+    CY=[mat('cy%d'%i,h,.95,var=.5,bs=6) for i,h in enumerate(('#23402F','#2C4C38'))]
+    for i in range(34):
+        x,y=random.uniform(-15,16),random.choice((13.1,16.2,19.5,23,26.5))+random.uniform(-.3,.3)
+        if min(math.hypot(x-a,y-b) for a,b in PL+[(3.2,17.8)])<1.35:continue
+        k=random.uniform(.8,1.25);o=ball(.5,(x,y,-3.2+1.35*k),random.choice(CY));o.scale=(.62*k,.62*k,2.7*k) if random.random()<.6 else (1.5*k,1.5*k,1.25*k)
+    RE=mat('reverb','#FFCE85',.4,em=16)
+    for x,y in((-5.4,12.9),(-1.3,13.1),(2.0,12.9),(5.6,13.2),(-3.4,16.2),(.6,16.2),(7.4,16.4)):cyl(.03,1.7,(x,y,-2.35),FER,0,seg=8);ball(.10,(x,y,-1.45),RE);light('POINT',(x,y-.15,-1.5),42,'#FFB45E',.12)
+    light('SUN',(0,0,50),1.1,'#9DB6FF',to=(22,30,-24),angle=.03)
+    ET=mat('etoile','#DDE6FF',.5,em=9);random.seed(2)
+    for i in range(330):
+        a,e=random.uniform(-.9,.9),random.uniform(.16,.8);ball(random.choice((.06,.07,.09,.12,.19)),(200*math.sin(a)*math.cos(e),200*math.cos(a)*math.cos(e),200*math.sin(e)),ET)
+    ball(4.6,(-34,150,66),mat('lune','#FFF3DC',.5,em=5))
     light('AREA',(2.2,9,7.5),1900,'#8FB0FF',2.2,(-1.2,0,.6));light('AREA',(.5,-5.5,4.4),95,'#7E98DA',5,(0,1,1));light('SUN',(0,0,50),1.5,'#8FB0FF',to=(8,40,0),angle=.05)
     le=light('AREA',(TEL[0],TEL[1],TEL[2]+.06),1,'#BFD4FF',.4);le.rotation_euler=(pi,0,0)
     H=Heros(.115,20)

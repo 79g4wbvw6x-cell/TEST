@@ -25,7 +25,7 @@ wa=fs.getlength('Mandat')-6*5;wb=fi.getlength('Zéro');g=30;x0=960-(wa+g+wb)/2
 def mandat(d):
     x=x0
     for c in 'Mandat':d.text((x,918),c,font=fs,fill=255,anchor='ls');x+=fs.getlength(c)-5
-M1=calque(mandat);M2=calque(lambda d:d.text((x0+wa+g,918),'Zéro',font=fi,fill=255,anchor='ls'));M3=calque(lambda d:d.text((960,1004),'Zéro piston. Une vraie chance.',font=f2,fill=255,anchor='mm'))
+M1=calque(mandat);M2=calque(lambda d:d.text((x0+wa+g,918),'Zéro',font=fi,fill=255,anchor='ls'));M3=calque(lambda d:d.text((960,1004),'L’association qui ouvre la politique aux 16-25 ans.',font=f2,fill=255,anchor='mm'))
 IV=np.array([228,239,244],'f4')/255;OR=np.array([122,188,216],'f4')/255
 ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(1,max(0,(x-a)/(b-a))))
 BAS=np.clip((np.arange(1080)-822)/60,0,1).astype('f4')[:,None,None]
@@ -42,13 +42,35 @@ def lis(s,i,n):
             im=cv2.warpAffine(im,np.array([[c_,-s_,960-c_*960+s_*540],[s_,c_,540-s_*960-c_*540+2.9*w]]),(1920,1080),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
         _c[k]=im.astype('f4')/255
     return _c[k]
+# fin : la salle s'éteint, puis chaque place se rallume l'une après l'autre en partant de la tienne ; les trois dorées en dernier
+def _sieges():
+    a=lis('hemi',983,984);g=(a.max(2)*255>175).astype('u1');g=cv2.morphologyEx(g,cv2.MORPH_OPEN,np.ones((15,15),'u1'));n,_,st,c=cv2.connectedComponentsWithStats(g);L=[(c[i][0],c[i][1],st[i][2]/2) for i in range(1,n) if st[i][4]>1500]
+    assert len(L)==27,len(L);sat=[float((lambda v:v[2]-v[0])(a[int(y)-8:int(y)+8,int(x)-8:int(x)+8].mean((0,1)))) for x,y,q in L];o=sorted(range(27),key=lambda i:-sat[i])[:3];h=max(o[:3],key=lambda i:L[i][0])
+    Y,X=np.mgrid[0:1080,0:1920].astype('f4');R=[];iv=a[int(L[13][1]),int(L[13][0])]
+    for i,(x,y,q) in enumerate(L):
+        d=np.hypot(X-x,Y-y);R.append((np.clip((q+2.5-d)/3,0,1),np.exp(-(np.maximum(d-q*.7,0)/(q*.75))**2),math.hypot(x-L[h][0],y-L[h][1]),i in o))
+    return a,R,h
+import math;_s=None
+def fin(i):
+    global _s
+    if _s is None:_s=_sieges()
+    a,R,h=_s;t=i/24;x=a.copy();ordre=sorted(range(27),key=lambda j:R[j][2]);e=np.ones((1080,1920),'f4');lu=np.zeros((1080,1920),'f4');orr=ss(38.9,40.3,t)
+    for rg,j in enumerate(ordre):
+        m,hal,_,do=R[j];t0=33.9+.155*rg;k=1-ss(32.5,33.5,t)*(1-ss(t0,t0+.34,t)) if j!=h else 1;fl=math.exp(-max(0,t-t0)*3.2)*(t>t0)*(j!=h)
+        e*=1-m*(1-(.10+.90*k));lu+=hal*(.10*k+.30*fl)*(1-m*.6)*ss(32.5,33.5,t)
+        if do:                      # doré seulement à la toute fin (sauf la tienne, chaude dès le début)
+            v=1 if j==h else orr;lum=x.mean(2,keepdims=True)*1.13;x=x+(np.clip(lum*IV*1.03,0,1)*1.0-x)*(m*(1-v))[...,None]
+            lu+=hal*.34*math.exp(-abs(t-39.7)*1.8)
+    x=x*e[...,None]+np.array([.45,.74,1],'f4')*lu[...,None]*.55
+    return x
 def pose(x,m,c,k):return x+(c-x)*(m*k)[...,None]
-def image(t):
+def image(t,TXT=True):
     fr=round(t*FPS);x=None
     for j,(s,t0,n) in enumerate(AC):
         i=fr-round(t0*FPS)
         if i<0 or (i>=n and j<3):continue
         y=lis(s,i,n)
+        if s=='hemi' and i>768:y=y*(1-ss(768,786,i))+fin(max(i,769))*ss(768,786,i) if i<790 else fin(i)
         if x is None:x=y
         else:
             k=ss(0,XF,t-t0);x=(x**2.2*(1-k)+y**2.2*k)**(1/2.2)
@@ -56,15 +78,48 @@ def image(t):
     x=x*ss(0,1.4,t)
     if t>97:x=x*(1-ss(97.5,100.5,t)*BAS)   # sol parfaitement noir sous le logo
     if t>94.8:x=x*(1-ss(94.8,96.2,t)*BAS2)
+    if not TXT:return x
     for a,b,m,o in CT:
         if a-.1<t<b+.1:k=ss(a,a+.7,t)*(1-ss(b-.6,b,t));x=x*(1-.72*o*k)[...,None];x=pose(x,m,IV,k)
     x=pose(x,M1,IV,ss(106.2,107.2,t));x=pose(x,M2,OR,ss(106.7,107.9,t));x=pose(x,M3,IV*.9,ss(108.6,109.8,t))
     return (np.clip(x*(1-ss(FIN-1.3,FIN-.2,t)),0,1)*255+.5).astype('u1')
+VERT=bool(os.environ.get('VERTICAL'))
+if VERT:
+    # centre horizontal du cadrage (0..1) et largeur visible, suivis à la main pour chaque acte
+    CX=[(0,.40),(3,.40),(5,.40),(7,.42),(9.2,.62),(10.6,.60),(12.4,.50),(15.2,.50),(16.5,.52),(19,.53),(23,.50),(27,.50),(31,.50),(32.4,.52),(34.5,.55),(36,.64),(38.5,.60),(40.3,.64),(42.2,.62),(43.5,.66),(45.5,.45),(47.6,.45),(48.9,.66),(50.5,.62),(52,.58),(55,.52),(56.6,.45),(59,.48),(60.8,.62),(62,.62),(64,.70),(65.6,.55),(68,.56),(71,.60),(73.5,.60),(75.8,.45),(79,.47),(81,.60),(82.5,.66),(84.2,.57),(86,.55),(90,.52),(94,.50),(FIN,.50)]
+    LX=[(0,900),(12,860),(15.2,900),(16.4,1180),(26,1180),(30,900),(32.4,1080),(34.5,1240),(41,1240),(43,900),(44,860),(48,900),(49.5,980),(52,860),(56,900),(57.5,1120),(62,1060),(64,860),(66,1000),(76,900),(86,1000),(90,1100),(94,1500),(97.4,1640),(FIN,1640)]
+    def interp(K,t):
+        i=max(0,min(len(K)-2,next((j for j in range(len(K)-1) if t<K[j+1][0]),len(K)-2)));a,b=K[i],K[i+1];return a[1]+(b[1]-a[1])*ss(0,1,(t-a[0])/(b[0]-a[0]))
+    lisse=lambda K,t:sum(interp(K,min(FIN,max(0,t+d)))*w for d,w in((-.7,.12),(-.35,.22),(0,.32),(.35,.22),(.7,.12)))
+    vf1=ImageFont.truetype(S+'serif-r.ttf',104);vs=ImageFont.truetype(S+'geist6.ttf',128);vi=ImageFont.truetype(S+'serif.ttf',148);v2=ImageFont.truetype(S+'serif-r.ttf',66)
+    def vc(fn):im=Image.new('L',(1080,1920),0);fn(ImageDraw.Draw(im));return np.asarray(im).astype('f4')/255
+    def lignes(d,t,f,y,mx,h):
+        W=t.replace(' ?','\u00a0?').split(' ');L=[t] if f.getlength(t)<=mx else min(([' '.join(W[:k]),' '.join(W[k:])] for k in range(1,len(W))),key=lambda q:max(map(f.getlength,q)))
+        for k,l in enumerate(L):d.text((540,y+k*h),l,font=f,fill=255,anchor='mm')
+    VT=[(a,b,vc(lambda d:lignes(d,t,vf1,1480,900,112))) for a,b,t in TX]
+    wa_=vs.getlength('Mandat')-30;wb_=vi.getlength('Zéro');vx=540-(wa_+34+wb_)/2
+    def vm(d):
+        x=vx
+        for c in 'Mandat':d.text((x,1330),c,font=vs,fill=255,anchor='ls');x+=vs.getlength(c)-5
+    V1=vc(vm);V2=vc(lambda d:d.text((vx+wa_+34,1330),'Zéro',font=vi,fill=255,anchor='ls'));V3=vc(lambda d:lignes(d,'L’association qui ouvre la politique aux 16-25 ans.',v2,1440,820,80))
+    FO=np.array([28,16,12],'f4')/255
+    image0=image
+    def vimage(t):
+        x=image0(t,False);w=lisse(LX,t);cx=np.clip(lisse(CX,t)*1920,w/2,1920-w/2);sc=1080/w;h=1080*sc;cy=760 if t<94 else 760+(780-760)*ss(94,97,t)
+        im=cv2.warpAffine(x.astype('f4'),np.array([[sc,0,540-cx*sc],[0,sc,cy-540*sc]]),(1080,1920),flags=cv2.INTER_AREA if sc<1 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+        Y=np.arange(1920,dtype='f4');fd=min(190,h*.17);al=np.clip((Y-(cy-h/2))/fd,0,1)*np.clip(((cy+h/2)-Y)/fd,0,1);al=al*al*(3-2*al)
+        fo=FO*(1-ss(95,98,t))*ss(0,1.4,t);am=cv2.GaussianBlur(cv2.resize(im,(135,240),interpolation=cv2.INTER_AREA),(0,0),26);am=cv2.resize(am,(1080,1920),interpolation=cv2.INTER_CUBIC)*.17*(1-ss(95,98,t))
+        im=im*al[:,None,None]+(fo+am)*(1-al)[:,None,None]
+        for a,b,m in VT:
+            if a-.1<t<b+.1:im=pose(im,m,IV,ss(a,a+.7,t)*(1-ss(b-.6,b,t)))
+        im=pose(im,V1,IV,ss(106.2,107.2,t));im=pose(im,V2,OR,ss(106.7,107.9,t));im=pose(im,V3,IV*.9,ss(108.4,109.6,t))
+        return (np.clip(im*(1-ss(FIN-1.3,FIN-.2,t)),0,1)*255+.5).astype('u1')
+    image=vimage
 if len(sys.argv)>3:
-    for k,t in enumerate(map(float,sys.argv[3].split(','))):cv2.imwrite(f'{S}f/v{k:02d}.jpg',cv2.resize(image(t),(960,540),interpolation=cv2.INTER_AREA))
+    for k,t in enumerate(map(float,sys.argv[3].split(','))):cv2.imwrite(f'{S}f/v{k:02d}.jpg',cv2.resize(image(t),(540,960) if VERT else (960,540),interpolation=cv2.INTER_AREA))
     sys.exit()
 # montage par morceaux en parallèle : MORCEAU=k/n python3 montage.py film morceau.mp4 (le son est ajouté à la fin par film.sh)
 k,n=map(int,os.environ.get('MORCEAU','0/1').split('/'));T=int(FIN*FPS);a,b=T*k//n,T*(k+1)//n
-p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1920x1080','-r','24','-i','-','-vf',f'noise=alls=2:allf=t:all_seed={k+1}','-c:v','libx264','-threads','2','-preset','medium','-crf','19','-pix_fmt','yuv420p',sys.argv[2]],stdin=subprocess.PIPE)
+p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920' if VERT else '1920x1080','-r','24','-i','-','-vf',f'noise=alls=2:allf=t:all_seed={k+1}','-c:v','libx264','-threads','2','-preset','medium','-crf','19','-pix_fmt','yuv420p',sys.argv[2]],stdin=subprocess.PIPE)
 for i in range(a,b):p.stdin.write(image(i/FPS).tobytes())
 p.stdin.close();sys.exit(p.wait())
