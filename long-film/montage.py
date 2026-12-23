@@ -83,9 +83,12 @@ def graver(im,i):
     h=P@np.append(q['H'],1);rh=q['f']*q['r']*1.06/max(h[2],.1)
     if h[2]>0:oc=np.clip((np.hypot(X-h[0]/h[2],Y-h[1]/h[2])-rh)/6,0,1);c*=oc;l*=oc
     creux=c;bord=np.clip(l-c,0,1);return im*(1-.30*al*creux)[...,None]+(im*.55+np.array([10,16,22],'f4'))*(.55*al*bord)[...,None]
+_r=lambda i:float(np.interp(i,[694,706],[1000,903]))
+_y,_x=np.mgrid[0:1080,0:1920].astype('f4');_l=lambda a,b,x:(lambda u:u*u*(3-2*u))(np.clip((x-a)/(b-a),0,1));CORN=lambda i:_l(_r(i),_r(i)+48,np.hypot(_x-960,_y-810))*(1-_l(600,760,_y))
 _c={}
 def lis(s,i,n):
     i=min(max(i,0),n-1);k=(s,round(i,3))
+    if s=='hemi' and 766.01<i<766.99:return lis(s,766,n)*(767-i)+lis(s,767,n)*(i-766)      # les deux images n'ont pas la même inclinaison : fondu après redressement
     if k not in _c:
         if len(_c)>4:_c.pop(next(iter(_c)))
         p=f'{S}p60/{s}/{round((DEB[s]+i)*2.5):05d}.jpg'
@@ -98,6 +101,7 @@ def lis(s,i,n):
             w=ss(684,766.5,i);r=np.radians(-1.47*w);c_,s_=np.cos(r),np.sin(r)
             im=cv2.warpAffine(im,np.array([[c_,-s_,960-c_*960+s_*540],[s_,c_,540-s_*960-c_*540+2.9*w]]),(1920,1080),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
         _c[k]=im.astype('f4')/255
+        if s=='hemi' and 694<i<710.9:_c[k]=_c[k]*(1-.9*ss(694,709.6,i)*CORN(i))[...,None]      # la corniche s'assombrit avant que la caméra la traverse
     return _c[k]
 # fin : la salle s'éteint, puis chaque place se rallume l'une après l'autre en partant de la tienne ; les trois dorées en dernier
 def _sieges():
