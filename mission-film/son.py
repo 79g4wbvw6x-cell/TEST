@@ -47,7 +47,7 @@ pose(F,rev(pop(480,.12),.3),19.0,.30);pose(F,rev(cloche(1568,.9),.4),19.25,.05)
 for i in range(3):pose(F,coup(85,.3),20+.5*i,.4);pose(F,pop(460+90*i),20.01+.5*i,.25)
 pose(F,vent(.3,900,5000,.4),21.68,.25);pose(F,pop(380,.14),21.87,.32)
 for i in range(7):t=T(.045);pose(F,(filt(r.normal(size=len(t)),[1500,5200],'band')*1.5*np.exp(-t*120)+.5*np.sin(2*np.pi*(190+8*i)*t)*np.exp(-t*90)),22.25+.125*i,.55,-.3+.1*i)
-pose(F,pop(620,.12),23.27,.34);pose(F,cloche(1318.5,.7),23.3,.08);pose(F,vent(.4,4000,500,.4),24.38,.3);pose(F,pop(340,.16),24.58,.34)
+pose(F,pop(620,.12),23.27,.34);pose(F,cloche(1318.5,.7),23.3,.08);pose(F,vent(.4,4000,500,.4),24.38,.3);pose(F,pop(340,.16),24.63,.34)
 q=np.ones(N);q[int(18*SR):int(20*SR)]=0
 x=M*.80+F*1.0;x/=1;pk=np.abs(x).max(1)
 # limiteur doux

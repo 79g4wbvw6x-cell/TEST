@@ -138,7 +138,7 @@ with plan('C2'):
     for o in C2+C2_d:o.parent=C2_e;o.matrix_parent_inverse.identity();o.location.z-=z
     C2_e.location.z=z
 def pC2(t):
-    monde(.7);u=t-6;b=back(0,.3,u,2.4);C2_e.scale=(.9+.22*(1-b),.9,.87*max(b,.01));x=mix(-4.6,-2.05,sm(.15,.95,u));C2_z.location=(x,-1.7,-3.1+HZ*.62);C2_z.rotation_euler=(0,x*1.55,0)
+    monde(.7);u=t-6;b=back(0,.3,u,1.1);C2_e.scale=(.9+.22*(1-b),.9,.87*max(b,.01));x=mix(-4.6,-2.05,sm(.15,.95,u));C2_z.location=(x,-1.7,-3.1+HZ*.62);C2_z.rotation_euler=(0,x*1.55,0)
     for i,o in enumerate(C2_d):o.location.y=.0+.05*math.sin(u*13+i*1.3)
     C2_t.location.z=3.95+(1-back(0,.25,u))*3;cam((0,-12.8+.4*u,0),(0,3,0),L_)
 # coup de main
@@ -165,14 +165,14 @@ with plan('D'):
     for x_ in D_x:
         L=[]
         for q in range(10):
-            p=box((1.34,.06,1.86),(x_,.2,0),PAP,.02);n_=T3(str(q),2.15,(0,-.04,-.02),MB['nuit'],ext=.003);n_.parent=p;g=box((1.30,.02,.03),(0,-.045,.0),mat('trait%d'%q,'#CFC6B2',.9),0);g.parent=p;g.hide_render=True;L.append(p)
+            p=box((1.34,.06,1.86),(x_,.2,0),PAP,.02);n_=T3(str(q),2.15,(0,-.04,-.02),MB['nuit'],ext=.003);n_.parent=p;p['n']=n_;g=box((1.30,.02,.03),(0,-.045,.0),mat('trait%d'%q,'#CFC6B2',.9),0);g.parent=p;g.hide_render=True;L.append(p)
         D_c.append(L)
     D_t=T3('Mission faite,\npoints gagnés.',.92,(0,-.4,-1.6),MB['nuit']);lampes(1300)
 def roule(t,a,d):return back(a,a+d,t,.9)
 def pD(t):
     monde(.75);u=t-8;V=(2*roule(u,1.02,.5),5*roule(u,.02,.5)+5*roule(u,1.0,.42),10*roule(u,.0,.38)+10*roule(u,1.0,.38))      # 000, 050, 200
     for L,v in zip(D_c,V):
-        for q,p in enumerate(L):f=(q-v+5)%10-5;a=f*pi/5;p.location.y=.16+2.92*(1-math.cos(a));p.location.z=1.9+2.92*math.sin(a);p.rotation_euler=(-a,0,0);p.hide_render=abs(f)>1.12;p.children[0].hide_render=abs(f)>.93
+        for q,p in enumerate(L):f=(q-v+5)%10-5;a=f*pi/5;p.location.y=.16+2.92*(1-math.cos(a));p.location.z=1.9+2.92*math.sin(a);p.rotation_euler=(-a,0,0);p.hide_render=abs(f)>1.12;p['n'].hide_render=abs(f)>.93
     D_t.location.z=-1.65-(1-outq(.1,.45,u))*3;b=.05*(math.exp(-max(0,u-.45)*12)*(u>.45)+math.exp(-max(0,u-1.45)*12)*(u>1.45));cam((0,-12.8+.3*u-b*3,0),(0,3,0),L_)
 # 5. TU MONTES  10-12 s
 NM=14
@@ -277,9 +277,9 @@ def pI(t):
     I_c.hide_render=u<.36 or (n==7 and (u*2)%1>.5);I_c.location.x=BX[n]+.06;I_s.scale=(max(.01,back(1.5,1.75,u)),)*3;I_n.scale=I_n2.scale=(max(.01,back(.05,.3,u)),)*3
     q=math.exp(-((u-1.5)%.5)*9)*(u>1.5)*.045
     for o in(I_b,):o.scale=[v*(1+q) for v in o.scale]
-    I_p.scale=(max(.01,back(0,.28,u)),)*3;z=inq(2.62,2.95,u)      # tout tombe, le zéro du début revient : la vidéo boucle
+    I_p.scale=(max(.01,back(0,.28,u)),)*3;z=inq(2.52,2.86,u)      # tout tombe, le zéro du début revient : la vidéo boucle
     for o,h in I_H:o.location.z=h-z*11
-    q=back(2.8,3.12,u);I_z.location=(0,0,1.15);I_z.scale=(max(.01,q),)*3;I_z.hide_render=u<2.8;cam((0,-13.4,0),(0,4,0),L_)
+    q=back(2.86,3.16,u);I_z.location=(0,0,1.15);I_z.scale=(max(.01,q),)*3;I_z.hide_render=u<2.86;cam((0,-13.4,0),(0,4,0),L_)
 SUITE=[(0,'A',pA),(2,'B',pB),(4,'C0',pC0),(5,'C1',pC1),(6,'C2',pC2),(7,'C3',pC3),(8,'D',pD),(10,'E',pE),(12,'F',pF),(15,'G',pG),(20,'H',pH),(21.75,'I',pI)];FIN=25.
 def anim(t):
     a,n,f=[q for q in SUITE if t>=q[0]-1e-6][-1];montre(n);f(t)
