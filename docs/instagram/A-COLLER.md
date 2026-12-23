@@ -1,11 +1,10 @@
 # Compte Instagram Mandat Zéro
 
-**Nom :** Mandat Zéro | Rencontre des élus sans piston
+**Nom :** Mandat Zéro | Le réseau de ceux qui n'en ont pas
 **Catégorie :** Organisation à but non lucratif
 
 **Bio :**
-Les lieux de décision, ouverts aux 16-25 ans.
-Sans piston. Sans parti.
-Association née dans les Pyrénées-Orientales
+On n'enlève pas le réseau, on le donne à tout le monde.
+16-25 ans. Gratuit. Aucune étiquette.
 
 **Stories à la une :** Mandat Zéro, Missions, Sommet, Équipe, Agenda, Questions
