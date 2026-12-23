@@ -10,8 +10,14 @@ def outq(a,b,x):return 1-(1-clamp((x-a)/(b-a)))**4
 def inq(a,b,x):return clamp((x-a)/(b-a))**3
 # --- couleurs : celles de la marque, en grands aplats
 C=dict(nuit='#1A2340',or_='#E2B04A',ivoire='#F4EDDD',brique='#C4502F',bleu='#3E5FA8',noir='#07090F',vert='#5E8C6A')
-MT={k:mat('m_'+k,v,.55) for k,v in C.items()};MB={k:mat('b_'+k,v,.28,coat=.35) for k,v in C.items()}
-ORM=mat('orm','#E9B44C',.22,1);TXI=mat('txi','#FFF6E4',.5,em=1.15);LUM=mat('lum','#FFD592',.5,em=6);VEL=mat('vel','#9E2B22',.8,sheen=.6)
+MT={k:mat('m_'+k,v,.9,bump=.10,bs=2.2,var=.055) for k,v in C.items()}      # mur peint
+MB={k:mat('b_'+k,v,.52,bump=.10,bs=5,var=.10) for k,v in C.items()}      # bois peint à la main
+ORM=mat('orm','#D9A441',.33,1);CAR=mat('carton','#B48A5C',.85,bump=.12,bs=9,var=.16);SCO=mat('scotch','#D8BE8E',.35);PIR=mat('pierre','#E3D8C3',.8,bump=.16,bs=6,var=.12);ARD=mat('ardoise','#39414F',.6,bump=.2,bs=9,var=.25);MOU=mat('mousse','#C4502F',1,bump=1.,bs=30,var=.3);VIT=mat('vitre','#2A3650',.12,coat=.4);PAP=mat('papier','#F6F0E2',.9,var=.03,bs=2)
+def parquet(c='#7A5636'):
+    M=mat('parquet',c,.42,bump=.08,bs=6,coat=.08);T=M.node_tree;L=T.links.new;tc=T.nodes.new('ShaderNodeNewGeometry');mp=T.nodes.new('ShaderNodeMapping');mp.inputs['Rotation'].default_value=(0,0,pi/2);b=T.nodes.new('ShaderNodeTexBrick');L(tc.outputs['Position'],mp.inputs[0]);L(mp.outputs[0],b.inputs['Vector']);q=lin(c)
+    for k,f in(('Color1',1.1),('Color2',.72),('Mortar',.18)):b.inputs[k].default_value=tuple(v*f for v in q[:3])+(1,)
+    b.inputs['Scale'].default_value=1;b.inputs['Mortar Size'].default_value=.012;b.inputs['Brick Width'].default_value=3.1;b.inputs['Row Height'].default_value=.46;L(b.outputs[0],T.nodes['Principled BSDF'].inputs['Base Color']);return M
+PAR=parquet();TXI=mat('txi','#FFF6E4',.5,em=1.15);LUM=mat('lum','#FFD592',.5,em=6);VEL=mat('vel','#9E2B22',.8,sheen=.6)
 W0=bpy.data.worlds.new('w');S.world=W0;W0.use_nodes=True;WB=W0.node_tree.nodes['Background'];WB.inputs[0].default_value=lin('#C9D2E6')
 def monde(v,col='#C9D2E6'):WB.inputs[1].default_value=v;WB.inputs[0].default_value=lin(col)
 # --- plans : chaque décor ne contient que ses objets
@@ -39,23 +45,29 @@ def zero(M,k=1.,ep=.36,pr=.42):      # le zéro : anneau ovale, bords ronds
     bmesh.ops.recalc_face_normals(m,faces=m.faces);me=bpy.data.meshes.new('zero');m.to_mesh(me);o=add(me,M,smooth=False)
     for p in me.polygons:p.use_smooth=True
     return o
+def carte(w,h,loc,M,e=.10,q=0,rr=.42):
+    P=[];R=min(rr,h/2-.001)
+    for cx,cz,a0 in((w/2-R,h/2-R,0),(-w/2+R,h/2-R,90),(-w/2+R,-h/2+R,180),(w/2-R,-h/2+R,270)):
+        P+=[(cx+R*math.cos(math.radians(a0+9*i)),cz+R*math.sin(math.radians(a0+9*i))) for i in range(11)]
+        if a0==180 and q:g=-w*.22 if q<0 else w*.22;P+=[(g-.22,-h/2),(g-.30*(1 if q>0 else -1)*-1-.05,-h/2-.42),(g+.22,-h/2)]
+    return prism(P,e,M,loc,.012,(pi/2,0,0))
 HZ=1.42      # demi-hauteur du zéro
 MX={k:mat('x_'+k,v,.9) for k,v in C.items()}      # textes : mats, sans reflet
 for m in list(MX.values())+list(MT.values()):m.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.08
-def T3(s,size,loc,M,ext=.07,font='geist6',al='CENTER',ls=.95):
+def T3(s,size,loc,M,ext=.02,font='geist6',al='CENTER',ls=.95):
     M=next((MX[k] for k in C if M is MB[k]),M)
-    o=text(s,size,loc,M,ext=ext,font=font);o.data.align_x=al;o.data.space_character=ls;o.data.space_line=.92;o.data.bevel_depth=.006;return o
+    o=text(s,size,loc,M,ext=ext,font=font);o.data.align_x=al;o.data.space_character=ls;o.data.space_line=.92;return o
 def fond(M,y=6,z0=None):
     box((60,.2,60),(0,y,0),M,0)
     if z0 is not None:box((60,60,.2),(0,y-20,z0-.1),M,0)
 def lampes(cle=900,col='#FFF1DC',cote=250,z=9):
-    light('AREA',(-5,-7,z),cle,col,5,(0,0,0));light('AREA',(7,-5,2),cote,'#BFD0FF',5,(0,0,0))
+    light('AREA',(-6.5,-10,z+1),cle*1.7,col,6,(0,1,0));light('AREA',(9,-7,2),cote*1.3,'#D6DEF2',8,(0,0,0))
 def esc(o,k,kz=None):o.scale=(k,k,k if kz is None else kz)
 def cache(o,v):o.scale=(1e-4,)*3 if not v else o.scale
 L_=50;LARG=lambda d:d*36/L_      # largeur visible à la distance d
 # 1. ACCROCHE  0-2 s
 with plan('A'):
-    A_f=mat('A_f',C['nuit'],.9);A_f.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.08;A_z=mat('A_z',C['or_'],.25,coat=.4);A_t=mat('A_t',C['ivoire'],.8,em=.25);fond(A_f,3.2)
+    A_f=mat('A_f',C['nuit'],.9);A_f.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.08;A_z=mat('A_z',C['or_'],.5,bump=.10,bs=5,var=.10);A_t=mat('A_t',C['ivoire'],.8,em=.25);fond(A_f,3.2)
     A_0=zero(A_z,1.75);A_w=[T3(w,1.45,(0,0,-3.0),A_t) for w in('contact','diplôme','expérience','Parfait.')];A_w[2].data.size=1.28;A_w[3].data.size=1.75;lampes(1100)
 def pA(t):
     monde(.55);k=min(3,int(t/.5));u=t-k*.5
@@ -92,63 +104,82 @@ def pC0(t):
 # micro
 with plan('C1'):
     fond(MT['bleu'],5,-3.1);C1_g=[]
-    C1_g.append(cyl(.30,2.7,(0,0,-1.55),MB['nuit'],.08,r2=.44));C1_g.append(cyl(.60,.26,(0,0,-.10),ORM,.05));mg=mat('grille','#D9D4C8',.35,.6,bump=.9,bs=42);C1_g.append(ball(.82,(0,0,.62),mg));C1_b=[]
-    for i,(x,z,w,k,s) in enumerate(((-2.0,1.75,2.3,'ivoire','Et vous ?'),(1.75,2.5,2.2,'or_','Moi, je…'),(2.0,-.6,1.9,'brique','Bof.'))):
-        o=box((w,.34,.98),(x,.4,z),MB[k],.3);q=T3(s,.44,(0,-.2,-.02),MB['ivoire' if k=='brique' else 'nuit'],ext=.02);q.parent=o;sg=-1 if x>0 else 1;tq=prism([(sg*.1,0),(sg*.55,0),(sg*.62,-.42)],.26,MB[k],(0,0,-.44),.03,(pi/2,0,0));tq.parent=o;C1_b.append(o)
+    C1_g.append(cyl(.24,2.6,(0,0,-1.6),mat('manche','#15171C',.38,.4),.05,r2=.33));C1_g.append(box((1.02,1.02,.86),(0,0,.05),PAP,.05));C1_g.append(ball(.70,(0,0,.98),MOU));C1_b=[]
+    q=text('Zéro',.50,(0,-.53,-.02),MB['nuit'],ext=.004,font='serif');q.parent=C1_g[1];q=ball(.045,(-.0,-.52,.30),ORM);q.parent=C1_g[1]
+    for i,(x,z,w,k,s) in enumerate(((-2.0,1.75,2.3,1,'Et vous ?'),(1.95,2.45,2.1,-1,'Moi, je…'),(2.15,.15,1.6,-1,'Bof.'))):
+        o=carte(w,.94,(x,.6,z),PAP,.08,k);q=T3(s,.46,(0,0,.13),MB['nuit'],ext=.003);q.rotation_euler=(0,0,0);q.parent=o;C1_b.append(o)
     C1_t=T3('Interroge\nton quartier.',.98,(0,-.6,4.75),MB['ivoire']);lampes(1300)
     C1_z=zero(ORM,.8);C1_z.location=(-2.1,-.3,-3.1+HZ*.8)
 def pC1(t):
     monde(.7);u=t-5;b=back(0,.3,u);r=.16*math.sin(u*6.3)
-    for o,z in zip(C1_g,(-1.55,-.10,.62)):o.location=(math.sin(r)*(z+3),0,z-(1-b)*5);o.rotation_euler=(0,r,0)
+    for o,z in zip(C1_g,(-1.6,.05,.98)):o.location=(math.sin(r)*(z+3),0,z-(1-b)*5);o.rotation_euler=(0,r,0)
     for i,o in enumerate(C1_b):k=back(.12+i*.14,.36+i*.14,u);esc(o,max(k,1e-4))
     C1_z.rotation_euler=(0,.25*math.sin(u*12.6),0);C1_t.location.z=3.95+(1-back(0,.25,u))*3;cam((0,-12.8+.4*u,0),(0,3,0),L_)
 # mairie
 with plan('C2'):
     fond(MT['brique'],5,-3.1);z=-3.1;C2=[]
-    C2+=[box((5.0,1.6,2.5),(0,.8,z+1.6),MB['ivoire'],.05),box((5.5,2.0,.3),(0,.7,z+.17),MB['ivoire'],.06),box((5.4,1.9,.26),(0,.7,z+2.95),MB['ivoire'],.06)]
-    C2.append(prism([(-1.7,0),(1.7,0),(0,.95)],1.6,MB['ivoire'],(0,1.0,z+3.08),.05,(pi/2,0,0)))
-    for x in(-1.35,-.62,.62,1.35):C2.append(cyl(.17,2.3,(x,-.18,z+1.6),MB['ivoire'],.03))
-    C2.append(box((.82,.2,1.6),(0,-.02,z+1.1),MB['nuit'],.03))
-    for x in(-2.0,2.0):C2.append(box((.62,.12,.95),(x,-.04,z+1.75),MB['bleu'],.03))
-    C2.append(cyl(.30,.1,(0,-.62,z+3.45),ORM,.02,(pi/2,0,0)));C2.append(cyl(.045,1.7,(0,.2,z+4.8),ORM,0))
-    C2_d=[box((.42,.05,.72),(.24+.42*i,.2,z+5.25),MB[k],0) for i,k in enumerate(('bleu','ivoire','brique'))];C2_o=PL
+    C2+=[box((4.7,1.5,2.75),(0,.8,z+1.72),PIR,.02),box((4.95,1.7,.36),(0,.8,z+.18),PIR,.03),box((5.0,1.8,.14),(0,.8,z+2.02),PIR,.02),box((5.1,1.9,.20),(0,.8,z+3.18),PIR,.03)]
+    C2.append(prism([(-2.45,0),(2.45,0),(2.0,1.05),(-2.0,1.05)],1.5,ARD,(0,.8,z+3.28),.02,(pi/2,0,0)))
+    C2+=[box((1.5,.5,1.5),(0,.0,z+3.7),PIR,.02),prism([(-.95,0),(.95,0),(0,.52)],.62,PIR,(0,.0,z+4.45),.02,(pi/2,0,0)),cyl(.42,.08,(0,-.27,z+3.86),PAP,.01,(pi/2,0,0))]
+    to=bpy.data.objects.new('cad',None);to=torus=None
+    for a in range(12):C2.append(box((.022,.02,.07),(.34*math.sin(a*pi/6),-.32,z+3.86+.34*math.cos(a*pi/6)),MB['nuit'],0,(0,a*pi/6,0)))
+    C2+=[box((.035,.02,.24),(.06,-.33,z+3.94),MB['nuit'],0,(0,.62,0)),box((.028,.02,.32),(-.10,-.335,z+3.93),MB['nuit'],0,(0,-.95,0))]
+    for i in range(3):C2.append(box((1.9-.3*i,1.0-.25*i,.13),(0,-.32+.1*i,z+.065+.13*i),PIR,.015))
+    C2+=[box((1.0,.14,1.42),(0,.05,z+1.09),PIR,.02),box((.40,.10,1.24),(-.215,-.02,z+1.02),MB['nuit'],.01),box((.40,.10,1.24),(.215,-.02,z+1.02),MB['nuit'],.01)]
+    for x_ in(-1.65,1.65):
+        for z_,h_ in((1.14,1.0),(2.58,.74)):
+            C2+=[box((.62,.1,h_+.12),(x_,.03,z+z_),PIR,.015),box((.48,.1,h_),(x_,.0,z+z_),VIT,0),box((.03,.12,h_),(x_,-.02,z+z_),PAP,0),box((.48,.12,.03),(x_,-.02,z+z_+.08),PAP,0),box((.72,.2,.06),(x_,.0,z+z_-h_/2-.07),PIR,.01)]
+            for s_ in(-1,1):
+                C2.append(box((.29,.06,h_+.04),(x_+s_*.47,-.02,z+z_),MB['bleu'],.008))
+                for q_ in range(int(h_/.11)):C2.append(box((.22,.03,.022),(x_+s_*.47,-.055,z+z_-h_/2+.07+.11*q_),MB['nuit'],0))
+    C2.append(text('MAIRIE',.40,(0,.02,z+2.44),MB['nuit'],ext=.02,font='serif-r'));C2.append(cyl(.03,1.5,(0,.0,z+5.6),ORM,0))
+    C2_d=[box((.36,.03,.66),(.20+.36*i,.0,z+5.95),MB[k],0) for i,k in enumerate(('bleu','ivoire','brique'))];C2_o=PL
     C2_t=T3('Va au conseil\nmunicipal.',.98,(0,-.6,4.6),MB['ivoire']);lampes(1300);C2_z=zero(ORM,.62);C2_e=bpy.data.objects.new('e',None);S.collection.objects.link(C2_e)
     for o in C2+C2_d:o.parent=C2_e;o.matrix_parent_inverse.identity();o.location.z-=z
     C2_e.location.z=z
 def pC2(t):
-    monde(.7);u=t-6;b=back(0,.3,u,2.4);C2_e.scale=(1+.25*(1-b),1,max(b,.01));x=mix(-4.4,-.0,sm(.15,.95,u));C2_z.location=(x,-1.7,-3.1+HZ*.62);C2_z.rotation_euler=(0,x*1.55,0)
-    for i,o in enumerate(C2_d):o.location.y=.2+.10*math.sin(u*13+i*1.3)
+    monde(.7);u=t-6;b=back(0,.3,u,2.4);C2_e.scale=(.9+.22*(1-b),.9,.87*max(b,.01));x=mix(-4.6,-2.05,sm(.15,.95,u));C2_z.location=(x,-1.7,-3.1+HZ*.62);C2_z.rotation_euler=(0,x*1.55,0)
+    for i,o in enumerate(C2_d):o.location.y=.0+.05*math.sin(u*13+i*1.3)
     C2_t.location.z=3.95+(1-back(0,.25,u))*3;cam((0,-12.8+.4*u,0),(0,3,0),L_)
 # coup de main
 with plan('C3'):
     fond(MT['nuit'],5,-3.1);z=-3.1;C3=[]
-    for i,(x,h,k) in enumerate(((-1.65,0,'or_'),(.65,0,'ivoire'),(-.5,1,'brique'),(-.5,2,'bleu'))):
-        w=2.1 if h<2 else 1.8;o=box((w,1.7,1.5),(x,.6,z+.75+h*1.52),MB[k],.06);q=box((w*.24,1.74,1.52),(0,0,0),MB['ivoire' if k!='ivoire' else 'or_'],.0);q.parent=o;C3.append((o,z+.75+h*1.52,i))
-    co=[(16*math.sin(a)**3/17,(13*math.cos(a)-5*math.cos(2*a)-2*math.cos(3*a)-math.cos(4*a))/17) for a in[2*pi*i/60 for i in range(60)]];C3_c=prism([(x*.62,y*.62) for x,y in co],.3,MB['brique'],(1.9,-.2,1.3),.05,(pi/2,0,0))
+    for i,(x,h,w,n_,a) in enumerate(((-1.65,0,2.15,'LIVRES',.05),(.62,0,2.0,'COURSES',-.07),(-.55,1,2.05,'VÊTEMENTS',.10),(-.45,2,1.7,'JOUETS',-.12))):
+        o=box((w,1.7,1.48),(x,.6,z+.75+h*1.49),CAR,.018);o.rotation_euler=(0,0,a);q=box((.26,1.708,1.488),(0,0,0),SCO,0);q.parent=o;q=box((w*.62,.02,.42),(0,-.87,-.12),PAP,0);q.parent=o;q=text(n_,.23 if len(n_)<9 else .20,(0,-.885,-.13),MB['nuit'],ext=.002,font='geist6');q.parent=o
+        for sx in(-1,1):q=box((.02,.42,.13),(sx*w/2,0,.35),MB['noir'],.0);q.parent=o
+        C3.append((o,z+.75+h*1.49,i))
     C3_t=T3('Donne un\ncoup de main.',.98,(0,-.6,4.6),MB['ivoire']);lampes(1300);C3_z=zero(ORM,.66)
 def pC3(t):
     monde(.6);u=t-7
     for o,h,i in C3:
         a=.04+i*.11;f=inq(a,a+.16,u);o.location.z=h+(1-f)*9;q=math.exp(-max(0,u-a-.16)*14)*(u>a+.16);o.scale=(1+.12*q,1,1-.16*q)
-    k=back(.6,.8,u);esc(C3_c,max(k*(1+.12*math.sin(u*12.6)),1e-4));C3_z.location=(2.55,-.9,-3.1+HZ*.66+abs(math.sin(u*6.3))*.5);C3_t.location.z=3.95+(1-back(0,.25,u))*3;cam((0,-12.8+.4*u,0),(0,3,0),L_)
+    C3_z.location=(2.55,-.9,-3.1+HZ*.66+abs(math.sin(u*6.3))*.5);C3_t.location.z=3.95+(1-back(0,.25,u))*3;cam((0,-12.8+.4*u,0),(0,3,0),L_)
 # 4. LES POINTS  8-10 s
 with plan('D'):
-    fond(MT['or_'],5,-3.1);D_n=[T3(s,3.1,(0,0,.4),MB['nuit'],ext=.28) for s in('+50','+150')];D_n[1].data.size=2.55;D_t=T3('Mission faite,\npoints gagnés.',.92,(0,-.4,-2.0),MB['nuit']);lampes(1300);D_z=zero(MB['brique'],.72);D_c=[]
-    import random;random.seed(4)
-    for i in range(34):
-        o=zero(MB[random.choice(('ivoire','brique','bleu','ivoire'))],random.uniform(.16,.32));D_c.append((o,random.uniform(0,2*pi),random.uniform(3,9),random.uniform(2,9),random.uniform(-7,7),i%2))
+    fond(MT['or_'],5,-3.1);NOI=mat('compteur','#1B2233',.45,bump=.05,bs=6);D_x=(-1.62,0,1.62);D_c=[]
+    for z_,h_ in((3.78,1.5),(.02,1.5)):box((5.7,.6,h_),(0,0,z_),NOI,.05)
+    for x_ in(-2.68,-.81,.81,2.68):box((.30,.56,2.6),(x_,.02,1.9),NOI,.02)
+    for x_ in(-2.62,2.62):
+        for z_ in(4.30,-.50):cyl(.08,.05,(x_,-.32,z_),ORM,.012,(pi/2,0,0));box((.10,.01,.02),(x_,-.35,z_),NOI,0,(0,.5,0))
+    T3('POINTS',.56,(0,-.31,3.74),ORM,ext=.02).data.space_character=1.25;box((5.5,.05,5.0),(0,1.25,1.9),mat('fondc','#0C101A',.8),0)
+    for x_ in D_x:
+        L=[]
+        for q in range(10):
+            p=box((1.34,.06,1.86),(x_,.2,0),PAP,.02);n_=T3(str(q),2.15,(0,-.04,-.02),MB['nuit'],ext=.003);n_.parent=p;g=box((1.30,.02,.03),(0,-.045,.0),mat('trait%d'%q,'#CFC6B2',.9),0);g.parent=p;g.hide_render=True;L.append(p)
+        D_c.append(L)
+    D_t=T3('Mission faite,\npoints gagnés.',.92,(0,-.4,-1.6),MB['nuit']);lampes(1300)
+def roule(t,a,d):return back(a,a+d,t,.9)
 def pD(t):
-    monde(.75);u=t-8;k=int(u>=1);v=u-k
-    for i,o in enumerate(D_n):o.hide_render=i!=k;q=back(0,.26,v,2.6);o.scale=(q if q>0 else .01,)*3;o.location.z=.9;o.rotation_euler=(pi/2,0,(1-outq(0,.5,v))*1.2*(1 if k else -1))
-    for o,a,s,h,w,g in D_c:
-        q=v if g==k else -1;o.hide_render=q<0;q=max(q,0);o.location=(math.cos(a)*s*q*1.1,1.3+q*math.sin(a),1+math.sin(a)*s*q*.8+h*q*.5-7*q*q);o.rotation_euler=(w*q,w*q*.7,w*q)
-    D_t.location.z=-1.75-(1-back(.1,.36,u))*3;x=mix(5,-5,clamp(u/2));D_z.location=(x,.9,-3.1+HZ*.72+0*x);D_z.rotation_euler=(0,x*1.3,0);D_z.hide_render=True;cam((0,-12.8+.3*u,0),(0,3,0),L_)
+    monde(.75);u=t-8;V=(2*roule(u,1.02,.5),5*roule(u,.02,.5)+5*roule(u,1.0,.42),10*roule(u,.0,.38)+10*roule(u,1.0,.38))      # 000, 050, 200
+    for L,v in zip(D_c,V):
+        for q,p in enumerate(L):f=(q-v+5)%10-5;a=f*pi/5;p.location.y=.16+2.92*(1-math.cos(a));p.location.z=1.9+2.92*math.sin(a);p.rotation_euler=(-a,0,0);p.hide_render=abs(f)>1.12;p.children[0].hide_render=abs(f)>.93
+    D_t.location.z=-1.65-(1-outq(.1,.45,u))*3;b=.05*(math.exp(-max(0,u-.45)*12)*(u>.45)+math.exp(-max(0,u-1.45)*12)*(u>1.45));cam((0,-12.8+.3*u-b*3,0),(0,3,0),L_)
 # 5. TU MONTES  10-12 s
 NM=14
 with plan('E'):
     E_f=mat('E_f',C['nuit'],.6);fond(E_f,7);E_m=[]
     for i in range(NM):
-        m=mat('E%d'%i,C['bleu'],.35,coat=.3);h=12;o=box((1.62,3.2,h),(i*1.6,1,i*.95-h/2),m,.07);E_m.append((o,m))
+        m=mat('E%d'%i,C['bleu'],.6,bump=.12,bs=4);h=12;o=box((1.62,3.2,h),(i*1.6,1,i*.95-h/2),m,.07);E_m.append((o,m))
     E_z=zero(ORM,.9);E_t=T3('Tu montes.',1.22,(0,0,0),MB['ivoire']);E_l=light('AREA',(-5,-7,9),1500,'#FFF1DC',5,(0,0,0));E_l2=light('AREA',(6,-5,3),350,'#BFD0FF',5,(0,0,0))
 def marche(t):      # une marche par demi-temps
     b=(t-10)/.25;i=int(b);f=b-i;return i,f
@@ -172,7 +203,7 @@ with plan('F'):
         box((3.16,.46,.16),(0,y,2.7),ORM,.04)
         P=box((2.94,.16,5.64),(1.47,0,0),MB[KP[(i+1)%5] if i<4 else 'nuit'],.03);h=bpy.data.objects.new('g',None);S.collection.objects.link(h);h.location=(-1.47,y,-.15);P.parent=h
         for zz in(1.35,-1.3):q=box((2.0,.2,2.1),(0,0,zz),MB[KP[(i+1)%5] if i<4 else 'nuit'],.06);q.parent=P
-        kb=ball(.17,(1.12,-.2,0),ORM);kb.parent=P;F_d.append(h);light('AREA',(0,y-3,5),420,'#FFF0DA',4,(0,y,0))
+        kb=ball(.17,(1.12,-.2,0),ORM);kb.parent=P;F_d.append(h);light('AREA',(-2.5,y-4.5,6.5),620,'#FFF0DA',5,(0,y,0));box((22,EC if i else 14,.1),(0,y-(EC/2 if i else 7),-3.05),PAR,0);[box((7.0,.07,.42),(sx*(1.58+3.5),y-.18,-2.79),PAP,.015) for sx in(-1,1)]
     for y,L,M in((0,(('Des portes',1.12,5.0),('s’ouvrent.',1.12,3.85)),MB['nuit']),(EC,(('Des rencontres.',.86,3.75),),MB['ivoire']),(2*EC,(('Des stages.',1.05,3.75),),MB['ivoire']),(3*EC,(('Un réseau.',1.1,3.75),),MB['nuit'])):
         for q,k,z in L:T3(q,k,(0,y-.2,z),M,ext=.05)
     F_z=zero(ORM,.7)
@@ -229,10 +260,10 @@ def pH(t):
     for i,o in enumerate(H_t):a=i*.5;o.hide_render=u<a;o.scale=(max(.01,back(a,a+.22,u)),)*3;o.rotation_euler=(pi/2,(1-back(a,a+.3,u))*.35*(1 if i%2 else -1),0)
     x=mix(-4.6,4.8,clamp(u/1.7));H_z.location=(x,-1.0,-3.1+HZ*.8);H_z.rotation_euler=(0,x*1.2,0);cam((0,-12.8+.3*u,0),(0,3,0),L_)
 with plan('I'):
-    fond(MT['nuit'],3.2);I_b=box((5.6,.7,2.0),(0,0,.7),MB['ivoire'],.42);I_q=prism([(-.55,0),(.35,0),(-.75,-.85)],.5,MB['ivoire'],(-1.4,.25,-.2),.06,(pi/2,0,0));I_l=[]
+    fond(MT['nuit'],3.2);I_b=carte(5.7,1.75,(0,0,.7),PAP,.14,-1,.62);I_q=bpy.data.objects.new('vide',None);S.collection.objects.link(I_q);I_l=[]
     lar=[1.02,.40,.70,.70,.40,.86,.84];x=-sum(lar)/2
-    for ch,w_ in zip('MISSION',lar):o=T3(ch,1.12,(x+w_/2,-.42,.68),MB['brique'],ext=.10);I_l.append(o);x+=w_
-    I_c=box((.09,.1,1.05),(0,-.46,.70),MB['nuit'],0);I_h=T3('Écris',1.35,(0,-.1,2.35),MB['ivoire']);I_s=T3('en commentaire.',.92,(0,-.1,-1.35),MB['ivoire']);lampes(1400);I_z=zero(mat('I_z',C['or_'],.25,coat=.4),1.75)
+    for ch,w_ in zip('MISSION',lar):o=T3(ch,1.12,(x+w_/2,-.20,.68),MB['brique'],ext=.02);I_l.append(o);x+=w_
+    I_c=box((.09,.1,1.05),(0,-.22,.70),MB['nuit'],0);I_h=T3('Écris',1.35,(0,-.1,2.35),MB['ivoire']);I_s=T3('en commentaire.',.92,(0,-.1,-1.35),MB['ivoire']);lampes(1400);I_z=zero(mat('I_z',C['or_'],.5,bump=.10,bs=5,var=.10),1.75)
     I_n=T3('Mandat',.80,(-.80,-.1,3.95),MB['ivoire'],ext=.03);I_n2=T3('Zéro',.94,(1.24,-.1,3.95),MB['or_'],ext=.03,font='serif')
     I_p=bpy.data.objects.new('hemi',None);S.collection.objects.link(I_p);I_p.location=(0,-.1,4.95)      # logo : 27 places, trois dorées
     for r_,n,dq in((.62,7,(3,)),(.98,9,(7,)),(1.34,11,(1,))):
