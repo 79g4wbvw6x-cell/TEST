@@ -1,8 +1,8 @@
 """python3 montage.py post <scene> <debut> <fin>   -> images étalonnées (jpg 1920)   |   python3 montage.py film sortie.mp4 [verif]"""
-import sys,os,subprocess,cv2,numpy as np
+import sys,os,math,subprocess,cv2,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 S='/tmp/claude-0/s/902918356511/scratchpad/';D=os.path.dirname(os.path.abspath(__file__))+'/'
-AC=[('chambre',0,384),('france',15.2,432),('machine',32.4,816),('hemi',65.6,984)];FPS=24;FP=113.4;FIN=121.5      # FP : dernier plan, la place d'après
+AC=[('chambre',0,384),('france',15.2,432),('machine',32.4,816),('hemi',65.6,984)];FPS=60;FP=113.4;FIN=121.5      # FP : dernier plan, la place d'après
 if sys.argv[1]=='post':
     import post;s,a,b=sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);q=post.Suite(f'{S}r/{s}');os.makedirs(f'{S}p/{s}',exist_ok=True);F0=post.file_
     # ciel étoilé : obturateur plus court, sinon les étoiles deviennent des traits de pluie
@@ -12,6 +12,29 @@ if sys.argv[1]=='post':
         o=f'{S}p/{s}/{i:05d}.jpg'
         if os.path.exists(o) or not os.path.exists(f'{S}r/{s}/{i:05d}.ok'):continue
         x=post.grade(q.image(i),W=1920);x=x+.55*(x-cv2.GaussianBlur(x,(0,0),1.3));cv2.imwrite(o,np.clip(x*255+.5,0,255).astype('u1'),[1,97])
+    sys.exit()
+# passage à 60 images/s : les plans rapides sont vraiment calculés à 60 (dossier r60), le reste est complété entre deux images voisines (RIFE)
+DEB={'chambre':0,'france':365,'machine':778,'hemi':1574,'place':2722};NB={'chambre':366,'france':414,'machine':798,'hemi':790,'place':196}
+VRAI=[('chambre',285,365),('france',0,66),('france',372,413),('machine',0,80),('machine',735,784)]
+def vrais():return [(s,math.ceil((DEB[s]+a)*2.5),math.floor((DEB[s]+b)*2.5)+(0 if s=='chambre' else 1)) for s,a,b in VRAI]
+if sys.argv[1]=='plan':            # liste des images à calculer, puis à compléter
+    if sys.argv[2]=='rendu':
+        for s,a,b in vrais():print(s,f'60/{DEB[s]}:{a}:{b}')
+    else:
+        V={(s,m) for s,a,b in vrais() for m in range(a,b)}
+        for j,s in enumerate(DEB):
+            fi=list(DEB.values())[j+1] if j<3 else DEB[s]+NB[s]
+            for m in range(math.ceil(DEB[s]*2.5),math.ceil(fi*2.5)):
+                x=m/2.5-DEB[s];i=int(x+1e-6);e=x-i
+                if (s,m) not in V and e>.01 and i+1<NB[s]:print(f'{S}p/{s}/{i:05d}.jpg {S}p/{s}/{i+1:05d}.jpg {e:.1f} {S}p60/{s}/{m:05d}.jpg')
+    sys.exit()
+if sys.argv[1]=='post60':
+    import post;s,a,b=sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);q=post.Suite(f'{S}r60/{s}');os.makedirs(f'{S}p60/{s}',exist_ok=True);F0=post.file_
+    for m in range(a,b):
+        o=f'{S}p60/{s}/{m:05d}.jpg';i=m/2.5-DEB[s]
+        if os.path.exists(o):continue
+        ob=2.5*(np.interp(i,[285,300],[.42,.14]) if s=='chambre' else np.interp(i,[48,66],[.14,.42]) if s=='france' else .42);post.file_=lambda x,FL:F0(x,FL,float(ob))
+        x=post.grade(q.image(m),W=1920);x=x+.55*(x-cv2.GaussianBlur(x,(0,0),1.3));cv2.imwrite(o,np.clip(x*255+.5,0,255).astype('u1'),[1,97])
     sys.exit()
 TX=[(1.0,4.3,'Tu as 17 ans.'),(5.2,9.4,'Tu as des idées pour changer les choses.'),(10.6,14.6,'Mais tu ne connais aucun élu.'),
 (17.4,21.4,'Partout en France, d’autres sont comme toi.'),(26.6,31.4,'Alors tu tentes ta chance.'),
@@ -23,12 +46,14 @@ f1=ImageFont.truetype(S+'serif-r.ttf',86);fs=ImageFont.truetype(S+'geist6.ttf',2
 def calque(fn):
     im=Image.new('L',(1920,1080),0);fn(ImageDraw.Draw(im));return np.asarray(im).astype('f4')/255
 def ombre(a):return np.clip(cv2.GaussianBlur(a,(0,0),16)*1.5+cv2.GaussianBlur(a,(0,0),3)*.5,0,1)
-CT=[(a,b,calque(lambda d:d.text((960,975),t,font=f1,fill=255,anchor='mm'))) for a,b,t in TX];CT=[(a,b,m,ombre(m)) for a,b,m in CT]
+CT=[(a,b,calque(lambda d:d.text((960,925 if a>115 else 975),t,font=f1,fill=255,anchor='mm'))) for a,b,t in TX];CT=[(a,b,m,ombre(m)) for a,b,m in CT]
 wa=fs.getlength('Mandat')-6*9;wb=fi.getlength('Zéro');g=54;x0=960-(wa+g+wb)/2
 def mandat(d):
     x=x0
     for c in 'Mandat':d.text((x,800),c,font=fs,fill=255,anchor='ls');x+=fs.getlength(c)-9
 M1=calque(mandat);M2=calque(lambda d:d.text((x0+wa+g,800),'Zéro',font=fi,fill=255,anchor='ls'));M3=calque(lambda d:d.text((960,930),'L’association qui ouvre la politique aux 16-25 ans.',font=f2,fill=255,anchor='mm'))
+fc=ImageFont.truetype(S+'geist.ttf',24);CRE='Musique : Uprising et Special Ops (extraits), Scott Buckley, CC BY 4.0, scottbuckley.com.au'
+MC=calque(lambda d:d.text((960,1036),CRE,font=fc,fill=255,anchor='mm'))
 IV=np.array([228,239,244],'f4')/255;OR=np.array([122,188,216],'f4')/255
 ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(1,max(0,(x-a)/(b-a))))
 BAS=np.clip((np.arange(1080)-822)/60,0,1).astype('f4')[:,None,None]
@@ -46,7 +71,7 @@ _gr=None
 def graver(im,i):
     global _gr
     if _gr is None:import json;L=json.load(open(D+'camera.json'));_gr=(_gravure(),{k:np.array([q[k] for q in L]) for k in L[0]})
-    g,q=_gr;n=len(g);P=q['P'][i]                                     # P : 3x4 monde -> pixels
+    g,q=_gr;j=int(i);e=i-j;q={k:v[j]*(1-e)+v[min(j+1,len(v)-1)]*e for k,v in q.items()};n=len(g);P=q['P']                                     # P : 3x4 monde -> pixels
     if (P@np.array([0,.35,0,1]))[2]<.3:return im
     A=np.array([[3/n,0,-1.5],[0,-3/n,.35+3*.56-.0*1-0.18],[0,0,0],[0,0,1]]);Hm=P@A
     al=ss(0,30,i)*(1-ss(735,767,i))
@@ -55,15 +80,18 @@ def graver(im,i):
     # points derrière la caméra : on masque
     Y,X=np.mgrid[0:1080,0:1920].astype('f4');w=np.linalg.inv(Hm);dz=1/(w[2,0]*X+w[2,1]*Y+w[2,2]);ok=(dz>0)
     c,l=proj(0,0)*ok,proj(.012,-.014)*ok
-    h=P@np.append(q['H'][i],1);rh=q['f'][i]*q['r'][i]*1.06/max(h[2],.1)
+    h=P@np.append(q['H'],1);rh=q['f']*q['r']*1.06/max(h[2],.1)
     if h[2]>0:oc=np.clip((np.hypot(X-h[0]/h[2],Y-h[1]/h[2])-rh)/6,0,1);c*=oc;l*=oc
     creux=c;bord=np.clip(l-c,0,1);return im*(1-.30*al*creux)[...,None]+(im*.55+np.array([10,16,22],'f4'))*(.55*al*bord)[...,None]
 _c={}
 def lis(s,i,n):
-    i=min(max(i,0),n-1);k=(s,i)
+    i=min(max(i,0),n-1);k=(s,round(i,3))
     if k not in _c:
         if len(_c)>4:_c.pop(next(iter(_c)))
-        p=f'{S}p/{s}/{i:05d}.jpg';im=cv2.imread(p)
+        p=f'{S}p60/{s}/{round((DEB[s]+i)*2.5):05d}.jpg'
+        if not os.path.exists(p):
+            assert abs(i-round(i))<.01,('manque',p);p=f'{S}p/{s}/{round(i):05d}.jpg'
+        im=cv2.imread(p)
         if im is None:raise SystemExit('manque '+p)
         if s=='hemi' and i<767:im=np.clip(graver(im.astype('f4'),i),0,255).astype('u1')
         if s=='hemi' and 684<i<767:   # redresse en douceur l'inclinaison de la caméra avant la verticale
@@ -103,15 +131,16 @@ def DEMI(t):
     k=1+.45*(1-ss(94.4,97,t));return _lis(np.clip((930*k-_dr)/(210*k),0,1))*_lis(np.clip((712+190*k-_dy)/(130*k),0,1))
 def pose(x,m,c,k):return x+(c-x)*(m*k)[...,None]
 def image(t,TXT=True):
-    fr=round(t*FPS);x=None
+    fr=round(t*60)/2.5;x=None
     for j,(s,t0,n) in enumerate(AC):
-        i=fr-round(t0*FPS)
-        if i<0 or (j<3 and fr>=round(AC[j+1][1]*FPS)) or fr>=round(FP*FPS):continue
+        i=fr-DEB[s]
+        if i<0 and i>-.01:i=0
+        if i<0 or (j<3 and fr>=DEB[AC[j+1][0]]-.001) or fr>=DEB['place']-.001:continue
         y=None if s=='hemi' and i>=790 else lis(s,i,n)      # la fin est composée à partir de la dernière image : 792 à 979 ne sont pas calculées
         if s=='machine' and i<16:y=y+(lis('france',412,414)-lis('machine',0,n))*(1-ss(0,16,i))      # même teinte au raccord
         if s=='hemi' and i>768:y=y*(1-ss(768,786,i))+fin(max(i,769))*ss(768,786,i) if i<790 else fin(i)
         x=y                          # coupe franche : les deux scènes partagent le même cadre au raccord
-    if fr>=round(FP*FPS):x=lis('place',fr-round(FP*FPS),196)
+    if fr>=DEB['place']-.001:x=lis('place',fr-DEB['place'],196)
     x=x*ss(0,1.4,t)
     if 97<t<FP:x=x*(1-ss(97.5,100.5,t)*BAS)   # sol parfaitement noir sous le logo
     if 94.8<t<FP:x=x*(1-ss(94.8,96.2,t)*BAS2)
@@ -120,6 +149,7 @@ def image(t,TXT=True):
     if not TXT:return x
     for a,b,m,o in CT:
         if a-.1<t<b+.1:k=ss(a,a+.7,t)*(1-ss(b-.6,b,t));x=x*(1-.72*o*k)[...,None];x=pose(x,m,IV,k)
+    x=pose(x,MC,IV*.62,ss(116.4,117.3,t))
     if t<FP:nu=1-ss(112.3,FP-.15,t);x=pose(x,M1,IV,ss(106.2,107.2,t));x=pose(x,M2,OR,ss(106.7,107.9,t));x=pose(x,M3,IV*.9,ss(108.4,109.6,t));x=x*nu
     return (np.clip(x*(1-ss(FIN-1.3,FIN-.2,t)),0,1)*255+.5).astype('u1')
 VERT=bool(os.environ.get('VERTICAL'))
@@ -141,6 +171,7 @@ if VERT:
         x=vx
         for c in 'Mandat':d.text((x,1260),c,font=vs,fill=255,anchor='ls');x+=vs.getlength(c)-8
     V1=vc(vm);V2=vc(lambda d:d.text((vx+wa_+46,1260),'Zéro',font=vi,fill=255,anchor='ls'));V3=vc(lambda d:lignes(d,'L’association qui ouvre la politique aux 16-25 ans.',v2,1400,860,84))
+    fcv=ImageFont.truetype(S+'geist.ttf',29);VC=vc(lambda d:[d.text((540,1590+k*42),l,font=fcv,fill=255,anchor='mm') for k,l in enumerate(('Musique : Uprising et Special Ops (extraits)','Scott Buckley, CC BY 4.0, scottbuckley.com.au'))])
     FO=np.array([28,16,12],'f4')/255
     image0=image
     def vimage(t):
@@ -152,6 +183,7 @@ if VERT:
         im=im*al[:,None,None]+(fo+am)*(1-al)[:,None,None]
         for a,b,m in VT:
             if a-.1<t<b+.1:im=pose(im,m,IV,ss(a,a+.7,t)*(1-ss(b-.6,b,t)))
+        im=pose(im,VC,IV*.62,ss(116.4,117.3,t))
         if not dp:nu=1-ss(112.3,FP-.15,t);im=pose(im,V1,IV*nu,ss(106.2,107.2,t));im=pose(im,V2,OR*nu,ss(106.7,107.9,t));im=pose(im,V3,IV*.9*nu,ss(108.4,109.6,t));im=im*(nu if t>112 else 1)
         return (np.clip(im*(1-ss(FIN-1.3,FIN-.2,t)),0,1)*255+.5).astype('u1')
     image=vimage
@@ -159,7 +191,7 @@ if len(sys.argv)>3:
     for k,t in enumerate(map(float,sys.argv[3].split(','))):cv2.imwrite(f'{S}f/v{k:02d}.jpg',cv2.resize(image(t),(540,960) if VERT else (960,540),interpolation=cv2.INTER_AREA))
     sys.exit()
 # montage par morceaux en parallèle : MORCEAU=k/n python3 montage.py film morceau.mp4 (le son est ajouté à la fin par film.sh)
-k,n=map(int,os.environ.get('MORCEAU','0/1').split('/'));T=int(FIN*FPS);a,b=T*k//n,T*(k+1)//n
-p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920' if VERT else '1920x1080','-r','24','-i','-','-vf',f'noise=alls=2:allf=t:all_seed={k+1}','-c:v','libx264','-threads','2','-preset','medium','-crf','19','-pix_fmt','yuv420p',sys.argv[2]],stdin=subprocess.PIPE)
+k,n=map(int,os.environ.get('MORCEAU','0/1').split('/'));T=round(FIN*FPS);a,b=T*k//n,T*(k+1)//n
+p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920' if VERT else '1920x1080','-r','60','-i','-','-vf',f'noise=alls=2:allf=t:all_seed={k+1}','-c:v','libx264','-threads','2','-preset','medium','-crf','19','-pix_fmt','yuv420p',sys.argv[2]],stdin=subprocess.PIPE)
 for i in range(a,b):p.stdin.write(image(i/FPS).tobytes())
 p.stdin.close();sys.exit(p.wait())

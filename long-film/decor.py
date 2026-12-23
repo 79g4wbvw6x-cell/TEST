@@ -115,7 +115,9 @@ class Heros:
     def a(s,pos,k=1):
         s.o.location=pos;s.l.location=pos;s.l.data.energy=s.p*k;em(HER,1.42*k+.03)
 exec(open(D+'scenes.py').read());anim=globals()['scene_'+SC]()
-if ':' in TT:
+if TT[:3]=='60/':                # vraies images à 60 i/s : 60/debut_scene:m1:m2, numérotées sur le film entier
+    q=TT[3:].split(':');F=[(m,m/60-float(q[0])/24) for m in range(int(q[1]),int(q[2]))]
+elif ':' in TT:
     q=[int(x) for x in TT.split(':')];F=[(i,i/24) for i in range(q[0],q[1],q[2] if len(q)>2 else 1)]
 else:F=[(int(float(x)*24),float(x)) for x in TT.split(',')]
 import time
