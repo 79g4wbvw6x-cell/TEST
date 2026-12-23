@@ -16,15 +16,24 @@ norm=lambda x:x/np.abs(x).max()
 vit=lambda x,r:np.stack([np.interp(np.arange(0,len(x)-1,r),np.arange(len(x)),x[:,c]) for c in(0,1)],1).astype('f4')
 filt=lambda x,f,b:sosfilt(butter(2,f,b,fs=SR,output='sos'),x,axis=0).astype('f4')
 # ------------------------------------------------ musique
-# un seul morceau, « Uprising » : son silence puis sa reprise tombent sur « tu t'assois ». Aucun changement de musique.
-# vers la fin, on saute 12 mesures sur un temps (même harmonie) pour que le vrai accord final arrive avec le nom.
-A=lis('upr');rms=lambda x:np.sqrt((x**2).mean());DEC=126.68-S;SA,JU=132.97,48.0;cf=int(.06*SR)
-a=seg(A,DEC,SA+.06).copy();b=seg(A,SA+JU,204.5).copy();w=np.linspace(0,1,cf,dtype='f4')[:,None];a[-cf:]=a[-cf:]*np.sqrt(1-w)+b[:cf]*np.sqrt(w);m=np.concatenate([a,b[cf:]])[:N];m=np.concatenate([m,np.zeros((N-len(m),2),'f4')])
+# « Uprising » du début à la fin ; aucun changement audible entre les scènes.
+A=lis('upr');rms=lambda x:np.sqrt((x**2).mean());DEC=126.68-S;SA,JU=131.0,46.0;D0=42.0
+def saut(a,b,cf):                      # b reprend là où a s'arrête, fondu à puissance constante sur cf secondes, calé sur la mesure
+    c=int(cf*SR);w=np.linspace(0,1,c,dtype='f4')[:,None];a=a.copy();a[-c:]=a[-c:]*np.cos(w*np.pi/2)+b[:c]*np.sin(w*np.pi/2);return np.concatenate([a,b[c:]])
+# début : le tout début du morceau (celui que tu avais choisi), puis saut de 21 mesures pour tomber sur « tu t'assois »
+T1=20.2;deb=DEC-D0;m=seg(A,deb,deb+T1+1.0);m=saut(m,seg(A,DEC+T1,SA+.06),1.0);m=saut(m,seg(A,SA+JU,204.5),.06)[:N];m=np.concatenate([m,np.zeros((N-len(m),2),'f4')])
+m[:int(1.2*SR)]*=np.linspace(0,1,int(1.2*SR),dtype='f4')[:,None]**2
+# la machine : la pulsation de « Special Ops », montée d'un demi-ton et ramenée à 120, posée sur les temps d'« Uprising » qui continue dessous
+Oq=wavfile.read(D+'ops120.wav')[1].astype('f4')
+def attaque(x):
+    h=480;x=x.mean(1);F=np.log1p(20*np.abs(np.array([np.fft.rfft(x[i:i+2048]*np.hanning(2048)) for i in range(0,len(x)-2048,h)])));o=np.maximum(np.diff(F,axis=0),0).sum(1);return o-np.convolve(o,np.ones(50)/50,'same')
+i0=int((M-2)*SR);nO=int((JAM-M+2)*SR);ou=attaque(m[i0:i0+nO]);best=max((float((ou*attaque(Oq[int(q_*SR):int(q_*SR)+nO])[:len(ou)]).sum()),q_) for q_ in np.arange(13,17.02,.02));print('calage pulsation',best)
+o_=Oq[int(best[1]*SR):int(best[1]*SR)+nO].copy();o_=filt(o_,75,'high')/rms(o_)*rms(m[i0:i0+nO]);t=np.arange(nO)/SR+M-2;o_*=(np.interp(t,[M-2,M+.6,M+9,JAM-.05,JAM],[0,.72,.95,1.2,0]))[:,None].astype('f4');bas=np.interp(np.arange(N)/SR,[M-1,M+1,JAM-.1,JAM+.6],[1,.72,.72,1]);m=(m*bas[:,None]).astype('f4');m[i0:i0+nO]+=o_
 # le dernier accord résonne comme dans une grande salle, jusqu'au bout du générique
-i0=int(103.5*SR);q=np.random.RandomState(9);tr=np.arange(int(8*SR))/SR;ir=q.randn(len(tr),2)*(np.exp(-tr/1.9)*np.clip(tr/.03,0,1))[:,None];ir=filt(filt(ir,3200,'low'),120,'high');ir/=np.sqrt((ir**2).sum(0));z=m[i0:]*np.linspace(0,1,N-i0,dtype='f4')[:,None]**.35
+i0=int(105.5*SR);q=np.random.RandomState(9);tr=np.arange(int(8*SR))/SR;ir=q.randn(len(tr),2)*(np.exp(-tr/1.9)*np.clip(tr/.03,0,1))[:,None];ir=filt(filt(ir,3200,'low'),120,'high');ir/=np.sqrt((ir**2).sum(0));z=m[i0:]*np.linspace(0,1,N-i0,dtype='f4')[:,None]**.35
 m[i0:]+=np.stack([fftconvolve(z[:,c],ir[:,c])[:N-i0] for c in(0,1)],1).astype('f4')*.8
 def lisse(x,f):return filt(filt(x,f,'low'),f,'low')
-t=np.arange(N)/SR;K=[(0,0),(2.5,.6),(9.6,.72),(13,1.05),(F+4,1.12),(M,1.2),(JAM-.3,1.3),(JAM+.5,.42),(JAM+3,.5),(E0+1,1.12),(H,1.05),(H+4,.72),(S-6,.8),(S-1,.9),(S,1.0),(100,1.02),(104,1.22),(DUR,1.22)]
+t=np.arange(N)/SR;K=[(0,0),(2.5,.6),(9.6,.72),(13,1.05),(F+4,1.12),(M,1.2),(JAM-.3,1.3),(JAM+.5,.42),(JAM+3,.5),(E0+1,1.12),(H,1.05),(H+4,.72),(S-6,.8),(S-1,.9),(S,1.18),(100,1.10),(105,1.12),(108.4,1.12),(DUR,1.0)]
 k=ss(9.8,12.8,t)*(1-ss(JAM,JAM+.5,t)*(1-ss(E0-1.5,E0+1,t)))      # 0 = étouffé (dans la chambre, et quand la machine cale), 1 = grand ouvert
 mus=(lisse(m,480)*1.25*(1-k)[:,None]+m*k[:,None])*np.interp(t,[q[0] for q in K],[q[1] for q in K])[:,None];mus=mus.astype('f4')
 # ------------------------------------------------ bruitages réels

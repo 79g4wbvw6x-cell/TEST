@@ -1,19 +1,67 @@
 # ---- raccords : la fin d'une scène et le début de la suivante partagent exactement le même cadre
 RC=dict(cam=(.24,4.78,2.55),vise=(.72,14.8,10.1),bille=(.62,11.3,7.7),foc=26.62)      # fin de la chambre (t=15.2) = début de la France
 def ciel():
+    """Le ciel partagé par la chambre et la France : dégradé et voie lactée, étoiles d'éclats très différents, croissant de lune, voiles de nuages."""
     L_=[]
-    CI=mat('ciel','#16264F',1,em=1);T=CI.node_tree;tc=T.nodes.new('ShaderNodeTexCoord');sp_=T.nodes.new('ShaderNodeSeparateXYZ');rp=T.nodes.new('ShaderNodeValToRGB');T.links.new(tc.outputs['Generated'],sp_.inputs[0]);T.links.new(sp_.outputs[1],rp.inputs[0]);E_=rp.color_ramp.elements
-    E_[0].position=.0;E_[0].color=lin('#5B6FB4');E_[1].position=.3846;E_[1].color=lin('#0B1230')
-    for p_,h_ in((.0615,'#3E5199'),(.1308,'#22336F'),(.2308,'#131E48')):e_=E_.new(p_);e_.color=lin(h_)
-    I=T.nodes['Principled BSDF'].inputs;I['Base Color'].default_value=(0,0,0,1);I['Specular IOR Level'].default_value=0;T.links.new(rp.outputs[0],I['Emission Color']);I['Emission Strength'].default_value=.55
+    CI=mat('ciel','#16264F',1,em=1);T=CI.node_tree;K=T.links.new;tc=T.nodes.new('ShaderNodeTexCoord');sp_=T.nodes.new('ShaderNodeSeparateXYZ');rp=T.nodes.new('ShaderNodeValToRGB');K(tc.outputs['Generated'],sp_.inputs[0]);K(sp_.outputs[1],rp.inputs[0]);E_=rp.color_ramp.elements
+    E_[0].position=.0;E_[0].color=lin('#5B6FB4');E_[1].position=.40;E_[1].color=lin('#0A1029')
+    for p_,h_ in((.0615,'#3E5199'),(.1308,'#22336F'),(.2308,'#131D45')):e_=E_.new(p_);e_.color=lin(h_)
+    # voie lactée : une bande oblique, très douce, creusée de poussières sombres
+    def op(o,*a):
+        n=T.nodes.new('ShaderNodeMath');n.operation=o
+        for i,v in enumerate(a):
+            if isinstance(v,(int,float)):n.inputs[i].default_value=v
+            else:K(v,n.inputs[i])
+        return n.outputs[0]
+    def bruit(sc,de,di=0):
+        n=T.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=sc;n.inputs['Detail'].default_value=de;n.inputs['Distortion'].default_value=di;K(tc.outputs['Generated'],n.inputs['Vector']);return n.outputs[0]
+    ba=op('SUBTRACT',op('SUBTRACT',sp_.outputs[1],op('MULTIPLY',sp_.outputs[0],.55)),-.02);ba=op('ADD',ba,op('MULTIPLY',op('SUBTRACT',bruit(5,3),.5),.10));g=op('EXPONENT',op('MULTIPLY',op('POWER',op('ABSOLUTE',op('DIVIDE',ba,.060)),2.),-1.))
+    vl=op('MULTIPLY',g,op('MULTIPLY',op('MAXIMUM',op('SUBTRACT',bruit(16,7,.6),.36),0.),op('MAXIMUM',op('SUBTRACT',bruit(9,5,1.2),.34),0.)))
+    mx=T.nodes.new('ShaderNodeMix');mx.data_type='RGBA';mx.blend_type='ADD';mx.inputs['Factor'].default_value=1;K(rp.outputs[0],mx.inputs['A']);cb=T.nodes.new('ShaderNodeCombineColor');K(op('MULTIPLY',vl,1.10),cb.inputs[0]);K(op('MULTIPLY',vl,1.22),cb.inputs[1]);K(op('MULTIPLY',vl,1.95),cb.inputs[2]);K(cb.outputs[0],mx.inputs['B'])
+    I=T.nodes['Principled BSDF'].inputs;I['Base Color'].default_value=(0,0,0,1);I['Specular IOR Level'].default_value=0;K(mx.outputs['Result'],I['Emission Color']);I['Emission Strength'].default_value=.55
     m=bmesh.new();bmesh.ops.create_grid(m,x_segments=1,y_segments=1,size=1);me=bpy.data.meshes.new('ciel');m.to_mesh(me);o=add(me,CI,(0,260,305),(pi/2,0,0));o.scale=(420,325,1);L_.append(o);o.visible_diffuse=False;o.visible_glossy=False
-    ET=mat('etoile','#DDE6FF',.5,em=9);random.seed(2)
-    for i in range(330):
-        a,e=random.uniform(-.9,.9),random.uniform(.16,.8);L_.append(ball(random.choice((.06,.07,.09,.12,.19)),(200*math.sin(a)*math.cos(e),200*math.cos(a)*math.cos(e),200*math.sin(e)),ET))
-    for i in range(260):
-        a,e=random.uniform(-1.3,1.3),random.uniform(.8,1.3);L_.append(ball(random.choice((.06,.07,.09,.12,.19)),(200*math.sin(a)*math.cos(e),200*math.cos(a)*math.cos(e),200*math.sin(e)),ET))
-    L_.append(ball(4.6,(-34,150,66),mat('lune','#FFF3DC',.5,em=5)))
+    # étoiles : beaucoup de très faibles, quelques-unes vives, du bleu à l'ambre, plus serrées dans la voie lactée
+    q=random.Random(7);NIV=(.16,.28,.5,.95,2.,5.);EM=[[mat('et%d%d'%(i,j),h,.5,em=v) for j,h in enumerate(('#C9D8FF','#EEF2FF','#FFE0B8'))] for i,v in enumerate(NIV)];n=0
+    while n<1500:
+        a,e=q.uniform(-1.25,1.25),math.asin(q.uniform(.14,.97));x,y,z=math.sin(a)*math.cos(e),math.cos(a)*math.cos(e),math.sin(e)
+        u,v=(x/max(y,.05)*260+420)/840,(z/max(y,.05)*260+20)/650;dn=math.exp(-((v-.55*u+.02)/.085)**2)
+        if q.random()>.34+.66*dn:continue
+        r=q.random();k=0 if r<.50 else 1 if r<.76 else 2 if r<.90 else 3 if r<.965 else 4 if r<.993 else 5;s_=ball((.15,.15,.16,.17,.19,.24)[k],(200*x,200*y,200*z),EM[k][0 if q.random()<.6 else 1 if q.random()<.75 else 2]);L_.append(s_);n+=1
+    # croissant de lune : une vraie boule éclairée de côté, et sa lumière cendrée
+    LN=mat('lune','#FFF6E4',1,em=1);T=LN.node_tree;K=T.links.new;ge=T.nodes.new('ShaderNodeNewGeometry');vm=T.nodes.new('ShaderNodeVectorMath');vm.operation='DOT_PRODUCT';K(ge.outputs['Normal'],vm.inputs[0]);vm.inputs[1].default_value=Vector((-.80,.42,-.36)).normalized();mr=T.nodes.new('ShaderNodeMapRange');K(vm.outputs['Value'],mr.inputs[0]);mr.interpolation_type='SMOOTHSTEP';mr.inputs[1].default_value=-.02;mr.inputs[2].default_value=.40;mr.inputs[3].default_value=.012;mr.inputs[4].default_value=1.55;K(mr.outputs[0],T.nodes['Principled BSDF'].inputs['Emission Strength']);m2=T.nodes.new('ShaderNodeMapRange');m2.interpolation_type='SMOOTHSTEP';K(vm.outputs['Value'],m2.inputs[0]);m2.inputs[1].default_value=-.05;m2.inputs[2].default_value=.16;m2.inputs[3].default_value=.0;tb=T.nodes.new('ShaderNodeBsdfTransparent');mm=T.nodes.new('ShaderNodeMixShader');bf=T.nodes.new('ShaderNodeMath');bf.operation='SUBTRACT';bf.use_clamp=True;K(m2.outputs[0],bf.inputs[0]);K(ge.outputs['Backfacing'],bf.inputs[1]);K(bf.outputs[0],mm.inputs[0]);K(tb.outputs[0],mm.inputs[1]);K(T.nodes['Principled BSDF'].outputs[0],mm.inputs[2]);K(mm.outputs[0],T.nodes['Material Output'].inputs[0]);T.nodes['Principled BSDF'].inputs['Base Color'].default_value=(0,0,0,1);T.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=0
+    L_.append(ball(5.2,(-52,150,84),LN))
+    # voiles de nuages lointains
+    for x,z,w,h,s_,d in((-78,88,130,52,1,.50),(74,122,150,60,2,.50),(0,168,150,56,6,.34),(120,62,110,40,8,.5),(-135,150,120,56,9,.42)):L_.append(nuage((x,185,z),w,h,s_,d,rot=(pi/2-.45,0,0)))
     return L_
+HD=[]            # nœuds « direction de la bille » de tous les nuages : ils s'éclairent quand elle passe devant
+def nuage(loc,w,h,graine,dens=.8,rot=(pi/2,0,0),ombre='#1A2656',clair='#93A6E2',flou=.34,ech=1.):
+    """Un nuage : voile de bruit fractal, ombré vers la lune, réchauffé par la bille."""
+    M=bpy.data.materials.new('nuage');M.use_nodes=True;T=M.node_tree;T.nodes.clear();K=T.links.new
+    def N(t,**k):
+        n=T.nodes.new('ShaderNode'+t)
+        for a,b in k.items():setattr(n,a,b)
+        return n
+    def op(o,*a):
+        n=N('Math',operation=o)
+        for i,v in enumerate(a):
+            if isinstance(v,(int,float)):n.inputs[i].default_value=v
+            else:K(v,n.inputs[i])
+        return n.outputs[0]
+    tc=N('TexCoord');sx=N('SeparateXYZ');K(tc.outputs['Object'],sx.inputs[0])
+    def br(dx,dy):
+        mp=N('Mapping');mp.inputs['Location'].default_value=(graine*7.3+dx,graine*3.1+dy,graine);mp.inputs['Scale'].default_value=(ech*w/h*.75,ech*.95,1);K(tc.outputs['Object'],mp.inputs[0]);n=N('TexNoise');n.inputs['Scale'].default_value=1.25;n.inputs['Detail'].default_value=7;n.inputs['Roughness'].default_value=.56;n.inputs['Distortion'].default_value=.35;K(mp.outputs[0],n.inputs['Vector']);return n.outputs[0]
+    n0,n1=br(0,0),br(-.10,.16);r2=op('ADD',op('POWER',op('ABSOLUTE',sx.outputs[0]),2.2),op('POWER',op('ABSOLUTE',sx.outputs[1]),2.2));fo_=op('SUBTRACT',1.,r2)
+    al=op('ADD',op('SUBTRACT',n0,.60),op('MULTIPLY',fo_,.30));mr=N('MapRange',interpolation_type='SMOOTHSTEP');K(al,mr.inputs[0]);mr.inputs[1].default_value=0;mr.inputs[2].default_value=flou;ed=N('MapRange',interpolation_type='SMOOTHSTEP');K(fo_,ed.inputs[0]);ed.inputs[1].default_value=0;ed.inputs[2].default_value=.45
+    voile=N('Value');voile.outputs[0].default_value=1;A_=op('MULTIPLY',op('MULTIPLY',op('MULTIPLY',mr.outputs[0],ed.outputs[0]),dens),voile.outputs[0])
+    sh=op('ADD',.42,op('MULTIPLY',op('SUBTRACT',n0,n1),3.4));sh=op('MINIMUM',op('MAXIMUM',op('ADD',sh,op('MULTIPLY',sx.outputs[1],.18)),0.),1.);cr=N('ValToRGB');cr.color_ramp.elements[0].color=lin(ombre);cr.color_ramp.elements[1].color=lin(clair);K(sh,cr.inputs[0])
+    ge=N('NewGeometry');dv=N('VectorMath',operation='DOT_PRODUCT');K(ge.outputs['Incoming'],dv.inputs[0]);an=op('SUBTRACT',1.,op('MINIMUM',op('MULTIPLY',dv.outputs['Value'],-1.),1.));ga=op('ADD',op('MULTIPLY',op('EXPONENT',op('MULTIPLY',an,-520.)),1.5),op('MULTIPLY',op('EXPONENT',op('MULTIPLY',an,-70.)),.42));HD.append((dv,ga))
+    ch=N('Emission');ch.inputs[0].default_value=lin('#FFB35C');K(op('MULTIPLY',ga,op('ADD',.55,op('MULTIPLY',sh,.8))),ch.inputs[1]);ba=N('Emission');K(cr.outputs[0],ba.inputs[0]);ba.inputs[1].default_value=.62;ad=N('AddShader');K(ch.outputs[0],ad.inputs[0]);K(ba.outputs[0],ad.inputs[1])
+    tr=N('BsdfTransparent');mi=N('MixShader');K(A_,mi.inputs[0]);K(tr.outputs[0],mi.inputs[1]);K(ad.outputs[0],mi.inputs[2]);ou=N('OutputMaterial');K(mi.outputs[0],ou.inputs[0]);M.cycles.emission_sampling='NONE'
+    m=bmesh.new();bmesh.ops.create_grid(m,x_segments=1,y_segments=1,size=1);me=bpy.data.meshes.new('nuage');m.to_mesh(me);o=add(me,M,loc,rot);o.scale=(w/2,h/2,1);o.visible_diffuse=o.visible_glossy=o.visible_shadow=False;o['voile']=0;VOI[o.name]=voile.outputs[0];c.transparent_max_bounces=24;return o
+VOI={}
+def eclaire(H):  # à chaque image, après la caméra : direction de la bille vue de la caméra
+    d=(H.o.location-CAM.location).normalized()
+    for n,_ in HD:n.inputs[1].default_value=d
 # ===================== 1. LA CHAMBRE (16 s)
 def scene_chambre():
     world('#16264F',.55);random.seed(2)
@@ -25,11 +73,12 @@ def scene_chambre():
     BL=mat('blanc','#E9E3D6',.5)
     for sz,l in(((2.3,.16,.1),(.1,2.95,1.22)),((2.2,.1,.09),(.1,3,3.08)),((.09,.1,1.9),(-.93,3,2.15)),((.09,.1,1.9),(1.13,3,2.15))):box(sz,l,BL,.02)
     RID=mat('rideau','#C9983C',.9,sheen=.5,bump=.1,bs=50);cyl(.035,3.9,(.1,2.89,3.32),LAIT,0,(0,pi/2,0))
+    RI=[]
     for sx in(-1,1):
         m=bmesh.new();bmesh.ops.create_grid(m,x_segments=90,y_segments=30,size=1)
         for v in m.verts:
             x,h=v.co.x,(v.co.y+1)/2;w=.36+.10*(1-h)**2-.10*math.exp(-((h-.38)/.12)**2);v.co=(sx*1.42+.1+x*w+sx*.10*math.exp(-((h-.38)/.16)**2),2.89+.04*math.sin(x*19+h*1.5)+.015*math.sin(x*7),.25+h*3.05)
-        me=bpy.data.meshes.new('rid');m.to_mesh(me);o=add(me,RID);o.modifiers.new('s','SOLIDIFY').thickness=.02
+        me=bpy.data.meshes.new('rid');m.to_mesh(me);o=add(me,RID);o.modifiers.new('s','SOLIDIFY').thickness=.02;RI.append((sx,me,[v.co.copy() for v in me.vertices]))
     # affiche au mur et guirlande lumineuse au-dessus du lit
     box((.03,1.0,1.35),(-3.48,.9,2.3),mat('aff','#EFE7D6',.7),.01);
     for rr,(n_,q_) in enumerate(((5,9.5),(9,16.5),(13,23.5))):
@@ -81,7 +130,10 @@ def scene_chambre():
     relief('c2',92,110,20,-5,lambda x,y:9+7*fb(x,y,.03,8),CO[2]);relief('c1',58,72,15,-4.5,lambda x,y:5.4+4.6*fb(x,y,.05,5),CO[1]);relief('c0',34,46,11,-4,lambda x,y:2.6+2.2*fb(x,y,.09,1),CO[0])
     box((60,26,.2),(0,16,-3.3),mat('sol2','#2B3352',.95,var=.4,bs=1.2),0)
     # maisons : murs chauds, toits à débord, volets, cheminées, fenêtres à croisillons
-    MU=[mat('mu%d'%i,h,.92,bump=.12,bs=9,var=.22) for i,h in enumerate(('#C9A27E','#D8BE9A','#B98468','#CFC4B4'))];TU=[mat('tu%d'%i,h,.85,var=.4,bs=7,bump=.3) for i,h in enumerate(('#A9523A','#94462F','#B7664A'))];FE=[mat('fen%d'%i,h,.5,em=e) for i,(h,e) in enumerate((('#FFC36B',7),('#FFA94A',4.5),('#FFDCA0',8)))];ET_=mat('eteint','#1B2546',.25,coat=.6);VO_=[mat('vol%d'%i,h,.7) for i,h in enumerate(('#3F6F78','#6B7F5A','#8A4A3A'))];CAD=mat('cadre','#E6DCC8',.7);FER=mat('fer','#1B2036',.5,.6)
+    MU=[mat('mu%d'%i,h,.92,bump=.12,bs=9,var=.22) for i,h in enumerate(('#C9A27E','#D8BE9A','#B98468','#CFC4B4'))];TU=[mat('tu%d'%i,h,.85,var=.4,bs=7,bump=.3) for i,h in enumerate(('#A9523A','#94462F','#B7664A'))];FE=[mat('fen%d'%i,h,.5,em=e) for i,(h,e) in enumerate((('#FFC36B',7),('#FFA94A',4.5),('#FFDCA0',8)))];ET_=[mat('eteint%d'%i,'#FFC36B',.3,em=.01,coat=.6) for i in range(7)];NE=[0]
+    for m_ in ET_:m_.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=lin('#1B2546')
+    VO_=[mat('vol%d'%i,h,.7) for i,h in enumerate(('#3F6F78','#6B7F5A','#8A4A3A'))];CAD=mat('cadre','#E6DCC8',.7);FER=mat('fer','#1B2036',.5,.6)
+    def eteinte():NE[0]+=1;return ET_[NE[0]*3%7]
     def maison(x,y,w,d,h,r):
         z=-3.2;R_=Matrix.Rotation(r,4,'Z');g=lambda a,b,c:tuple(R_@Vector((a,b,c))+Vector((x,y,z)));M=random.choice(MU);T_=random.choice(TU);V=random.choice(VO_);p=w*random.uniform(.24,.32)
         box((w,d,h),g(0,0,h/2),M,.03,(0,0,r));prism([(-w/2,0),(w/2,0),(0,p)],d,M,g(0,d/2,h),0,(pi/2,0,r))
@@ -92,7 +144,7 @@ def scene_chambre():
             for u in((-.27,.27) if w<1.9 else(-.32,0,.32)):
                 zf=.62+e*1.02
                 if e==0 and u==0:box((.42,.06,.82),g(0,-d/2-.01,.41),V,.02,(0,0,r));continue
-                box((.42,.05,.58),g(u*w,-d/2-.005,zf),CAD,.01,(0,0,r));box((.34,.05,.5),g(u*w,-d/2-.02,zf),random.choice(FE) if random.random()<.74 else ET_,0,(0,0,r));box((.03,.05,.5),g(u*w,-d/2-.035,zf),CAD,0,(0,0,r));box((.34,.05,.03),g(u*w,-d/2-.035,zf+.05),CAD,0,(0,0,r))
+                box((.42,.05,.58),g(u*w,-d/2-.005,zf),CAD,.01,(0,0,r));box((.34,.05,.5),g(u*w,-d/2-.02,zf),random.choice(FE) if random.random()<.74 else eteinte(),0,(0,0,r));box((.03,.05,.5),g(u*w,-d/2-.035,zf),CAD,0,(0,0,r));box((.34,.05,.03),g(u*w,-d/2-.035,zf+.05),CAD,0,(0,0,r))
                 for q in(-1,1):box((.17,.04,.56),g(u*w+q*.30,-d/2-.03,zf),V,.008,(0,0,r))
     random.seed(11);PL=[]
     for rg,(y0,nb,x0,x1) in enumerate(((11.5,7,-8,9),(14.6,8,-10,11),(17.8,9,-12,13),(21.2,10,-14,15),(24.6,10,-16,17))):
@@ -123,12 +175,23 @@ def scene_chambre():
         e=ss(2.2,3.0,t)*(1-.75*ss(3.6,5,t));em(ECR,.4+6*e);le.data.energy=1+16*e
         a=ss(3.0,4.0,t);H.a(path(P,t)+Vector((0,0,.03*math.sin(t*2.6)*ss(4,5,t)*(1-ss(13,15,t)))),a);H.o.hide_render=t<3.02;H.o.scale=(a,)*3 if a>0 else (.001,)*3
         c_=path([(0,2.35,-3.9,2.7),(4,1.75,-3.55,2.45),(8,1.35,-3.1,2.15),(10.8,.9,-1.6,2.0),(13,.35,1.3,2.15),(15.2,*RC['cam'])],t);g=path([(0,-1.0,.7,1.15),(4,-1.2,.2,1.35),(8,-.25,.6,1.5),(10.8,.3,2.6,1.95),(13,.3,8,2.6),(15.2,.72,14.8,5.88)],t);g=g+Vector((0,0,(RC['vise'][2]-5.88)*ss(12.6,15.2,t)))
-        cam(c_,g,mix(path([(0,27.),(9,29.),(16,26.)],t),RC['foc'],ss(14,15.2,t)),H.o.location if t>4 else TEL,2.4 if t<9 else 4)
+        cam(c_,g,mix(path([(0,27.),(9,29.),(16,26.)],t),RC['foc'],ss(14,15.2,t)),H.o.location if t>4 else TEL,2.4 if t<9 else 4);eclaire(H)
+        for i,m_ in enumerate(ET_):em(m_,.01+5.5*ss(11.5+.24*i,11.85+.24*i,t))
+        # la fenêtre est ouverte : l'air fait vivre les rideaux, et le passage de la bille les soulève
+        for sx,me,V0 in RI:
+            co_=[]
+            for v in V0:
+                b_=clamp((3.3-v.z)/3.05);w_=b_**1.6;br_=.030*math.sin(1.5*t-2.2*b_+v.x*2.5+sx)+.014*math.sin(2.7*t-4*b_+v.x*5);u_=t-10.9-.28*b_;go=0 if u_<0 else math.sin(min(u_,2.6)*pi/1.3)*math.exp(-1.25*u_)*ss(0,.35,u_)
+                co_+=[v.x+sx*w_*.10*go,v.y+min(.03,-w_*(br_+.045)+w_*.30*(-go)),v.z+.05*w_*abs(go)]
+            me.vertices.foreach_set('co',co_);me.update()
     return f
 # ===================== 2. LA FRANCE (18 s)
 def scene_france():
     q=json.load(open(D+'france.json'));world('#16244C',.8);random.seed(5)
-    MER=mat('mer','#0A1226',.3,bump=.12,bs=2.2);TER=[mat('t%d'%i,h,.6) for i,h in enumerate(('#3A5292','#4662A8','#314780'))];o=box((90,90,.1),(0,0,-.09),MER,0)
+    MER=mat('mer','#0A1226',.3,bump=.12,bs=2.2);TER=[mat('t%d'%i,h,.6) for i,h in enumerate(('#3A5292','#4662A8','#314780'))];o=box((900,900,.1),(0,0,-.09),MER,0)
+    T=MER.node_tree;K=T.links.new;cdn=T.nodes.new('ShaderNodeCameraData');mr=T.nodes.new('ShaderNodeMapRange');mr.interpolation_type='SMOOTHSTEP';K(cdn.outputs['View Distance'],mr.inputs[0]);mr.inputs[1].default_value=11;mr.inputs[2].default_value=30;BRU=T.nodes.new('ShaderNodeMath');BRU.operation='MULTIPLY';K(mr.outputs[0],BRU.inputs[0]);eb=T.nodes.new('ShaderNodeEmission');hz=[(a+b)/2 for a,b in zip(lin('#5B6FB4'),lin('#3E5199'))];eb.inputs[0].default_value=hz;eb.inputs[1].default_value=.55;mb=T.nodes.new('ShaderNodeMixShader');K(BRU.outputs[0],mb.inputs[0]);K(T.nodes['Principled BSDF'].outputs[0],mb.inputs[1]);K(eb.outputs[0],mb.inputs[2]);K(mb.outputs[0],T.nodes['Material Output'].inputs[0]);MER.cycles.emission_sampling='NONE'
+    NU=[nuage((x,y,h*.43),w,h,g_,d,ombre='#26356F',clair='#A9B7EC') for x,y,z,w,h,g_,d in((-14,24,1.6,34,9,11,.95),(15,27,2.2,38,11,12,.95),(1,33,3.4,46,12,13,.9),(-6,17,.2,24,5,14,.9),(12,15,-.1,22,4.6,15,.9),(-9,14.5,.2,30,3.0,31,.95),(9,13.6,.15,30,2.8,32,.95),(0,19,.6,44,4.4,33,.95))]+[nuage((x,y,h*.40),w,h,g_,d,ombre='#24346E',clair='#7F92D8',flou=.8,ech=.8) for x,y,z,w,h,g_,d in((-7,10,1.7,34,4.4,41,1.),(8,11.5,1.9,38,4.8,42,1.),(0,13.5,2.1,48,5.2,43,1.),(-3,8.6,1.2,30,3.4,44,.8))]
+    TV=[nuage((x,y,z),w,h,g_,d,rot=(pi/2-.35,0,0),ombre='#222F68',clair='#9FB0EA',flou=.5) for x,y,z,w,h,g_,d in((1.2,-5.4,4.1,8,2.6,21,.75),(2.6,-4.6,3.2,8,2.2,22,.8),(1.0,-5.9,2.5,7,1.7,23,.7))]
     DEP=[]
     for i,d in enumerate(q['dep']):
         for p in d['p']:
@@ -161,7 +224,8 @@ def scene_france():
         for o,q_ in zip(SK,O_):o.location=q_-C1+c_;o.hide_render=t>3.3
         if t>15.0:                     # on plonge dans la bille
             v=ss(15.0,17.1,t);w=c_-p;n_=w.normalized();c_=p+n_*(w.length*(1-v)**1.6+.098*(1-(1-v)**1.6));g=vmix(g,p,ss(15,16.2,t))
-        cam(c_,g,fo,H.o.location,2.8 if t<15.0 else 0)
+        cam(c_,g,fo,H.o.location,2.8 if t<15.0 else 0);eclaire(H);BRU.inputs[1].default_value=1-ss(2.2,4.2,t)
+        for o in NU+TV:VOI[o.name].default_value=(1-ss(2.6,3.6,t)) if o in NU else ss(.12,.8,t)*(1-ss(1.5,2.5,t));o.hide_render=t>3.7
     return f
 # ===================== 3. LA MACHINE À PISTON (34 s)
 def engr(R,n,M,loc,h=.26):       # couronne dentée ajourée, bras et moyeu

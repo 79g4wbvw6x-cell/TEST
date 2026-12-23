@@ -28,6 +28,8 @@ def grade(x,expo=1,bloom=.09,W=1920):
     h,w=x.shape[:2];y,u=np.mgrid[0:h,0:w].astype('f4');v=((u/w-.5)**2*1.1+(y/h-.5)**2)
     return np.clip(x*(1-.55*v)[...,None],0,1)
 _t=lambda x:(255*np.clip(cv2.cvtColor(np.clip(x,0,4),cv2.COLOR_BGR2GRAY)/(1+cv2.cvtColor(np.clip(x,0,4),cv2.COLOR_BGR2GRAY)),0,1)).astype('u1')
+def bord(mx,my,w,h):       # rejette ce qui vient du bord de l'image voisine (sinon : fins traits lumineux quand la caméra bouge vite)
+    b=((mx>=4)&(mx<w-5)&(my>=4)&(my<h-5)).astype('u1');return cv2.erode(b,np.ones((9,9),'u1'),borderType=cv2.BORDER_REPLICATE).astype('f4')[...,None]
 class Suite:
     # moyenne le bruit de 5 images voisines, recalées sur le mouvement, avant le débruitage final
     def __init__(s,d):s.d=d;s.m={};s.f=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST)
@@ -46,7 +48,7 @@ class Suite:
             if v is None:continue
             fl=s.f.calc(y,v[4],None);mx,my=X+fl[...,0],Y+fl[...,1];W=lambda q:cv2.remap(q,mx,my,cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT,borderValue=(9,9,9))
             dj=W(v[3]);aj=W(v[1]);e=np.abs(dj-d).max(2,keepdims=True)/(d.max(2,keepdims=True)+.04);ea=np.abs(aj-a).max(2,keepdims=True)
-            k=np.exp(-(e/.16)**2)*np.exp(-(ea/.1)**2);k=cv2.GaussianBlur(k,(0,0),1.2)[...,None]*((mx>=0)&(mx<w-1)&(my>=0)&(my<h-1))[...,None]
+            k=np.exp(-(e/.16)**2)*np.exp(-(ea/.1)**2);k=cv2.GaussianBlur(k,(0,0),1.2)[...,None]*bord(mx,my,w,h)
             k=k*(.9 if abs(j-i)==1 else .55);S+=k*np.maximum(dj,0);P+=k
         return (S/P).astype('f4')
 def image(p,expo=1,bloom=.09,W=1920):return grade(debruite(*lit(p)),expo,bloom,W)
