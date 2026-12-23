@@ -62,7 +62,6 @@ def lis(s,i,n):
         if len(_c)>4:_c.pop(next(iter(_c)))
         p=f'{S}p/{s}/{i:05d}.jpg';im=cv2.imread(p)
         if im is None:raise SystemExit('manque '+p)
-        if s=='france' and i>397:im=np.clip(im*(1+(np.array([.946,.989,1])-1)*ss(398,412,i)),0,255).astype('u1')   # le blanc devient chaud, comme la machine qui suit
         if s=='hemi' and i<767:im=np.clip(graver(im.astype('f4'),i),0,255).astype('u1')
         if s=='hemi' and 684<i<767:   # redresse en douceur l'inclinaison de la caméra avant la verticale
             w=ss(684,766.5,i);r=np.radians(-1.47*w);c_,s_=np.cos(r),np.sin(r)
