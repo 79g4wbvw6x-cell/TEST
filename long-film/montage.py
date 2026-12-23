@@ -62,6 +62,7 @@ def lis(s,i,n):
         if len(_c)>4:_c.pop(next(iter(_c)))
         p=f'{S}p/{s}/{i:05d}.jpg';im=cv2.imread(p)
         if im is None:raise SystemExit('manque '+p)
+        if s=='france' and i>397:im=np.clip(im*(1+(np.array([.946,.989,1])-1)*ss(398,412,i)),0,255).astype('u1')   # le blanc devient chaud, comme la machine qui suit
         if s=='hemi' and i<767:im=np.clip(graver(im.astype('f4'),i),0,255).astype('u1')
         if s=='hemi' and 684<i<767:   # redresse en douceur l'inclinaison de la caméra avant la verticale
             w=ss(684,766.5,i);r=np.radians(-1.47*w);c_,s_=np.cos(r),np.sin(r)
@@ -99,7 +100,7 @@ def image(t,TXT=True):
     fr=round(t*FPS);x=None
     for j,(s,t0,n) in enumerate(AC):
         i=fr-round(t0*FPS)
-        if i<0 or (i>=n and j<3):continue
+        if i<0 or (j<3 and fr>=round(AC[j+1][1]*FPS)) or fr>=round(FP*FPS):continue
         y=lis(s,i,n)
         if s=='hemi' and i>768:y=y*(1-ss(768,786,i))+fin(max(i,769))*ss(768,786,i) if i<790 else fin(i)
         x=y                          # coupe franche : les deux scènes partagent le même cadre au raccord
