@@ -136,7 +136,7 @@ with plan('D'):
     fond(MT['or_'],5,-3.1);D_n=[T3(s,3.1,(0,0,.4),MB['nuit'],ext=.28) for s in('+50','+150')];D_n[1].data.size=2.55;D_t=T3('Mission faite,\npoints gagnés.',.92,(0,-.4,-2.0),MB['nuit']);lampes(1300);D_z=zero(MB['brique'],.72);D_c=[]
     import random;random.seed(4)
     for i in range(34):
-        o=zero(MB[random.choice(('ivoire','brique','bleu','ivoire'))],random.uniform(.12,.24));D_c.append((o,random.uniform(0,2*pi),random.uniform(3,9),random.uniform(2,9),random.uniform(-7,7),i%2))
+        o=zero(MB[random.choice(('ivoire','brique','bleu','ivoire'))],random.uniform(.16,.32));D_c.append((o,random.uniform(0,2*pi),random.uniform(3,9),random.uniform(2,9),random.uniform(-7,7),i%2))
 def pD(t):
     monde(.75);u=t-8;k=int(u>=1);v=u-k
     for i,o in enumerate(D_n):o.hide_render=i!=k;q=back(0,.26,v,2.6);o.scale=(q if q>0 else .01,)*3;o.location.z=.9;o.rotation_euler=(pi/2,0,(1-outq(0,.5,v))*1.2*(1 if k else -1))
