@@ -38,7 +38,7 @@ wa=vs.getlength('Mandat')-48;wb=vi.getlength('Zéro');x0=540-(wa+42+wb)/2;NY=112
 def mn(d):
     x=x0
     for c in 'Mandat':d.text((x,NY),c,font=vs,fill=255,anchor='ls');x+=vs.getlength(c)-8
-M1=cq(mn);M2=cq(lambda d:d.text((x0+wa+42,NY),'Zéro',font=vi,fill=255,anchor='ls'));M3=cq(lambda d:d.text((540,NY+110),'Le mérite avant le réseau.',font=v2,fill=255,anchor='mm'))
+M1=cq(mn);M2=cq(lambda d:d.text((x0+wa+42,NY),'Zéro',font=vi,fill=255,anchor='ls'));M3=cq(lambda d:d.text((540,NY+110),'Il y a une place pour toi.',font=v2,fill=255,anchor='mm'))
 fc=ImageFont.truetype(S+'geist.ttf',29);M4=cq(lambda d:[d.text((540,1590+k*42),l,font=fc,fill=255,anchor='mm') for k,l in enumerate(('Musique : Uprising (extrait), Scott Buckley','CC BY 4.0, scottbuckley.com.au'))])
 def image(n,TX=True):
     t=n/60;_,s,k,_=P60[n];i=int(k+1e-6);x=cv2.imread(f'{S}p/{s}/{i:05d}.jpg' if k-i<.01 else f'{S}p60/{s}/{n:05d}.jpg').astype('f4')/255
