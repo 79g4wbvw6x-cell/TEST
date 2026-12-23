@@ -208,10 +208,10 @@ def scene_france():
         u=ss(3.5,15.2,t);w=Vector((-1.05,.25));p=pe.lerp(pa,u)+w*math.sin(pi*u)*1.0;return Vector((p.x,p.y,mix(.55,.62,u)+1.15*math.sin(pi*u)))
     cu=bpy.data.curves.new('tr','CURVE');cu.dimensions='3D';sp=cu.splines.new('POLY');n=160;sp.points.add(n);TR=mat('trace','#FFC36B',.5,em=7)
     for i in range(n+1):sp.points[i].co=(*pos(3.5+11.7*i/n),1)
-    cu.bevel_depth=.011;cu.materials.append(TR);tro=bpy.data.objects.new('tr',cu);S.collection.objects.link(tro);cu.bevel_factor_mapping_end='SPLINE'
+    cu.bevel_depth=.011;cu.materials.append(TR);tro=bpy.data.objects.new('tr',cu);S.collection.objects.link(tro);cu.bevel_factor_mapping_end=cu.bevel_factor_mapping_start='SPLINE'
     TL=[sum((pos(3.5+11.7*(k+1)/n)-pos(3.5+11.7*k/n)).length for k in range(i)) for i in range(n+1)]
     def f(t):
-        p=pos(t);H.a(p,1);u=clamp((t-3.5)/11.7)*n;i=min(int(u),n-1);L=mix(TL[i],TL[i+1],u-i)/TL[-1];cu.bevel_factor_end=max(L,.0001);tro.hide_render=L<.002
+        p=pos(t);H.a(p,1);u=clamp((t-3.5)/11.7)*n;i=min(int(u),n-1);L=mix(TL[i],TL[i+1],u-i)/TL[-1];cu.bevel_factor_end=max(L,.0001);r_=ss(12.3,14.9,t);cu.bevel_factor_start=min(L*r_,.9995);tro.hide_render=L<.002 or r_>.997      # la traînée rejoint la bille avant qu'on s'en approche
         for o,x,y in DEP:d=(x-p.x)**2+(y-p.y)**2;o.location.z=-.02+.16*math.exp(-d/.55)*ss(1,3.4,t)
         for j,(o,pt,t0) in enumerate(B):
             a=ss(t0,t0+.5,t);d=(pt[0]-p.x)**2+(pt[1]-p.y)**2;s=max(a*(1+.6*math.sin(pi*clamp((t-t0)/.9))),.001);o.scale=(s,)*3;o.location.z=.33+.16*math.exp(-d/.55)*ss(1,3.4,t)

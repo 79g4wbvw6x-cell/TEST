@@ -4,8 +4,11 @@ from PIL import Image,ImageDraw,ImageFont
 S='/tmp/claude-0/s/902918356511/scratchpad/';D=os.path.dirname(os.path.abspath(__file__))+'/'
 AC=[('chambre',0,384),('france',15.2,432),('machine',32.4,816),('hemi',65.6,984)];FPS=24;FP=113.4;FIN=121.5      # FP : dernier plan, la place d'après
 if sys.argv[1]=='post':
-    import post;s,a,b=sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);q=post.Suite(f'{S}r/{s}');os.makedirs(f'{S}p/{s}',exist_ok=True)
+    import post;s,a,b=sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);q=post.Suite(f'{S}r/{s}');os.makedirs(f'{S}p/{s}',exist_ok=True);F0=post.file_
+    # ciel étoilé : obturateur plus court, sinon les étoiles deviennent des traits de pluie
+    ob=lambda i:np.interp(i,[285,300],[.42,.14]) if s=='chambre' else np.interp(i,[48,66],[.14,.42]) if s=='france' else .42
     for i in range(a,b):
+        post.file_=lambda x,FL,i=i:F0(x,FL,float(ob(i)))
         o=f'{S}p/{s}/{i:05d}.jpg'
         if os.path.exists(o) or not os.path.exists(f'{S}r/{s}/{i:05d}.ok'):continue
         x=post.grade(q.image(i),W=1920);x=x+.55*(x-cv2.GaussianBlur(x,(0,0),1.3));cv2.imwrite(o,np.clip(x*255+.5,0,255).astype('u1'),[1,97])
