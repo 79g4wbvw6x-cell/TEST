@@ -26,7 +26,7 @@ add('story-3-vos-reponses',V,P,d(150,350,70,O),t('Vos réponses.',E,80,470,150)+
 add('story-4-17-ans',V,E,d(540,1180,190,O),t('Tu as 17&nbsp;ans. Tu as des idées.',P,80,270,170));
 add('story-5-piston',V,O,'',t('Mais il faut un piston.',E,80,270,230));
 add('story-6-demain',V,E,'',t('Demain, 18&nbsp;h.',P,80,270,230)+logo(P,O,80,1540,1.1));
-add('story-7-membres-dimanche',V,P,hemi(80,1000,920,E,O),t('Le film sort dimanche.',E,80,270,200));
+add('story-7-membres-samedi',V,P,hemi(80,1000,920,E,O),t('Le film sort samedi.',E,80,270,200));
 add('story-8-demande-nous-tout',V,O,'',t('Demande-nous tout.',E,80,270,190)+logo(E,E,80,1540,1.1,P));
 add('couverture-du-film',V,E,hemi(190,1010,700,P,O),t('La dernière place',P,80,400,180,920,'text-align:center'));
 (async()=>{const B=await chromium.launch(),g=await B.newPage();
