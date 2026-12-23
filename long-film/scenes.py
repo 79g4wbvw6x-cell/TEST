@@ -304,7 +304,9 @@ def scene_machine():
     for y in(-.95,.05):cyl(.05,19,(-4.5,y,.09),LAIT,0,(0,pi/2,0))
     # goulotte de rejet devant le plateau
     # marches cachées dans le mur
-    MA=[box((1.02,2.5,.3),(1.0-.02+i*1.02-1.0,2.9,.85+i*.99),MARC,.05) for i in range(6)]
+    MM=[MARC.copy() for i in range(6)];MA=[box((1.02,2.5,.3),(1.0-.02+i*1.02-1.0,2.9,.85+i*.99),MM[i],.05) for i in range(6)]
+    T0,PAS=24.7,.6;MIS=[T0+PAS*(k+2) for k in range(6)]        # une mission par marche : elle s'allume quand la bille s'y pose
+    DEP=[27.0]+[28.5+.7*i for i in range(8)];TOR=27.75           # les autres suivent, et une bille dorée prend l'escalier comme tout le monde
     R=.42;YL=-.45;OR_=[ball(R,(0,0,0),ORB) for i in range(4)];BL_=[ball(R,(0,0,0),BB) for i in range(9)];H=Heros(R,45)
     cle=light('AREA',(-4,-9,9),1500,'#FFE3B8',3.5,(3,0,2));rim=light('AREA',(9,-6,12),500,'#8FB0FF',4,(5,0,3));fil=light('AREA',(-13,-7,3),260,'#7F9CFF',5,(0,0,1))
     fin=light('AREA',(2.5,-5,10),0,'#FFD9A0',5,(4,0,3))
@@ -335,37 +337,41 @@ def scene_machine():
     YF=.76
     HK=[(0,-8.6,YF,R),(5,-5.2,YF,R),(8.4,-.8,YF,R),(9.4,2.4,YF,R),(10.4,4.7,YL+.15,R),(11.2,XP,YL,R),(12.1,XP,YL,R),(12.7,XP-.9,YL+.1,R),(13.4,3.2,YF-.05,R),(14.3,1.2,YF,R),(15.4,.9,YF,R),(16.5,1.1,YF,R),(17.2,2.6,YF-.15,R),(18.0,4.9,YL+.05,R),(18.55,XP-.36,YL-.52,R),(23.0,XP-.36,YL-.52,R)]
     def marche(k):return Vector((-.02+k*1.02,-.45,1.0+k*.99+R))
-    def monte(t,t0,x0): # saute de marche en marche puis file vers la porte
-        d=(t-t0)/.36
-        if d<0:return Vector((x0,YF,R))
-        P=[Vector((x0,YL if x0>-1.3 else YF,R)),Vector((-1.15,YL,R))]+[marche(k) for k in range(6)]+[Vector((7.6,-.3,6.03+R)),Vector((9.4,.1,6.03+R)),Vector((11.2,.5,6.03+R)),Vector((13.2,1.0,6.03+R)),Vector((13.5,2.4,6.03+R))]
+    def monte(t,t0,x0,pas=.45,y0=None): # saute de marche en marche puis file vers la porte
+        d=(t-t0)/pas;y0=y0 if y0 is not None else YL if x0>-1.3 else YF
+        if d<0:return Vector((x0,y0,R))
+        if d>7:d=7+(t-t0-7*pas)/.38
+        P=[Vector((x0,y0,R)),Vector((-1.15,YL,R))]+[marche(k) for k in range(6)]+[Vector((7.6,-.3,6.03+R)),Vector((9.4,.1,6.03+R)),Vector((11.2,.5,6.03+R)),Vector((13.2,1.0,6.03+R)),Vector((13.5,2.4,6.03+R))]
         i=int(d)
         if i>=len(P)-1:return P[-1]
-        u=d-i;p=P[i].lerp(P[i+1],u);p.z+= (.62*4*u*(1-u) if 1<=i<=7 else 0);return p
+        u=d-i;u=ss(0,.72,u) if pas>.5 and 1<=i<=6 else u;p=P[i].lerp(P[i+1],u);p.z+= (.62*4*u*(1-u) if 1<=i<=7 else 0);return p
     def f(t):
         z=piston(t);plat.location.z=z-.11;pl2.location.z=z-.33;tige.location.z=z-4.3
         for t0,k,i in CY:
             if k=='o':p,x=orpos(t,t0);OR_[i].location=p;OR_[i].rotation_euler=(0,x/R,0);OR_[i].hide_render=x>xp or x<-16
-        OR_[3].hide_render=True
+        p=Vector((-2.3-9.5*(1-ss(TOR-3.4,TOR,t)),YL,R)) if t<TOR else monte(t,TOR,-2.3,.45,YL);OR_[3].location=p;OR_[3].rotation_euler=(0,p.x/R,0);OR_[3].hide_render=t<TOR-3.4 or p.y>2.2
         # billes blanches : file d'attente qui avance d'un cran
         for i,b in enumerate(BL_):
             x0=-1.75-i*1.02
-            if t<27.5+i*.62:p=Vector((min(-1.75,x0-8.6*(1-ss(4.4+i*.06,10+i*.06,t))+1.02*max(0,(t-27.5)/.62)),YF,R))
-            else:p=monte(t,27.5+i*.62,-1.75)
+            if t<DEP[i]:p=Vector((min(-1.75,x0-8.6*(1-ss(4.4+i*.06,10+i*.06,t))+1.02*sum(ss(q,q+.65,t) for q in DEP[:i])),YF,R))
+            else:p=monte(t,DEP[i],-1.75)
             b.location=p;b.rotation_euler=(0,p.x/R,0);b.hide_render=p.y>2.2
         jam=ss(JAM-.1,JAM+1.2,t);p=path(HK,t)
-        if t>23.0:p=vmix(p,(-1.15,YL,R),ss(23.0,24.7,t)) if t<26 else monte(t,26.0,-1.15)
-        H.a(p,1+1.5*math.exp(-abs(t-JAM)*1.3)*(t>JAM-.2));H.o.hide_render=p.y>2.2
-        s=1-.12*math.exp(-abs(t-JAM)*5);H.o.scale=(2-s,2-s,s)
+        if t>23.0:p=vmix(p,(-1.15,YL,R),ss(22.6,24.2,t)) if t<T0 else monte(t,T0,-1.15,PAS)
+        mi=sum(ss(q-.04,q+.22,t) for q in MIS);fl=sum(math.exp(-(t-q)*5) for q in MIS if t>=q)
+        H.a(p,(1-.42*ss(JAM+.8,JAM+2.6,t))+1.5*math.exp(-abs(t-JAM)*1.3)*(t>JAM-.2)+.17*mi+.35*fl);
+        for q,M_ in zip(MIS,MM):em(M_,(.85*ss(q-.04,q+.1,t)+1.1*math.exp(-(t-q)*4.5)*(t>=q)) if t>q-.04 else 0,(1,.40,.07,1))
+        H.o.hide_render=p.y>2.2
+        s=1-.12*math.exp(-abs(t-JAM)*5)-.10*sum(math.exp(-(t-q)*11) for q in MIS if t>=q);H.o.scale=(2-s,2-s,s)
         # voyant : vert pour l'or, rouge pour les autres
         vert=max([ss(t0-.35,t0-.1,t)*(1-ss(t0+1.4,t0+1.8,t)) for t0,k,_ in CY if k=='o']+[0]);rouge=ss(10.9,11.2,t)*(1-ss(13,13.4,t));bl=(.5+.5*math.sin(t*22))*ss(JAM,JAM+.2,t)*(1-ss(JAM+1.8,JAM+2.4,t));fi=ss(25,26,t);r=rouge+bl
         col=(1,.05,.02,1) if r>max(vert,fi) else (1,.6,.18,1) if fi>vert else (.30,.85,.38,1) if vert>.02 else (1,.6,.3,1);k=max(vert,r,fi*.8);em(VO,.05+1.9*k,col);lv.data.energy=34*k;lv.data.color=col[:3]
         a=t*.9 if t<JAM else JAM*.9+.45*(1-math.exp(-(t-JAM)*2.2))+.05*math.sin((t-JAM)*24)*math.exp(-(t-JAM)*2)
         tourne(-a*.75)
-        nu=ss(JAM+.1,JAM+1.6,t)*(1-ss(24.2,27,t));cle.data.energy=1500*(1-.82*nu);rim.data.energy=500*(1-.4*nu);fil.data.energy=260*(1-.5*nu);fin.data.energy=1300*ss(24.5,28,t);lpo.data.energy=260+500*ss(26,30,t)
-        for i,o in enumerate(MA):o.location.y=mix(2.9,.15,ss(24.5+i*.17,25.3+i*.17,t))
-        c_=path([(0,-3.2,-17.5,4.6),(3.5,2.6,-18.5,4.4),(8,3.8,-18.5,4.6),(11.2,3.6,-10.5,2.7),(14.5,1.8,-11,2.6),(16.8,3.2,-17.5,4.2),(18.6,4.6,-9.0,2.0),(21.5,5.2,-6.4,1.3),(23.6,5.0,-7.6,1.7),(26,3.2,-19,5.4),(30,5.0,-19,6.0),(34,11.2,-9.5,8.0)],t);v_=ss(29.6,33.15,t)
-        g=path([(0,-2.5,0,1.8),(3.5,4.4,0,3.4),(8,5.0,0,3.6),(11.2,5.0,0,1.3),(14.5,3.2,0,1.2),(16.8,4.8,0,3.0),(18.6,5.6,0,1.1),(21.5,5.7,-.4,.8),(23.6,5.4,0,1.2),(26,3.0,0,3.2),(30,5.4,0,4.4),(34,13.3,2,7.5)],t)
+        nu=ss(JAM+.1,JAM+1.6,t)*(1-ss(26.6,30,t));cle.data.energy=1500*(1-.82*nu);rim.data.energy=500*(1-.4*nu);fil.data.energy=260*(1-.5*nu);fin.data.energy=1300*ss(26.5,30,t);lpo.data.energy=260+500*ss(26,30,t)
+        for i,o in enumerate(MA):o.location.y=mix(2.9,.15,ss(23.3+i*.16,24.2+i*.16,t))
+        c_=path([(0,-3.2,-17.5,4.6),(3.5,2.6,-18.5,4.4),(8,3.8,-18.5,4.6),(11.2,3.6,-10.5,2.7),(14.5,1.8,-11,2.6),(16.8,3.2,-17.5,4.2),(18.6,4.6,-9.0,2.0),(21.5,5.2,-6.4,1.3),(23.2,3.6,-10.5,2.0),(24.9,.9,-12.6,2.7),(27.4,3.3,-16.8,5.0),(30,5.0,-19,6.0),(34,11.2,-9.5,8.0)],t);v_=ss(29.6,33.15,t)
+        g=path([(0,-2.5,0,1.8),(3.5,4.4,0,3.4),(8,5.0,0,3.6),(11.2,5.0,0,1.3),(14.5,3.2,0,1.2),(16.8,4.8,0,3.0),(18.6,5.6,0,1.1),(21.5,5.7,-.4,.8),(23.2,3.8,0,1.4),(24.9,1.1,0,2.0),(27.4,3.4,0,3.9),(30,5.4,0,4.4),(34,13.3,2,7.5)],t)
         c_=vmix(c_,(xp,.42,7.72),v_);g=vmix(g,(xp,4,7.72),ss(29.6,32.2,t));mP.inputs[0].default_value=ss(31.3,32.75,t);em(PORTE,2.3*(1-.6*ss(31.3,32.6,t)));IP=PORTE.node_tree.nodes['Principled BSDF'].inputs;kP=1-ss(29.6,31,t);0
         if t<2.2:
             h_=H.o.location;n_=(c_-h_).normalized();L_=(c_-h_).length;v=ss(0,2.1,t);c_=h_+n_*(R*1.4+(L_-R*1.4)*v**1.3);g=vmix(h_,g,ss(.7,2.1,t));H.o.scale=(1,1,1)
@@ -490,7 +496,7 @@ CP=dict(
  c1=('machine',36,[(0,3.12),(1.5,4.7)],[(0,4.5,-12.4,2.2),(.35,4.5,-12.4,2.3),(1.5,7.8,-15.0,5.4)],[(0,4.35,0,3.0),(.35,4.4,0,3.3),(1.05,6.4,0,5.6),(1.5,7.9,0,6.1)],30,0),
  c2=('machine',58,[(0,10.15),(2.42,12.6)],[(0,5.3,-8.2,1.9),(2.42,5.5,-7.0,1.7)],[(0,5.0,0,1.35),(2.42,5.5,0,1.25)],30,3.2),
  c3=('machine',41,[(0,18.35),(.8,19.36),(1.71,20.5)],[(0,5.2,-6.8,1.5),(1.71,5.5,-5.6,1.25)],[(0,5.6,0,1.35),(1.71,5.75,0,1.15)],30,3.2),
- c4=('machine',96,[(0,24.35),(4,30.0)],[(0,2.0,-17.0,3.4),(1.4,3.0,-17.6,4.2),(4,8.6,-17.8,7.0)],[(0,2.0,0,2.6),(1.4,2.8,0,3.4),(4,9.2,0,6.6)],30,0),
+ c4=('machine',96,[(0,23.3),(1.0,24.7),(4,30.1)],[(0,1.6,-15.0,3.0),(1.2,1.9,-15.6,3.7),(2.9,4.4,-17.4,5.8),(4,7.6,-17.8,7.0)],[(0,1.6,0,2.3),(1.2,1.9,0,2.9),(2.9,4.4,0,4.9),(4,8.0,0,6.4)],30,0),
  c5=('hemi',34,[(0,4.4),(1.42,5.45)],[(0,-1.2,-7.4,3.6),(1.42,-.4,-6.0,3.2)],[(0,2.0,2.4,1.5),(1.42,2.5,2.5,1.5)],30,2.8),
  c6=('hemi',82,[(0,15.0),(3.42,19.75)],[(0,.6,-3.6,2.5),(3.42,1.5,-2.2,2.7)],[(0,2.3,1.2,1.0),(1.6,2.9,1.9,1.3),(3.42,3.1,2.6,1.55)],30,2.8),
  c7=('hemi',133,[(0,19.75),(1.3,25.),(2.6,32.2),(2.75,38.9),(3.4,41.),(5.6,41.)],[(0,1.3,-3.2,3.6),(1.25,.4,-9.5,7.0),(2.65,0,-3.2,32),(5.6,0,-3.2,33)],[(0,3.0,2.6,1.5),(1.25,.3,3.0,1.6),(2.65,0,-3.2,0),(5.6,0,-3.2,0)],30,0))

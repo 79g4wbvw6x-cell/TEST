@@ -39,7 +39,7 @@ if sys.argv[1]=='post60':
 TX=[(1.0,4.3,'Tu as 17 ans.'),(5.2,9.4,'Tu as des idées pour changer les choses.'),(10.6,14.6,'Mais tu ne connais aucun élu.'),
 (17.4,21.4,'Partout en France, d’autres sont comme toi.'),(26.6,31.4,'Alors tu tentes ta chance.'),
 (33.4,37.0,'Mais pour entrer, il faut un piston.'),(38.6,42.2,'Ceux qui en ont un passent devant.'),(44.0,48.0,'Toi, on te renvoie.'),
-(53.4,56.6,'Et si on bloquait la machine ?'),(59.4,64.4,'Les mêmes marches, pour tout le monde.'),
+(53.4,56.6,'Et si on bloquait la machine ?'),(57.7,61.2,'À chaque mission, tu montes.'),(61.7,65.1,'Les mêmes marches, pour tout le monde.'),
 (68.4,73.4,'Il reste une place.'),(86.6,91.0,'C’est la tienne.'),(115.2,119.9,'La prochaine est pour toi.')]
 R='/home/user/TEST/my-video/public/teaser/'
 f1=ImageFont.truetype(S+'serif-r.ttf',86);fs=ImageFont.truetype(S+'geist6.ttf',212);fi=ImageFont.truetype(S+'serif.ttf',244);f2=ImageFont.truetype(S+'serif-r.ttf',60)

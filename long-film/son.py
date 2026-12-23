@@ -49,9 +49,11 @@ ro=np.concatenate([RO,RO])[:int((JAM-M)*SR)];pose(fx,filt(ro,2600,'low'),M,.75,-
 n=int(2.4*SR);v=np.cumsum(np.linspace(1,.12,n)**1.4);q=RO[int(3*SR):int(9*SR)];ra=np.stack([np.interp(v,np.arange(len(q)),q[:,c]) for c in(0,1)],1).astype('f4')*np.linspace(1,0,n)[:,None].astype('f4');pose(fx,ra,JAM,1.5,0)
 pose(fx,seg(BL,9.2,15),JAM,1.3,.1,.004,1.5);pose(fx,vit(norm(seg(P,pic(P,3.6,4.4)-.1,pic(P,3.6,4.4)+1)),.45),JAM-.03,1.25,.1,.003,.8)
 y=seg(RE,0,.42);pose(fx,filt(y,2200,'low'),M+11.22,.20,.2,.005,.08);pose(fx,filt(y,2200,'low'),M+11.68,.20,.2,.005,.12)
-for i in range(6):pose(fx,vit(seg(PI,.25,1.25),1.12-.05*i),E0+i*.17,.24,-.25+i*.1,.03,.35)
+for i in range(6):pose(fx,vit(seg(PI,.25,1.25),1.12-.05*i),M+23.35+i*.16,.26,-.25+i*.1,.03,.35)
 cl=seg(LU,0,2.6);k=int(np.abs(cl).max(1).argmax());cl=cl[max(0,k-400):]
 pose(fx,vit(cl,.72),S,.8,0,.002,1.2)
+# les missions : chaque marche s'allume, une note plus haut que la précédente
+for i,n_ in enumerate((0,2,4,7,9,12)):pose(fx,vit(seg(cl,0,1.6),.80*2**(n_/12)),M+25.9+.6*i,.30+.03*i,-.3+.12*i,.002,.6)
 for i in range(3):pose(fx,vit(cl,.85+.06*i),S+1.05+i*1.0,.26,(-.3,.3,0)[i],.002,1)
 for i in range(1,27):pose(fx,vit(seg(cl,0,.8),1.25+.012*i),H+33.9+.155*i,.085+.05*(i==26),.35-.026*i,.002,.4)
 pose(fx,vit(cl,.62),H+39.6,.34,0,.002,1.5)
