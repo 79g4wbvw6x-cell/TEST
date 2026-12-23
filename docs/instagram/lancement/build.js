@@ -20,6 +20,8 @@ add('3-lundi-ce-que-tu-fais',H,P,d(290,1020,210,E)+d(750,1020,210,O),t('On regar
 add('4-vos-reponses-1',H,E,d(300,960,170,P)+d(660,960,170,P)+d(1020,960,170,O),t('Vous nous avez répondu.',P,80,96,170));
 add('4-vos-reponses-vide',H,P,d(150,190,70,O),logo(E,'#A8843A',80,1210,1.1));
 add('5-on-cherche-les-premiers',H,E,[0,1,2,3].map(c=>c==0?d(170,830,92,O):`<circle cx="${170+c*247}" cy="830" r="89" fill="none" stroke="${P}" stroke-width="6"/>`).join(''),t('On cherche les premiers.',P,80,96,170)+p('Écris-nous MISSION<br>en message privé.',P,80,1010,900,72));
+add('story-0-sondage',V,E,'',t('T’as déjà eu un stage ou un job grâce à quelqu’un que tu connaissais ?',P,80,290,132,930));
+add('story-1-et-les-autres',V,O,'',t('Et ceux qui connaissent personne ?',E,80,290,150,930)+p('On a fait un film là-dessus.<br>Samedi, 18&nbsp;h.',E,80,960,900,68));
 add('story-2-question',V,O,'',t('Si tu pouvais changer une seule chose dans ta ville ?',E,80,270,150)+logo(E,E,80,1540,1.1,P));
 add('story-3-vos-reponses',V,P,d(150,350,70,O),t('Vos réponses.',E,80,470,150)+logo(E,'#A8843A',80,1540,1.1));
 add('story-4-17-ans',V,E,d(540,1180,190,O),t('Tu as 17&nbsp;ans. Tu as des idées.',P,80,270,170));
