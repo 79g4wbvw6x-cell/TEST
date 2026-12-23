@@ -17,8 +17,9 @@ pose(fx,seg(BI,.3,1.5),1.5,.16,-.1,.1,.3)
 y=seg(RE,0,.42)
 for t0 in(2.50,2.96):pose(fx,filt(y,2200,'low'),t0,.30,.1,.005,.1)
 pose(fx,seg(BL,9.2,12.2),4.72,1.3,.05,.004,1.2);pose(fx,vit(norm(seg(P,d-.1,d+1)),.45),4.71,1.5,.05,.003,.8)
-for i in range(6):pose(fx,vit(seg(PI,.25,1.25),1.12-.05*i),5.625+(.15+.17*i)/1.4125,.30,-.25+i*.1,.03,.35)
+for i in range(6):pose(fx,vit(seg(PI,.25,1.25),1.12-.05*i),5.625+(.10+.16*i)/1.4,.30,-.25+i*.1,.03,.35)
 cl=seg(LU,0,2.6);k_=int(np.abs(cl).max(1).argmax());cl=cl[max(0,k_-400):]
+for i,n_ in enumerate((0,2,4,7,9,12)):pose(fx,vit(seg(cl,0,1.2),.80*2**(n_/12)),5.625+1+(1.2+.6*i)/1.8,.34+.03*i,-.2+.08*i,.002,.4)      # les missions
 pose(fx,vit(cl,.72),ASS,.8,.05,.002,1.2)
 for i in range(3):pose(fx,vit(cl,1.0+.08*i),17.22+i*.12,.30,(-.3,.3,0)[i],.002,1)
 tt=np.arange(int(2.2*SR))/SR;gr=(np.sin(2*np.pi*(41*tt+2*(1-np.exp(-tt/.05))))*np.exp(-tt*2.2))[:,None].repeat(2,1).astype('f4')

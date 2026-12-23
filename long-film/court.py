@@ -22,7 +22,7 @@ if sys.argv[1]=='rife':
         if e>.01:os.makedirs(f'{S}p60/{s}',exist_ok=True);print(f'{S}p/{s}/{i:05d}.jpg {S}p/{s}/{i+1:05d}.jpg {e:.1f} {S}p60/{s}/{n:05d}.jpg')
     sys.exit()
 P60=list(plan60())
-TXT=[(.02,1.42,'Lui, il a un piston.',540,340),(1.62,3.80,'Toi, non.',540,590),(4.95,5.60,'Alors on l’a bloqué.',462,440),(6.1,9.5,'Les mêmes marches|pour tout le monde.',540,310),(9.75,11.9,'Il reste une place.',540,1400),(12.9,14.7,'La tienne.',330,1530)]
+TXT=[(.02,1.42,'Lui, il a un piston.',540,340),(1.62,3.80,'Toi, non.',540,590),(4.95,5.60,'Alors on l’a bloqué.',462,440),(6.5,9.4,'À chaque mission,|tu montes.',540,226),(9.75,11.9,'Il reste une place.',540,1400),(12.9,14.7,'La tienne.',330,1530)]
 ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(1,max(0,(x-a)/(b-a))))
 f=ImageFont.truetype(S+'serif-r.ttf',118);vs=ImageFont.truetype(S+'geist6.ttf',160);vi=ImageFont.truetype(S+'serif.ttf',184);v2=ImageFont.truetype(S+'serif-r.ttf',64)
 IV=np.array([228,239,244],'f4')/255;OR=np.array([122,188,216],'f4')/255
@@ -53,6 +53,6 @@ if sys.argv[1]=='vues':
     os.makedirs(S+'vc',exist_ok=True)
     for i,t in enumerate(sys.argv[2].split(',')):cv2.imwrite(f'{S}vc/{i:02d}.jpg',cv2.resize(image(round(float(t)*60)),(540,960),interpolation=cv2.INTER_AREA))
 else:
-    p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','60','-i','-','-i',S+'son/court.wav','-vf','noise=alls=2:allf=t','-c:v','libx264','-preset','slow','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',sys.argv[2]],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','60','-i','-','-i',S+'son/court2.wav','-vf','noise=alls=2:allf=t','-c:v','libx264','-preset','slow','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',sys.argv[2]],stdin=subprocess.PIPE)
     for n in range(1200):p.stdin.write(image(n,sys.argv[3]!='muet').tobytes())
     p.stdin.close();sys.exit(p.wait())
