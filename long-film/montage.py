@@ -74,7 +74,7 @@ def _sieges():
     assert len(L)==27,len(L);sat=[float((lambda v:v[2]-v[0])(a[int(y)-8:int(y)+8,int(x)-8:int(x)+8].mean((0,1)))) for x,y,q in L];o=sorted(range(27),key=lambda i:-sat[i])[:3];h=max(o[:3],key=lambda i:L[i][0])
     Y,X=np.mgrid[0:1080,0:1920].astype('f4');R=[];iv=a[int(L[13][1]),int(L[13][0])]
     for i,(x,y,q) in enumerate(L):
-        d=np.hypot(X-x,Y-y);R.append((np.clip((q+2.5-d)/3,0,1),np.exp(-(np.maximum(d-q*.7,0)/(q*.75))**2),math.hypot(x-L[h][0],y-L[h][1]),i in o))
+        d=np.hypot(X-x,Y-y);R.append((np.clip((q+2.5-d)/3,0,1),np.exp(-(np.maximum(d-q*.7,0)/(q*.75))**2),math.hypot(x-L[h][0],y-L[h][1]),i in o,np.clip((q-.5-d)/2.5,0,1)))
     return a,R,h
 import math;_s=None
 def fin(i):
@@ -82,11 +82,12 @@ def fin(i):
     if _s is None:_s=_sieges()
     a,R,h=_s;t=i/24;x=a.copy();ordre=sorted(range(27),key=lambda j:R[j][2]);e=np.ones((1080,1920),'f4');lu=np.zeros((1080,1920),'f4');orr=ss(38.9,40.3,t)
     for rg,j in enumerate(ordre):
-        m,hal,_,do=R[j];t0=33.9+.155*rg;k=1-ss(32.5,33.5,t)*(1-ss(t0,t0+.34,t)) if j!=h else 1;fl=math.exp(-max(0,t-t0)*3.2)*(t>t0)*(j!=h)
+        m,hal,_,do,_u=R[j];t0=33.9+.155*rg;k=1-ss(32.5,33.5,t)*(1-ss(t0,t0+.34,t)) if j!=h else 1;fl=math.exp(-max(0,t-t0)*3.2)*(t>t0)*(j!=h)
         e*=1-m*(1-(.10+.90*k));lu+=hal*(.10*k+.30*fl)*(1-m*.6)*ss(32.5,33.5,t)
         if do:                      # doré seulement à la toute fin (sauf la tienne, chaude dès le début)
             v=1 if j==h else orr;lum=x.mean(2,keepdims=True)*1.13;x=x+(np.clip(lum*IV*1.03,0,1)*1.0-x)*(m*(1-v))[...,None]
             lu+=hal*.34*math.exp(-abs(t-39.7)*1.8)
+    U=np.max([r[4] for r in R],0);fo=(1-.86*ss(32.4,33.8,t))*(1-ss(37.6,40.2,t));e*=U+(1-U)*fo      # les fauteuils et le sol s'effacent : il ne reste que les places, comme dans le logo
     x=x*e[...,None]+np.array([.45,.74,1],'f4')*lu[...,None]*.55
     return x
 CADRE=(np.clip(np.minimum(np.arange(1920),1919-np.arange(1920))/220,0,1)[None,:]*np.clip(np.minimum(np.arange(1080)+60,1079-np.arange(1080))/60,0,1)[:,None]).astype('f4')[...,None]   # aucun bord visible autour de la salle
@@ -100,7 +101,7 @@ def image(t,TXT=True):
     for j,(s,t0,n) in enumerate(AC):
         i=fr-round(t0*FPS)
         if i<0 or (j<3 and fr>=round(AC[j+1][1]*FPS)) or fr>=round(FP*FPS):continue
-        y=lis(s,i,n)
+        y=None if s=='hemi' and i>=790 else lis(s,i,n)      # la fin est composée à partir de la dernière image : 792 à 979 ne sont pas calculées
         if s=='hemi' and i>768:y=y*(1-ss(768,786,i))+fin(max(i,769))*ss(768,786,i) if i<790 else fin(i)
         x=y                          # coupe franche : les deux scènes partagent le même cadre au raccord
     if fr>=round(FP*FPS):x=lis('place',fr-round(FP*FPS),196)
