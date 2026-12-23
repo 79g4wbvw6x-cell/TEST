@@ -16,7 +16,7 @@ add('1-lundi-a3',H,P,d(0,1010,150,O)+[0,1,2,3].map(i=>`<rect x="${270+i*210}" y=
 add('1-lundi-a4',H,E,`<path d="M290 1350V820a250 250 0 0 1 500 0V1350Z" fill="${P}"/>`+d(540,1230,120,O),t('Et des portes s’ouvrent.',P,80,96,150));
 add('1-lundi-a5',H,O,'',t('Avec ou sans réseau.',E,80,96,196)+p('16-25 ans<br>Gratuit<br>Sans étiquette',E,80,830,860,72)+logo(E,E,80,1210,1.1));
 add('2-lundi-piston',H,O,'',t('Qui tu connais ne devrait pas décider pour toi.',E,80,96,168,900)+logo(E,E,80,1210,1.1));
-add('3-lundi-bompas',H,P,d(290,1020,210,E)+d(750,1020,210,O),t('Née à Bompas. Ouverte à toute la France.',E,80,96,134,980));
+add('3-lundi-ce-que-tu-fais',H,P,d(290,1020,210,E)+d(750,1020,210,O),t('On regarde ce que tu fais, pas d’où tu viens.',E,80,96,144,930));
 add('4-vos-reponses-1',H,E,d(300,960,170,P)+d(660,960,170,P)+d(1020,960,170,O),t('Vous nous avez répondu.',P,80,96,170));
 add('4-vos-reponses-vide',H,P,d(150,190,70,O),logo(E,'#A8843A',80,1210,1.1));
 add('5-on-cherche-les-premiers',H,E,[0,1,2,3].map(c=>c==0?d(170,830,92,O):`<circle cx="${170+c*247}" cy="830" r="89" fill="none" stroke="${P}" stroke-width="6"/>`).join(''),t('On cherche les premiers.',P,80,96,170)+p('Écris-nous MISSION<br>en message privé.',P,80,1010,900,72));
