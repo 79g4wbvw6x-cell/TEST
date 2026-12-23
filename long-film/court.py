@@ -9,18 +9,18 @@ if sys.argv[1]=='post':
         if os.path.exists(o):continue
         x=post.grade(q.image(i),W=1080);x=x+.5*(x-cv2.GaussianBlur(x,(0,0),1.3));cv2.imwrite(o,np.clip(x*255+.5,0,255).astype('u1'),[1,97])
     sys.exit()
-TXT=[(.02,1.42,'Lui, il a un piston.'),(1.62,3.80,'Toi, non.'),(4.95,5.60,'Alors on l’a bloqué.'),(6.1,9.5,'Les mêmes marches|pour tout le monde.'),(9.75,11.9,'Il reste une place.'),(12.9,14.7,'La tienne.')]
+TXT=[(.02,1.42,'Lui, il a un piston.',540,340),(1.62,3.80,'Toi, non.',540,590),(4.95,5.60,'Alors on l’a bloqué.',462,440),(6.1,9.5,'Les mêmes marches|pour tout le monde.',540,310),(9.75,11.9,'Il reste une place.',540,1400),(12.9,14.7,'La tienne.',330,1530)]
 ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(1,max(0,(x-a)/(b-a))))
-f=ImageFont.truetype(S+'serif-r.ttf',112);vs=ImageFont.truetype(S+'geist6.ttf',160);vi=ImageFont.truetype(S+'serif.ttf',184);v2=ImageFont.truetype(S+'serif-r.ttf',64)
+f=ImageFont.truetype(S+'serif-r.ttf',118);vs=ImageFont.truetype(S+'geist6.ttf',160);vi=ImageFont.truetype(S+'serif.ttf',184);v2=ImageFont.truetype(S+'serif-r.ttf',64)
 IV=np.array([228,239,244],'f4')/255;OR=np.array([122,188,216],'f4')/255
 def cq(fn):im=Image.new('L',(1080,1920),0);fn(ImageDraw.Draw(im));return np.asarray(im).astype('f4')/255
 def om(a):return np.clip(cv2.GaussianBlur(a,(0,0),26)*1.7+cv2.GaussianBlur(a,(0,0),4)*.6,0,1)
-def li(t):
+def li(t,X,Y):
     L=t.split('|')
     def fn(d):
-        for k,l in enumerate(L):d.text((540,1400+k*122),l,font=f,fill=255,anchor='mm')
+        for k,l in enumerate(L):d.text((X,Y+k*126),l,font=f,fill=255,anchor='mm')
     return fn
-T=[(a,b,cq(li(t))) for a,b,t in TXT];T=[(a,b,m,om(m)) for a,b,m in T]
+T=[(a,b,cq(li(t,X,Y))) for a,b,t,X,Y in TXT];T=[(a,b,m,om(m)) for a,b,m in T]
 wa=vs.getlength('Mandat')-48;wb=vi.getlength('Zéro');x0=540-(wa+42+wb)/2;NY=1120
 def mn(d):
     x=x0
