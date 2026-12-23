@@ -120,11 +120,17 @@ if TT[:3]=='60/':                # vraies images à 60 i/s : 60/debut_scene:m1:m
 elif ':' in TT:
     q=[int(x) for x in TT.split(':')];F=[(i,i/24) for i in range(q[0],q[1],q[2] if len(q)>2 else 1)]
 else:F=[(int(float(x)*24),float(x)) for x in TT.split(',')]
+sys.path.insert(0,D);import cadre
+def VL_(t):      # film long en vertical : même caméra, champ élargi en haut et en bas
+    if not os.environ.get('VLONG'):return
+    w,cx,cy=cadre.cadre(t+cadre.DEB[SC]/24);k=1920/w;cd_.sensor_fit='HORIZONTAL';cd_.shift_x=(cx/1920-.5)*k+SX_[0]*0;cd_.shift_y=(cy-960)/1080;cd_.lens=cd_.lens*k
+    if cd_.dof.use_dof:cd_.dof.aperture_fstop*=k
+SX_=[0]
 import time
 for i,t in F:
     T0=time.time()
     if os.path.exists(OUT+f'/{i:05d}.ok'):continue
-    anim(t);S.frame_set(i);S.render.filepath=OUT+f'/x{os.getpid()}.exr'
+    anim(t);VL_(t);S.frame_set(i);S.render.filepath=OUT+f'/x{os.getpid()}.exr'
     bpy.ops.render.render(write_still=False)
     for a,b in(('c',''),('a','_a'),('n','_n')):os.replace(OUT+f'/{a}{i:04d}.exr',OUT+f'/{i:05d}{b}.exr')
     open(OUT+f'/{i:05d}.ok','w').write('%.1f'%(time.time()-T0))
