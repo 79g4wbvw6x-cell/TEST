@@ -98,6 +98,9 @@ def reduit(x,t):
     k=ss(103.6,106.4,t)
     if k<=0:return x
     x=x*(1-k*(1-CADRE));z=1-.46*k;return cv2.warpAffine(x.astype('f4'),np.array([[z,0,960*(1-z)],[0,z,(1-z)*450-150*k]]),(1920,1080),flags=cv2.INTER_AREA)
+_dy,_dx=np.mgrid[0:1080,0:1920].astype('f4');_dr=np.hypot(_dx-960,np.minimum(_dy-712,0));_lis=lambda u:u*u*(3-2*u)
+def DEMI(t):
+    k=1+.45*(1-ss(94.4,97,t));return _lis(np.clip((930*k-_dr)/(210*k),0,1))*_lis(np.clip((712+190*k-_dy)/(130*k),0,1))
 def pose(x,m,c,k):return x+(c-x)*(m*k)[...,None]
 def image(t,TXT=True):
     fr=round(t*FPS);x=None
@@ -105,12 +108,14 @@ def image(t,TXT=True):
         i=fr-round(t0*FPS)
         if i<0 or (j<3 and fr>=round(AC[j+1][1]*FPS)) or fr>=round(FP*FPS):continue
         y=None if s=='hemi' and i>=790 else lis(s,i,n)      # la fin est composée à partir de la dernière image : 792 à 979 ne sont pas calculées
+        if s=='machine' and i<16:y=y+(lis('france',412,414)-lis('machine',0,n))*(1-ss(0,16,i))      # même teinte au raccord
         if s=='hemi' and i>768:y=y*(1-ss(768,786,i))+fin(max(i,769))*ss(768,786,i) if i<790 else fin(i)
         x=y                          # coupe franche : les deux scènes partagent le même cadre au raccord
     if fr>=round(FP*FPS):x=lis('place',fr-round(FP*FPS),196)
     x=x*ss(0,1.4,t)
     if 97<t<FP:x=x*(1-ss(97.5,100.5,t)*BAS)   # sol parfaitement noir sous le logo
     if 94.8<t<FP:x=x*(1-ss(94.8,96.2,t)*BAS2)
+    if 94.4<t<FP:x=x*(1-ss(94.4,96.3,t)*(1-DEMI(t)))[...,None]      # le sol autour de l'hémicycle fond dans le noir
     if t<FP:x=reduit(x,t)
     if not TXT:return x
     for a,b,m,o in CT:
@@ -142,8 +147,8 @@ if VERT:
         dp=t>=FP-.02;li=interp if dp else lambda K,u:lisse(K,min(u,112.5) if u>108 else u)
         x=image0(t,False);w=li(LX,t);cx=np.clip(li(CX,t)*1920,w/2,1920-w/2);sc=1080/w;h=1080*sc;cy=760 if t<94 else 760+(780-760)*ss(94,97,t)
         im=cv2.warpAffine(x.astype('f4'),np.array([[sc,0,540-cx*sc],[0,sc,cy-540*sc]]),(1080,1920),flags=cv2.INTER_AREA if sc<1 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
-        Y=np.arange(1920,dtype='f4');fd=min(190,h*.17);al=np.clip((Y-(cy-h/2))/fd,0,1)*np.clip(((cy+h/2)-Y)/fd,0,1);al=al*al*(3-2*al);al=al+(((Y>cy-h/2)&(Y<cy+h/2))*1.-al)*(0 if dp else ss(95,98,t))
-        fo=FO*(1-ss(95,98,t))*ss(0,1.4,t);am=cv2.GaussianBlur(cv2.resize(im,(135,240),interpolation=cv2.INTER_AREA),(0,0),26);am=cv2.resize(am,(1080,1920),interpolation=cv2.INTER_CUBIC)*.17*(1-ss(95,98,t))
+        Y=np.arange(1920,dtype='f4');fd=min(190,h*.17)*(1-.62*ss(95.3,97,t));al=np.clip((Y-(cy-h/2))/fd,0,1)*np.clip(((cy+h/2)-Y)/fd,0,1);al=al*al*(3-2*al);al=al+(((Y>cy-h/2)&(Y<cy+h/2))*1.-al)*(0 if dp else ss(98.7,99.8,t))
+        fo=FO*(1-ss(93.4,95.6,t))*ss(0,1.4,t);am=cv2.GaussianBlur(cv2.resize(im,(135,240),interpolation=cv2.INTER_AREA),(0,0),26);am=cv2.resize(am,(1080,1920),interpolation=cv2.INTER_CUBIC)*.17*(1-ss(93.4,95.6,t))
         im=im*al[:,None,None]+(fo+am)*(1-al)[:,None,None]
         for a,b,m in VT:
             if a-.1<t<b+.1:im=pose(im,m,IV,ss(a,a+.7,t)*(1-ss(b-.6,b,t)))
