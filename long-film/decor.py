@@ -5,12 +5,12 @@ A=sys.argv[sys.argv.index('--')+1:];SC,W,SM,OUT,TT=A[0],int(A[1]),int(A[2]),A[3]
 D=os.path.dirname(os.path.abspath(__file__))+'/';FN='/tmp/claude-0/s/902918356511/scratchpad/'
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;pi=math.pi
 S.render.engine='CYCLES';c=S.cycles;c.device='CPU';c.samples=SM;c.use_denoising=False;c.use_adaptive_sampling=True;c.adaptive_threshold=.05;c.sample_clamp_indirect=3;c.sample_clamp_direct=30;c.max_bounces=4;c.diffuse_bounces=2;c.glossy_bounces=3;c.adaptive_min_samples=4;c.use_light_tree=True;c.transmission_bounces=2;c.caustics_reflective=c.caustics_refractive=False;c.blur_glossy=.3
-S.render.threads_mode='FIXED';S.render.threads=int(os.environ.get('TH','4'));S.render.use_persistent_data=True;S.render.resolution_x=W;S.render.resolution_y=W*9//16;S.render.image_settings.file_format='OPEN_EXR';S.view_settings.view_transform='Raw'
+S.render.threads_mode='FIXED';S.render.threads=int(os.environ.get('TH','4'));S.render.use_persistent_data=True;S.render.resolution_x=W;S.render.resolution_y=W*16//9 if os.environ.get('VERT') else W*9//16;S.render.image_settings.file_format='OPEN_EXR';S.view_settings.view_transform='Raw'
 VL=S.view_layers[0];VL.cycles.denoising_store_passes=True
 S.use_nodes=True;N=S.node_tree;N.nodes.clear();rl=N.nodes.new('CompositorNodeRLayers');co=N.nodes.new('CompositorNodeComposite');N.links.new(rl.outputs['Image'],co.inputs[0])
 fo=N.nodes.new('CompositorNodeOutputFile');fo.base_path=OUT;fo.format.file_format='OPEN_EXR';fo.format.color_depth='16';fo.file_slots.clear()
 for a,b in(('c','Image'),('a','Denoising Albedo'),('n','Denoising Normal')):fo.file_slots.new(a);N.links.new(rl.outputs[b],fo.inputs[a])
-REFL=1.;ENV=[]
+REFL=1.;ENV=[];H_=[]
 # --- outils
 lin=lambda h:tuple((int(h[i:i+2],16)/255)**2.2 for i in(1,3,5))+(1,)
 clamp=lambda x,a=0,b=1:max(a,min(b,x))
@@ -111,7 +111,7 @@ for _p,_c in((.30,(.98,.70,.34,1)),(.62,(.86,.43,.12,1))):_e=_E.new(_p);_e.color
 _K(_l.outputs['Facing'],_r.inputs[0]);HL=_K(_r.outputs[0],HT.nodes['Principled BSDF'].inputs['Emission Color'])
 class Heros:
     def __init__(s,r,p,col='#FFC978'):
-        s.o=ball(r,(0,0,0),HER);s.l=light('POINT',(0,0,0),p,col,r*1.02);s.r=r;s.p=p;s.o.visible_shadow=False;s.l.visible_glossy=False
+        s.o=ball(r,(0,0,0),HER);s.l=light('POINT',(0,0,0),p,col,r*1.02);s.r=r;s.p=p;s.o.visible_shadow=False;s.l.visible_glossy=False;H_.append(s)
     def a(s,pos,k=1):
         s.o.location=pos;s.l.location=pos;s.l.data.energy=s.p*k;em(HER,1.42*k+.03)
 exec(open(D+'scenes.py').read());anim=globals()['scene_'+SC]()

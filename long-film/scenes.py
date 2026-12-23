@@ -249,6 +249,12 @@ def scene_machine():
         for z,h in((2.05,3.3),(5.55,3.0),(9.2,3.6)):box((2.46,.12,h),(x,1.48,z),BLEU,.05);box((2.1,.14,h-.36),(x,1.42,z),CREUX,.04);box((1.86,.16,h-.6),(x,1.36,z),BLEU,.09)
     for i in range(8):
         x=-14+i*2.72;box((2.4,.1,1.9),(x,-1.28,-1.75),CREUX,.04);box((2.16,.16,1.66),(x,-1.27,-1.75),BLEU,.08)
+    if os.environ.get('VERT'):      # en vertical on voit plus haut : le mur continue
+        box((24,.5,16),(-5.05,1.765,19.1),BLEU,0);box((16,.4,14),(15.05,2.565,21.6),BLEU,0)
+        for i in range(8):
+            for z in(13.0,16.8,20.6):x=-14+i*2.72;box((2.46,.12,3.5),(x,1.48,z),BLEU,.05);box((2.1,.14,3.14),(x,1.42,z),CREUX,.04);box((1.86,.16,2.9),(x,1.36,z),BLEU,.09)
+        for x in(8.6,10.35,12.1,13.85,15.6):
+            for z in(14.6,20.0):box((1.4,.12,5.0),(x,2.33,z),BLEU,.05);box((1.14,.14,4.7),(x,2.28,z),CREUX,.04);box((.94,.16,4.46),(x,2.22,z),BLEU,.08)
     # estrade : un grand bloc de pierre, porte lumineuse en arc
     X0=7.05;box((16,4,12),(X0+8,.65,0),PIER,.08);box((16.1,4.06,.07),(X0+8.03,.62,5.985),LAITM,.02)
     # façade classique : soubassement, pilastres, panneaux moulurés, frise et corniche
@@ -370,7 +376,7 @@ RN=[(5,9.5),(9,16.5),(13,23.5)];K=.3
 def scene_hemi():
     wb=world('#1A2A5C',.35);random.seed(3)
     SOLH=marbre('solh','#141B2E','#55607F',.10,.5,.55,.6);GRAD=mat('grad','#2A3657',.55,bump=.05,bs=14);VEL=mat('velours','#A33A2A',.85,sheen=.8,bump=.08,bs=60);VELN=mat('veloursn','#27406F',.85,sheen=.8,bump=.08,bs=60);COL=marbre('colonne','#E8DFCC','#8C7F6A',.2,.5,.6);MURH=mat('murh','#5A2B22',.6,var=.12,bs=2);BOI=mat('boiserie','#4E2C19',.42,var=.45,bs=3,coat=.12)
-    cyl(16,.2,(0,0,-.1),SOLH,0,seg=128)
+    cyl(60 if os.environ.get('VERT') else 16,.2,(0,0,-.1),SOLH,0,seg=128)
     TH=(0,.55,1.1)
     def sec(r0,r1,h,M,z=0,e=1.0,b=.03):
         n=72;p=[(r1,-e)]+[(r1*math.cos(pi*i/n),r1*math.sin(pi*i/n)) for i in range(n+1)]+[(-r1,-e),(-r0,-e)]+[(r0*math.cos(pi-pi*i/n),r0*math.sin(pi-pi*i/n)) for i in range(n+1)]+[(r0,-e)];return prism(p,h,M,(0,0,z),b)
@@ -477,3 +483,27 @@ def scene_place():
         p=path([(3.3,-7.2,-2.6,.24),(5.0,-3.0,-1.75,.24),(6.1,-1.75,-1.35,.24),(8,-1.62,-1.3,.24)],t);H.a(p,1);H.o.hide_render=t<3.3;H.l.hide_render=t<3.3
         cam(path([(0,.5,-9.2,2.0),(8,.25,-7.9,1.75)],t),(-.35,0,.62),44,(0,-.3,.7),3.2)
     return f
+
+# ===================== LA VERSION COURTE (20 s, verticale) : mêmes décors, caméras propres
+# plan : (scène, images, temps source début -> fin, positions de caméra, visées, focale, ouverture)
+CP=dict(
+ c1=('machine',36,[(0,3.12),(1.5,4.7)],[(0,4.5,-12.4,2.2),(.35,4.5,-12.4,2.3),(1.5,7.8,-15.0,5.4)],[(0,4.35,0,3.0),(.35,4.4,0,3.3),(1.05,6.4,0,5.6),(1.5,7.9,0,6.1)],30,0),
+ c2=('machine',58,[(0,10.15),(2.42,12.6)],[(0,5.3,-8.2,1.9),(2.42,5.5,-7.0,1.7)],[(0,5.0,0,1.35),(2.42,5.5,0,1.25)],30,3.2),
+ c3=('machine',41,[(0,18.35),(.8,19.36),(1.71,20.5)],[(0,5.2,-6.8,1.5),(1.71,5.5,-5.6,1.25)],[(0,5.6,0,1.35),(1.71,5.75,0,1.15)],30,3.2),
+ c4=('machine',96,[(0,24.35),(4,30.0)],[(0,2.0,-17.0,3.4),(1.4,3.0,-17.6,4.2),(4,8.6,-17.8,7.0)],[(0,2.0,0,2.6),(1.4,2.8,0,3.4),(4,9.2,0,6.6)],30,0),
+ c5=('hemi',34,[(0,4.4),(1.42,5.45)],[(0,-1.2,-7.4,3.6),(1.42,-.4,-6.0,3.2)],[(0,2.0,2.4,1.5),(1.42,2.5,2.5,1.5)],30,2.8),
+ c6=('hemi',82,[(0,15.0),(3.42,19.75)],[(0,.6,-3.6,2.5),(3.42,1.5,-2.2,2.7)],[(0,2.3,1.2,1.0),(1.6,2.9,1.9,1.3),(3.42,3.1,2.6,1.55)],30,2.8),
+ c7=('hemi',133,[(0,19.75),(1.3,25.),(2.6,32.2),(2.75,38.9),(3.4,41.),(5.6,41.)],[(0,1.3,-3.2,3.6),(1.25,.4,-9.5,7.0),(2.65,0,-3.2,32),(5.6,0,-3.2,33)],[(0,3.0,2.6,1.5),(1.25,.3,3.0,1.6),(2.65,0,-3.2,0),(5.6,0,-3.2,0)],30,0))
+def _plan(n):
+    sc,nb,TM,CC,GG,le,fs=CP[n];f=globals()['scene_'+sc]()
+    lin_=lambda K_,t:next((mix(a[1],b[1],(t-a[0])/(b[0]-a[0])) for a,b in zip(K_,K_[1:]) if t<=b[0]),K_[-1][1])
+    def g(t):
+        u=lin_(TM,t);f(u);q=path(GG,t);fo=q
+        if n=='c1':fo=q
+        elif n in('c2','c3','c6'):fo=H_[-1].o.location
+        c_=path(CC,t)
+        if n=='c7':
+            w=ss(1.3,2.6,t);d=(q-c_).normalized();up=Vector((0,1,0))*w+Vector((0,0,1))*(1-w);z=-d;x=up.cross(z).normalized();y=z.cross(x);CAM.location=c_;CAM.rotation_euler=Matrix((x,y,z)).transposed().to_euler();cd_.lens=le;cd_.dof.use_dof=False
+        else:cam(c_,q,le,fo,fs)
+    return g
+for _n in CP:globals()['scene_'+_n]=(lambda k:lambda:_plan(k))(_n)
