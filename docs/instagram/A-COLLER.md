@@ -1,11 +1,11 @@
 # Compte Instagram Mandat Zéro
 
-**Nom :** Mandat Zéro | Politique 16-25 ans
+**Nom :** Mandat Zéro | Rencontre des élus sans piston
 **Catégorie :** Organisation à but non lucratif
 
 **Bio :**
-La politique ouverte aux 16-25 ans, sans piston.
-Association transpartisane
-Née dans les Pyrénées-Orientales
+Les lieux de décision, ouverts aux 16-25 ans.
+Sans piston. Sans parti.
+Association née dans les Pyrénées-Orientales
 
 **Stories à la une :** Mandat Zéro, Missions, Sommet, Équipe, Agenda, Questions

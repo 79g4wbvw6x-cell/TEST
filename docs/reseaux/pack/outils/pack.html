@@ -8,7 +8,7 @@ const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W,H,LT;
 const NAVY='#0A0D16',INK='#141B2D',CREAM='#F4EFE4',GOLD='#D8BC7A';
 const size=(w,h)=>{W=cv.width=w;H=cv.height=h};
 function rg(x,y,r,st){const g=ctx.createRadialGradient(x,y,0,x,y,r);st.forEach(([o,c])=>g.addColorStop(o,c));return g}
-function glow(x,y,R,a){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=rg(x,y,R,[[0,`rgba(255,226,170,${a})`],[.25,`rgba(216,188,122,${a*.4})`],[1,'rgba(216,188,122,0)']]);ctx.fillRect(x-R,y-R,2*R,2*R);ctx.restore()}
+function glow(x,y,R,a){return;ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=rg(x,y,R,[[0,`rgba(255,226,170,${a})`],[.25,`rgba(216,188,122,${a*.4})`],[1,'rgba(216,188,122,0)']]);ctx.fillRect(x-R,y-R,2*R,2*R);ctx.restore()}
 function dot(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1}
 function wordmark(cx,cy,w,c1,c2,a=1){const s=w/531;ctx.save();ctx.globalAlpha=a;ctx.translate(cx-(32+531/2)*s,cy-(32+86/2)*s);ctx.scale(s,s);ctx.translate(16,108.36);ctx.fillStyle=c1;ctx.fill(new Path2D(LT[0]));ctx.fillStyle=c2;ctx.fill(new Path2D(LT[1]));ctx.restore()}
 function grain(a){const id=ctx.getImageData(0,0,W,H),p=id.data;let s=11;for(let k=0;k<p.length;k+=4){s=(s*16807)%2147483647;const n=(s/2147483647-.5)*a;p[k]+=n;p[k+1]+=n;p[k+2]+=n}ctx.putImageData(id,0,0)}
