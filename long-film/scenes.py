@@ -367,6 +367,7 @@ def scene_hemi():
         else:p=hop(AI[2],AI[3],clamp((t-18.2)/.8),.9)
         g=ss(SIT,SIT+1.2,t);H.o.scale=(mix(1,1/.62,g),)*3;p=Vector(p);p.z+=R*.38*g*(t>18.2);fin_=ss(29,33,t)
         H.a(p,mix(1,1.5,g)*(1-.75*fin_));H.l.data.energy=38*mix(1,2.0,g)*(1-.9*fin_)
+        if os.environ.get('ECLAT'):H.l.data.shadow_soft_size=H.r*1.02*H.o.scale[0]   # la lumière grandit avec la bille (voir eclat.py)
         gros=ss(27.5,32,t);H.o.scale=(H.o.scale[0]*(1+.4*gros),)*3
         for i,(r,k,q,lit,a) in enumerate(SI):
             d=(q-sp).length;al=ss(SIT+.5+d*.33,SIT+1.3+d*.33,t);I=MB[i].node_tree.nodes['Principled BSDF'].inputs
