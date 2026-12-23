@@ -115,6 +115,22 @@ def scene_chambre():
     # clins d'œil : sous l'hémicycle de l'affiche, un « Zéro » et la place dorée ; un mug « 0 » sur le bureau
     ORA=mat('affor','#C98A1E',.35,1);text('Zéro',.30,(-3.455,.9,1.90),ORA,(pi/2,0,pi/2),.002,'serif').data.bevel_depth=0
     aa=pi-pi*2/8*3;cyl(.034,.05,(-3.455,.9+16.5*.0165*math.cos(pi/2-(aa-pi/2)*0-pi/8*1),2.2+16.5*.0165*math.sin(pi/2-pi/8)),ORA,0,(0,pi/2,0),seg=24)
+    # globe terrestre sur le rebord de la fenêtre : il s'allume et tourne quand la bille s'éveille
+    GX,GY,GZ=-.52,2.88,1.60;gr=.205;GM=mat('globe','#14284E',.32,coat=.5);T=GM.node_tree;im_=T.nodes.new('ShaderNodeTexImage');im_.image=bpy.data.images.load(D+'monde.png');im_.image.colorspace_settings.name='Non-Color';mx=T.nodes.new('ShaderNodeMix');mx.data_type='RGBA'
+    mx.inputs[6].default_value=lin('#1D3A6E');mx.inputs[7].default_value=lin('#E3B25C');T.links.new(im_.outputs[0],mx.inputs[0]);bs_=T.nodes['Principled BSDF'];T.links.new(mx.outputs[2],bs_.inputs['Base Color']);T.links.new(mx.outputs[2],bs_.inputs['Emission Color'])
+    m=bmesh.new();bmesh.ops.create_uvsphere(m,u_segments=96,v_segments=48,radius=gr);uv=m.loops.layers.uv.new('u')
+    for fa_ in m.faces:
+        L=[math.atan2(l.vert.co.y,l.vert.co.x)/(2*pi)+.5 for l in fa_.loops];pole=[math.hypot(l.vert.co.x,l.vert.co.y)<1e-5 for l in fa_.loops];ok=[a for a,b in zip(L,pole) if not b]
+        for l,a,b in zip(fa_.loops,L,pole):
+            if b:a=sum(q+(1 if max(ok)-q>.5 else 0) for q in ok)/len(ok)
+            elif max(ok)-a>.5:a+=1
+            l[uv].uv=(a,.5+math.asin(max(-1,min(1,l.vert.co.z/gr)))/pi)
+    me=bpy.data.meshes.new('globe');m.to_mesh(me);incl=bpy.data.objects.new('axe_globe',None);S.collection.objects.link(incl);incl.location=(GX,GY,GZ);incl.rotation_euler=(0,.41,0);GL=add(me,GM,par=incl)
+    cyl(.105,.03,(GX,GY,1.285),LAITM,.008);cyl(.016,.12,(GX,GY,1.345),LAIT,0)
+    arc=[(gr+.028)*Vector((math.sin(a),0,math.cos(a))) for a in[pi*k/40 for k in range(41)]];cu=bpy.data.curves.new('meridien','CURVE');cu.dimensions='3D';cu.bevel_depth=.0085;cu.bevel_resolution=4;sp=cu.splines.new('POLY');sp.points.add(40)
+    for q,v in zip(sp.points,arc):q.co=(*v,1)
+    o=bpy.data.objects.new('meridien',cu);S.collection.objects.link(o);cu.materials.append(LAIT);o.parent=incl
+    for s_ in(-1,1):cyl(.011,.05,(0,0,s_*(gr+.012)),LAIT,0,par=incl)
     # dehors : dégradé du ciel, Canigou enneigé, collines boisées, village éclairé, étoiles, lune
     ciel()
     def relief(n,Y,w,d,base,fz,M,seg=160):
@@ -170,12 +186,13 @@ def scene_chambre():
     light('AREA',(2.2,9,7.5),1900,'#8FB0FF',2.2,(-1.2,0,.6));light('AREA',(.5,-5.5,4.4),95,'#7E98DA',5,(0,1,1));light('SUN',(0,0,50),1.5,'#8FB0FF',to=(8,40,0),angle=.05)
     le=light('AREA',(TEL[0],TEL[1],TEL[2]+.06),1,'#BFD4FF',.4);le.rotation_euler=(pi,0,0)
     H=Heros(.115,20)
-    P=[(3.2,*TEL),(5,-1.5,-.35,1.75),(6.6,-1.1,-.5,1.9),(8,-.2,-.6,1.55),(9.6,.75,.2,1.35),(11.2,.35,1.6,2.0),(12.6,.12,3.0,2.15),(14.2,.3,7,3.1),(15.2,*RC['bille'])]
+    P=[(3.2,*TEL),(5,-1.5,-.35,1.75),(6.6,-1.1,-.5,1.9),(8,-.2,-.6,1.55),(9.6,.45,.9,1.5),(11.2,.05,2.15,1.86),(12.6,.12,3.0,2.15),(14.2,.3,7,3.1),(15.2,*RC['bille'])]
     def f(t):
         e=ss(2.2,3.0,t)*(1-.75*ss(3.6,5,t));em(ECR,.3+2.4*e);le.data.energy=1+16*e
         a=ss(3.0,4.0,t);H.a(path(P,t)+Vector((0,0,.03*math.sin(t*2.6)*ss(4,5,t)*(1-ss(13,15,t)))),a);H.o.hide_render=t<3.02;H.o.scale=(a,)*3 if a>0 else (.001,)*3
         c_=path([(0,2.35,-3.9,2.7),(4,1.75,-3.55,2.45),(8,1.35,-3.1,2.15),(10.8,.9,-1.6,2.0),(13,.35,1.3,2.15),(15.2,*RC['cam'])],t);g=path([(0,-1.0,.7,1.15),(4,-1.2,.2,1.35),(8,-.25,.6,1.5),(10.8,.3,2.6,1.95),(13,.3,8,2.6),(15.2,.72,14.8,5.88)],t);g=g+Vector((0,0,(RC['vise'][2]-5.88)*ss(12.6,15.2,t)))
         cam(c_,g,mix(path([(0,27.),(9,29.),(16,26.)],t),RC['foc'],ss(14,15.2,t)),H.o.location if t>4 else TEL,2.4 if t<9 else 4);eclaire(H)
+        GL.rotation_euler=(0,0,-4.61+.10*t+1.5*(ss(4,11,t)*(t-4)*.16 if t>4 else 0));bs_.inputs['Emission Strength'].default_value=.02+.75*ss(4.6,7,t)
         for i,m_ in enumerate(ET_):em(m_,.01+5.5*ss(11.5+.24*i,11.85+.24*i,t))
         # la fenêtre est ouverte : l'air fait vivre les rideaux, et le passage de la bille les soulève
         for sx,me,V0 in RI:
