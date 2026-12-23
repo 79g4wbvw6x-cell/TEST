@@ -10,7 +10,7 @@ const logo=(c,g,x,y,s=1,l=g)=>`<div style="position:absolute;left:${x}px;top:${y
 const t=(s,c,x,y,z,w=920,o='')=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;color:${c};font:600 ${z}px/1.0 G;letter-spacing:-.05em;text-wrap:balance;${o}">${s}</div>`;
 const p=(s,c,x,y,w=860,z=46)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;color:${c};font:500 ${z}px/1.3 G;letter-spacing:-.02em;text-wrap:balance">${s}</div>`;
 const H=1350,V=1920,L=[];const add=(n,h,bg,svg,html)=>L.push({n,h,bg,svg,html});
-add('1-lundi-a1',H,E,hemi(80,720,920,P,O),t('C’est quoi, Mandat Zéro ?',P,80,96,150));
+add('1-lundi-a1',H,E,hemi(80,720,920,P,O),t(`C’est quoi,<br>Mandat <i style="margin-left:.04em;font:italic 400 172px/0 S;letter-spacing:-.01em;color:${O}">Zéro</i> ?`,P,80,96,148,1000,"line-height:1.24;top:78px"));
 add('1-lundi-a2',H,P,d(1080,1010,150,O)+[0,1,2].map(i=>d(190+i*250,1010,88,E)).join(''),t('Tu fais des missions.',E,80,96,150)+p('Près de chez toi, pour des choses qui comptent.',E,80,440));
 add('1-lundi-a3',H,P,d(0,1010,150,O)+[0,1,2,3].map(i=>`<rect x="${270+i*210}" y="${1180-i*150}" width="${810}" height="600" fill="${E}"/>`).join('')+d(1005,1180-450-104,104,O),t('À chaque mission, tu montes.',E,80,96,150,700));
 add('1-lundi-a4',H,E,`<path d="M290 1350V820a250 250 0 0 1 500 0V1350Z" fill="${P}"/>`+d(540,1230,120,O),t('Et des portes s’ouvrent.',P,80,96,150));
