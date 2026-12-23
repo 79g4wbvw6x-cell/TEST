@@ -136,9 +136,9 @@ def image(t,TXT=True):
         i=fr-DEB[s]
         if i<0 and i>-.01:i=0
         if i<0 or (j<3 and fr>=DEB[AC[j+1][0]]-.001) or fr>=DEB['place']-.001:continue
-        y=None if s=='hemi' and i>=790 else lis(s,i,n)      # la fin est composée à partir de la dernière image : 792 à 979 ne sont pas calculées
+        y=None if s=='hemi' and i>=789 else lis(s,i,n)      # la fin est composée à partir de la dernière image : 792 à 979 ne sont pas calculées
         if s=='machine' and i<16:y=y+(lis('france',412,414)-lis('machine',0,n))*(1-ss(0,16,i))      # même teinte au raccord
-        if s=='hemi' and i>768:y=y*(1-ss(768,786,i))+fin(max(i,769))*ss(768,786,i) if i<790 else fin(i)
+        if s=='hemi' and i>768:y=y*(1-ss(768,786,i))+fin(max(i,769))*ss(768,786,i) if i<789 else fin(i)
         x=y                          # coupe franche : les deux scènes partagent le même cadre au raccord
     if fr>=DEB['place']-.001:x=lis('place',fr-DEB['place'],196)
     x=x*ss(0,1.4,t)
