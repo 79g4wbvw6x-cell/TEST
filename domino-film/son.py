@@ -32,7 +32,7 @@ t=T(8.);ec=filt(r.normal(size=(len(t),2)),[500,5200],'band')*(np.minimum(1,t/.35
 t=T(T_.FIN);k=len(t);av=filt(r.normal(size=(k,2)),[180,900],'band')*(.6+.4*np.sin(2*np.pi*t/7.3))[:,None];pose(F,av*(np.interp(t,[0,1.4,2.2,20.7,22.,27.2,T_.FIN],[.8,1,.25,.25,1.1,1,0]))[:,None],0,.035)
 pose(F,rev(S2(pierre(3400,.09,.9)),.35),24.0,.17)      # « Il en faut un premier. » : le tout petit tic du début
 pose(F,rev(S2(pierre(2500,.10,.9)),.35),24.5,.17)
-x=M*.72+F;L=int(.005*SR);p=np.abs(x).max(1);g=np.minimum(1,.84/np.maximum(np.lib.stride_tricks.sliding_window_view(np.pad(p,(L,L-1)),2*L).max(1),1e-6));g=np.convolve(np.pad(g,L//2,mode='edge'),np.ones(2*(L//2)+1)/(2*(L//2)+1),'valid')
+x=M*.72+F;L=int(.005*SR);p=np.abs(x).max(1);g=np.minimum(1,.72/np.maximum(np.lib.stride_tricks.sliding_window_view(np.pad(p,(L,L-1)),2*L).max(1),1e-6));g=np.convolve(np.pad(g,L//2,mode='edge'),np.ones(2*(L//2)+1)/(2*(L//2)+1),'valid')
 x=x*g[:,None];wavfile.write(sys.argv[1],SR,(np.clip(x,-.97,.97)*32767).astype('i2'))
 for n,B in(('musique',M*.72),('bruitages',F),('total',x)):print(n,[int(20*np.log10(np.sqrt(np.mean(B[i*SR:(i+1)*SR]**2))+1e-6)) for i in range(int(T_.FIN))])
 print('réduction max',round(20*np.log10(g.min()),1))

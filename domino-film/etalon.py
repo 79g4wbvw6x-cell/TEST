@@ -6,13 +6,13 @@ def bruit(x,y):return cv2.remap(BR,(x%256).astype('f4'),(y%256).astype('f4'),cv2
 def embruns(y,J,r,t,cs):      # la chute du dernier domino chasse un mur d'embruns sur l'eau
     h,w=y.shape[:2];q=4;R=cv2.resize(r,(w//q,h//q),interpolation=cv2.INTER_AREA);tt=cv2.resize(t.astype('f4'),(w//q,h//q),interpolation=cv2.INTER_NEAREST);s=J['t']-TF+.05;k=J['k'];L=426*k;c=np.array(J['im'][:2]);d=np.array(J['dir'][:2]);n=np.array([d[1],-d[0]]);oz=J['o'][2]
     av=L*(.02+.95*(1-np.exp(-s/1.5)));ep=L*(.035+.075*(1-np.exp(-s/1.2)));ht=L*(.03+.20*(1-np.exp(-s/.8)));fo=min(1,s/.12)*np.exp(-s/1.7)*1.3
-    al=np.zeros(tt.shape,'f4');N=36;t0,t1=L*.7,L*5.2
+    sol=(abs(R[...,2]*tt+oz)<L*.004)&(R[...,2]<0);al=np.zeros(tt.shape,'f4');N=44;t0,t1=L*.7,L*5.2
     for i in range(N):
-        u=t0+(t1-t0)*(i+.5+.5*np.sin(np.arange(tt.shape[1])*12.9898+np.arange(tt.shape[0])[:,None]*78.233))/N;X=R*u[...,None];px,py,z=X[...,0]-c[0],X[...,1]-c[1],X[...,2]+oz
+        u=t0+(t1-t0)*(i+.5+.5*np.sin(np.arange(tt.shape[1])*12.9898+np.arange(tt.shape[0])[:,None]*78.233))/N;X=R*u[...,None];px,py,z=X[...,0]-c[0],X[...,1]-c[1],X[...,2]+oz;z=abs(z)      # sous l'eau : le reflet des embruns
         a,b=px*d[0]+py*d[1],px*n[0]+py*n[1];g=np.hypot(np.maximum(abs(a)-L*.42,0),np.maximum(abs(b)-L*.2,0))      # distance au bord de la dalle
-        B=bruit(px/L*150+s*4,py/L*150)+.7*bruit(px/L*95+z/L*210-s*16,py/L*95+z/L*130);hh=ht*np.exp(.38*B)
-        de=np.exp(-((g-av)/ep)**2)*np.exp(-np.maximum(z,0)/hh)*(z>-.01)*np.clip(.75+.5*B,0,3);al+=np.where(u<tt,de,0)*(t1-t0)/N/L
-    al=1-np.exp(-cv2.GaussianBlur(al,(0,0),1.2*w/1080+.3)*9*fo);al=cv2.resize(al,(w,h),interpolation=cv2.INTER_CUBIC)[...,None].clip(0,1);C=np.array([.60,.62,.70],'f4')*.85+np.array([.35,.75,1.35],'f4')*(.55*cs**5+.7*cs**50);return y*(1-al)+C*al
+        B=.8*bruit(px/L*62+s*2,py/L*62+z/L*50-s*5)+.4*bruit(px/L*130+z/L*60-s*6,py/L*130+z/L*120-s*9);hh=ht*np.exp(.38*B)
+        av2=av*(1+.16*B);x_=(g-av2)/ep;de=np.where(x_>0,np.exp(-(x_/2.1)**2),np.exp(-(x_/1.5)**2))*np.exp(-np.maximum(z,0)/hh)*np.clip(.8+.4*B,.05,3);al+=np.where(u<tt,de,np.where(sol,de*.6,0))*(t1-t0)/N/L
+    al=1-np.exp(-cv2.GaussianBlur(al,(0,0),1.2*w/1080+.3)*3.6*fo);al=cv2.resize(al,(w,h),interpolation=cv2.INTER_CUBIC)[...,None].clip(0,1);C=np.array([.60,.62,.70],'f4')*.85+np.array([.35,.75,1.35],'f4')*(.55*cs**5+.7*cs**50);return y*(1-al)+C*al
 def lit_(f):
     x=post.debruite(*post.lit(f));c=OpenEXR.File(f+'_z.exr').channels();z=next(iter(c.values())).pixels;return x,np.clip(z[...,0] if z.ndim>2 else z,0,1).astype('f4'),json.load(open(f+'.ok'))
 def etalon(f,W=None,temps=None,cache=None):
