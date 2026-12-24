@@ -50,9 +50,18 @@ def lv(s,i,n):
             if i>684:
                 w=ss(684,766.5,i);r=np.radians(-1.47*w);c_,s_=np.cos(r),np.sin(r);M=np.array([[c_,-s_,960-c_*960+s_*540],[s_,c_,540-s_*960-c_*540+2.9*w],[0,0,1]])
                 im=np.maximum(cv2.warpAffine(im,(A@M@np.linalg.inv(A))[:2],(1080,1920),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REFLECT),0)
-            if 694<i<710.9:im=im*(1-.94*ss(694,709.6,i)*_l(_r(i),_r(i)+48,np.hypot((VX-540)/sc+cx-960,(VY-cy)/sc+540-810)))[...,None]
+            if 694<i<750:im=im*(1-.94*ss(694,709.6,i)*(1-ss(712,750,i))*_l(_r(i),_r(i)+48,np.hypot((VX-540)/sc+cx-960,(VY-cy)/sc+540-810)))[...,None]
         _v[k]=im
     return _v[k]
+_mer=None
+def brume(x,t):      # fin de la chambre : la mer de nuages de la scène suivante monte devant la montagne
+    global _mer
+    if _mer is None:
+        f=lv('france',0,NB['france']).copy();r=cv2.GaussianBlur(f[...,2],(0,0),5);m=np.clip((r-.13)/.24,0,1);m=m*m*(3-2*m)*np.clip((VY-1470)/90,0,1)
+        g=np.clip((VY-1640)/170,0,1);_mer=(f,np.maximum(m,g*g*(3-2*g)))
+    e=ss(13.7,15.2,t);d=520*(1-e);f,m=_mer;T=np.array([[1,0,0],[0,1,d]],'f4')
+    if d>.01:f=cv2.warpAffine(f,T,(1080,1920),borderMode=cv2.BORDER_REPLICATE);m=cv2.warpAffine(m,T,(1080,1920))
+    m=np.maximum(m,ss(14.75,15.2,t)*np.clip((VY-1380)/120,0,1));return x*(1-m[...,None])+f*m[...,None]
 OMB=np.clip((VY[:,:1]-1240)/230,0,1);OMB=OMB*OMB*(3-2*OMB);VO=[(a,b,ombre(m)) for a,b,m in VT]
 def image(t):
     fr=round(t*60)/2.5;i=fr-DEB['hemi'];dp=fr>=DEB['place']-.001
@@ -60,6 +69,7 @@ def image(t):
     if dp:x=lv('place',fr-DEB['place'],196)
     else:
         s=next(s for s in('hemi','machine','france','chambre') if fr>=DEB[s]-.001);j=max(0,fr-DEB[s]);x=lv(s,j,NB[s])
+        if s=='chambre' and t>13.7:x=brume(x,t)
         if s=='machine' and j<16:x=x+(lv('france',412,414)-lv('machine',0,798))*(1-ss(0,16,j))
     x=x*ss(0,1.4,t)
     if 94.4<t and not dp:      # le sol autour de l'hémicycle fond dans le noir
