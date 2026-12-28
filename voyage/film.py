@@ -253,7 +253,7 @@ if NOM=='hemi':
             t0=34.9+3.5*((n_*7)%26)/26;f=cl((t-t0)/1.0);a_=Vector((F_.x*.45,-15,R+.1));w=a_.lerp(F_,f);w.z+=4*3.2*f*(1-f);o.location=w;o.hide_render=f<=0;u=e-.10-di*.085;v0=.28+1.3*math.exp(-max(0,t-t0-1)*4)*(f>=1);q.default_value=v0 if u<0 else (.62+1.9*math.exp(-u*3))
         v=p.copy();c=cle(CA,t);filme(Vector((v.x,mix(v.y,MOI.y,ss(39,40.4,t)),mix(R,MOI.z,ss(39,40.4,t)))),R,*c);g=s5(41.0,45.2,t)
         if g>0:      # la caméra s'élève jusqu'à la verticale : on lit le logo
-            a=CM.location.copy();ra=(a-HC);el0=math.atan2(ra.z,-ra.y);d0=math.hypot(ra.z,ra.y);el=mix(el0,pi/2,g);dd=math.exp(mix(math.log(d0),math.log(HD),g));CM.location=HC+Vector((ra.x*(1-g),-cos(el)*dd,sin(el)*dd));e0=CM.rotation_euler.x;CM.rotation_euler=(mix(e0,0,g),0,CM.rotation_euler.z*(1-g));co.lens=mix(31,36,g)
+            a=CM.location.copy();ra=(a-HC);el0=math.atan2(ra.z,-ra.y);d0=math.hypot(ra.z,ra.y);el=mix(el0,pi/2,g);dd=math.exp(mix(math.log(d0),math.log(HD),g));CM.location=HC+Vector((ra.x*(1-g),-cos(el)*dd,sin(el)*dd));e0=CM.rotation_euler.x;CM.rotation_euler=(mix(e0,0,g),0,CM.rotation_euler.z*(1-g));co.lens=mix(co.lens,36,g)
         dof(False)
         if t>45.5:
             from bpy_extras.object_utils import world_to_camera_view as W2;bpy.context.view_layer.update();print('REPERE',[tuple(round(z,5) for z in W2(S,CM,Vector((s_*23.5*k,0,.55+1.7+R)))) for s_ in(-1,1)])
