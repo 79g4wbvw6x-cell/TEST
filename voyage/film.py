@@ -134,27 +134,28 @@ if NOM=='desert':
     def anime(t):
         p=pos(t);P0(p,mix(.60,1,ss(14.2,15.2,t)));y=p.y;jd=np.interp(by[:,0],TY,TX)[:,None];q=np.where(by<=y,np.abs(bx-jd),np.hypot(bx-p.x,by-y))
         z=bz+bord*(-.20*np.exp(-(q/.36)**4)+.05*np.exp(-((q-.62)/.15)**2));bande.data.vertices.foreach_set('co',np.stack([bx,by,z],-1).reshape(-1).astype('f4'));bande.data.update()
-        u=s5(12.9,15.0,t);P1(p+Vector((mix(9,1.35,u),mix(26,.5,u),mix(5,.35,u)+.15*sin(t*3))),max(.001,ss(12.9,13.4,t)))
+        u=s5(12.9,15.0,t);P1(p+Vector((mix(9,1.35,u),mix(26,.5,u),mix(5,.35,u)+.15*sin(t*3))),1 if t>12.92 else 0)
+        if t<=12.92:P1(p-Vector((0,0,60)),0)
         c=cle(CA,t);pc=filme(p,R,*c);dof(True,(p-pc).length,4.5)
 if NOM=='prairie':
     R=.40;d=soleil(math.radians(7),math.radians(14),4.2,'#FFB868',1.2);ciel([(0,'#F2B27C'),(.06,'#EFA67E'),(.20,'#C58FA0'),(.45,'#6F86BE'),(1,'#2F4C92')],.62,(tuple(d),'#FFB45E',1.6,60))
-    xs,ys=np.linspace(-34,34,240),np.linspace(-7,110,420);X,Y=np.meshgrid(xs,ys);HH=lambda X,Y:1.7*bruit2(X+200,Y+200,.045,7,2);grille('sol',xs,ys,HH(X,Y),mat('terre','#6F7034',1));h=lambda x,y:float(HH(np.array([[x]],'f8'),np.array([[y]],'f8'))[0,0]);px_=lambda y:.25+.30*np.sin(y*.42)
+    xs,ys=np.linspace(-34,34,240),np.linspace(-7,110,420);X,Y=np.meshgrid(xs,ys);HH=lambda X,Y:1.7*bruit2(X+200,Y+200,.045,7,2);grille('sol',xs,ys,HH(X,Y),mat('terre','#3A3A1C',1));h=lambda x,y:float(HH(np.array([[x]],'f8'),np.array([[y]],'f8'))[0,0]);px_=lambda y:.25+.30*np.sin(y*.42)
     gm=[]
     for i,(c,e) in enumerate((('#7E8F3A','#B5B24C'),('#9AA04A','#D9C56A'),('#5F7A34','#8FA044'))):
         M=mat('h%d'%i,c,.55);nt=M.node_tree;b=nt.nodes['Principled BSDF'];o=[n for n in nt.nodes if n.type=='OUTPUT_MATERIAL'][0];tr=nt.nodes.new('ShaderNodeBsdfTranslucent');tr.inputs['Color'].default_value=srgb(e);mx=nt.nodes.new('ShaderNodeMixShader');mx.inputs[0].default_value=.5;nt.links.new(b.outputs[0],mx.inputs[1]);nt.links.new(tr.outputs[0],mx.inputs[2]);nt.links.new(mx.outputs[0],o.inputs['Surface']);gm.append(M)
     epi=mat('epi','#D8BE7C',.6)
     def brins(nom,n,x0,x1,y0,y1,hm,w,epis):
-        x=rg.uniform(x0,x1,n);y=y0+(y1-y0)*rg.random(n);ok=np.abs(x-px_(y))>.36+.12*rg.random(n);x,y=x[ok],y[ok];n=len(x);z=HH(x[None],y[None])[0];pr=np.clip((np.abs(x-px_(y))-.5)/1.2,0,1);H_=hm*(.55+.6*rg.random(n))*(.62+.38*pr);a=rg.uniform(0,2*pi,n);cou=.25+.45*rg.random(n);px=np.cos(a)*cou+.22+.0;py=np.sin(a)*cou;px=px+np.sign(x-px_(y))*(1-pr)*.35;K=6;wx,wy=-np.sin(a)*w,np.cos(a)*w;P=np.zeros((n,K,2,3))
+        x=rg.uniform(x0,x1,n);y=y0+(y1-y0)*rg.random(n);ok=np.abs(x-px_(y))>.50+.12*rg.random(n);x,y=x[ok],y[ok];n=len(x);z=HH(x[None],y[None])[0];pr=np.clip((np.abs(x-px_(y))-.5)/1.2,0,1);H_=hm*(.55+.6*rg.random(n))*(.62+.38*pr);a=rg.uniform(0,2*pi,n);cou=.25+.45*rg.random(n);px=np.cos(a)*cou+.22+.0;py=np.sin(a)*cou;px=px+np.sign(x-px_(y))*(1-pr)*.35;K=6;wx,wy=-np.sin(a)*w,np.cos(a)*w;P=np.zeros((n,K,2,3))
         for k,u in enumerate(np.linspace(0,1,K)):
             cx_=x+px*H_*u**2*.75;cy=y+py*H_*u**2*.75;cz=z+H_*(u-.18*u*u*cou);e=(1-u**1.6)*.5+.02;P[:,k,0]=np.stack([cx_-wx*e,cy-wy*e,cz],-1);P[:,k,1]=np.stack([cx_+wx*e,cy+wy*e,cz],-1)
         b=(np.arange(n)[:,None]*K*2+np.arange(K-1)[None]*2).ravel();o=obj(nom,P.reshape(-1,3),np.stack([b,b+1,b+3,b+2],1));[o.data.materials.append(m) for m in gm];o.data.polygons.foreach_set('material_index',np.repeat(rg.integers(0,3,n),K-1));o.data.update()
         t=P[:,-1].mean(1);t=t[rg.random(n)<epis];m=len(t);V=np.stack([t+np.stack([np.full(m,cos(j*1.2566)*.018*rr)+zz*.05,np.full(m,sin(j*1.2566)*.018*rr),np.full(m,zz*.17-.03)],-1) for zz,rr in((0,.3),(.25,1),(.6,.85),(1,.1)) for j in range(5)],1).reshape(-1,3);obj(nom+'e',V,np.concatenate([np.stack([np.arange(m)*20+k*5+j,np.arange(m)*20+k*5+(j+1)%5,np.arange(m)*20+k*5+5+(j+1)%5,np.arange(m)*20+k*5+5+j],-1) for k in range(3) for j in range(5)]),epi)
     def brins2():      # herbe courte sous la boule
         n=26000;y=rg.uniform(-6,30,n);x=px_(y)+rg.uniform(-.55,.55,n);z=HH(x[None],y[None])[0];a=rg.uniform(0,6.28,n);H_=.07+.09*rg.random(n);w=.007;V=np.stack([np.stack([x-w*np.cos(a),y-w*np.sin(a),z],-1),np.stack([x+w*np.cos(a),y+w*np.sin(a),z],-1),np.stack([x+.05*np.sin(a),y+.05*np.cos(a),z+H_],-1)],1).reshape(-1,3);k=np.arange(n)*3;o=obj('ras',V,np.stack([k,k+1,k+2],1));[o.data.materials.append(m) for m in gm];o.data.polygons.foreach_set('material_index',rg.integers(0,3,n));o.data.update()
-    brins('pres',90000,-3.6,3.9,-6,30,.60,.012,.10);brins2();brins('mil',70000,-13,13,2,48,.75,.022,.16);brins('loin',80000,-32,32,36,105,.85,.06,.10)
+    brins('pres',90000,-3.6,3.9,-6,30,.62,.012,.10);brins('mil',70000,-13,13,2,48,.75,.022,.16);brins('loin',80000,-32,32,36,105,.85,.06,.10)
     pet=mat('coq','#E2412A',.6);tg=mat('tige','#66752F',.7)
-    for i in range(240):
-        yy=rg.uniform(-3,44);xx=float(px_(yy))+rg.choice([-1,1])*(.75+rg.random()**1.4*(5+yy*.12));hh=rg.uniform(.62,.95);z=h(xx,yy);V=[];n=14;rr=rg.uniform(.055,.085);a0=rg.uniform(0,6);tx=rg.uniform(-.35,.35)
+    for i in range(660):
+        yy=rg.uniform(-3,22) if i<260 else rg.uniform(-3,55);xx=float(px_(yy))+rg.choice([-1,1])*(1.0+rg.random()**1.7*(2.6 if i<260 else 5+yy*.14));hh=rg.uniform(.72,1.02);z=h(xx,yy);V=[];n=14;rr=rg.uniform(.070,.105);a0=rg.uniform(0,6);tx=rg.uniform(-.35,.35)
         for k in range(5):
             u=k/4
             for q in range(n):a=q/n*2*pi;R_=rr*(u**.6)*(1+.14*sin(4*a+a0));V.append((R_*cos(a),R_*sin(a),rr*u**1.7+.012*sin(7*a+a0)*u+tx*R_*cos(a)))
@@ -163,12 +164,12 @@ if NOM=='prairie':
         x_=np.linspace(-220,220,300);pr=hh*(.35+.9*bruit2(x_[None]+300,np.full((1,300),yy*1.),.022,sd_,4)[0]);obj('col',[(float(a),yy,-4) for a in x_]+[(float(a),yy+hh*.6,float(b_)) for a,b_ in zip(x_,pr)],[(k,k+1,301+k,300+k) for k in range(299)],mat('col%d'%yy,c,1))
     brume(.010,'#FFD9A8',.6,((160,240,16),(0,90,6)));P0=bo(R,60);EXPO[0]=.1
     # ceux qui la rejoignent : une lueur, puis dix, puis cent
-    lm,_=lueur('ami','#FF9A40',2.4);AM=[]
+    lm,_=lueur('ami','#FFC46A',9);AM=[]
     for i in range(110):
-        r=(.17 if i==0 else rg.uniform(.018,.042) if i>14 else rg.uniform(.07,.13));bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3,radius=r);o=bpy.context.object;o.data.materials.append(lm);o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons));t0=14.0 if i==0 else (15.4+rg.random()*1.0 if i<15 else 16.2+rg.random()*2.2);a=rg.uniform(0,2*pi);rr=rg.uniform(1.0,3.4) if i else 1.05;AM.append((o,t0,a if i else 2.6,rr,rg.uniform(.35,2.5) if i else .75,rg.uniform(0,6),rg.uniform(2.5,7),rg.choice([-1,1])))
+        r=(.13 if i==0 else rg.uniform(.010,.022) if i>14 else rg.uniform(.03,.055));bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3,radius=r);o=bpy.context.object;o.data.materials.append(lm);o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons));t0=14.0 if i==0 else (15.4+rg.random()*1.0 if i<15 else 16.2+rg.random()*2.2);a=rg.uniform(0,2*pi);rr=rg.uniform(1.0,3.4) if i else 1.05;AM.append((o,t0,a if i else 2.6,rr,rg.uniform(.35,2.5) if i else .75,rg.uniform(0,6),rg.uniform(2.5,7),rg.choice([-1,1])))
     KY=[(14.6,(1.2,)),(15.4,(3.6,)),(17,(9.,)),(19.4,(17.4,)),(20,(19.6,))]
     def pos(t):y=cle(KY,t)[0];x=float(px_(y));return Vector((x,y,h(x,y)+R+.03))
-    CA=[(14.6,(0,9,13,0,-.16,36)),(15.7,(0,9,13,0,-.16,36)),(17.4,(8,9,17,.0,-.23,35)),(18.7,(0,9,13,0,-.16,36)),(20,(0,9,13,0,-.16,36))]
+    CA=[(14.6,(0,9,13,0,-.16,36)),(15.7,(0,9,13,0,-.16,36)),(17.2,(2.5,7,14.5,.03,-.20,38)),(18.7,(0,9,13,0,-.16,36)),(20,(0,9,13,0,-.16,36))]
     def anime(t):
         p=pos(t);P0(p,(1+.05*sin(t*5))*mix(1,1.1,ss(15,17,t)))
         for o,t0,a,rr,z,ph,v,sg in AM:
@@ -189,7 +190,7 @@ if NOM=='escalier':
     for i in range(n):
         boite('m',(3.6,.62,.30*(i+1)),(.2,5.2+i*.62,.15*(i+1)),P,.025);m,k=lueur('nez%d'%i,'#FF9A3C',0);NZ.append(k);boite('nz',(3.44,.012,.035),(.2,5.2+i*.62-.311,.30*(i+1)-.075),m,0)
     zt=.30*n;YH=5.2+n*.62;boite('pal',(9,14,zt),(.2,YH+6.69,zt/2),P,.03);mur(.2,YH+7.0,zt,9,1.0,8.6,[(0,3.0,3.4)],P2);mur(-4.2,9,0,13,1.0,9.5,[(-3.6,2.4,3.2),(0,2.4,4.6),(3.6,2.4,5.8)],P2,pi/2);mur(5.4,11,0,16,1.0,12,[(-4.5,2.6,4.0),(1.,2.6,6.6)],P,pi/2);boite('t1',(4.4,4.4,17),(-6.3,24,8.5),P,.05);boite('t2',(3.6,3.6,22),(5.6,31,11),P3,.05);mur(.2,36,0,16,1.4,15,[(0,5,6.5)],P,0)
-    P0=bo(R,60);EXPO[0]=-.15;T0=25.5;X0=.25;IV2=lueur('amis','#FFA050',1.0)[0];SU=[]
+    P0=bo(R,60);EXPO[0]=-.15;T0=25.5;X0=.25;SU=[];IV2=mat('amis','#F6E9D2',.5,em='#FFC98A',ek=.30)
     for dx,re in((-1.05,.62),(1.0,1.13),(-.55,1.62),(1.25,2.1)):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=24,radius=.27);o=bpy.context.object;o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons));o.data.materials.append(IV2);SU.append((o,dx,re))
     def sol_(i):return (0,3.4) if i<0 else (.30*(i+1),5.2+i*.62)
@@ -249,7 +250,7 @@ if NOM=='hemi':
     def anime(t):
         p=pos(t);e=t-TP;P0(p,1+(2.2*math.exp(-e*2.2) if e>0 else .05*sin(t*5)))
         for o,F_,n_,q,di in PL:
-            t0=34.9+3.5*((n_*7)%26)/26;f=cl((t-t0)/1.0);a_=Vector((F_.x*.45,-15,R+.1));w=a_.lerp(F_,f);w.z+=4*3.2*f*(1-f);o.location=w;o.hide_render=f<=0;u=e-.10-di*.085;v0=.28+1.3*math.exp(-max(0,t-t0-1)*4)*(f>=1);q.default_value=v0 if u<0 else 1.15+3.2*math.exp(-u*3)
+            t0=34.9+3.5*((n_*7)%26)/26;f=cl((t-t0)/1.0);a_=Vector((F_.x*.45,-15,R+.1));w=a_.lerp(F_,f);w.z+=4*3.2*f*(1-f);o.location=w;o.hide_render=f<=0;u=e-.10-di*.085;v0=.28+1.3*math.exp(-max(0,t-t0-1)*4)*(f>=1);q.default_value=v0 if u<0 else (.62+1.9*math.exp(-u*3))
         v=p.copy();c=cle(CA,t);filme(Vector((v.x,mix(v.y,MOI.y,ss(39,40.4,t)),mix(R,MOI.z,ss(39,40.4,t)))),R,*c);g=s5(41.0,45.2,t)
         if g>0:      # la caméra s'élève jusqu'à la verticale : on lit le logo
             a=CM.location.copy();ra=(a-HC);el0=math.atan2(ra.z,-ra.y);d0=math.hypot(ra.z,ra.y);el=mix(el0,pi/2,g);dd=math.exp(mix(math.log(d0),math.log(HD),g));CM.location=HC+Vector((ra.x*(1-g),-cos(el)*dd,sin(el)*dd));e0=CM.rotation_euler.x;CM.rotation_euler=(mix(e0,0,g),0,CM.rotation_euler.z*(1-g));co.lens=mix(31,36,g)
