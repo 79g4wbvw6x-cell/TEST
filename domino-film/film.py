@@ -16,17 +16,11 @@ def lignes(t,y):
     return masque(g)
 def ombre(a):return np.clip(cv2.GaussianBlur(a,(0,0),30)*1.1+cv2.GaussianBlur(a,(0,0),7)*.45,0,1)
 IV=np.array([228,239,244],'f4')/255;HAUT=(1-np.clip((np.arange(H,dtype='f4')-430)/520,0,1))[:,None];HAUT=HAUT*HAUT*(3-2*HAUT)
-OR=np.array([92,172,222],'f4')/255
 TX=[(.15,2.75,'Ce domino fait\n5 millimètres.',400),(3.3,6.0,'Il peut en faire tomber\nun plus grand que lui.',400),(6.6,9.2,'Qui en fait tomber\nun plus grand.',400),(14.4,17.3,'Le 29^ est plus haut\nque la tour Eiffel.',400),(21.9,23.75,'Tu te crois trop petit ?',470),(24.0,26.2,'Il en faut un premier.',470)]
 VT=[(a,b,(m:=lignes(t,y)),ombre(m)) for a,b,t,y in TX]
-def points(d,q):
-    for r_,n,dq in((.62,7,(3,)),(.98,9,(7,)),(1.34,11,(1,))):
-        for i in range(n):
-            if (i in dq)==q:a=np.pi*i/(n-1);x,y,r=W/2-r_*np.cos(a)*165,560-r_*np.sin(a)*165,17.5;d.ellipse((x-r,y-r,x+r,y+r),fill=255)
-w1,w2=fs.getlength('Mandat '),fi.getlength('Zéro');x0=(W-w1-w2)/2
-def gros(g):      # ronds bien lissés
-    im=Image.new('L',(W*3,H*3),0);d=ImageDraw.Draw(im);o=d.ellipse;d.ellipse=lambda b,fill:o([3*v for v in b],fill=fill);g(d);return cv2.resize(np.array(im),(W,H),interpolation=cv2.INTER_AREA).astype('f4')/255
-LB=np.maximum(gros(lambda d:points(d,False)),masque(lambda d:d.text((x0,735),'Mandat ',font=fs,fill=255,anchor='ls')));LO=np.maximum(gros(lambda d:points(d,True)),masque(lambda d:d.text((x0+w1,735),'Zéro',font=fi,fill=255,anchor='ls')));LS=ombre(np.maximum(LB,LO))
+# le logo : le fichier de la charte, jamais redessiné
+_L=cv2.imread('../docs/identite/logos/logo-vertical/logo-vertical-inverse.png',-1).astype('f4')/255;_L[...,:3]*=_L[...,3:];_w,_h=800,round(800*_L.shape[0]/_L.shape[1]);_L=cv2.resize(_L,(_w,_h),interpolation=cv2.INTER_AREA)
+LG=np.zeros((H,W,4),'f4');LG[322:322+_h,(W-_w)//2:(W+_w)//2]=_L;LS=ombre(LG[...,3])
 _c={}
 def fond(n):
     m=min(n,DER)
@@ -40,7 +34,7 @@ def image(n):
     t=n/60;x=fond(n)*ss(-.1,.25,t)
     for a,b,m,o in VT:
         if a<t<b:k=ss(a,a+.35,t)*(1-ss(b-.3,b,t));x=x*(1-(1-(1-.60*k*o)*(1-.30*k*HAUT)))[...,None];x=x+(IV-x)*(m*k)[...,None]
-    if t>26.3:k=ss(26.3,27.,t);x=x*(1-.5*k*LS)[...,None];x=x+(IV-x)*(LB*k)[...,None];x=x+(OR-x)*(LO*k)[...,None]
+    if t>26.3:k=ss(26.3,27.,t);x=x*(1-.5*k*LS)[...,None];x=x*(1-k*LG[...,3:])+k*LG[...,:3]
     return (np.clip(x*(1-ss(T.FIN-.35,T.FIN-.03,t)),0,1)*255+.5).astype('u1')
 if __name__=='__main__':
     if sys.argv[3]=='planche':
