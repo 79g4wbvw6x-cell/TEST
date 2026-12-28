@@ -138,8 +138,10 @@ def carte_graphique():      # AMD (HIP), NVIDIA (OPTIX) ou Intel
             for d in p.devices:d.use=d.type==t
             C.device='GPU';print('CARTE',t,[d.name for d in D],flush=True);return
     print('CARTE aucune : calcul sur le processeur',flush=True)
-def rend(out,h,spp,expo=0,look='AgX - Medium High Contrast',fils=4):
+def rend(out,h,spp,expo=0,look='AgX - Medium High Contrast',fils=4,calcule=True):
+    if calcule and out=='-':return      # scène seulement montée, pour l'animation
     S.render.resolution_x=h*9//16;S.render.resolution_y=h;C.samples=spp;C.use_adaptive_sampling=True;C.adaptive_threshold=.03;C.use_denoising=True;C.denoiser='OPENIMAGEDENOISE';C.max_bounces=8;C.diffuse_bounces=4;C.glossy_bounces=4;C.volume_bounces=0;C.sample_clamp_indirect=6;C.caustics_reflective=C.caustics_refractive=False;C.use_light_tree=True;S.view_settings.view_transform='AgX'
     try:S.view_settings.look=look
     except Exception as e:print(e)
-    S.view_settings.exposure=expo;S.render.image_settings.file_format='PNG';S.render.filepath=out;carte_graphique() if os.environ.get('GPU') else (setattr(S.render,'threads_mode','FIXED'),setattr(S.render,'threads',fils));bpy.ops.render.render(write_still=True)
+    S.view_settings.exposure=expo;S.render.image_settings.file_format='PNG';S.render.filepath=out;carte_graphique() if os.environ.get('GPU') else (setattr(S.render,'threads_mode','FIXED'),setattr(S.render,'threads',fils));
+    if calcule:bpy.ops.render.render(write_still=True)

@@ -38,21 +38,30 @@ for d,e in((.0,.16),(.22,.24),(.50,.12)):
     for s in(-1,1):boite((.24,.3+e,hp+d*1),(s*(lp+.10+d),YM-.05,zp+(hp+d)/2),PI,.03)
     boite((2*lp+.44+2*d,.3+e,.24),(0,YM-.05,zp+hp+.10+d),PI,.03)
 boite((2*lp+2.2,.9,.22),(0,YM-.25,zp+hp+1.05),PI,.04);boite((2*lp+2.6,1.1,.14),(0,YM-.30,zp+hp+1.23),PI,.04)
-LI=scan('lion_head',.62)
-def vantail():
+TROU=[];POR=[]
+def vantail(serrure=False):
     O=[boite((lp,.16,hp),(lp/2,0,hp/2),BO,.02)]
     for z,h in((.95,1.3),(2.75,1.7),(4.75,1.7),(6.45,1.1)):
         for dx,ep,b,m in((0,.10,.045,BO),(.13,.05,.02,LA),(.17,.09,.03,BO),(.36,.14,.05,BO)):O.append(boite((lp-.42-dx,.10+ep,h-dx),(lp/2,-.04,z),m,b))
     for z in(1.85,3.75,5.72):
         for x in np.linspace(.22,lp-.22,9):bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.05,location=(x,-.10,z));O.append(bpy.context.object);O[-1].data.materials.append(LA);lisse(O[-1].data,180)
-    bpy.ops.mesh.primitive_torus_add(major_radius=.20,minor_radius=.028,location=(lp-.34,-.24,2.75),rotation=(pi/2,0,0),major_segments=48);O.append(bpy.context.object);O[-1].data.materials.append(LA);lisse(O[-1].data,180);return groupe(O,'vantail')
-VA=vantail()
+    bpy.ops.mesh.primitive_torus_add(major_radius=.20,minor_radius=.028,location=(lp-.34,-.24,2.75),rotation=(pi/2,0,0),major_segments=48);O.append(bpy.context.object);O[-1].data.materials.append(LA);lisse(O[-1].data,180);
+    if serrure:      # une vraie serrure percée, avec sa plaque de bronze
+        xs,zs=lp-.105,2.3;pl=boite((.15,.05,.34),(xs,-.085,zs-.03),LA,.02);O.append(pl)
+        cu=bpy.data.curves.new('trou','CURVE');cu.dimensions='2D';cu.fill_mode='BOTH';cu.extrude=.5;q=cu.splines.new('POLY');pt=[(.042*cos(a),.042*sin(a)) for a in np.linspace(-pi/2+.42,3*pi/2-.42,60)]+[(-.034,-.125),(.034,-.125)];q.points.add(len(pt)-1);q.points.foreach_set('co',[c for v in pt for c in(v[0],v[1],0,1)]);q.use_cyclic_u=True;t=lie(bpy.data.objects.new('trou',cu));t.rotation_euler=(pi/2,0,0);t.location=(xs,0,zs);bpy.context.view_layer.update();t=(lambda m:lie(bpy.data.objects.new('trou',m)))(bpy.data.meshes.new_from_object(t.evaluated_get(bpy.context.evaluated_depsgraph_get())));t.rotation_euler=(pi/2,0,0);t.location=(xs,0,zs);t.hide_render=True
+        for o in O:
+            b=[o.matrix_basis@Vector(c) for c in o.bound_box];xx=[v.x for v in b];zz=[v.z for v in b]
+            if min(xx)<xs+.05 and max(xx)>xs-.05 and min(zz)<zs+.05 and max(zz)>zs-.14:o.data.polygons.foreach_set('use_smooth',[False]*len(o.data.polygons));m=o.modifiers.new('perce','BOOLEAN');m.object=t;m.solver='EXACT'
+        c=groupe(O,'vantail2');bpy.data.objects['trou'].hide_render=True;TROU.append(t);return c
+    return groupe(O,'vantail')
+VA=vantail();VB=vantail(True)
 OU=.17 if VUE=='choc' else 1.05
 for s,ou in((-1,OU),(1,OU)):
-    o=pose(VA,(s*lp,YM+.45,zp));o.scale=(-s,1,1);o.rotation_euler=(0,0,-s*ou if s<0 else -ou)
+    o=pose(VA if s<0 else VB,(s*lp,YM+.45,zp));POR.append((s,o));o.scale=(-s,1,1);o.rotation_euler=(0,0,-s*ou if s<0 else -ou)
     o.rotation_euler=(0,0,(ou if s<0 else -ou))
-l=bpy.data.lights.new('d','AREA');l.shape='RECTANGLE';l.size=4;l.size_y=6.5;l.energy=5200;l.color=hexa('#FFAE57')[:3];o=lie(bpy.data.objects.new('d',l));o.location=(0,YM+7,zp+4);o.rotation_euler=(-pi/2,0,0);boite((14,.3,12),(0,YM+9,zp+5),matiere('velour_velvet',1.5,val=.5,teinte='#FF9A70'),0)
+l=bpy.data.lights.new('d','AREA');l.shape='RECTANGLE';l.size=4;l.size_y=6.5;l.energy=2300 if VUE=='anim' else 5200;l.color=hexa('#FFAE57')[:3];o=lie(bpy.data.objects.new('d',l));o.location=(0,YM+7,zp+4);o.rotation_euler=(-pi/2,0,0);boite((14,.3,12),(0,YM+9,zp+5),matiere('velour_velvet',1.5,val=.5,teinte='#FF9A70'),0)
 for s in(-1,1):boite((.3,8,11),(s*5,YM+5,zp+5),BL,0)
+boite((11,9,.3),(0,YM+5.3,zp+9.2),PI,0)
 ch=scan('Chandelier_01',3.);pose(ch,(0,YM+5,zp+3.6));q=bpy.data.lights.new('d','POINT');q.energy=700;q.color=hexa('#FFB465')[:3];q.shadow_soft_size=.5;o=lie(bpy.data.objects.new('d',q));o.location=(0,YM+4.6,zp+5.4)
 # alentours : façades, réverbères, statues équestres, drapeaux
 HO=scan('horse_statue_01',2.9);LP=scan('street_lamp_01',5.2)
@@ -62,7 +71,7 @@ for s in(-1,1):
         pose(LP,(s*(3.5 if y>0 else 4.4),y-1,0));q=bpy.data.lights.new('r','POINT');q.energy=330;q.color=hexa('#FFAA55')[:3];q.shadow_soft_size=.16;o=lie(bpy.data.objects.new('r',q));o.location=(s*(3.5 if y>0 else 4.4),y-1,4.75)
 drapeau((0,YF-1.5,zf+hf+.9),4.6,3.0,6.2,.4,0,NO)
 ciel('belfast_sunset_puresky',-28,.16 if VUE!='jour' else .75);soleil((-.72,.55,-.20),.55,'#FF8A4A',1.2);brume(.0055,(0,0,15),(110,110,30),'#FFE3CC',.6)
-PC=(.0,YM-3.0,zp+.52) if VUE=='choc' else (.45,-3.2,.52);boule(.52,PC,boule_mat(1.35,chaud=True),130,128)
+PC=(.0,YM-3.0,zp+.52) if VUE=='choc' else (.45,-3.2,.52);BOU=boule(.52,PC,boule_mat(1.35,chaud=True),130,128)
 if VUE=='large':cam((-.6,-9.4,.95),(0,16,8.6),25,2.8,PC)
 elif VUE=='choc':
     cam((-.75,YM-8.2,zp+.42),(.05,YM,zp+3.55),30,2.0,PC);pm=boule_mat(.7,nom='pous');bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1);g=bpy.context.object;g.data.materials.append(pm);G_=groupe([g],'grain')

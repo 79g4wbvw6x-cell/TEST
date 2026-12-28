@@ -50,12 +50,12 @@ for x,y in((-5.2,1.6),(5.2,1.6),(0,-4.5)):pose(LU,(x,y,ZE-1.3+.4),0);boite((.03,
 for x,y in((-5.2,1.6),(5.2,1.6)):l=bpy.data.lights.new('lu','POINT');l.energy=260;l.color=hexa('#FFB061')[:3];l.shadow_soft_size=.6;q=lie(bpy.data.objects.new('lu',l));q.location=(x,y,ZE+.6)
 # lumière : grand soleil par les hautes fenêtres, derrière la caméra à gauche, et ciel réel
 ciel('wasteland_clouds_puresky',90,.55);su=soleil((.62,.78,-.66),9.5,'#FFD09A',.35)
-for x in np.arange(-34,20,3.3):boite((1.55,.4,40),(x,-15,21),PI,0)
-boite((70,.4,5.2),(0,-15,2.6),PI,0);boite((70,.4,1.2),(0,-15,14.5),PI,0)
+FEN=[boite((1.55,.4,40),(x,-15,21),PI,0) for x in np.arange(-34,20,3.3)]+[boite((70,.4,5.2),(0,-15,2.6),PI,0),boite((70,.4,1.2),(0,-15,14.5),PI,0)]
+for o in FEN:o.visible_camera=False
 brume(.020,(0,0,9),(50,29,24),'#FFE9CC',.55)
 pm=bpy.data.materials.new('pous');pm.use_nodes=True;b_=pm.node_tree.nodes[0] if pm.node_tree.nodes[0].type=='BSDF_PRINCIPLED' else pm.node_tree.nodes[1];b_.inputs['Emission Color'].default_value=hexa('#FFD9A0');b_.inputs['Emission Strength'].default_value=1.6;bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1);g=bpy.context.object;g.data.materials.append(pm);G_=groupe([g],'grain')
 for _ in range(900):p=(rg.uniform(-5,5),rg.uniform(-11,8),rg.uniform(.2,8));pose(G_,p,0,rg.uniform(.002,.0065))
-P0=Vector((0,-3.6,R+.02));boule(R,P0,boule_mat(1.5,chaud=True),150,128)
+P0=Vector((0,-3.6,R+.02));VUE=='anim' or boule(R,P0,boule_mat(1.5,chaud=True),150,128)
 if VUE=='salle':cam((-.55,-11.6,1.15),(0,6,4.6),30,1.8,(0,-3.9,R))
 elif VUE=='fauteuil':cam((-1.5,-1.6,2.1),(0,3.6,1.35),45,2.2,(0,3.2,1.2))
 print('PRET',round(time.time()-T0));rend(OUT,Hh,SP,.35);print('FINI',round(time.time()-T0))
