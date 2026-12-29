@@ -69,17 +69,18 @@ e=np.abs(F).max(1);k=4800;e=np.convolve(np.lib.stride_tricks.sliding_window_view
 import os
 R=lambda z,a,b:round(float(20*np.log10(np.sqrt((z[int(a*SR):int(b*SR)]**2).mean())+1e-9)),1)
 if os.environ.get('VOIX'):      # la voix off : chaque phrase est posée sur sa scène, la musique s'efface doucement dessous
-    v=wavfile.read(os.environ['VOIX'])[1].astype('f4')/32768;VO=np.zeros(N);W=np.zeros(N);v=bas(v,5200,1)*.45+v*.55;v=v+.35*(bas(v,260,2)-bas(v,95,2));v=np.tanh(v*2.2/max(1e-6,np.abs(v).max()))*np.abs(v).max()/np.tanh(2.2)
+    v=wavfile.read(os.environ['VOIX'])[1].astype('f4')/32768;VO=np.zeros(N);W=np.zeros(N);v=bas(v,6500,1)*.3+v*.7;v=v+.25*(bas(v,260,2)-bas(v,95,2));v=np.tanh(v*2.2/max(1e-6,np.abs(v).max()))*np.abs(v).max()/np.tanh(2.2)
     # début et fin dans l'enregistrement, moment dans le film, niveau, résonance de la pièce
-    for a_,b_,t0,g_,rv in((0,2.06,1.65,1,.10),(2.62,4.64,5.55,.95,.16),(5.14,6.70,9.25,1,.02),(7.28,8.34,11.95,1,.02),(8.62,11.76,16.55,1.05,.06),(11.90,13.70,22.5,1,.10),(13.83,15.92,26.65,1.05,.10),(16.12,16.95,29.95,1,.14),(18.31,20.12,34.15,1.12,.12),(20.70,21.56,40.2,1.05,.08),(21.94,24.03,41.75,1.08,.04)):
-        z=v[int(a_*SR):int(b_*SR)].copy();e_=np.sqrt(np.convolve(z**2,np.ones(2400)/2400,'same'));z*=g_*.135/np.sqrt((z[e_>.02]**2).mean());k=int(.02*SR);z[:k]*=np.linspace(0,1,k);k=int(.05*SR);z[-k:]*=np.linspace(1,0,k);i=int(t0*SR);VO[i:i+len(z)]+=z;q=np.zeros(N);q[i:i+len(z)]=z*rv;W+=q
+    PH=((.07,.86,1.48,1,.10),(.88,2.08,2.40,1,.10),(2.12,3.26,5.72,.97,.16),(3.28,4.59,9.28,1,.02),(4.585,5.53,11.82,1,.02),(5.54,8.63,16.50,1.05,.06),(8.63,10.29,22.55,1,.10),(10.31,11.19,26.62,1.03,.10),(11.20,11.92,27.62,1.05,.10),(11.93,12.58,29.80,1,.14),(12.61,13.60,30.55,1,.14),(13.68,14.395,33.95,1.08,.12),(14.40,15.25,34.85,1.10,.12),(15.33,16.08,40.2,1.05,.08),(16.10,17.02,41.75,1.05,.04),(17.04,17.88,42.82,1.05,.04))
+    for a_,b_,t0,g_,rv in PH:
+        z=v[int(a_*SR):int(b_*SR)].copy();e_=np.sqrt(np.convolve(z**2,np.ones(2400)/2400,'same'));z*=g_*.135/np.sqrt((z[e_>.02]**2).mean());k=int(.012*SR);z[:k]*=np.linspace(0,1,k);k=int(.03*SR);z[-k:]*=np.linspace(1,0,k);i=int(t0*SR);VO[i:i+len(z)]+=z;q=np.zeros(N);q[i:i+len(z)]=z*rv;W+=q
     from scipy.signal import fftconvolve
     lis=lambda a,k:fftconvolve(a,k,mode='same')
     act=(lis(np.abs(VO),np.ones(4800)/4800)>.004).astype(float);h=np.hanning(int(.45*SR));act=np.interp(t,[33.6,34,36,36.4],[1,1.22,1.22,1])*np.clip(lis((lis(act,np.ones(int(.3*SR)))>.5).astype(float),h/h.sum()),0,1)
     t_=np.arange(int(1.8*SR))/SR;ir=r.normal(size=(len(t_),2))*np.exp(-t_*4.2)[:,None]*np.minimum(1,t_/.02)[:,None];ir/=np.sqrt((ir**2).sum(0))
     from scipy.signal import fftconvolve
     k_=int(.09*SR);tp=np.arange(k_)/SR;pi=r.normal(size=(k_,2))*np.exp(-tp*42)[:,None];pi[:int(.004*SR)]=0;pi/=np.sqrt((pi**2).sum(0));P_=np.stack([VO,VO],1)+fftconvolve(np.stack([VO,VO],1),bas(pi,6000,2),axes=0)[:N]*.20+fftconvolve(np.stack([W,W],1),ir,axes=0)[:N]*1.6
-    for a_,b_ in((1.7,3.6),(5.6,7.5),(9.3,10.7),(12,12.9),(16.6,19.6),(22.6,24.2),(26.6,28.4),(30,31.7),(34.2,35.9),(40.2,41),(41.8,43.7)):
+    for a_,b_ in[(p[2]+.05,p[2]+p[1]-p[0]-.08) for p in PH]:
         fond=y*(1-.62*act)[:,None];print('voix %.1f s : voix %.1f, fond %.1f'%(a_,R(P_,a_,b_),R(fond,a_,b_)))
     y=y*(1-.62*act)[:,None]+P_
 L=int(.005*SR);p=np.abs(y).max(1);g=np.minimum(1,.84/np.maximum(np.lib.stride_tricks.sliding_window_view(np.pad(p,(L,L-1)),2*L).max(1),1e-6));k=2*(L//2)+1;g=np.convolve(np.pad(g,L//2,mode='edge'),np.ones(k)/k,'valid')
