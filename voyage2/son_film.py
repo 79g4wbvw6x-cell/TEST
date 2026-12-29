@@ -51,7 +51,7 @@ R=lambda z,a,b:round(float(20*np.log10(np.sqrt((z[int(a*SR):int(b*SR)]**2).mean(
 if os.environ.get('VOIX'):      # la voix off : chaque phrase est posée sur sa scène, la musique s'efface doucement dessous
     v=wavfile.read(os.environ['VOIX'])[1].astype('f4')/32768;VO=np.zeros(N);W=np.zeros(N)
     # début et fin dans l'enregistrement, moment dans le film, niveau, résonance de la pièce
-    for a_,b_,t0,g_,rv in((0,2.06,1.65,1,.10),(2.62,4.64,5.55,.95,.16),(5.14,6.70,9.25,1,.02),(7.28,8.34,11.95,1,.02),(8.62,11.76,16.55,1.05,.06),(11.90,13.70,22.5,1,.10),(13.83,15.92,26.5,1.05,.10),(16.12,17.88,29.95,1,.14),(18.31,20.12,34.15,1.12,.12),(20.70,21.56,40.2,1.05,.08),(21.94,24.03,41.75,1.08,.04)):
+    for a_,b_,t0,g_,rv in((0,2.06,1.65,1,.10),(2.62,4.64,5.55,.95,.16),(5.14,6.70,9.25,1,.02),(7.28,8.34,11.95,1,.02),(8.62,11.76,16.55,1.05,.06),(11.90,13.70,22.5,1,.10),(13.83,15.92,26.65,1.05,.10),(16.12,17.88,29.95,1,.14),(18.31,20.12,34.15,1.12,.12),(20.70,21.56,40.2,1.05,.08),(21.94,24.03,41.75,1.08,.04)):
         z=v[int(a_*SR):int(b_*SR)].copy();e_=np.sqrt(np.convolve(z**2,np.ones(2400)/2400,'same'));z*=g_*.135/np.sqrt((z[e_>.02]**2).mean());k=int(.02*SR);z[:k]*=np.linspace(0,1,k);k=int(.05*SR);z[-k:]*=np.linspace(1,0,k);i=int(t0*SR);VO[i:i+len(z)]+=z;q=np.zeros(N);q[i:i+len(z)]=z*rv;W+=q
     from scipy.signal import fftconvolve
     lis=lambda a,k:fftconvolve(a,k,mode='same')

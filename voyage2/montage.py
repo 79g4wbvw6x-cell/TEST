@@ -17,7 +17,7 @@ def mot(p,ch,a,b,ent=48,sor=30):      # chaque mot se révèle tout doucement, e
     for f in range(A,Z+1):
         x=f*K;u=min(1,max(0,(x-a)/e));v=1 if b>N else min(1,max(0,(b-x)/sor));q=u*u*(3-2*u)*v*v*(3-2*v);s.blend_alpha=q;s.keyframe_insert('blend_alpha',frame=f)
         if x<=a+e+K:s.transform.offset_y=0 if nom else -16*(1-u)**3*h/1920;s.transform.keyframe_insert('offset_y',frame=f)
-for i,(p,a,b) in enumerate(json.load(open(os.path.join(H,'mots','liste.json')))):mot(p,4+i,a,b)
+for i,(p,a,b,e,o) in enumerate(json.load(open(os.path.join(H,'mots','liste.json')))):mot(p,4+i,a,b,e,o)
 Q.new_sound('son',os.path.join(H,os.environ.get('SON','son-film.wav')),3,0)
 r=S.render;i=r.image_settings
 if hasattr(i,'media_type'):i.media_type='VIDEO'
