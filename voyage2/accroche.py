@@ -2,7 +2,7 @@
 blender -b -P accroche.py -- porte|salle hauteur échantillons dossier début:fin:pas   (60 images par seconde)"""
 import sys,os;H0=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H0);AR=sys.argv[sys.argv.index('--')+1:];QUI,Hh_,SP_,DOS,TR=AR[0],int(AR[1]),int(AR[2]),AR[3],AR[4]
 H1=os.path.dirname(os.path.abspath(__file__));sys.argv=[sys.argv[0],'--','-','100','1','anim'];f_=os.path.join(H0,'facade.py' if QUI=='porte' else 'salle.py');__file__=f_;exec(compile(open(f_,encoding='utf-8').read(),f_,'exec'))
-D=450;YM_=19.4;zp_=1.87;Zs=zp_+2.3;XS_=.105;DEC=Vector((-XS_,-33.3,2.25-Zs))      # la salle commence juste derrière la serrure
+D=504;YM_=19.4;zp_=1.87;Zs=zp_+2.3;XS_=.105;DEC=Vector((-XS_,-33.3,2.25-Zs));SY,SZ=37.337,3.34      # la salle commence juste derrière la serrure
 def cle(K,t):
     if t<=K[0][0]:return np.array(K[0][1],'f8')
     if t>=K[-1][0]:return np.array(K[-1][1],'f8')
@@ -10,7 +10,7 @@ def cle(K,t):
     def pente(p,q,r):d1=(P(q)-P(p))/(q[0]-p[0]);d2=(P(r)-P(q))/(r[0]-q[0]);return np.where(d1*d2<=0,0,2*d1*d2/np.where(np.abs(d1+d2)<1e-9,1,d1+d2))
     ma=pente(K[i-1],a,b) if i else (P(b)-P(a))/h;mb=pente(a,b,K[i+2]) if i<len(K)-2 else 0*P(a);return (2*u**3-3*u*u+1)*P(a)+(u**3-2*u*u+u)*h*ma+(-2*u**3+3*u*u)*P(b)+(u**3-u*u)*h*mb
 # caméra : position, point visé, focale, mise au point, ouverture
-KC=[(0,(-.78,11.1,zp_+.42, .05,19.6,zp_+3.35, 29,6.6,2.0)),(.95,(-.74,11.45,zp_+.42, .05,19.6,zp_+3.25, 29,7.2,2.0)),(2.7,(-.55,12.5,zp_+.62, .08,19.7,zp_+2.75, 29,5.2,2.0)),(3.6,(-.22,15.0,zp_+1.75, .10,19.8,Zs, 29,4.7,2.4)),(4.4,(.075,18.75,Zs-.01, XS_,21.5,Zs, 27,.95,3.2)),(4.95,(XS_,19.78,Zs, XS_,23.5,Zs+.03, 25,1.5,8)),(5.5,(XS_,20.9,Zs+.02, XS_,27,Zs+.25, 25,9,5)),(7.5,(XS_,28.3,Zs-.45, XS_,36.9,Zs-.72, 29,8.3,2.0))]
+KC=[(0,(-.78,11.1,zp_+.42, .05,19.6,zp_+3.35, 29,6.6,2.0)),(.95,(-.74,11.45,zp_+.42, .05,19.6,zp_+3.25, 29,7.2,2.0)),(2.7,(-.55,12.5,zp_+.62, .08,19.7,zp_+2.75, 29,5.2,2.0)),(3.6,(-.22,15.0,zp_+1.75, .10,19.8,Zs, 29,4.7,2.4)),(4.4,(.075,18.75,Zs-.01, XS_,21.5,Zs, 27,.95,3.2)),(4.95,(XS_,19.78,Zs, XS_,23.5,Zs+.03, 25,1.5,8)),(5.5,(XS_,20.9,Zs+.02, XS_,27,Zs+.25, 25,9,5)),(7.5,(XS_,28.3,Zs-.45, XS_,36.9,Zs-.72, 29,8.3,2.0)),(8.4,(XS_,SY-.075,SZ+.03, XS_,SY+1,SZ, 34,.09,8))]
 def suit(o,ch,v,f):setattr(o,ch,v);o.keyframe_insert(ch,frame=f)
 c=bpy.data.cameras.new('ca');CA=lie(bpy.data.objects.new('ca',c));c.sensor_fit='VERTICAL';c.sensor_height=36;c.clip_start=.003;c.clip_end=5000;c.dof.use_dof=True;S.camera=CA;S.render.fps=60;dec=DEC if QUI=='salle' else Vector((0,0,0));prec=None
 for f in range(-2,D+3):

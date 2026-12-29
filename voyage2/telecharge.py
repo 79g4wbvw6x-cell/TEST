@@ -11,7 +11,7 @@ def one(a,res):
             if k in d and 'jpg' in d[k][res]:T.append((d[k][res]['jpg']['url'],f'{R}/tex/{a}/{n}.jpg'))
     for u,p in T:
         if '..' in os.path.relpath(p,R):raise ValueError(p)
-        if not os.path.exists(p):os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'wb').write(g(u))
+        if not os.path.exists(p):os.makedirs(os.path.dirname(p),exist_ok=True);b=g(u);q=p+'.tmp';h=open(q,'wb');h.write(b);h.close();os.replace(q,p)
     return a,sum(os.path.getsize(p) for _,p in T)//1024
 def tout(L):
     with F.ThreadPoolExecutor(8) as X:return [r[0] for r in X.map(lambda x:one(*x.split(':')),L)]
