@@ -6,7 +6,7 @@ P=[('f1',['Tu as entre','16 et 25 ans ?'],112,262,EN),('f2',["Tu n'es pas",'tout
 for n,L,c,y,col in P:
     F=ImageFont.truetype('../voyage/serif-r.ttf' if not os.path.exists('serif-r.ttf') else 'serif-r.ttf',c);a=Image.new('RGBA',(1080,1920),col+(0,));o=Image.new('L',a.size,0);t=Image.new('L',a.size,0)
     for i,l in enumerate(L):
-        for q in(o,t):ImageDraw.Draw(q).text((540,y+i*c*1.17),l.replace("'",'’'),font=F,fill=255,anchor='mt')
+        for q in(o,t):ImageDraw.Draw(q).text((540,y-22+i*c*1.17),l.replace("'",'’'),font=F,fill=255,anchor='ma')
     if col==IV:
         o=o.filter(ImageFilter.GaussianBlur(16)).point(lambda v:min(150,int(v*1.0)));a=Image.composite(Image.new('RGBA',a.size,(8,8,14,255)),Image.new('RGBA',a.size,(8,8,14,0)),o)
         a=Image.new('RGBA',a.size,(8,8,14,0));a.putalpha(o)
