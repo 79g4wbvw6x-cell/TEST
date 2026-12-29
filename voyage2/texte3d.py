@@ -84,6 +84,11 @@ def voile(p,la,ha,col,op,t0,t1):      # une brume légère qui glisse sur la mer
     M=encre(col,t0,t1,1.2,.5,op);nt=M.node_tree;N=nt.nodes.new;mx=next(q for q in nt.nodes if q.type=='MIX_SHADER');va=N('ShaderNodeValue');tc=N('ShaderNodeTexCoord');mp=N('ShaderNodeMapping');no=N('ShaderNodeTexNoise');no.inputs['Scale'].default_value=.055;no.inputs['Detail'].default_value=4;no.inputs['Roughness'].default_value=.5;mr=N('ShaderNodeMapRange');mr.interpolation_type='SMOOTHSTEP';mr.inputs[1].default_value=.46;mr.inputs[2].default_value=.72;mu=N('ShaderNodeMath');mu.operation='MULTIPLY';mu.inputs[1].default_value=op;nt.links.new(tc.outputs['Object'],mp.inputs[0]);nt.links.new(mp.outputs[0],no.inputs[0]);nt.links.new(no.outputs[0],mr.inputs[0]);nt.links.new(mr.outputs[0],mu.inputs[0]);nt.links.new(mu.outputs[0],mx.inputs[0])
     for f in range(int(t0*60)-2,int(t1*60)+4,2):mu.inputs[1].default_value=op*ss(t0,t0+1.2,f/60);mu.inputs[1].keyframe_insert('default_value',frame=f);mp.inputs[1].default_value=(-(f/60)*2.6,(f/60)*.5,0);mp.inputs[1].keyframe_insert('default_value',frame=f)
     me=bpy.data.meshes.new('vo');me.from_pydata([(-la,-ha,0),(la,-ha,0),(la,ha,0),(-la,ha,0)],[],[(0,1,2,3)]);me.materials.append(M);o=bpy.data.objects.new('vo',me);o['txt']=1;S.collection.objects.link(o);o.location=p
+def score(p,c=.40):      # sous « tu montes » : les points gagnés dans l'application grimpent, discrètement
+    p=Vector(p);T_=((27.02,'+50'),(27.46,'+100'),(27.90,'+150'));o=lettre('points',0,c);bpy.context.view_layer.update();bb=[v[0] for v in o.bound_box];gx=.02;o.rotation_euler=(pi/2,0,0);o.data.materials.append(encre(EN,T_[0][0],None,.35,.3,.60));q=lettre('+150',1,c*1.34);bpy.context.view_layer.update();ln=max(v[0] for v in q.bound_box);bpy.data.objects.remove(q);tot=ln+c*.30+max(bb);xg=-tot/2;o.location=p+Vector((xg+ln+c*.30,0,0))
+    for i,(t,n) in enumerate(T_):
+        q=lettre(n,1,c*1.34);bpy.context.view_layer.update();l=max(v[0] for v in q.bound_box);fin=T_[i+1][0]+.16 if i<2 else None;q.rotation_euler=(pi/2,0,0);q.data.materials.append(encre('#25386A',t,fin,.24,.20,.80))
+        for f in range(int(t*60)-2,int(((fin or t+.6)+.1)*60)+2):u=f/60-t;m=1-ss(0,.34,u);v=ss(fin-.24,fin,f/60) if fin else 0;q.location=p+Vector((xg+ln-l,0,-.30*m+.30*v));q.keyframe_insert('location',frame=f)
 def marque(p,larg,axes,t1,t2,fin,ent=.8,sor=.5):      # Mandat Zéro : les tracés exacts du logo de la charte
     X_=open(H+'/logo.svg').read();X,Y=Vector(axes[0]).normalized(),Vector(axes[1]).normalized();RT=Matrix((X,Y,X.cross(Y))).transposed().to_euler();nb=lambda s:[float(v) for v in re.findall(r'-?\d*\.?\d+(?:e-?\d+)?',s)];T=[]
     for g in re.finditer(r'<g transform="([^"]*)"[^>]*>(.*?)</g>',X_,re.S):
@@ -161,7 +166,8 @@ def pose_textes(nom,G):
             oiseau(i*1.3,rgx.uniform(.75,1.0),EN,.32,t0_,14.6,lambda t,dx=dx,dz=dz,t0_=t0_,co=co:(lambda p,u:(p[0]+dx-(1-u)*6.5,p[1]+(1-u)*3,p[2]+dz*.9+(1-u)*co*1.6))(seul(t),ss(t0_-.2,t0_+1.25,t)))
     if nom=='france':
         A=((1,0,0),(0,1,0));marque((.2,29.9,.06),25.5,A,16.43,16.73,None);fr=bloc(['ouvre la politique','aux jeunes','de *toute la France.*'],[17.05,17.45,17.57,17.87,18.09,18.31,18.47,18.71,18.89],None,(.2,25.7,.06),2.95,IV,A,inter=1.24,apres=3.2);drapeau(fr+Vector((.95,.0,.02)),1.75,18.8);voile((0,10,.045),70,60,'#C9D6F2',.20,16.2,20.9)
-    if nom=='escalier':
+    if nom=='escalier':score((0,17.5,G['zt']+1.98))
+    if nom=='escalier' and not os.environ.get('SEUL'):
         cam=S.camera
         def ou(t):S.frame_set(int(t*60));return cam.matrix_world.translation.copy()
         nb_=0
