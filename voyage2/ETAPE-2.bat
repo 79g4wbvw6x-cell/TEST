@@ -9,16 +9,14 @@ if not defined B (
   exit /b
 )
 if not exist "images-film\logo2\02699.png" (
-  echo Les images ne sont pas encore toutes calculees.
+  echo Les images du film ne sont pas encore toutes calculees.
   echo Attends la fin de LANCER-FILM.bat, puis relance ce fichier.
   pause
   exit /b
 )
-echo Montage du film avec la voix off. Aucune image n'est recalculee.
-set "SON=son-voix-B.wav"
-"%B%" -b -P montage.py -- images-film 1920 FILM-VOIX-B-wayfarer.mp4 1
-set "SON=son-voix-D.wav"
-"%B%" -b -P montage.py -- images-film 1920 FILM-VOIX-D-escape-velocity.mp4 1
+echo Etape 2 : les textes dans le decor, puis le teaser et le film.
+echo Tu peux fermer et relancer : il reprend ou il en etait.
+"%B%" -b -P textes_film.py
 echo.
-echo Termine. Regarde les videos FILM-VOIX-B et FILM-VOIX-D.
+echo Termine. Regarde TEASER, FILM-avec-voix et FILM-sans-voix.
 pause

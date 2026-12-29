@@ -50,7 +50,7 @@ def lineaire():
             k='CONSTANT' if 'hide' in fc.data_path or 'visible' in fc.data_path else 'LINEAR'
             for kp in fc.keyframe_points:kp.interpolation=k
 def calcule(expo,alpha=False):
-    lineaire();S.render.fps=60;S.render.use_motion_blur=True;S.render.motion_blur_shutter=.5;S.render.use_persistent_data=True;os.makedirs(DOS,exist_ok=True);rend('x',HAUT,ECH,expo,calcule=False);C.transparent_max_bounces=24;S.render.image_settings.color_mode='RGBA' if alpha else 'RGB';a,b,p=[int(x) for x in TR.split(':')];T1=time.time();n=0
+    lineaire();S.render.fps=60;S.render.use_motion_blur=True;S.render.motion_blur_shutter=.5;S.render.use_persistent_data=True;os.makedirs(DOS,exist_ok=True);rend('x',HAUT,ECH,expo,calcule=False);C.transparent_max_bounces=24;S.render.image_settings.color_mode='RGBA' if alpha else 'RGB';(__import__('texte3d').pose_textes(NOM,sys.modules['__main__'].__dict__) if os.environ.get('TEXTE') else None);a,b,p=[int(x) for x in TR.split(':')];T1=time.time();n=0
     for f in range(a,b,p):
         o=os.path.join(DOS,f'{f:05d}.png')
         if os.path.exists(o):continue

@@ -17,7 +17,23 @@ def mot(p,ch,a,b,ent=48,sor=30):      # chaque mot se révèle tout doucement, e
     for f in range(A,Z+1):
         x=f*K;u=min(1,max(0,(x-a)/e));v=1 if b>N else min(1,max(0,(b-x)/sor));q=u*u*(3-2*u)*v*v*(3-2*v);s.blend_alpha=q;s.keyframe_insert('blend_alpha',frame=f)
         if x<=a+e+K:s.transform.offset_y=0 if nom else -16*(1-u)**3*h/1920;s.transform.keyframe_insert('offset_y',frame=f)
-for i,(p,a,b,e,o) in enumerate(json.load(open(os.path.join(H,'mots','liste.json')))):mot(p,4+i,a,b,e,o)
+sys.path.insert(0,H)
+from temps import TX
+DT=os.environ.get('TEXTES')      # les textes dans le décor
+if DT:
+    J=int(os.environ.get('APERCU','1'))
+    for q,R in TX.items():
+        z0=dict(porte=0,salle=170,champ=504,france=912,escalier=1290,salle2=1740)[q]
+        for a,b in R:
+            a=a//K*K;L=[z0+(f-z0)//J*J for f in range(a,b,K)];cl=q not in('champ','escalier')
+            def bande(ch,nom):
+                s=Q.new_image(nom,os.path.join(DT,q,f'{L[0]:05d}.png'),ch,a//K,fit_method='FIT')
+                for f in L[1:]:s.elements.append(f'{f:05d}.png')
+                return s
+            if cl:      # une ombre très douce derrière les lettres claires
+                o=bande(4,'o'+q);o.color_multiply=0;o.blend_type='ALPHA_OVER';g=Q.new_effect('f'+q,'GAUSSIAN_BLUR',5,a//K,**({'length':len(L)} if 'length' in Q.bl_rna.functions['new_effect'].parameters else {'frame_end':a//K+len(L)}),input1=o);g.size_x=g.size_y=h*.012;g.blend_type='ALPHA_OVER';g.blend_alpha=.75;o.mute=False;o.blend_alpha=0
+            t=bande(6,'t'+q);t.blend_type='ALPHA_OVER'
+for i,(p,a,b,e,o) in enumerate(json.load(open(os.path.join(H,'mots','liste3d.json' if DT else 'liste.json')))):mot(p,8+i,a,b,e,o)
 Q.new_sound('son',os.path.join(H,os.environ.get('SON','son-film.wav')),3,0)
 r=S.render;i=r.image_settings
 if hasattr(i,'media_type'):i.media_type='VIDEO'

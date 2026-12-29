@@ -43,6 +43,7 @@ for A_ in bpy.data.actions:
         for kp in fc.keyframe_points:kp.interpolation='LINEAR' if fc.data_path!='hide_render' else 'CONSTANT'
 S.render.use_motion_blur=True;S.render.motion_blur_shutter=.5;S.render.use_persistent_data=True;os.makedirs(DOS,exist_ok=True)
 rend('x',Hh_,SP_,.9 if QUI=='porte' else .35,calcule=False);S.render.image_settings.color_mode='RGBA' if QUI=='porte' else 'RGB'
+__import__('texte3d').pose_textes(QUI,globals()) if os.environ.get('TEXTE') else None
 a,b,p=[int(x) for x in TR.split(':')];T1=time.time();n=0
 for f in range(a,b,p):
     o=os.path.join(DOS,f'{f:05d}.png')
