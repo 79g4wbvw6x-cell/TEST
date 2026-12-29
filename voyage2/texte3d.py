@@ -19,7 +19,7 @@ def encre(col,t0,t1,ent,sor):      # une encre par mot : elle se révèle et s'e
     return M
 def lettre(tx,serif,c):
     cu=bpy.data.curves.new('txt','FONT');cu.body=tx;cu.font=fonte('serif-i' if serif else 'geist-500');cu.size=c;cu.align_x='LEFT';o=bpy.data.objects.new('txt',cu);o['txt']=1;S.collection.objects.link(o);return o
-def bloc(rangs,temps,fin,p,taille,col,axes=((1,0,0),(0,0,1)),inter=1.42,fort=1.30,ent=.75,sor=.5,monte=.10,cen=True):
+def bloc(rangs,temps,fin,p,taille,col,axes=((1,0,0),(0,0,1)),inter=1.42,fort=1.30,ent=.75,sor=.5,monte=.10,coule=None,apres=0):
     """rangs : lignes, *mot fort*. p : centre de la première ligne de base. axes : vers la droite, vers le haut du texte."""
     X,Y=Vector(axes[0]).normalized(),Vector(axes[1]).normalized();Z=X.cross(Y);RT=Matrix((X,Y,Z)).transposed().to_euler();k=0;p=Vector(p)
     for i,tx in enumerate(rangs):
@@ -28,11 +28,39 @@ def bloc(rangs,temps,fin,p,taille,col,axes=((1,0,0),(0,0,1)),inter=1.42,fort=1.3
             if m[0]=='*':g=True;m=m[1:]
             f=m[-1]=='*';m=m.rstrip('*');c=taille*(fort if g else 1);o=lettre(m,g,c);bpy.context.view_layer.update();bb=[v[0] for v in o.bound_box];L.append((o,x-min(bb)));x+=max(bb)-min(bb)+taille*.30
             if f:g=False
-        x-=taille*.30
+        x-=taille*.30;lx=x;x+=apres if i==len(rangs)-1 else 0
         for o,dx in L:
             t=temps[k];k+=1;o.data.materials.append(encre(col,t,fin,ent,sor));o.rotation_euler=RT;a=p+X*(dx-x/2)-Y*(i*taille*inter)
             for f in range(int(t*60)-1,int((t+ent)*60)+3):o.location=a-Y*(monte*taille*4*(1-ss(t,t+ent,f/60))*.25);o.keyframe_insert('location',frame=f)
-    assert k==len(temps),(rangs,k,len(temps))
+            if coule:      # le mot s'enfonce entre les tiges : le champ l'avale
+                ts,du,pr=coule;ts+=.16*(dx/max(x,.1));w=0;bb=[a+X*b[0]+Y*b[1] for b in o.bound_box];la=max(b.x for b in bb)-min(b.x for b in bb)
+                for f in range(int(ts*60)-1,int((ts+du)*60)+3):u=min(1,max(0,(f/60-ts)/du));v=u**2.2;o.location=a-Y*(pr*v);o.keyframe_insert('location',frame=f);o.rotation_euler=(RT[0],RT[1]+w*v,RT[2]);o.keyframe_insert('rotation_euler',frame=f)
+                graines((min(b.x for b in bb),a.y,.55),la,ts+du*.45,int(4+la*6))
+        fin_=p+X*(lx-x/2)-Y*(i*taille*inter)
+    assert k==len(temps),(rangs,k,len(temps));return fin_
+rgx=__import__('numpy').random.default_rng(7);GR=[]
+def graines(p,la,t0,n):      # les graines que le mot soulève en tombant, emportées par le vent
+    if not GR:
+        for c in('#E0A93F','#EBC477','#CF2E1E'):
+            M=bpy.data.materials.new('grain');M['encre']=1;M.use_nodes=True;nt=M.node_tree;nt.nodes.clear();e=nt.nodes.new('ShaderNodeEmission');e.inputs[0].default_value=lin(c);o=nt.nodes.new('ShaderNodeOutputMaterial');nt.links.new(e.outputs[0],o.inputs[0]);bpy.ops.mesh.primitive_uv_sphere_add(segments=10,ring_count=6,radius=1);q=bpy.context.object;q.data.materials.append(M);q['txt']=1;q.hide_render=True;GR.append(q.data)
+    for i in range(n):
+        o=bpy.data.objects.new('gr',GR[int(rgx.integers(3))]);o['txt']=1;S.collection.objects.link(o);k=rgx.uniform(.016,.032);t1=t0+rgx.uniform(-.12,.30);vie=rgx.uniform(1.1,2.1);x0=p[0]+rgx.random()*la;y0=p[1]-rgx.uniform(.2,5.);v=(rgx.uniform(.5,1.5),rgx.uniform(-.3,.5),rgx.uniform(1.3,2.9));w=rgx.uniform(-7,7,3);ph=rgx.uniform(0,6)
+        for f in range(int(t1*60)-1,int((t1+vie)*60)+3,2):
+            t=max(0,f/60-t1);u=min(1,t/vie);o.location=(x0+v[0]*t+.35*t*t+.06*math.sin(ph+t*5),y0+v[1]*t,p[2]+v[2]*(1-math.exp(-1.5*t))/1.5-.45*t*t);o.rotation_euler=(ph+w[0]*t,w[1]*t,w[2]*t);z=k*min(1,t/.10)*(1-ss(.65,1,u))+1e-5;o.scale=(z,z*.45,z*1.9);[o.keyframe_insert(c,frame=f) for c in('location','rotation_euler','scale')]
+def drapeau(p,ha,t0,X=(1,0,0),Y=(0,1,0)):      # trois lés de tissu qui ondulent ; ils se déroulent l'un après l'autre
+    X,Y=Vector(X),Vector(Y);nx,ny=12,2;la=ha*1.5
+    for b,c in enumerate(('#2B4C9B','#F7F3EA','#D23A34')):
+        V=[];n=nx+1
+        for i in range(n):
+            for j in range(ny):V.append((la*(b+i/nx)/3,ha*j/(ny-1),0))
+        F=[(i*ny,(i+1)*ny,(i+1)*ny+1,i*ny+1) for i in range(nx)];me=bpy.data.meshes.new('dr');me.from_pydata(V,[],F);o=bpy.data.objects.new('dr',me);o['txt']=1;S.collection.objects.link(o);o.location=p;o.shape_key_add(name='b')
+        A=lambda x:ha*.085*(.25+.75*x/la)
+        for nm,g in(('s',math.sin),('c',math.cos)):
+            k=o.shape_key_add(name=nm);k.slider_min=-1
+            for v,co in zip(k.data,V):v.co=(co[0],co[1]+A(co[0])*g(co[0]/la*2*pi*1.05),0)
+        M=encre(c,t0+.13*b,None,.45,.3);me.materials.append(M);nt=M.node_tree;N=nt.nodes.new;e=next(q for q in nt.nodes if q.type=='EMISSION');tc=N('ShaderNodeTexCoord');se=N('ShaderNodeSeparateXYZ');mu=N('ShaderNodeMath');mu.operation='MULTIPLY_ADD';mu.inputs[1].default_value=2*pi*1.05/la;si=N('ShaderNodeMath');si.operation='COSINE';fo=N('ShaderNodeMath');fo.operation='MULTIPLY_ADD';fo.inputs[1].default_value=.13;fo.inputs[2].default_value=.90;nt.links.new(tc.outputs['Object'],se.inputs[0]);nt.links.new(se.outputs[0],mu.inputs[0]);nt.links.new(mu.outputs[0],si.inputs[0]);nt.links.new(si.outputs[0],fo.inputs[0]);nt.links.new(fo.outputs[0],e.inputs[1])
+        for f in range(int(t0*60)-2,int((t0+3)*60),2):
+            w=-(f/60)*4.2;o.data.shape_keys.key_blocks['s'].value=math.cos(w);o.data.shape_keys.key_blocks['c'].value=math.sin(w);[q.keyframe_insert('value',frame=f) for q in list(o.data.shape_keys.key_blocks)[1:]];mu.inputs[2].default_value=w;mu.inputs[2].keyframe_insert('default_value',frame=f)
 def marque(p,larg,axes,t1,t2,fin,ent=.8,sor=.5):      # Mandat Zéro : les tracés exacts du logo de la charte
     X_=open(H+'/logo.svg').read();X,Y=Vector(axes[0]).normalized(),Vector(axes[1]).normalized();RT=Matrix((X,Y,X.cross(Y))).transposed().to_euler();nb=lambda s:[float(v) for v in re.findall(r'-?\d*\.?\d+(?:e-?\d+)?',s)];T=[]
     for g in re.finditer(r'<g transform="([^"]*)"[^>]*>(.*?)</g>',X_,re.S):
@@ -83,7 +111,7 @@ def reglages():
     if W and W.use_nodes:
         nt=W.node_tree;nt.nodes.clear();b=nt.nodes.new('ShaderNodeBackground');b.inputs[0].default_value=(0,0,0,1);o=nt.nodes.new('ShaderNodeOutputWorld');nt.links.new(b.outputs[0],o.inputs[0])
         if nt.animation_data:nt.animation_data_clear()
-    S.render.film_transparent=True;S.view_settings.view_transform='Standard';S.view_settings.look='None';S.view_settings.exposure=0;S.render.image_settings.color_mode='RGBA';C.max_bounces=0;C.transparent_max_bounces=24;C.use_denoising=False;C.use_adaptive_sampling=True;C.adaptive_threshold=.02;C.film_exposure=1
+    S.render.film_transparent=True;S.view_settings.view_transform='Standard';S.view_settings.look='None';S.view_settings.exposure=0;S.render.image_settings.color_mode='RGBA';C.max_bounces=0;C.transparent_max_bounces=24;C.min_transparent_bounces=24;C.use_denoising=False;C.use_adaptive_sampling=True;C.adaptive_threshold=.02;C.film_exposure=1
     c=S.camera.data;F=[]
     for f in range(S.frame_start,S.frame_end+1):pass
     a=c.animation_data
@@ -98,10 +126,10 @@ def pose_textes(nom,G):
     if nom=='porte':bloc(['Sans piston,','tu restes *dehors.*'],[1.3,1.55,2.15,2.3,2.45],None,(0.02,19.05,G['zp_']+4.15),.40,IV,HAUTZ)
     if nom=='salle':bloc(['Pourtant,','il reste une *place.*'],[5.3,6.05,6.2,6.35,6.5],7.8,(G['XS_']+G['DEC'].x,33.75-33.3,1.0),.52,IV,HAUTZ,inter=1.3)
     if nom=='champ':
-        bloc(['Tu as entre','*16 et 25 ans ?*'],[9.1,9.3,9.4,9.57,9.8,9.93,10.15],11.6,(.1,15.5,3.25),1.12,EN,HAUTZ,inter=1.3)
-        bloc(["Tu n'es pas",'tout *seul.*'],[11.65,11.8,11.93,12.1,12.25],14.5,(.1,20,3.9),1.15,EN,HAUTZ,inter=1.3)
+        bloc(['Tu as entre','*16 et 25 ans ?*'],[9.1,9.3,9.4,9.57,9.8,9.93,10.15],None,(.1,15.5,3.25),1.12,EN,HAUTZ,inter=1.3,coule=(10.85,.95,4.7))
+        bloc(["Tu n'es pas",'tout *seul.*'],[11.65,11.8,11.93,12.1,12.25],None,(.1,20,3.9),1.15,EN,HAUTZ,inter=1.3,coule=(13.8,.75,5.8))
     if nom=='france':
-        A=((1,0,0),(0,1,0));marque((.2,29.9,.06),25.5,A,16.43,16.73,None);bloc(['ouvre la politique','aux jeunes','de *toute la France.*'],[17.05,17.45,17.57,17.87,18.09,18.31,18.47,18.71,18.89],None,(.2,25.7,.06),2.95,IV,A,inter=1.24)
+        A=((1,0,0),(0,1,0));marque((.2,29.9,.06),25.5,A,16.43,16.73,None);fr=bloc(['ouvre la politique','aux jeunes','de *toute la France.*'],[17.05,17.45,17.57,17.87,18.09,18.31,18.47,18.71,18.89],None,(.2,25.7,.06),2.95,IV,A,inter=1.24,apres=4.8);drapeau(fr+Vector((.95,.05,.02)),2.5,18.8)
     if nom=='escalier':
         cam=S.camera
         def ou(t):S.frame_set(int(t*60));return cam.matrix_world.translation.copy()
