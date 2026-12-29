@@ -34,5 +34,5 @@ def monte(o,p,son='son-film.wav'):
     o=os.path.join(H,o);r=subprocess.run([bpy.app.binary_path,'-b','-P',os.path.join(H,'montage.py'),'--',D,h,o,str(p)],env=dict(E,SON=son),capture_output=True,text=True,encoding='utf-8',errors='replace');dit(f'VIDEO PRETE : {os.path.basename(o)}' if os.path.exists(o) else 'ECHEC montage\n'+(r.stdout+r.stderr)[-1800:])
 if K>1:passe(K) and (monte('FILM-essai.mp4',K),monte('FILM-essai-B.mp4',K,'son-film-voix.wav'))
 else:
-    if passe(1):monte('FILM-A-uprising.mp4',1);monte('FILM-B-wayfarer.mp4',1,'son-film-voix.wav')
+    if passe(1):[monte(o,1,w) for o,w in(('FILM-B-wayfarer.mp4','son-film-voix.wav'),('FILM-C-wayfarer-fort.mp4','son-film-C.wav'),('FILM-D-escape-velocity.mp4','son-film-D.wav'))]
 dit(time.strftime('%d/%m %H:%M'),'fin')
