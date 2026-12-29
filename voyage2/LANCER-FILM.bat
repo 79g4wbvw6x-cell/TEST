@@ -12,5 +12,5 @@ echo Calcul du film en cours. Laisse le PC allume toute la nuit.
 echo Tu peux fermer et relancer : il reprend ou il en etait.
 "%B%" -b -P film.py
 echo.
-echo Termine. Regarde FILM.mp4 et envoie resultat.txt a Claude.
+echo Termine. Regarde les deux videos FILM-A et FILM-B et envoie resultat.txt a Claude.
 pause

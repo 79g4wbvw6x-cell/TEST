@@ -30,9 +30,9 @@ def passe(p):
             if manque(q,a,b,p):dit('\nPROBLEME',q,len(manque(q,a,b,p)),'images manquantes',*der,sep='\n')
         dit(f'\n{q} pas {p} : {time.strftime("%H:%M")}')
     dit(f'{total-reste()}/{total} images, {time.time()-T:.0f} s');return reste()==0
-def monte(o,p):
-    o=os.path.join(H,o);r=subprocess.run([bpy.app.binary_path,'-b','-P',os.path.join(H,'montage.py'),'--',D,h,o,str(p)],env=E,capture_output=True,text=True,encoding='utf-8',errors='replace');dit(f'VIDEO PRETE : {os.path.basename(o)}' if os.path.exists(o) else 'ECHEC montage\n'+(r.stdout+r.stderr)[-1800:])
-if K>1:passe(K) and monte('FILM-essai.mp4',K)
+def monte(o,p,son='son-film.wav'):
+    o=os.path.join(H,o);r=subprocess.run([bpy.app.binary_path,'-b','-P',os.path.join(H,'montage.py'),'--',D,h,o,str(p)],env=dict(E,SON=son),capture_output=True,text=True,encoding='utf-8',errors='replace');dit(f'VIDEO PRETE : {os.path.basename(o)}' if os.path.exists(o) else 'ECHEC montage\n'+(r.stdout+r.stderr)[-1800:])
+if K>1:passe(K) and (monte('FILM-essai.mp4',K),monte('FILM-essai-B.mp4',K,'son-film-voix.wav'))
 else:
-    if passe(1):monte('FILM.mp4',1)
+    if passe(1):monte('FILM-A-uprising.mp4',1);monte('FILM-B-wayfarer.mp4',1,'son-film-voix.wav')
 dit(time.strftime('%d/%m %H:%M'),'fin')

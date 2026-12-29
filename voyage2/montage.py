@@ -18,7 +18,7 @@ def mot(p,ch,a,b,ent=48,sor=30):      # chaque mot se révèle tout doucement, e
         x=f*K;u=min(1,max(0,(x-a)/e));v=1 if b>N else min(1,max(0,(b-x)/sor));q=u*u*(3-2*u)*v*v*(3-2*v);s.blend_alpha=q;s.keyframe_insert('blend_alpha',frame=f)
         if x<=a+e+K:s.transform.offset_y=0 if nom else -16*(1-u)**3*h/1920;s.transform.keyframe_insert('offset_y',frame=f)
 for i,(p,a,b) in enumerate(json.load(open(os.path.join(H,'mots','liste.json')))):mot(p,4+i,a,b)
-Q.new_sound('son',os.path.join(H,'son-film.wav'),3,0)
+Q.new_sound('son',os.path.join(H,os.environ.get('SON','son-film.wav')),3,0)
 r=S.render;i=r.image_settings
 if hasattr(i,'media_type'):i.media_type='VIDEO'
 i.file_format='FFMPEG';f=r.ffmpeg;f.format='MPEG4';f.codec='H264';f.constant_rate_factor='PERC_LOSSLESS' if h<1000 else 'HIGH';f.ffmpeg_preset='GOOD';f.gopsize=30;f.audio_codec='AAC';f.audio_bitrate=256;r.use_sequencer=True;r.use_compositing=False;r.filepath=OUT;r.use_file_extension=False;bpy.ops.render.render(animation=True);print('VIDEO',os.path.exists(OUT))
