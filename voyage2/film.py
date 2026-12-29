@@ -1,4 +1,4 @@
-"""Calcule tout le film puis le monte. D'abord une image sur deux (film complet à 30 images par seconde), puis les autres (60). Peut être arrêté et relancé."""
+"""Calcule tout le film puis le monte. Directement en 60 images par seconde. Peut être arrêté et relancé."""
 import os,sys,time,subprocess,bpy
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H);import telecharge
 h=os.environ.get('HAUT','1920');n=int(os.environ.get('ECH','32'));K=int(os.environ.get('PAS','1'));D=os.path.join(H,'images-film');E=dict(os.environ)
@@ -30,6 +30,5 @@ def monte(o,p):
     o=os.path.join(H,o);r=subprocess.run([bpy.app.binary_path,'-b','-P',os.path.join(H,'montage.py'),'--',D,h,o,str(p)],env=E,capture_output=True,text=True,encoding='utf-8',errors='replace');dit(f'VIDEO PRETE : {os.path.basename(o)}' if os.path.exists(o) else 'ECHEC montage\n'+(r.stdout+r.stderr)[-1800:])
 if K>1:passe(K) and monte('FILM-essai.mp4',K)
 else:
-    if not os.path.exists(os.path.join(H,'FILM-30.mp4')) and passe(2):monte('FILM-30.mp4',2)
     if passe(1):monte('FILM.mp4',1)
 dit(time.strftime('%d/%m %H:%M'),'fin')

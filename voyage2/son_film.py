@@ -1,28 +1,52 @@
-"""Bande-son du film : « Uprising » (Scott Buckley, CC BY 4.0) + bruitages fabriqués ici. son_film.py musique.wav son.wav sortie.wav"""
+"""Bande-son du film : « Uprising » (Scott Buckley, CC BY 4.0) + uniquement de vrais enregistrements (Epidemic Sound). son_film.py musique.wav dossier_sons sortie.wav"""
 import numpy as np,sys
 from scipy.io import wavfile
-from scipy.signal import butter,sosfilt,fftconvolve
-SR=48000;DUR=45;N=SR*DUR;r=np.random.default_rng(4);B=33.;x=wavfile.read(sys.argv[1])[1].astype('f4')/32768;a=round((126.95-B)*SR);M=x[a:a+N].copy()
-for q in range(0,DUR,3):print(q,round(20*np.log10(np.sqrt((M[q*SR:(q+3)*SR]**2).mean())+1e-9)),end=' | ')
-t=np.arange(N)/SR;M*=np.interp(t,[0,.8,1.0,4.8,7.4,8.4,42.2,45],[0,.35,.12,.45,.75,1,1,0])[:,None];F=np.zeros((N,2));V=np.zeros((N,2));h=wavfile.read(sys.argv[2])[1].astype('f4')/32768;F[:len(h)]+=h
-T=lambda d:np.arange(int(d*SR))/SR;br=lambda d:r.normal(size=(int(d*SR),2));filt=lambda y,b,k='band':sosfilt(butter(2,b,k,fs=SR,output='sos'),y,axis=0)
-def pose(y,t,g,p=0,rev=.35):
-    i=int(t*SR);y=y if y.ndim==2 else np.stack([y,y],1);n=min(len(y),N-i);z=(y*g*np.array([1-max(p,0),1+min(p,0)]))[:n];F[i:i+n]+=z;V[i:i+n]+=z*rev
-def nappe(t0,d,b,g,bat=.4):t=T(d);e=np.minimum(1,np.minimum(t,d-t)/.9)*(1-bat+bat*np.sin(2*np.pi*.31*t+1)**2);pose(filt(br(d),b)*e[:,None],t0,g)
-def note(h,t0,g,p=0,c=4.):t=T(1.4);pose((np.sin(2*np.pi*h*t)+.25*np.sin(4*np.pi*h*t))*np.exp(-t*c)*np.minimum(1,t/.004),t0,g,p,.9)
-def grave(t0,g,h=44):t=T(2.4);pose(np.sin(2*np.pi*(h*t+7*(1-np.exp(-t*11))))*np.exp(-t*2.2)*np.minimum(1,t/.003),t0,g)
-def souffle(t0,d,b,g,pic=.6):t=T(d)/d;e=np.where(t<pic,(t/pic)**2.2,((1-t)/(1-pic))**1.5);pose(filt(br(d),b)*e[:,None],t0,g)
-souffle(7.5,1.3,[150,1500],.30,.7);nappe(8.4,6.4,[1200,5200],.055,.8);nappe(8.4,6.4,[120,700],.06)
-for i in range(26):      # oiseaux du matin
-    f0=r.uniform(2600,4300);t=T(r.uniform(.05,.11));pose(np.sin(2*np.pi*(f0*t+r.uniform(-2500,2500)*t*t))*np.sin(np.pi*t/t[-1]),8.8+r.uniform(0,4.6),.012,r.uniform(-.9,.9),1.5)
-souffle(13.5,2.9,[140,1800],.34,.55)
-for i in range(60):note(r.choice([1318.5,1568,1975.5,2349.3]),16.7+2.6*(i/60)**.8+r.uniform(0,.05),.013,r.uniform(-.9,.9),8)
-souffle(20.0,1.7,[160,2400],.36,.85)
-for i in range(12):note([329.6,392,440,493.9,587.3,659.3,784,880][i%8]*(1 if i<8 else 2),22.5+.5*i,.07,(-1)**i*.25,5);t=T(.16);pose(np.sin(2*np.pi*150*t)*np.exp(-t*32),22.5+.5*i,.20)
-souffle(28.2,1.4,[120,1300],.34,.6);grave(33,.45,40);[note(q,33.02,.05,0,1.8) for q in(659.3,987.8,1318.5)]
-for i in range(26):note(r.choice([329.6,392,493.9,659.3]),33.2+1.6*i/26,.02,r.uniform(-.8,.8),7)
-souffle(36.5,2.4,[180,2600],.34,.7)
-for i in range(27):note(r.choice([784,987.8,1174.7,1568]),38.0+.8*i/27,.03,r.uniform(-.7,.7),9)
-grave(39.75,.42,42);[note(q,39.76+.03*i,.05,0,1.5) for i,q in enumerate((493.9,659.3,987.8,1318.5))]
-t=T(2.6);R=filt(br(2.6),[90,5200])*np.exp(-t*2.6)[:,None];R/=np.sqrt((R**2).sum(0));y=M*.95+F+fftconvolve(V,R,axes=0)[:N]*.5
-L=int(.005*SR);p=np.abs(y).max(1);g=np.minimum(1,.80/np.maximum(np.lib.stride_tricks.sliding_window_view(np.pad(p,(L,L-1)),2*L).max(1),1e-6));k=2*(L//2)+1;g=np.convolve(np.pad(g,L//2,mode='edge'),np.ones(k)/k,'valid');print('\nréduction',20*np.log10(g.min()));wavfile.write(sys.argv[3],SR,(np.clip(y*g[:,None],-.97,.97)*32767).astype('i2'))
+from scipy.signal import resample_poly
+SR=48000;DUR=45;N=SR*DUR;B=33.;r=np.random.default_rng(4);t=np.arange(N)/SR
+x=wavfile.read(sys.argv[1])[1].astype('f4')/32768;a=round((126.95-B)*SR);M=x[a:a+N].copy();M*=np.interp(t,[0,.8,.95,1.6,4.8,7.4,8.4,9.2,13.4,14.6,22,23,27.5,28.5,42.2,45],[0,.30,.06,.14,.42,.70,.75,.62,.66,.92,.92,.78,.78,.95,.95,0])[:,None]
+Q={};F=np.zeros((N,2));PIC=[]
+def son(n):
+    if n not in Q:Q[n]=wavfile.read(f'{sys.argv[2]}/{n}.wav')[1].astype('f4')/32768
+    return Q[n]
+db=lambda v:10**(v/20)
+def pose(n,t0,niv,a=0.,b=None,fi=.01,fo=.05,caler=False,pan=0,vit=None):      # niveau = crête visée en décibels ; caler : le point le plus fort tombe à t0
+    y=son(n)[int(a*SR):int(b*SR) if b else None].copy()
+    if vit:y=resample_poly(y,vit[0],vit[1],axis=0)
+    e=np.abs(y).max(1);y*=db(niv)/max(np.percentile(e,99.9),1e-5);k=int(fi*SR);y[:k]*=np.linspace(0,1,k)[:,None]**1.5;k=int(fo*SR);y[-k:]*=np.linspace(1,0,k)[:,None]**1.5
+    i=int(t0*SR)
+    if caler:c=np.convolve(np.abs(y).mean(1),np.ones(480)/480,'same');i-=int(c.argmax())
+    if i<0:y=y[-i:];i=0
+    n_=min(len(y),N-i);F[i:i+n_]+=(y*np.array([1-max(pan,0),1+min(pan,0)]))[:n_]
+def nappe(n,t0,t1,niv,a,fi=.6,fo=.6):pose(n,t0,niv,a,a+t1-t0,fi,fo)
+def coups(n,seuil,ecart):      # retrouve chaque choc dans un enregistrement
+    y=np.abs(son(n)).max(1);e=np.convolve(y,np.ones(240)/240,'same');L=[];i=0;s=seuil*e.max()
+    while i<len(e):
+        if e[i]>s:j=i+int(e[i:i+2400].argmax());L.append(j/SR);i=j+int(ecart*SR)
+        else:i+=1
+    return L
+# 1. la porte
+pose('creak',0,-13,2.95,4.0,.05,.10);pose('slam',.95,-2.5,0,None,.01,.4,True);pose('boom',.62,-17,0,2.2,.02,1.4)
+pose('creak',1.75,-24,6.2,8.2,.3,.6);nappe('hall',0,3.6,-34,10)
+# 2. la serrure, la grande salle, le velours
+pose('whoosh',4.62,-7,0,None,.05,.3,True);nappe('hall',4.5,8.5,-25,20,.5,.3);pose('whoosh2',8.30,-11,0,None,.05,.2,True);pose('velours',7.75,-19,8,9.1,.3,.3)
+# 3. le champ
+nappe('champ',8.35,15.6,-9,12,.25,1.4);nappe('herbe',8.35,15.2,-11,9.5,.25,1.2);pose('whoosh',14.75,-10,0,None,.05,.4,True);nappe('alti',13.6,17.4,-15,2.5,.9,1.2)
+# 4. la France s'allume, on plonge
+pose('lueur',16.7,-15,0,3.0,.02,.5,pan=-.2);pose('lueur',18.1,-14,4.6,8,.02,.5,pan=.25);pose('lueur',19.2,-18,0,2.5,.02,.5);pose('whoosh',21.35,-8,0,None,.05,.4,True)
+# 5. l'escalier : un vrai rebond par marche
+nappe('hall',21.5,29.2,-28,30);pose('roule',21.65,-20,.4,1.1,.05,.2);C=coups('rebond',.35,.30);print('rebonds',len(C))
+for i in range(12):c=C[i%len(C)];pose('rebond',22.5+.5*i,-5-(i%2)*1.5,max(0,c-.05),c+.38,.01,.2,True,pan=(-1)**i*.12)
+pose('roule',28.0,-20,.4,1.6,.1,.4);pose('whoosh2',29.0,-10,0,None,.05,.2,True)
+# 6. la dernière place
+nappe('hall',29.0,38.6,-24,40);pose('roule',29.4,-18,.3,2.6,.3,.5,vit=(4,3));pose('whoosh2',32.75,-20,0,None,.05,.2,True);pose('siege',33.0,-7,0,None,.02,.1,True);pose('rebond',33.0,-9,max(0,C[0]-.05),C[0]+.4,.01,.2,True);pose('boom',32.72,-11,0,5,.02,2)
+for q,(dt,n_) in enumerate(((.10,-13),(.42,-18),(.80,-22),(1.2,-25))):pose('inter',33+dt,n_,0,3,.002,.8,pan=(-1)**q*.3)
+pose('lueur',33.25,-23,0,3,.02,.6)
+# 7. l'envol et le logo
+pose('air',37.0,-10,2.9,6.0,.1,.4,True,pan=-.25);pose('air',37.75,-9,6.3,9.3,.1,.4,True,pan=.25);pose('air',38.45,-12,9.5,12.6,.1,.4,True);pose('inter',36.95,-16,0,3,.002,.8);G=coups('billes',.25,.09);print('billes',len(G))
+for i in range(27):c=G[int(r.integers(len(G)))];pose('billes',37.95+.85*(i/26)**.8,-21,max(0,c-.01),c+.09,.003,.05,True,pan=r.uniform(-.6,.6))
+pose('inter',39.42,-12,0,4,.002,1);pose('boom',39.45,-13,0,5,.02,2.5);pose('lueur',39.95,-22,4.6,8,.02,.6);nappe('hall',39,45,-32,50,.5,2)
+e=np.abs(F).max(1);k=4800;e=np.convolve(np.lib.stride_tricks.sliding_window_view(np.pad(e,(k//2,k//2-1)),k).max(1) if False else e,np.ones(k)/k,'same');y=M*(1-np.minimum(.45,e*1.6))[:,None]+F
+L=int(.005*SR);p=np.abs(y).max(1);g=np.minimum(1,.84/np.maximum(np.lib.stride_tricks.sliding_window_view(np.pad(p,(L,L-1)),2*L).max(1),1e-6));k=2*(L//2)+1;g=np.convolve(np.pad(g,L//2,mode='edge'),np.ones(k)/k,'valid')
+R=lambda z,a,b:round(float(20*np.log10(np.sqrt((z[int(a*SR):int(b*SR)]**2).mean())+1e-9)),1)
+for a,b in((0,.9),(.9,1.6),(1.6,4),(4.2,5),(5,7.5),(8.5,13),(14,16),(16.7,20),(21,21.7),(22.5,28),(29.5,32),(32.9,34),(36.7,38.8),(39.4,41)):print(a,b,'musique',R(M,a,b),'bruitages',R(F,a,b))
+print('réduction',round(20*np.log10(g.min()),1));wavfile.write(sys.argv[3],SR,(np.clip(y*g[:,None],-.97,.97)*32767).astype('i2'))
