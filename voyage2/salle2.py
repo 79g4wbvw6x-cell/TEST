@@ -5,7 +5,7 @@ sys.argv=[sys.argv[0],'--','-','100','1','anim2'];f_=H0+'/salle.py';exec(compile
 import re
 t0,t1=29.,39.;TP=33.;r_=R*.86;V0=Vector((MOI.x,MOI.y*(1-.05/3.42),MOI.z+.55+R*.80))
 XC,YCo=-1.0,-13.2;pose(CO,(XC,YCo,0));pose(CO,(-XC*3.6,YCo,0));pose(CO,(XC*3.6,YCo,0))
-l=bpy.data.lights.new('co','AREA');l.size=3.2;l.color=hexa('#FFCF9A')[:3];o=lie(bpy.data.objects.new('co',l));o.location=(XC-.9,YCo-3.0,2.6);o.rotation_euler=(Vector((XC,YCo,1.7))-o.location).to_track_quat('-Z','Y').to_euler();LCO=l
+l=bpy.data.lights.new('co','AREA');l.size=1.5;l.color=hexa('#FFCF9A')[:3];o=lie(bpy.data.objects.new('co',l));o.location=(XC+.7,YCo-1.75,2.3);o.rotation_euler=(Vector((XC,YCo,1.7))-o.location).to_track_quat('-Z','Y').to_euler();LCO=l
 # où chaque boule doit arriver pour dessiner exactement le logo de la charte
 YV,ZV,FV,DD=4.2,14.6,14.,9.;X_=open(H0+'/logo.svg').read();G=re.search(r'<g transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([\d.]+)\)">(.*?)</g>',X_,re.S);K=1/62;fac=(34/18.87)*(DD/FV);LO=[]
 for c in re.finditer(r'<circle cx="([^"]*)" cy="([^"]*)" r="([^"]*)" fill="([^"]*)"',G[4]):LO.append(((float(G[1])+float(c[1])*float(G[3])-289.4)*K*fac,-(float(G[2])+float(c[2])*float(G[3])-150.6)*K*fac,float(c[3])*float(G[3])*K*fac,c[4].upper()=='#D8BC7A'))
@@ -29,10 +29,10 @@ for (j,i),o in zip(SIE,SIO):      # la lumière se propage de siège en siège
 for l,v0 in [(su.data,9.5)]+[(q,None) for q in LUS]:      # les lustres s'allument, puis la salle s'éteint
     v0=v0 or 260
     for f in range(int(t0*60)-2,int(t1*60)+4,4):
-        t=f/60;x=v0*(1-ss(36.9,38.4,t))
+        t=f/60;x=v0*(1-(ss(35.9,37.9,t) if l is su.data else ss(36.9,38.4,t)))
         if l is not su.data:x*=.5+2.2*ss(TP,TP+.5,t)
         suit(l,'energy',x,f)
-for f in range(int(t0*60)-2,int(t0*60)+60,2):suit(LCO,'energy',330*(1-ss(29.1,29.75,f/60)),f)
+for f in range(int(t0*60)-2,int(t0*60)+60,2):suit(LCO,'energy',150*(1-ss(29.1,29.75,f/60)),f)
 bg=next(n for n in W.node_tree.nodes if n.type=='BACKGROUND')
 for f in range(int(t0*60)-2,int(t1*60)+4,4):cle_val(bg.inputs[1],1,.55*(1-ss(36.9,38.5,f/60)),f)
 KC=[(29.,(XC,YCo-.84,1.7, XC,-8,1.7, 30,.5,5)),(29.55,(XC-1.05,YCo+.1,1.55, -.5,-4,1.3, 29,5.0,2.4)),(30.8,(-.75,-9.3,1.3, .0,0,2.0, 28,4.9,2.2)),(32.4,(.55,-4.9,1.75, 0,3.2,1.9, 30,6.3,2.4)),(33.6,(.7,-2.6,2.2, 0,3.5,1.75, 31,6.2,2.6)),(35.0,(.3,-1.9,5.2, 0,3.7,1.4, 25,6.8,4)),(36.7,(0,YV-.6,ZV-1.4, 0,YV,0, 15.5,12,11)),(37.5,(0,YV-.02,ZV, 0,YV,0, FV,11,11)),(39.1,(0,YV-.02,ZV, 0,YV,0, FV,9,11))]

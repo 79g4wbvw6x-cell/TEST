@@ -29,6 +29,6 @@ for x,y,z in PTS[:560]:
     for f in range(0,22,3):t=f/60;k=0 if f==0 else 1+.55*math.exp(-t*9)*sin(t*24);suit(o,'scale',(max(.001,k*min(1,t/.08)),)*3,int(td*60)+f)
 R=.5;HB=Vector((.6,-.4,.42+R));B,Lb=boule(R,HB,boule_mat(1.35,chaud=True),170,128)
 ciel('evening_museum_courtyard',40,.10);soleil((.80,.42,-.36),3.4,'#FFB878',1.0);l=bpy.data.lights.new('a','AREA');l.energy=16000;l.size=30;l.color=hexa('#9DB6F0')[:3];o=lie(bpy.data.objects.new('a',l));o.location=(20,-10,75);o.visible_camera=False;o.visible_glossy=False
-nuages((0,0,72),260,8,3.0,dens=.55,plein=99.2)
+nuages((0,0,72),260,8,3.0,dens=.55,plein=99.2,lum=.683)
 KC=[(15.2,(0,-7,100, 0,-2,0, 30,90,8)),(16.6,(0,-13,64, .2,2.0,0, 30,65,8)),(18.2,(-1.2,-16,60, .3,3.6,0, 30,62,8)),(19.7,(1.0,-15.5,57, .4,3.6,.3, 30,59,8)),(20.8,(.9,-6.0,12, .6,-.4,.8, 31,12.6,4)),(21.5,(.6,-.4-R-.05,.42+R+.02, .6,2,.42+R-.02, 36,.05,8))]
 camera(KC,t0,t1);calcule(.55)

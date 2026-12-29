@@ -94,5 +94,7 @@ im=bpy.data.images.load(PH+'/hdri/spruit_sunrise.hdr');w,h_=im.size;A=np.empty(w
 ciel('spruit_sunrise',math.degrees(az-AZ),1.);soleil((-cos(AZ)*cos(el),-sin(AZ)*cos(el),-sin(el)),2.6,'#FFBE84',.6);brume(.0035,(0,120,7),(260,300,20),'#FFE6C8',.7)
 pz=float(relief(0.,16.));nuages((0,18,22),160,7,2.0,plein=38.2)
 Q=P_her
-KC=[(8.4,(Q.x-.002,Q.y-.052,Q.z-.012, Q.x,Q.y+.1,Q.z-.013, 90,.030,8)),(8.75,(Q.x-.02,Q.y-.16,Q.z+.03, Q.x+.02,Q.y+.8,Q.z-.02, 38,.18,2.8)),(9.7,(-.22,-2.5,1.22, .15,4,.62, 34,5.4,2.4)),(12,(ch(4.4)-.1,3.6,1.18, ch(9.5),9.6,.62, 35,5.0,2.2)),(13.4,(.0,6.6,1.5, .2,13.5,1.0, 33,5.6,2.4)),(14.3,(0,9.4,7.5, 0,21,7.6, 31,14,4)),(15.2,(0,15,37.4, 0,22,46, 30,40,8))]
+KC=[(8.4,(Q.x-.05,Q.y-.07,Q.z-.04, Q.x-.03,Q.y,Q.z, 90,.043,8)),(8.75,(Q.x-.06,Q.y-.20,Q.z+.03, Q.x-.02,Q.y+.8,Q.z-.02, 38,.20,2.8)),(9.7,(-.22,-2.5,1.22, .15,4,.62, 34,5.4,2.4)),(12,(ch(4.4)-.1,3.6,1.18, ch(9.5),9.6,.62, 35,5.0,2.2)),(13.4,(.0,6.6,1.5, .2,13.5,1.0, 33,5.6,2.4)),(14.3,(0,9.4,7.5, 0,21,7.6, 31,14,4)),(15.2,(0,15,37.4, 0,22,46, 30,40,8))]
+l=bpy.data.lights.new('pe','AREA');l.size=.12;l.color=hexa('#FFD9B8')[:3];o=lie(bpy.data.objects.new('pe',l));o.location=(Q.x-.10,Q.y-.20,Q.z-.05);o.rotation_euler=(Vector((Q.x-.04,Q.y,Q.z))-o.location).to_track_quat('-Z','Y').to_euler()      # le rouge du fauteuil devient celui du pétale
+for f in range(int(t0*60)-2,int(t0*60)+40):suit(l,'energy',.9*(1-ss(8.42,8.8,f/60)),f)
 camera(KC,t0,t1);calcule(0)
