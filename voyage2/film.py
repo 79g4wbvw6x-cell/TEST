@@ -11,6 +11,10 @@ if os.name=='nt':
 dit(time.strftime('%d/%m %H:%M'),'debut');print('Verification des matieres...',flush=True)
 telecharge.tout([x+':2k' for x in 'beige_wall_001 marble_01 dark_wood velour_velvet floor_tiles_06 cobblestone_floor_04 fine_grained_wood grey_cartago_03 grass_path_2 belfast_sunset_puresky wasteland_clouds_puresky evening_museum_courtyard spruit_sunrise'.split()]+[x+':1k' for x in 'marble_bust_01 Chandelier_01 Chandelier_03 lion_head horse_statue_01 street_lamp_01 grass_medium_01 grass_medium_02 weed_plant_02 nettle_plant celandine_01'.split()])
 P=[('porte',0,312,1),('salle',170,504,1),('champ',504,912,1.5),('france',912,1290,1),('escalier',1290,1740,1),('salle2',1740,2340,1),('logo2',2340,2700,1)]
+import shutil
+for q in('salle','salle2','logo2'):      # scènes modifiées depuis la première version : leurs anciennes images sont refaites
+    d=os.path.join(D,q);v=os.path.join(d,'version-3.txt')
+    if not os.path.exists(v):shutil.rmtree(d,ignore_errors=True);os.makedirs(d,exist_ok=True);open(v,'w').close()
 def manque(q,a,b,p):return [f for f in range(a,b,p) if not os.path.exists(os.path.join(D,q,f'{f:05d}.png'))]
 def passe(p):
     total=sum(len(range(a,b,p)) for _,a,b,_ in P);reste=lambda:sum(len(manque(q,a,b,p)) for q,a,b,_ in P);r0=reste();T=time.time()

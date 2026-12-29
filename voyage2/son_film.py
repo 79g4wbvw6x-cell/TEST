@@ -2,8 +2,8 @@
 import numpy as np,sys
 from scipy.io import wavfile
 from scipy.signal import resample_poly
-SR=48000;DUR=45;N=SR*DUR;B=33.;r=np.random.default_rng(4);t=np.arange(N)/SR
-x=wavfile.read(sys.argv[1])[1].astype('f4')/32768;a=round((126.95-B)*SR);M=x[a:a+N].copy();M*=np.interp(t,[0,.8,.95,1.6,4.8,7.4,8.4,9.2,13.4,14.6,22,23,27.5,28.5,42.2,45],[0,.30,.06,.14,.42,.70,.75,.62,.66,.92,.92,.78,.78,.95,.95,0])[:,None]
+SR=48000;DUR=45;N=SR*DUR;B=33.;T0=float(sys.argv[4]) if len(sys.argv)>4 else 126.95;G=[float(v) for v in sys.argv[5].split(',')] if len(sys.argv)>5 else [1,1];r=np.random.default_rng(4);t=np.arange(N)/SR
+x=wavfile.read(sys.argv[1])[1].astype('f4')/32768;a=round((T0-B)*SR);x=np.pad(x,((max(0,-a),0),(0,0)));a=max(0,a);M=x[a:a+N].copy();M*=np.interp(t,[0,B-.3,B,DUR],[G[0],G[0],G[1],G[1]])[:,None];M*=np.interp(t,[0,.8,.95,1.6,4.8,7.4,8.4,9.2,13.4,14.6,22,23,27.5,28.5,42.2,45],[0,.30,.06,.14,.42,.70,.75,.62,.66,.92,.92,.78,.78,.95,.95,0])[:,None]
 Q={};F=np.zeros((N,2));PIC=[]
 def son(n):
     if n not in Q:Q[n]=wavfile.read(f'{sys.argv[2]}/{n}.wav')[1].astype('f4')/32768

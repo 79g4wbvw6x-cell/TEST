@@ -36,11 +36,11 @@ arc(ent,'entablement',PI,300,-.1,pi+.1,25);arc(moulure(rf-.045,ZE+.235,rf-.045,Z
 de=groupe([boite((.15,.17,.19),(0,0,0),PI,.012)],'dent')
 for a in np.linspace(-.05,pi+.05,150):pose(de,((rf-.24)*cos(a),(rf-.24)*sin(a),ZE+1.88),a+pi/2)
 # l'inscription gravée
-PO=bpy.data.fonts.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'serif-r.ttf'));LG=[]
+PO=bpy.data.fonts.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'serif-r.ttf'));LG=[];LO_=laiton(.42,'#F0C566');q_=next(n for n in LO_.node_tree.nodes if n.type=='BSDF_PRINCIPLED');q_.inputs['Emission Color'].default_value=hexa('#F2BE5C');q_.inputs['Emission Strength'].default_value=.75      # dorure qui accroche la lumière, lisible même dans l'ombre
 for ch in 'RÉPUBLIQUE FRANÇAISE':
-    c_=bpy.data.curves.new('g','FONT');c_.body=ch;c_.font=PO;c_.size=.95;c_.extrude=.03;c_.bevel_depth=.006;c_.align_x='CENTER';o=lie(bpy.data.objects.new('g',c_));c_.materials.append(LA);bpy.context.view_layer.update();LG.append((o,max(o.dimensions.x,.36 if ch==' ' else 0)+.17))
+    c_=bpy.data.curves.new('g','FONT');c_.body=ch;c_.font=PO;c_.size=1.08;c_.extrude=.06;c_.bevel_depth=.006;c_.align_x='CENTER';o=lie(bpy.data.objects.new('g',c_));c_.materials.append(LO_);bpy.context.view_layer.update();LG.append((o,max(o.dimensions.x,.36 if ch==' ' else 0)+.17))
 u=-sum(w for _,w in LG)/2
-for o,w in LG:a=pi/2+(u+w/2)/rf;o.location=(-(rf-.03)*cos(a),(rf-.03)*sin(a),ZE+.80);o.rotation_euler=(pi/2,0,pi/2-a);u+=w
+for o,w in LG:a=pi/2+(u+w/2)/rf;o.location=(-(rf-.05)*cos(a),(rf-.05)*sin(a),ZE+.76);o.rotation_euler=(pi/2,0,pi/2-a);u+=w
 # la coupole à caissons
 ZD=ZE+2.45;RD=RM-1.6;nc,ne=22,6;na,nn=nc*22,ne*22;a=np.linspace(-.1,pi+.1,na+1);e=np.linspace(.02,1.12,nn+1);AA,EE=np.meshgrid(a,e,indexing='ij');fa=((AA+.1)/(pi+.2)*nc)%1;fe=((EE-.02)/1.10*ne)%1;dd=np.maximum(np.abs(fa-.5),np.abs(fe-.5))*2
 pr=np.where(dd<.80,.13,0)+np.where(dd<.66,.13,0)+np.where(dd<.50,.10,0);ro=np.hypot(fa-.5,fe-.5);pr=pr-np.where(ro<.17,.10*(1-(ro/.17)**2)*(1+.3*np.cos(8*np.arctan2(fe-.5,fa-.5))),0);RR=RD+pr;P=np.stack([RR*np.cos(EE)*np.cos(AA),RR*np.cos(EE)*np.sin(AA),ZD+RR*np.sin(EE)*.92],-1);o=tissu(P,'coupole',PI,ang=28);o.data.materials.append(LB)

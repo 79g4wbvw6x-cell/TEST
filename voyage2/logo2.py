@@ -39,6 +39,7 @@ for f in range(2338,2520,3):cle_val(bg.inputs[1],1,.05*ss(39.3,40.7,f/60),f)
 for l in [q.data for q in bpy.data.objects if q.type=='LIGHT' and q.data.type=='POINT']:
     e=l.energy
     for f in range(2338,2500,4):suit(l,'energy',e*ss(39.2,40.2,f/60),f)
-for i,o in enumerate(LET):
-    for f in range(2338,2560,2):u=1-(1-cl((f/60-39.75-.22*i)/1.1))**4;suit(o,'location',(0,mix(.30,-.07,u),0),f)
-camera([(39.,(0,-19,0, 0,0,0, 34,18.9,5)),(39.5,(0,-19,0, 0,0,0, 34,18.9,5)),(41.4,(-1.1,-18.2,-.7, 0,0,-.05, 34,18.2,5)),(45.1,(-1.9,-17.7,-1.2, 0,0,-.1, 34,17.9,5))],t0,t1);calcule(.35)
+for o in LET:o.hide_render=True      # le nom est posé à plat au montage, dans les couleurs exactes de la charte ; seules les boules sont en volume
+ol=next(o for o in bpy.data.objects if o.type=='LIGHT' and o.data is AI[0])
+for f in range(2338,2706,3):t=f/60;p_=Vector((mix(-6,-1.5,ss(39.4,45,t)),-3.2,7.5));suit(ol,'location',p_,f);suit(ol,'rotation_euler',(Vector((0,0,-.2))-p_).to_track_quat('-Z','Y').to_euler(),f)      # la lumière glisse lentement sur les boules
+camera([(39.,(0,-19,0, 0,0,0, 34,18.9,5)),(45.1,(0,-19,0, 0,0,0, 34,18.9,5))],t0,t1);calcule(.35)
